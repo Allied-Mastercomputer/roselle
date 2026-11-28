@@ -151,7 +151,7 @@ fn diff_with_numbers_word_marks_and_a_wrapped_line() {
 
 #[test]
 fn markdown_blocks_and_inline_marks() {
-    let src = "# Plan for 024\n\nKeep **宁姚** cold; she learns his *name* in `025` ([thread](x)).\n\n- the siege\n- the letter, which\n  waits a chapter\n\n> 取舍 noted\n\n```\nnyx run 024\n```\n---";
+    let src = "# Plan for 024\n\nKeep **宁姚** cold; she learns his *name* in `025` ([thread](x)).\n\n- the siege\n- the letter, which\n  waits a chapter\n\n> 取舍 noted\n\n```\ncargo run 024\n```\n---";
     snapshot("markdown", 32, 16, |t, area, buf| {
         for (y, line) in (area.y..area.bottom()).zip(markdown(t, src, area.width)) {
             buf.set_line(area.x, y, &line, area.width);
