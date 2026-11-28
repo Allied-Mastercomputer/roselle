@@ -4,6 +4,7 @@
 
 pub mod caps;
 pub mod mascot;
+pub mod snap;
 #[allow(unsafe_code, reason = "libc isatty and raw-mode reads of the terminal")]
 pub mod term;
 pub mod theme;

@@ -1,9 +1,9 @@
 //! Snapshots of the widgets: the cells as text, then per row the runs of token roles (`fg/bg`, `b` bold, `i` italic,
 //! `u` underlined, `r` reversed, `×n` cells). `UPDATE_SNAPSHOTS=1` rewrites them; read the diff before blessing.
 
-#![allow(clippy::expect_used, reason = "a test helper: a failed read or write fails the test")]
 #![allow(clippy::single_range_in_vec_init, reason = "a diff line's changed words: one run each here")]
 
+use am_tui_kit::snap;
 use am_tui_kit::theme::{Caps, Theme};
 use am_tui_kit::widgets::{
     markdown, toasts, Change, Diff, DiffLine, Edge, Float, InputBox, KeyHint, Level, Menu, MenuItem, Toast, ToolCard,
@@ -11,63 +11,10 @@ use am_tui_kit::widgets::{
 };
 use ratatui::buffer::Buffer;
 use ratatui::layout::{Position, Rect};
-use ratatui::style::Modifier;
-use std::fmt::Write as _;
 use std::path::PathBuf;
-use unicode_width::UnicodeWidthStr;
 
 fn theme() -> Theme {
     Theme::resolve(&am_tokens::NEUTRAL, &Caps::text())
-}
-
-fn dump(t: &Theme, buf: &Buffer) -> String {
-    let mut out = String::new();
-    for y in 0..buf.area.height {
-        let mut skip = 0;
-        let mut line = String::new();
-        for x in 0..buf.area.width {
-            if skip > 0 {
-                skip -= 1;
-                continue;
-            }
-            let sym = buf[(x, y)].symbol();
-            line.push_str(sym);
-            skip = sym.width().saturating_sub(1);
-        }
-        out.push_str(line.trim_end());
-        out.push('\n');
-    }
-    out.push_str("--\n");
-    for y in 0..buf.area.height {
-        let mut runs: Vec<(String, usize)> = Vec::new();
-        let mut skip = 0;
-        for x in 0..buf.area.width {
-            if skip > 0 {
-                skip -= 1;
-                continue;
-            }
-            let cell = &buf[(x, y)];
-            let cells = cell.symbol().width().max(1);
-            skip = cells - 1;
-            let blank = cell.symbol().trim().is_empty();
-            let fg = if blank { "_" } else { t.name_of(cell.fg) };
-            let mut key = format!("{fg}/{}", t.name_of(cell.bg));
-            for (m, c) in
-                [(Modifier::BOLD, 'b'), (Modifier::ITALIC, 'i'), (Modifier::UNDERLINED, 'u'), (Modifier::REVERSED, 'r')]
-            {
-                if cell.modifier.contains(m) && (!blank || m == Modifier::REVERSED) {
-                    key.push(c);
-                }
-            }
-            match runs.last_mut() {
-                Some(run) if run.0 == key => run.1 += cells,
-                _ => runs.push((key, cells)),
-            }
-        }
-        let row: Vec<String> = runs.iter().map(|(k, n)| format!("{k}×{n}")).collect();
-        let _ = writeln!(out, "{y:>2} {}", row.join(" "));
-    }
-    out
 }
 
 fn snapshot(name: &str, w: u16, h: u16, draw: impl FnOnce(&Theme, Rect, &mut Buffer)) {
@@ -75,15 +22,8 @@ fn snapshot(name: &str, w: u16, h: u16, draw: impl FnOnce(&Theme, Rect, &mut Buf
     let area = Rect::new(0, 0, w, h);
     let mut buf = Buffer::empty(area);
     draw(&t, area, &mut buf);
-    let got = dump(&t, &buf);
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/snapshots/widgets").join(format!("{name}.txt"));
-    if std::env::var_os("UPDATE_SNAPSHOTS").is_some() || !path.exists() {
-        std::fs::create_dir_all(path.parent().expect("snapshot dir")).expect("create snapshot dir");
-        std::fs::write(&path, got).expect("write snapshot");
-        return;
-    }
-    let want = std::fs::read_to_string(&path).expect("read snapshot");
-    assert_eq!(got, want, "{name} changed; bless it with UPDATE_SNAPSHOTS=1 after reading the diff");
+    snap::check(&path, &snap::dump(&t, &buf));
 }
 
 #[test]
