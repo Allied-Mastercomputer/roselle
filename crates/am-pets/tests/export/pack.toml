@@ -1,0 +1,6 @@
+# The pack file of an Aseprite export (export-pack.lua): the export fills in the palette and idle/failed.
+name = "exported"
+
+[moods]
+working = ["idle-1"]
+waiting = ["idle-2"]

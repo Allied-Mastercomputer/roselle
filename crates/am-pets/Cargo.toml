@@ -9,6 +9,11 @@ repository.workspace = true
 
 [dependencies]
 am-tokens = { path = "../am-tokens" }
+# reads .aseprite files into a letter pack (the `aseprite` feature)
+aseprite-loader = { version = "0.4", optional = true }
+
+[features]
+aseprite = ["dep:aseprite-loader"]
 
 [lints]
 workspace = true

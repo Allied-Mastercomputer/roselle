@@ -1,0 +1,3 @@
+# pet.aseprite, pose idle-2, frame 2: exported by export-pack.lua; edit the sprite, not this file.
+AAAAAA
+B.....

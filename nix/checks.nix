@@ -39,13 +39,13 @@ in
 {
   fmt = check "fmt" { } "cargo fmt --all --check";
 
-  clippy = check "clippy" { } "cargo clippy --offline --workspace --all-targets -- -D warnings";
+  clippy = check "clippy" { } "cargo clippy --offline --workspace --all-targets --all-features -- -D warnings";
 
   doc = check "doc" { } ''
     RUSTDOCFLAGS="-D warnings" cargo doc --offline --no-deps --workspace
   '';
 
-  test = check "test" { } "cargo test --offline --workspace";
+  test = check "test" { } "cargo test --offline --workspace --all-features";
 
   # the rules of lint/ast-grep (sgconfig.yml) over crates/, after their own tests
   astgrep = pkgs.runCommand "${name}-check-astgrep"

@@ -1,0 +1,10 @@
+# Written by export-pack.lua from the sprites' palette and tags; pack.toml overrides any key here.
+
+[palette]
+A = "#07081a"
+B = "#ffd36b"
+C = "#c81e1e"
+
+[moods]
+idle = ["idle-1:4", "idle-2:1"]
+failed = ["failed-1:2"]

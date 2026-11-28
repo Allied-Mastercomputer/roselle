@@ -4,14 +4,19 @@
 //!
 //! Every pack draws a size in the same box ([`Size::cells`]), so a layout never depends on the pack in use. Packs live
 //! in their own crates and an app offers the ones it wants through [`Packs`]; the [`Checker`] stands in when it offers
-//! none, and in screen snapshots.
+//! none, and in screen snapshots. A [`LetterPack`] is a pack drawn from data: sprite files of palette letters and a
+//! pack file naming the palette, the poses of each mood and the letters each motion moves.
 
+#[cfg(feature = "aseprite")]
+pub mod aseprite;
 mod checker;
 mod frame;
+pub mod letters;
 
 pub use am_tokens::Paint;
 pub use checker::Checker;
 pub use frame::{Frame, HalfBlock};
+pub use letters::{LetterPack, PackError};
 
 /// The size slots a screen asks for, largest first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
