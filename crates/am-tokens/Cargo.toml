@@ -1,0 +1,10 @@
+[package]
+name = "am-tokens"
+description = "Design tokens: colour roles, themes and colour fitting, free of any rendering library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "am-pets"
+description = "The pet port: frames of pixels per size, mood and tick in token colours, and the checker test pack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+am-tokens = { path = "../am-tokens" }
+
+[lints]
+workspace = true
