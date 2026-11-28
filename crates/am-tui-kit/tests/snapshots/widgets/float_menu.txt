@@ -1,0 +1,19 @@
+╭ Command ─────────────────────────────────╮
+│ qt     cycle zh / zh+qt / qt             │
+│ qa     quit (asks while jobs run)        │
+│ queue  open the queue view               │
+│                                          │
+│                                          │
+│                                          │
+│ Tab complete  Enter run  Esc cancel      │
+╰──────────────────────────────────────────╯
+--
+ 0 input_border/float_bg×1 _/float_bg×1 t2/float_bg×7 _/float_bg×1 input_border/float_bg×34
+ 1 input_border/float_bg×1 _/float_bg×1 accent/float_bgb×1 t1/float_bg×1 _/float_bg×5 t2/float_bg×5 _/float_bg×1 t2/float_bg×2 _/float_bg×1 t2/float_bg×1 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×1 _/float_bg×1 t2/float_bg×2 _/float_bg×13 input_border/float_bg×1
+ 2 input_border/float_bg×1 _/float_bg×1 accent/bg3b×1 t1/bg3×1 _/bg3×5 t2/bg3×4 _/bg3×1 t2/bg3×5 _/bg3×1 t2/bg3×5 _/bg3×1 t2/bg3×4 _/bg3×1 t2/bg3×4 _/bg3×7 _/float_bg×1 input_border/float_bg×1
+ 3 input_border/float_bg×1 _/float_bg×1 accent/float_bgb×1 t1/float_bg×4 _/float_bg×2 t2/float_bg×4 _/float_bg×1 t2/float_bg×3 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×4 _/float_bg×15 input_border/float_bg×1
+ 4 input_border/float_bg×1 _/float_bg×42 input_border/float_bg×1
+ 5 input_border/float_bg×1 _/float_bg×42 input_border/float_bg×1
+ 6 input_border/float_bg×1 _/float_bg×42 input_border/float_bg×1
+ 7 input_border/float_bg×1 _/float_bg×1 t1/float_bgb×3 _/float_bg×1 t3/float_bg×8 _/float_bg×2 t1/float_bgb×5 _/float_bg×1 t3/float_bg×3 _/float_bg×2 t1/float_bgb×3 _/float_bg×1 t3/float_bg×6 _/float_bg×6 input_border/float_bg×1
+ 8 input_border/float_bg×44

@@ -1,0 +1,15 @@
+@@ 6–7 @@
+5 5   宁姚走过来，站在他身边。
+6   - “你在想什么？”
+  6 + 她没有看他：“想什么。”他没有回答，
+      只是看着城外。
+7 7
+
+--
+ 0 section/-×2 _/-×1 section/-×3 _/-×1 section/-×2 _/-×31
+ 1 t3/-×1 _/-×1 t3/-×1 _/-×3 t2/-×24 _/-×10
+ 2 t3/-×1 _/-×3 fail/diff_del×1 _/diff_del×1 t1/diff_del×1 t1/diff_del_word×10 t1/diff_del×3 _/diff_del×20
+ 3 _/-×2 t3/-×1 _/-×1 ok/diff_add×1 _/diff_add×1 t1/diff_add_word×12 t1/diff_add×22
+ 4 _/diff_add×6 t1/diff_add×14 _/diff_add×20
+ 5 t3/-×1 _/-×1 t3/-×1 _/-×37
+ 6 _/-×40

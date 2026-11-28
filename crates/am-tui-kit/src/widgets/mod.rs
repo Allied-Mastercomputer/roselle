@@ -25,6 +25,24 @@ use ratatui::text::{Line, Span};
 use ratatui::Frame;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
+mod diff;
+mod float;
+mod flow;
+mod input;
+mod keys;
+mod markdown;
+mod toast;
+mod tool;
+
+pub use diff::{Change, Diff, DiffLine};
+pub use float::{at, centred, Float, Menu, MenuItem};
+pub use flow::flow;
+pub use input::{Edge, InputBox};
+pub use keys::{KeyHint, WhichKey};
+pub use markdown::markdown;
+pub use toast::{toasts, Level, Toast, TOAST_WIDTH};
+pub use tool::{ToolCard, ToolState};
+
 /// The theme in use.
 #[must_use]
 pub fn th() -> &'static Theme {
@@ -253,9 +271,13 @@ pub fn put_right(buf: &mut Buffer, x_end: u16, y: u16, max: u16, spans: Vec<Span
 
 /// Fill `area` with a surface colour (nothing in mono or on the terminal's own ground).
 pub fn fill(f: &mut Frame<'_>, area: Rect, bg: Color) {
-    let area = area.intersection(f.area());
-    let style = th().surface(bg);
-    let buf = f.buffer_mut();
+    fill_in(th(), f.buffer_mut(), area, bg);
+}
+
+/// Fill `area` of `buf` with a surface colour of `t`.
+pub fn fill_in(t: &Theme, buf: &mut Buffer, area: Rect, bg: Color) {
+    let area = area.intersection(buf.area);
+    let style = t.surface(bg);
     for y in area.top()..area.bottom() {
         for x in area.left()..area.right() {
             let cell = &mut buf[(x, y)];
@@ -267,8 +289,12 @@ pub fn fill(f: &mut Frame<'_>, area: Rect, bg: Color) {
 
 /// Lay a background on cells already drawn (a selection band keeps the text).
 pub fn tint(f: &mut Frame<'_>, area: Rect, style: Style) {
-    let area = area.intersection(f.area());
-    let buf = f.buffer_mut();
+    tint_in(f.buffer_mut(), area, style);
+}
+
+/// [`tint`] on a buffer.
+pub fn tint_in(buf: &mut Buffer, area: Rect, style: Style) {
+    let area = area.intersection(buf.area);
     for y in area.top()..area.bottom() {
         for x in area.left()..area.right() {
             let cell = &mut buf[(x, y)];
@@ -388,7 +414,12 @@ impl Card {
 /// One key hint: the key in `t1` bold, its word in `t3`.
 #[must_use]
 pub fn hint(key: &str, word: &str) -> Vec<Span<'static>> {
-    let t = th();
+    key_hint(th(), key, word)
+}
+
+/// [`hint`] in theme `t`.
+#[must_use]
+pub fn key_hint(t: &Theme, key: &str, word: &str) -> Vec<Span<'static>> {
     let mut out = vec![Span::styled(key.to_string(), t.title())];
     if !word.is_empty() {
         out.push(Span::styled(format!(" {word}"), t.caption()));
@@ -400,7 +431,13 @@ pub fn hint(key: &str, word: &str) -> Vec<Span<'static>> {
 /// kept while anything fits).
 #[must_use]
 pub fn hints(list: &[(&str, &str)], max: usize) -> Vec<Span<'static>> {
-    let pieces: Vec<Vec<Span<'static>>> = list.iter().map(|(k, w)| hint(k, w)).collect();
+    key_hints(th(), list, max)
+}
+
+/// [`hints`] in theme `t`.
+#[must_use]
+pub fn key_hints(t: &Theme, list: &[(&str, &str)], max: usize) -> Vec<Span<'static>> {
+    let pieces: Vec<Vec<Span<'static>>> = list.iter().map(|(k, w)| key_hint(t, k, w)).collect();
     let widths: Vec<usize> = pieces.iter().map(|p| line_width(p)).collect();
     let total = |idx: &[usize]| idx.iter().map(|i| widths[*i]).sum::<usize>() + 2 * idx.len().saturating_sub(1);
     let mut keep: Vec<usize> = (0..pieces.len()).collect();
@@ -453,8 +490,12 @@ pub fn spinner(ms: u64, motion: bool) -> &'static str {
 /// A rounded box border around `area` in `colour` (floating things only: overlays, the focused composer, map
 /// stations, the receipt card).
 pub fn rounded(f: &mut Frame<'_>, area: Rect, colour: Color, title: Option<Vec<Span<'static>>>) {
-    use ratatui::widgets::{Block, BorderType};
-    let t = th();
+    border(th(), f.buffer_mut(), area, colour, title);
+}
+
+/// A rounded border around `area` of `buf` in `colour` of `t`, the title on its top edge.
+pub fn border(t: &Theme, buf: &mut Buffer, area: Rect, colour: Color, title: Option<Vec<Span<'static>>>) {
+    use ratatui::widgets::{Block, BorderType, Widget};
     let mut block = Block::bordered().border_type(BorderType::Rounded).border_style(t.hue(colour));
     if let Some(title) = title {
         let mut spans = vec![Span::raw(" ")];
@@ -462,7 +503,7 @@ pub fn rounded(f: &mut Frame<'_>, area: Rect, colour: Color, title: Option<Vec<S
         spans.push(Span::raw(" "));
         block = block.title(Line::from(spans));
     }
-    f.render_widget(block, area);
+    block.render(area.intersection(buf.area), buf);
 }
 
 // ---- the quiet table ---------------------------------------------------------------------------------------------

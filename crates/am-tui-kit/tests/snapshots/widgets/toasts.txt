@@ -1,0 +1,17 @@
+           ▌ ✓ Saved 正文/022.md
+
+           ▌ ▲ Budget at 80% of the day's limit; the next
+           ▌   run may stop early.
+           ▌   b budget
+
+
+
+--
+ 0 _/-×11 ok/float_bg×1 _/float_bg×1 ok/float_bg×1 _/float_bg×1 t1/float_bg×5 _/float_bg×1 t1/float_bg×11 _/float_bg×27 _/-×1
+ 1 _/-×60
+ 2 _/-×11 warn/float_bg×1 _/float_bg×1 warn/float_bg×1 _/float_bg×1 t1/float_bg×6 _/float_bg×1 t1/float_bg×2 _/float_bg×1 t1/float_bg×3 _/float_bg×1 t1/float_bg×2 _/float_bg×1 t1/float_bg×3 _/float_bg×1 t1/float_bg×5 _/float_bg×1 t1/float_bg×6 _/float_bg×1 t1/float_bg×3 _/float_bg×1 t1/float_bg×4 _/float_bg×2 _/-×1
+ 3 _/-×11 warn/float_bg×1 _/float_bg×3 t1/float_bg×3 _/float_bg×1 t1/float_bg×3 _/float_bg×1 t1/float_bg×4 _/float_bg×1 t1/float_bg×6 _/float_bg×25 _/-×1
+ 4 _/-×11 warn/float_bg×1 _/float_bg×3 t1/float_bgb×1 _/float_bg×1 t3/float_bg×6 _/float_bg×36 _/-×1
+ 5 _/-×60
+ 6 _/-×60
+ 7 _/-×60

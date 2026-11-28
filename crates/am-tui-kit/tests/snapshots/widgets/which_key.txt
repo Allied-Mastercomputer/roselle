@@ -1,0 +1,13 @@
+
+
+─ Space ────────────────────────────────────────────────────
+  a  ask the agent    [  state column
+  f  find             ]  context column
+  z  zen              g  +git
+--
+ 0 _/-×60
+ 1 _/-×60
+ 2 rule_hi/float_bg×1 _/float_bg×1 accent/float_bg×5 _/float_bg×1 rule_hi/float_bg×52
+ 3 _/float_bg×2 t1/float_bgb×1 _/float_bg×2 t1/float_bg×3 _/float_bg×1 t1/float_bg×3 _/float_bg×1 t1/float_bg×5 _/float_bg×4 t1/float_bgb×1 _/float_bg×2 t1/float_bg×5 _/float_bg×1 t1/float_bg×6 _/float_bg×23
+ 4 _/float_bg×2 t1/float_bgb×1 _/float_bg×2 t1/float_bg×4 _/float_bg×13 t1/float_bgb×1 _/float_bg×2 t1/float_bg×7 _/float_bg×1 t1/float_bg×6 _/float_bg×21
+ 5 _/float_bg×2 t1/float_bgb×1 _/float_bg×2 t1/float_bg×3 _/float_bg×14 t1/float_bgb×1 _/float_bg×2 section/float_bg×4 _/float_bg×31
