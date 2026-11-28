@@ -34,7 +34,15 @@ pub struct Prefs {
     /// `kitty`, `text` or `off`.
     pub graphics: Option<String>,
     pub motion: Option<bool>,
+    /// `false` leaves the mouse to the terminal (no capture).
+    pub mouse: Option<bool>,
     pub vars: Vars,
+}
+
+/// Mouse capture: on unless `mouse = false`.
+#[must_use]
+pub fn mouse(prefs: &Prefs) -> bool {
+    prefs.mouse != Some(false)
 }
 
 /// Motion: off with `no_anim`, `motion = false`, the app's motion variable or a reduce-motion variable.
