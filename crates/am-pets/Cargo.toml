@@ -1,6 +1,6 @@
 [package]
 name = "am-pets"
-description = "The pet port: frames of pixels per size, mood and tick in token colours, and the checker test pack"
+description = "The pet port: frames of pixels per size, mood and tick in token colours, the checker test pack and the pets it brings"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

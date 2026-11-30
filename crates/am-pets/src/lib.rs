@@ -9,6 +9,8 @@
 
 #[cfg(feature = "aseprite")]
 pub mod aseprite;
+#[cfg(feature = "aseprite")]
+pub mod bundled;
 mod checker;
 mod frame;
 pub mod letters;

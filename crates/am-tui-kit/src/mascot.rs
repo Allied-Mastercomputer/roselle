@@ -20,13 +20,29 @@ struct Installed {
 
 static INSTALLED: OnceLock<Installed> = OnceLock::new();
 
-/// Fix the packs on offer for this process (the first call wins); the first is in use.
+/// Fix the packs on offer for this process (the first call wins): the app's `packs`, the first in use, then the
+/// pets `am-pets` brings (one the app names the same is the app's).
 pub fn install(packs: Packs) {
-    let _ = INSTALLED.set(Installed { packs, current: AtomicUsize::new(0) });
+    let _ = INSTALLED.set(Installed { packs: with_bundled(packs), current: AtomicUsize::new(0) });
 }
 
 fn installed() -> &'static Installed {
-    INSTALLED.get_or_init(|| Installed { packs: Packs::default(), current: AtomicUsize::new(0) })
+    INSTALLED.get_or_init(|| Installed { packs: with_bundled(Packs::default()), current: AtomicUsize::new(0) })
+}
+
+/// `packs`, then the pets `am-pets` brings that `packs` does not name.
+#[must_use]
+pub fn with_bundled(packs: Packs) -> Packs {
+    am_pets::bundled::pets().fold(
+        packs,
+        |packs, pet| {
+            if packs.position(pet.name()).is_some() {
+                packs
+            } else {
+                packs.with(pet)
+            }
+        },
+    )
 }
 
 /// Use the pack called `name` from the next frame on; an unknown name is refused and changes nothing.
@@ -112,4 +128,19 @@ pub fn note_placed(size: Size, rect: Rect) {
 #[must_use]
 pub fn placed() -> Vec<(Size, Rect)> {
     PLACED.with(|p| p.borrow().clone())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_crates_pets_follow_the_apps_and_never_twice() {
+        let app = Packs::default().with(&Checker);
+        let names = |p: &Packs| p.iter().map(Mascot::name).collect::<Vec<_>>();
+        let offered = with_bundled(app);
+        assert_eq!(offered.iter().next().map(Mascot::name), Some(Checker.name()), "the app's first stays the default");
+        assert!(names(&offered).contains(&"new-cat"), "{:?}", names(&offered));
+        assert_eq!(names(&with_bundled(offered.clone())), names(&offered), "a pet already offered is not added again");
+    }
 }

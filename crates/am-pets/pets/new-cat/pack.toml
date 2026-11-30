@@ -1,0 +1,42 @@
+# A night cat sitting on its ink puddle: one Aseprite file per size (big.aseprite, 48 x 34), its tags the moods
+# (idle: a blink; working: ink rising from the stroke; waiting: a look around; failed: an ink blot) and more actions
+# for an app to use (sleep, done, eyes). The palette names the colours so the twinkle below finds its letters.
+name = "new-cat"
+
+[palette]
+K = "#07081a"
+N = "#10153f"
+B = "#1b2366"
+b = "#2b2a80"
+V = "#45309a"
+v = "#6b4bc4"
+L = "#a99cf0"
+s = "#e8ecff"
+S = "#8a93c8"
+E = "#ffd36b"
+e = "#fff3c4"
+p = "#1a1005"
+y = "#b8862a"
+M = "#f4ecc8"
+m = "#c8bd8a"
+n = "#e0b04a"
+i = "#9fd8ff"
+j = "#9fd8ff"
+I = "#4a7dff"
+J = "#4a7dff"
+T = "#e6f6ff"
+x = "#cfe9ff"
+k = "#0b0a1c"
+o = "#5b4ea0"
+r = "#c78ad6"
+w = "#8e86c9"
+
+[motion]
+beat = 2
+
+# the stars twinkle
+[twinkle]
+every = 2
+s = "S/5"
+S = "s/4"
+x = "s/3"

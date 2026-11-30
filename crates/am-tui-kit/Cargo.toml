@@ -8,7 +8,8 @@ publish.workspace = true
 repository.workspace = true
 
 [dependencies]
-am-pets = { path = "../am-pets" }
+# the aseprite feature brings am-pets' own pets, offered after an app's
+am-pets = { path = "../am-pets", features = ["aseprite"] }
 am-tokens = { path = "../am-tokens" }
 libc.workspace = true
 ratatui.workspace = true
