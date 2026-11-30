@@ -261,6 +261,25 @@ fn paint(hex: &str) -> Option<Paint> {
     (digits.len() == 6).then(|| u32::from_str_radix(digits, 16).ok()).flatten().map(Paint::hex)
 }
 
+/// The pack file's palette as `(letter, rgb)` in the file's order (an Aseprite read keeps these letters).
+#[cfg(feature = "aseprite")]
+fn seed(pack: &str) -> Result<Vec<(char, [u8; 3])>, PackError> {
+    let table = parse_table(pack)?;
+    let mut out: Vec<(usize, char, [u8; 3])> = Vec::new();
+    for (key, (n, value)) in table.get("palette").into_iter().flatten() {
+        let mut chars = key.chars();
+        let (Some(letter), None, Value::Text(hex)) = (chars.next(), chars.next(), value) else { continue };
+        let Some(rgb) = hex.strip_prefix('#').and_then(|d| u32::from_str_radix(d, 16).ok()).filter(|_| hex.len() == 7)
+        else {
+            continue;
+        };
+        let [_, r, g, b] = rgb.to_be_bytes();
+        out.push((*n, letter, [r, g, b]));
+    }
+    out.sort_by_key(|(n, _, _)| *n);
+    Ok(out.into_iter().map(|(_, l, c)| (l, c)).collect())
+}
+
 fn mood_index(mood: Mood) -> usize {
     MOODS.iter().position(|m| *m == mood).unwrap_or(0)
 }
@@ -392,7 +411,8 @@ impl LetterPack {
     }
 
     /// The pack described by `pack` over `files` and the Aseprite files `sprites` (`(file name, bytes)`), read as
-    /// [`crate::aseprite::files`] reads them; their export replaces any `export.toml` among `files`.
+    /// [`crate::aseprite::files_seeded`] reads them with the pack file's palette as the seed (a colour it names keeps
+    /// its letter, so its motions apply); their export replaces any `export.toml` among `files`.
     ///
     /// # Errors
     /// As [`LetterPack::parse`], and an Aseprite file that does not read.
@@ -402,7 +422,7 @@ impl LetterPack {
         files: &[(&str, &str)],
         sprites: &[(&str, &[u8])],
     ) -> Result<LetterPack, PackError> {
-        let read = crate::aseprite::files(sprites)?;
+        let read = crate::aseprite::files_seeded(sprites, &seed(pack)?)?;
         let mut all: Vec<(&str, &str)> = files.iter().copied().filter(|(name, _)| *name != EXPORT).collect();
         all.extend(read.iter().map(|(n, t)| (n.as_str(), t.as_str())));
         LetterPack::parse(pack, &all)

@@ -2,7 +2,8 @@
 //! them, so a pack folder can hold the `.aseprite` files the author draws and no export step. Each file is one size
 //! (its canvas is the size's box); each tag named after a mood gives that mood's poses, frame `k` of tag `idle` being
 //! the pose `idle-k`, held for its duration in ticks of 250 ms; other tags give poses for the pack file to use. Every
-//! colour gets a palette letter, shared by the files in the order given.
+//! colour gets a palette letter, shared by the files in the order given: a colour a seed palette (the pack file's)
+//! names keeps that letter, so the pack file's motions find their letters; another colour takes the next free one.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -24,7 +25,17 @@ const TICK_MS: u32 = 250;
 /// # Errors
 /// A file does not load, its canvas is no size's box, it has no tags, or it has more colours than letters.
 pub fn files(sprites: &[(&str, &[u8])]) -> Result<Vec<(String, String)>, PackError> {
+    files_seeded(sprites, &[])
+}
+
+/// As [`files`], the letters of `seed` (`(letter, rgb)`, the first letter of a colour winning) kept for the
+/// colours it names.
+///
+/// # Errors
+/// As [`files`].
+pub fn files_seeded(sprites: &[(&str, &[u8])], seed: &[(char, [u8; 3])]) -> Result<Vec<(String, String)>, PackError> {
     let mut palette: Vec<(char, [u8; 3])> = Vec::new();
+    let mut taken: Vec<char> = seed.iter().map(|(l, _)| *l).collect();
     let mut moods: BTreeMap<&'static str, String> = BTreeMap::new();
     let mut out = Vec::new();
     for (name, bytes) in sprites {
@@ -61,7 +72,7 @@ pub fn files(sprites: &[(&str, &[u8])]) -> Result<Vec<(String, String)>, PackErr
                         let letter = if px[3] < 128 {
                             '.'
                         } else {
-                            letter_for(&mut palette, [px[0], px[1], px[2]])
+                            letter_for(&mut palette, &mut taken, seed, [px[0], px[1], px[2]])
                                 .ok_or_else(|| bad("more colours than letters".into()))?
                         };
                         text.push(letter);
@@ -89,11 +100,23 @@ pub fn files(sprites: &[(&str, &[u8])]) -> Result<Vec<(String, String)>, PackErr
     Ok(out)
 }
 
-fn letter_for(palette: &mut Vec<(char, [u8; 3])>, rgb: [u8; 3]) -> Option<char> {
+/// The letter of `rgb`: the one it already has, else the seed's, else the next letter nobody holds.
+fn letter_for(
+    palette: &mut Vec<(char, [u8; 3])>,
+    taken: &mut Vec<char>,
+    seed: &[(char, [u8; 3])],
+    rgb: [u8; 3],
+) -> Option<char> {
     if let Some((l, _)) = palette.iter().find(|(_, c)| *c == rgb) {
         return Some(*l);
     }
-    let l = LETTERS.chars().nth(palette.len())?;
+    let l = if let Some((l, _)) = seed.iter().find(|(_, c)| *c == rgb) {
+        *l
+    } else {
+        let l = LETTERS.chars().find(|l| !taken.contains(l))?;
+        taken.push(l);
+        l
+    };
     palette.push((l, rgb));
     Some(l)
 }

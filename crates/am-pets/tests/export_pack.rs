@@ -41,3 +41,22 @@ fn the_aseprite_file_reads_as_the_export_does() {
     let pack = LetterPack::parse_aseprite(include_str!("export/pack.toml"), &[], &[("pet.aseprite", sprite)]).unwrap();
     assert_eq!(pack.poses(Mood::Idle), ["idle-1", "idle-2"]);
 }
+
+/// A pack file's palette names the Aseprite colours: a colour it names keeps that letter (its motions find it), a
+/// letter it gives another colour is never handed out again, and every pixel keeps its colour.
+#[cfg(feature = "aseprite")]
+#[test]
+fn the_pack_files_palette_keeps_its_letters() {
+    use am_pets::Paint;
+    let sprite: &[u8] = include_bytes!("export/pet.aseprite");
+    let pack_file = "name = \"named\"\n[palette]\nK = \"#07081a\"\nE = \"#ffd36b\"\nB = \"#123456\"\n[moods]\nworking = [\"idle-1\"]\nwaiting = [\"idle-2\"]\n[twinkle]\nK = \"E/1\"\n";
+    let pack = LetterPack::parse_aseprite(pack_file, &[], &[("pet.aseprite", sprite)]).unwrap();
+    let row = |mood, t, anim| pack.letters(Size::Glyph, mood, t, anim)[0].iter().collect::<String>();
+    assert_eq!(row(Mood::Idle, 0, false), "KKKKKK", "the night keeps K");
+    assert_eq!(pack.colour('K'), Some(Paint::hex(0x07_08_1a)));
+    let failed = row(Mood::Failed, 0, false);
+    assert!(failed.chars().all(|c| c == 'A'), "a colour the pack does not name takes a free letter: {failed}");
+    assert_eq!(pack.colour('A'), Some(Paint::hex(0xc8_1e_1e)), "and keeps its colour");
+    assert_eq!(pack.colour('B'), Some(Paint::hex(0x12_34_56)), "B stays the pack's, unused by the sprite");
+    assert!(row(Mood::Idle, 0, true).contains('E'), "the twinkle K → E applies to the sprite's K");
+}

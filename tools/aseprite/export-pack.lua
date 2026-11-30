@@ -5,7 +5,8 @@
 -- --script-param size=<name>). Each tag named after a mood (idle, working, waiting, failed) becomes that mood's
 -- poses: frame k of tag "idle" is the pose "idle-k", held for its frame duration in ticks of 250 ms. Other tags are
 -- exported as poses too, for the pack file to use. Every colour gets a palette letter; the letters already in
--- <out>/export.toml are kept, so the sizes exported one by one share one palette. Writes <size>_<pose>.txt and
+-- <out>/pack.toml and <out>/export.toml are kept (a colour the pack file names keeps its letter, so its motions
+-- apply), so the sizes exported one by one share one palette. Writes <size>_<pose>.txt and
 -- export.toml (the palette and the moods); the pack file (pack.toml: the name, the motions) is the author's.
 
 local BOXES = {
@@ -40,20 +41,22 @@ end
 -- the palette so far: letter -> "rrggbb", in order
 local palette, order, used = {}, {}, {}
 local export_path = app.fs.joinPath(out, "export.toml")
-local f = io.open(export_path, "r")
-if f then
-  local section = ""
-  for line in f:lines() do
-    local s = line:match("^%[(.-)%]")
-    if s then section = s end
-    local letter, hex = line:match('^(%S)%s*=%s*"#(%x%x%x%x%x%x)"')
-    if section == "palette" and letter then
-      palette[letter] = hex:lower()
-      order[#order + 1] = letter
-      used[hex:lower()] = letter
+for _, path in ipairs({ app.fs.joinPath(out, "pack.toml"), export_path }) do
+  local f = io.open(path, "r")
+  if f then
+    local section = ""
+    for line in f:lines() do
+      local s = line:match("^%[(.-)%]")
+      if s then section = s end
+      local letter, hex = line:match('^(%S)%s*=%s*"#(%x%x%x%x%x%x)"')
+      if section == "palette" and letter and not palette[letter] then
+        palette[letter] = hex:lower()
+        order[#order + 1] = letter
+        if not used[hex:lower()] then used[hex:lower()] = letter end
+      end
     end
+    f:close()
   end
-  f:close()
 end
 
 local function letter_for(hex)
