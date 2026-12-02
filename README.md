@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/readme/logo.svg" alt="roselle" width="480">
+</p>
+
 # roselle
 
 Design crates for terminal AI harnesses: the tokens, pets and widgets an application draws with, and nothing of any
