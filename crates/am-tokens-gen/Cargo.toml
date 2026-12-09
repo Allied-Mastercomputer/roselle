@@ -1,0 +1,17 @@
+[package]
+name = "am-tokens-gen"
+description = "The token generator: reads DTCG token files and their resolver, checks the set, writes the outputs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+am-tokens = { path = "../am-tokens" }
+# token files keep their key order, so outputs follow the source
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+[lints]
+workspace = true

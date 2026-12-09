@@ -1,0 +1,45 @@
+{
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.98,
+            0.003,
+            250
+          ]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.21,
+            0.01,
+            250
+          ]
+        }
+      }
+    },
+    "surface": {
+      "ground": {
+        "$value": "{color.neutral.50}",
+        "$description": "Screen ground."
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.900}",
+        "$extensions": {
+          "allied": {
+            "on": [
+              "color.surface.ground"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

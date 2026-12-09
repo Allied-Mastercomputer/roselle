@@ -1,0 +1,14 @@
+{
+  "color": {
+    "surface": {
+      "ground": {
+        "$value": "{color.neutral.900}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.50}"
+      }
+    }
+  }
+}
