@@ -1,0 +1,78 @@
+{
+  "typography": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": "{primitive.font.size.36}",
+        "fontWeight": "{primitive.font.weight.bold}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.tight}"
+      }
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": "{primitive.font.size.24}",
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.tight}"
+      }
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": "{primitive.font.size.18}",
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.normal}"
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": "{primitive.font.size.14}",
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.normal}"
+      }
+    },
+    "prose": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.serif}",
+        "fontSize": "{primitive.font.size.18}",
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.prose}"
+      },
+      "$description": "The chapter reader and editor: serif CJK, a measure of about 38 characters (component.reader.measure)."
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": "{primitive.font.size.13}",
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.normal}"
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": "{primitive.font.size.12}",
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.normal}"
+      }
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.mono}",
+        "fontSize": "{primitive.font.size.13}",
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": "{primitive.font.tracking.none}",
+        "lineHeight": "{primitive.font.line-height.normal}"
+      }
+    }
+  }
+}

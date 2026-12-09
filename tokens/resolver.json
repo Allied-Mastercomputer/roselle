@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "allied",
+  "version": "2025.10",
+  "description": "The Allied token set: primitives, semantics, components and the terminal layer, by mode and density. An app adds its theme as a set after these.",
+  "sets": {
+    "primitive": {
+      "sources": [
+        {
+          "$ref": "primitive/color.tokens.json"
+        },
+        {
+          "$ref": "primitive/type.tokens.json"
+        },
+        {
+          "$ref": "primitive/scale.tokens.json"
+        },
+        {
+          "$ref": "primitive/motion.tokens.json"
+        }
+      ]
+    },
+    "semantic": {
+      "sources": [
+        {
+          "$ref": "semantic/color.tokens.json"
+        },
+        {
+          "$ref": "semantic/type.tokens.json"
+        },
+        {
+          "$ref": "semantic/shape.tokens.json"
+        },
+        {
+          "$ref": "semantic/elevation.tokens.json"
+        },
+        {
+          "$ref": "semantic/motion.tokens.json"
+        },
+        {
+          "$ref": "semantic/density.tokens.json"
+        }
+      ]
+    },
+    "component": {
+      "sources": [
+        {
+          "$ref": "component/component.tokens.json"
+        }
+      ]
+    },
+    "tui": {
+      "sources": [
+        {
+          "$ref": "tui/tui.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "mode": {
+      "description": "Light or dark ground.",
+      "contexts": {
+        "light": [],
+        "dark": [
+          {
+            "$ref": "modes/dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "density": {
+      "description": "Comfortable or compact controls and rows.",
+      "contexts": {
+        "comfortable": [],
+        "compact": [
+          {
+            "$ref": "density/compact.tokens.json"
+          }
+        ]
+      },
+      "default": "comfortable"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitive"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/sets/component"
+    },
+    {
+      "$ref": "#/sets/tui"
+    },
+    {
+      "$ref": "#/modifiers/mode"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ let
       ../taplo.toml
       ../rust-toolchain.toml
       ../crates
+      ../tokens
     ];
   };
   cargoDeps = rustPlatform.importCargoLock { lockFile = ../Cargo.lock; allowBuiltinFetchGit = true; };
@@ -70,7 +71,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../tokens}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi

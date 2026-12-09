@@ -1,0 +1,18 @@
+{
+  "density": {
+    "$type": "dimension",
+    "$description": "Comfortable by default; the compact context tightens it.",
+    "control-height": {
+      "$value": "{primitive.size.control.36}"
+    },
+    "row-gap": {
+      "$value": "{primitive.space.8}"
+    },
+    "padding-x": {
+      "$value": "{primitive.space.12}"
+    },
+    "padding-y": {
+      "$value": "{primitive.space.8}"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "primitive": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": [
+            "Inter",
+            "Noto Sans SC",
+            "Source Han Sans SC",
+            "PingFang SC",
+            "Microsoft YaHei",
+            "system-ui",
+            "sans-serif"
+          ],
+          "$description": "UI face, Latin first, with a CJK fallback."
+        },
+        "serif": {
+          "$value": [
+            "Noto Serif SC",
+            "Source Han Serif SC",
+            "Songti SC",
+            "SimSun",
+            "serif"
+          ],
+          "$description": "Prose face for reading Chinese."
+        },
+        "mono": {
+          "$value": [
+            "JetBrains Mono",
+            "Noto Sans Mono CJK SC",
+            "ui-monospace",
+            "monospace"
+          ]
+        }
+      },
+      "size": {
+        "12": {
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "13": {
+          "$value": {
+            "value": 13,
+            "unit": "px"
+          }
+        },
+        "14": {
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          }
+        },
+        "16": {
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          }
+        },
+        "18": {
+          "$value": {
+            "value": 18,
+            "unit": "px"
+          }
+        },
+        "20": {
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          }
+        },
+        "24": {
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          }
+        },
+        "30": {
+          "$value": {
+            "value": 30,
+            "unit": "px"
+          }
+        },
+        "36": {
+          "$value": {
+            "value": 36,
+            "unit": "px"
+          }
+        },
+        "$type": "dimension"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": 400
+        },
+        "medium": {
+          "$value": 500
+        },
+        "semibold": {
+          "$value": 600
+        },
+        "bold": {
+          "$value": 700
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "tight": {
+          "$value": 1.2
+        },
+        "normal": {
+          "$value": 1.5
+        },
+        "prose": {
+          "$value": 1.8,
+          "$description": "Long CJK prose."
+        }
+      },
+      "tracking": {
+        "$type": "dimension",
+        "none": {
+          "$value": {
+            "value": 0,
+            "unit": "px"
+          },
+          "$description": "CJK text takes no letter spacing."
+        }
+      }
+    }
+  }
+}

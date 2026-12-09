@@ -1,0 +1,14 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "card": {
+      "$value": "{primitive.shadow.1}"
+    },
+    "popover": {
+      "$value": "{primitive.shadow.3}"
+    },
+    "modal": {
+      "$value": "{primitive.shadow.4}"
+    }
+  }
+}

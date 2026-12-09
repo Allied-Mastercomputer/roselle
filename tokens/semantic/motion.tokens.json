@@ -1,0 +1,33 @@
+{
+  "motion": {
+    "$type": "transition",
+    "fade": {
+      "$value": {
+        "duration": "{primitive.duration.normal}",
+        "delay": "{primitive.duration.instant}",
+        "timingFunction": "{primitive.easing.standard}"
+      }
+    },
+    "slide": {
+      "$value": {
+        "duration": "{primitive.duration.normal}",
+        "delay": "{primitive.duration.instant}",
+        "timingFunction": "{primitive.easing.enter}"
+      }
+    },
+    "expand": {
+      "$value": {
+        "duration": "{primitive.duration.slow}",
+        "delay": "{primitive.duration.instant}",
+        "timingFunction": "{primitive.easing.standard}"
+      }
+    },
+    "exit": {
+      "$value": {
+        "duration": "{primitive.duration.fast}",
+        "delay": "{primitive.duration.instant}",
+        "timingFunction": "{primitive.easing.exit}"
+      }
+    }
+  }
+}

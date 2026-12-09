@@ -1,0 +1,305 @@
+{
+  "tui": {
+    "text": {
+      "$type": "color",
+      "$description": "Text roles in a terminal: a colour plus attributes; mono keeps the attributes only.",
+      "heading": {
+        "$value": "{color.text.primary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [
+              "bold"
+            ],
+            "mono": [
+              "bold"
+            ]
+          }
+        }
+      },
+      "title": {
+        "$value": "{color.accent.default}",
+        "$extensions": {
+          "allied": {
+            "attrs": [
+              "bold"
+            ],
+            "mono": [
+              "bold",
+              "underline"
+            ]
+          }
+        }
+      },
+      "body": {
+        "$value": "{color.text.primary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [],
+            "mono": []
+          }
+        }
+      },
+      "label": {
+        "$value": "{color.text.secondary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [],
+            "mono": []
+          }
+        }
+      },
+      "caption": {
+        "$value": "{color.text.tertiary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [],
+            "mono": [
+              "dim"
+            ]
+          }
+        }
+      },
+      "code": {
+        "$value": "{color.markdown.code}",
+        "$extensions": {
+          "allied": {
+            "attrs": [],
+            "mono": []
+          }
+        }
+      },
+      "link": {
+        "$value": "{color.text.link}",
+        "$extensions": {
+          "allied": {
+            "attrs": [
+              "underline"
+            ],
+            "mono": [
+              "underline"
+            ]
+          }
+        }
+      },
+      "emphasis": {
+        "$value": "{color.text.primary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [
+              "italic"
+            ],
+            "mono": [
+              "italic"
+            ]
+          }
+        }
+      },
+      "strong": {
+        "$value": "{color.text.primary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [
+              "bold"
+            ],
+            "mono": [
+              "bold"
+            ]
+          }
+        }
+      },
+      "selected": {
+        "$value": "{color.text.primary}",
+        "$extensions": {
+          "allied": {
+            "attrs": [],
+            "mono": [
+              "reverse"
+            ]
+          }
+        }
+      }
+    },
+    "cell": {
+      "$type": "number",
+      "$description": "Sizes in terminal cells; a CJK character takes two.",
+      "padding": {
+        "none": {
+          "$value": 0
+        },
+        "tight": {
+          "$value": 1
+        },
+        "loose": {
+          "$value": 2
+        }
+      },
+      "gutter": {
+        "$value": 2
+      },
+      "sidebar": {
+        "$value": 30
+      },
+      "pane-min": {
+        "$value": 24
+      },
+      "measure": {
+        "$value": 80,
+        "$description": "Reading measure: 40 CJK characters."
+      }
+    },
+    "tier": {
+      "$type": "number",
+      "$description": "Size tiers by terminal width: the smallest column count of each.",
+      "narrow": {
+        "$value": 0
+      },
+      "medium": {
+        "$value": 80
+      },
+      "wide": {
+        "$value": 120
+      },
+      "xwide": {
+        "$value": 160
+      }
+    },
+    "motion": {
+      "tick": {
+        "$type": "duration",
+        "$value": {
+          "value": 50,
+          "unit": "ms"
+        }
+      },
+      "spinner": {
+        "$type": "duration",
+        "$value": {
+          "value": 80,
+          "unit": "ms"
+        }
+      },
+      "shimmer": {
+        "$type": "duration",
+        "$value": {
+          "value": 1600,
+          "unit": "ms"
+        }
+      },
+      "shimmer-band": {
+        "$type": "number",
+        "$value": 6,
+        "$description": "Width of the shimmer crest in cells."
+      }
+    },
+    "density": {
+      "$type": "number",
+      "row-gap": {
+        "$value": 1
+      },
+      "padding": {
+        "$value": 1
+      }
+    },
+    "glyph": {
+      "$description": "Glyph sets with their ASCII fallbacks; a set's characters are read in order.",
+      "$extensions": {
+        "allied": {
+          "glyphs": {
+            "border.rounded": {
+              "unicode": "╭╮╰╯─│",
+              "ascii": "++++-|"
+            },
+            "border.plain": {
+              "unicode": "┌┐└┘─│",
+              "ascii": "++++-|"
+            },
+            "border.thick": {
+              "unicode": "┏┓┗┛━┃",
+              "ascii": "++++-|"
+            },
+            "border.double": {
+              "unicode": "╔╗╚╝═║",
+              "ascii": "++++=|"
+            },
+            "border.ascii": {
+              "unicode": "++++-|",
+              "ascii": "++++-|"
+            },
+            "separator.dot": {
+              "unicode": "·",
+              "ascii": "."
+            },
+            "separator.bar": {
+              "unicode": "│",
+              "ascii": "|"
+            },
+            "tree.branch": {
+              "unicode": "├─",
+              "ascii": "|-"
+            },
+            "tree.last": {
+              "unicode": "└─",
+              "ascii": "`-"
+            },
+            "tree.pipe": {
+              "unicode": "│ ",
+              "ascii": "| "
+            },
+            "status.done": {
+              "unicode": "✓",
+              "ascii": "+"
+            },
+            "status.failed": {
+              "unicode": "✗",
+              "ascii": "x"
+            },
+            "status.running": {
+              "unicode": "●",
+              "ascii": "*"
+            },
+            "status.waiting": {
+              "unicode": "○",
+              "ascii": "o"
+            },
+            "status.warning": {
+              "unicode": "▲",
+              "ascii": "!"
+            },
+            "status.info": {
+              "unicode": "ℹ",
+              "ascii": "i"
+            },
+            "spinner": {
+              "unicode": "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏",
+              "ascii": "|/-\\"
+            },
+            "progress.eighths": {
+              "unicode": "▏▎▍▌▋▊▉█",
+              "ascii": "########"
+            },
+            "scrollbar.track": {
+              "unicode": "│",
+              "ascii": "|"
+            },
+            "scrollbar.thumb": {
+              "unicode": "┃",
+              "ascii": "#"
+            },
+            "bullet": {
+              "unicode": "•",
+              "ascii": "*"
+            },
+            "caret": {
+              "unicode": "▌",
+              "ascii": "|"
+            },
+            "ellipsis": {
+              "unicode": "…",
+              "ascii": "..."
+            }
+          }
+        }
+      }
+    }
+  }
+}

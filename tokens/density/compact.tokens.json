@@ -1,0 +1,26 @@
+{
+  "density": {
+    "control-height": {
+      "$value": "{primitive.size.control.32}"
+    },
+    "row-gap": {
+      "$value": "{primitive.space.4}"
+    },
+    "padding-x": {
+      "$value": "{primitive.space.8}"
+    },
+    "padding-y": {
+      "$value": "{primitive.space.4}"
+    }
+  },
+  "tui": {
+    "density": {
+      "row-gap": {
+        "$value": 0
+      },
+      "padding": {
+        "$value": 0
+      }
+    }
+  }
+}

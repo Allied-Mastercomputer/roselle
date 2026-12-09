@@ -1,0 +1,57 @@
+{
+  "component": {
+    "$type": "dimension",
+    "sidebar": {
+      "width": {
+        "$value": {
+          "value": 256,
+          "unit": "px"
+        }
+      }
+    },
+    "composer": {
+      "min-height": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      },
+      "max-height": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      }
+    },
+    "chat": {
+      "width": {
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        }
+      }
+    },
+    "reader": {
+      "measure": {
+        "$value": {
+          "value": 684,
+          "unit": "px"
+        },
+        "$description": "About 38 CJK characters at the prose size."
+      }
+    },
+    "tool-card": {
+      "padding": {
+        "$value": "{primitive.space.12}"
+      }
+    },
+    "toast": {
+      "width": {
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

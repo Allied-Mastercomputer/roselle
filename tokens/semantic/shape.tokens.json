@@ -1,0 +1,26 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{primitive.radius.md}"
+    },
+    "card": {
+      "$value": "{primitive.radius.lg}"
+    },
+    "overlay": {
+      "$value": "{primitive.radius.xl}"
+    },
+    "pill": {
+      "$value": "{primitive.radius.full}"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "default": {
+      "$value": "{primitive.border-width.1}"
+    },
+    "focus": {
+      "$value": "{primitive.border-width.2}"
+    }
+  }
+}

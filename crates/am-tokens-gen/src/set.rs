@@ -37,18 +37,19 @@ impl Token {
 pub struct TokenSet {
     tokens: Vec<Token>,
     index: HashMap<String, usize>,
+    group_extensions: Vec<(String, Map<String, Json>)>,
 }
 
 impl TokenSet {
     /// Reads a merged tree (from [`crate::Resolver::merged`]) into resolved tokens.
     pub fn read(tree: &Json) -> Result<TokenSet, Error> {
-        let raw = tree::tokens(tree)?;
+        let tree::Tree { tokens: raw, group_extensions } = tree::read(tree)?;
         let mut resolving = Resolving {
             raw: raw.iter().map(|t| (t.path.as_str(), t)).collect(),
             done: HashMap::new(),
             stack: Vec::new(),
         };
-        let mut set = TokenSet::default();
+        let mut set = TokenSet { group_extensions, ..TokenSet::default() };
         for token in &raw {
             let (ty, json) = resolving.token(&token.path)?;
             let value = Value::parse(ty, &json, &token.path)?;
@@ -80,6 +81,12 @@ impl TokenSet {
     /// The tokens under the group `prefix` (`color.text` gives `color.text.*` at any depth).
     pub fn under<'a>(&'a self, prefix: &'a str) -> impl Iterator<Item = &'a Token> + 'a {
         self.tokens.iter().filter(move |t| t.path.strip_prefix(prefix).is_some_and(|rest| rest.starts_with('.')))
+    }
+
+    /// The extension data under `key` on the group at `path` (such as the glyph sets on `tui.glyph`).
+    #[must_use]
+    pub fn group_extension(&self, path: &str, key: &str) -> Option<&Json> {
+        self.group_extensions.iter().find(|(p, _)| p == path).and_then(|(_, e)| e.get(key))
     }
 
     /// How many tokens the set holds.
