@@ -6,6 +6,7 @@
 //! [`Palette::map`]. Widgets ask for roles (`t1`, `accent`, `fail`), never for a colour. An app offers its own
 //! themes beside the built-in [`NEUTRAL`] through [`Themes`].
 
+pub mod colour;
 mod paint;
 mod palette;
 mod themes;
