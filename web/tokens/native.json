@@ -1,0 +1,16 @@
+{
+  "light": {
+    "window": "#f9fafb",
+    "statusBar": "#f2f4f5",
+    "navigationBar": "#f2f4f5",
+    "splash": "#f9fafb",
+    "iconTint": "#006c9d"
+  },
+  "dark": {
+    "window": "#0f1215",
+    "statusBar": "#191c20",
+    "navigationBar": "#191c20",
+    "splash": "#0f1215",
+    "iconTint": "#65b4e6"
+  }
+}

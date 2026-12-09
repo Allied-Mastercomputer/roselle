@@ -1,0 +1,16 @@
+id: no-hand-palettes
+language: rust
+severity: error
+message: a colour table written by hand
+note: |
+  Themes come from the token source (tokens/, read by am-tokens-gen): a palette, a terminal paint or a token look is
+  generated, never written out in code. Change the token source and regenerate (AM_TOKENS_BLESS=1).
+files:
+  - crates/*/src/**/*.rs
+ignores:
+  - crates/am-tokens/src/generated/**
+rule:
+  kind: struct_expression
+  has:
+    field: name
+    regex: "^(am_tokens::|crate::)?(Palette|TermPaint|TokenLook|TokenTheme|Roles|TextRoles)$"

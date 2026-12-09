@@ -253,6 +253,10 @@
               {
                 "on": "color.accent.default",
                 "level": "body"
+              },
+              {
+                "on": "color.status.danger.fg",
+                "level": "body"
               }
             ]
           }

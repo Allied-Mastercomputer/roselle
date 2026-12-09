@@ -1,6 +1,8 @@
 //! The outputs: each emitter writes one surface's files from the resolved contexts.
 
+pub mod docs;
 pub mod rust;
+pub mod web;
 
 use std::path::{Path, PathBuf};
 
@@ -53,10 +55,17 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
     let resolver = Resolver::load(&FsLoader, &root.join("tokens/resolver.json"))?;
     let contexts = Contexts::read(&resolver)?;
     let generated = Path::new("crates/am-tokens/src/generated");
+    let web_dir = Path::new("web/tokens");
     Ok(vec![
         Output { path: generated.join("mod.rs"), contents: rust::module() },
         Output { path: generated.join("kinds.rs"), contents: rust::kinds(&contexts)? },
         Output { path: generated.join("neutral.rs"), contents: rust::theme(&rust::ThemeNames::NEUTRAL, &contexts)? },
         Output { path: generated.join("terminal.rs"), contents: rust::terminal(&contexts)? },
+        Output { path: web_dir.join("package.json"), contents: web::package_json(env!("CARGO_PKG_VERSION")) },
+        Output { path: web_dir.join("tokens.css"), contents: web::tokens_css(&contexts) },
+        Output { path: web_dir.join("theme.css"), contents: web::theme_css(&contexts) },
+        Output { path: web_dir.join("tokens.ts"), contents: web::tokens_ts(&contexts) },
+        Output { path: web_dir.join("native.json"), contents: web::native_json(&contexts)? },
+        Output { path: PathBuf::from("docs/tokens.html"), contents: docs::page(&contexts) },
     ])
 }

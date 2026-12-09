@@ -96,7 +96,7 @@ fn colour_roles(set: &TokenSet) -> Vec<&Token> {
 #[must_use]
 pub fn module() -> String {
     format!(
-        "{HEADER}\nmod kinds;\nmod neutral;\nmod terminal;\n\npub use kinds::{{Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers}};\npub use neutral::{{NEUTRAL, NEUTRAL_TOKENS}};\npub use terminal::{{COMFORTABLE, COMPACT, GLYPHS, CELLS, MOTION, TIERS}};\n"
+        "{HEADER}\nmod kinds;\nmod neutral;\nmod terminal;\n\npub use kinds::{{Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers}};\npub use neutral::{{NEUTRAL, NEUTRAL_TOKENS}};\npub use terminal::{{CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, TIERS}};\n"
     )
 }
 
@@ -346,7 +346,13 @@ fn number(token: &Token) -> Result<u16, Error> {
 /// The terminal's glyphs, cells, tiers, motion and spacing per density.
 pub fn terminal(contexts: &Contexts) -> Result<String, Error> {
     let set = &contexts.light;
-    let mut out = format!("{HEADER}\nuse crate::{{Cells, Glyph, Glyphs, Spacing, TerminalMotion, Tiers}};\n");
+    let mut out =
+        format!("{HEADER}\nuse crate::{{Cells, Glyph, Glyphs, Paint, Palette, Spacing, TerminalMotion, Tiers}};\n");
+    out.push_str("\n/// Every role is the surface's own colour.\npub const MONO: Palette = Palette {\n");
+    for (role, _) in PALETTE_ROLES {
+        let _ = writeln!(out, "    {role}: Paint::Terminal,");
+    }
+    out.push_str("};\n");
     out.push_str("\n/// The glyph sets.\npub const GLYPHS: Glyphs = Glyphs {\n");
     for (name, unicode, ascii) in glyph_list(set)? {
         let _ = writeln!(out, "    {}: Glyph {{ unicode: {unicode:?}, ascii: {ascii:?} }},", field(&name));

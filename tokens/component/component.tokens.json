@@ -42,7 +42,7 @@
     },
     "tool-card": {
       "padding": {
-        "$value": "{primitive.space.12}"
+        "$value": "{density.padding-x}"
       }
     },
     "toast": {

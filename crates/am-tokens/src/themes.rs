@@ -1,4 +1,4 @@
-use crate::{Depth, Paint, Palette, NEUTRAL};
+use crate::{Depth, Paint, Palette, MONO, NEUTRAL};
 
 /// The ground a surface has, or the one the user picked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -46,42 +46,6 @@ impl Theme {
         Look { palette, mono: depth == Depth::Mono, ground: ground && depth != Depth::Mono }
     }
 }
-
-/// Every role is the surface's own colour.
-pub const MONO: Palette = Palette {
-    bg0: Paint::Terminal,
-    bg1: Paint::Terminal,
-    bg2: Paint::Terminal,
-    bg3: Paint::Terminal,
-    rule: Paint::Terminal,
-    rule_hi: Paint::Terminal,
-    t1: Paint::Terminal,
-    t2: Paint::Terminal,
-    t3: Paint::Terminal,
-    accent: Paint::Terminal,
-    accent_hi: Paint::Terminal,
-    gold: Paint::Terminal,
-    run: Paint::Terminal,
-    ok: Paint::Terminal,
-    fail: Paint::Terminal,
-    warn: Paint::Terminal,
-    info: Paint::Terminal,
-    diff_add: Paint::Terminal,
-    diff_del: Paint::Terminal,
-    selection: Paint::Terminal,
-    input_border: Paint::Terminal,
-    float_bg: Paint::Terminal,
-    section: Paint::Terminal,
-    diff_add_word: Paint::Terminal,
-    diff_del_word: Paint::Terminal,
-    gloss: Paint::Terminal,
-    gutter_block: Paint::Terminal,
-    gutter_warn: Paint::Terminal,
-    gutter_stale: Paint::Terminal,
-    logo_from: Paint::Terminal,
-    logo_to: Paint::Terminal,
-    logo_sheen: Paint::Terminal,
-};
 
 /// The themes a frontend offers, in the order a picker lists them: the app's own in the order it added them, then the
 /// built-in [`NEUTRAL`]. The first is the default.

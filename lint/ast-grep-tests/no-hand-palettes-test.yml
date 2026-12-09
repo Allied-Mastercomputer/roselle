@@ -1,0 +1,15 @@
+id: no-hand-palettes
+valid:
+  - |
+    fn f(t: &Theme) -> Palette { t.dark }
+  - |
+    fn g(p: Palette) -> Palette { p.map(Paint::to_256) }
+  - |
+    fn h() -> Look { Look { palette: NEUTRAL.dark, mono: false, ground: true } }
+invalid:
+  - |
+    const P: Palette = Palette { bg0: Paint::hex(0x101214), ..NEUTRAL.dark };
+  - |
+    fn f() -> TermPaint { TermPaint { rgb: Paint::Terminal, ansi256: Paint::Terminal, ansi16: 0 } }
+  - |
+    const T: am_tokens::TokenTheme = am_tokens::TokenTheme { name: "x", dark: D, light: L };

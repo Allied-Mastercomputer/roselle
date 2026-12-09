@@ -6,4 +6,4 @@ mod terminal;
 
 pub use kinds::{Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers};
 pub use neutral::{NEUTRAL, NEUTRAL_TOKENS};
-pub use terminal::{COMFORTABLE, COMPACT, GLYPHS, CELLS, MOTION, TIERS};
+pub use terminal::{CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, TIERS};

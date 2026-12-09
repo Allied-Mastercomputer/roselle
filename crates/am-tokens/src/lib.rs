@@ -18,10 +18,10 @@ mod term;
 mod themes;
 
 pub use generated::{
-    Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers, CELLS, COMFORTABLE, COMPACT, GLYPHS, MOTION, NEUTRAL,
+    Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers, CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, NEUTRAL,
     NEUTRAL_TOKENS, TIERS,
 };
 pub use paint::{Depth, Paint};
 pub use palette::Palette;
 pub use term::{Attrs, Glyph, Spacing, TermPaint, TextRole, TokenLook, TokenTheme};
-pub use themes::{Look, Shade, Theme, Themes, MONO};
+pub use themes::{Look, Shade, Theme, Themes};
