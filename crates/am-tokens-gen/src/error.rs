@@ -97,6 +97,12 @@ pub enum Error {
         /// What is wrong.
         why: &'static str,
     },
+    /// The set lacks what an output needs.
+    #[error("cannot emit: {what}")]
+    Emit {
+        /// What is missing or wrong.
+        what: String,
+    },
     /// A part of the format this generator does not read.
     #[error("{path}: {what} is not supported")]
     Unsupported {

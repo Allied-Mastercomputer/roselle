@@ -5,6 +5,7 @@
 //! [`TokenSet::read`] turns the merged tree into [`Token`]s with their aliases resolved. Documents come through a
 //! [`Loader`], so tests run from memory.
 
+pub mod emit;
 mod error;
 mod merge;
 mod resolver;

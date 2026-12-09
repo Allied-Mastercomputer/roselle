@@ -5,12 +5,23 @@
 //! ([`Theme::look`]) and converts each [`Paint`] of the look's [`Palette`] into its own colour type with
 //! [`Palette::map`]. Widgets ask for roles (`t1`, `accent`, `fail`), never for a colour. An app offers its own
 //! themes beside the built-in [`NEUTRAL`] through [`Themes`].
+//!
+//! The full terminal layer ([`TokenTheme`]: every colour role at each depth, text roles, glyphs, cells) and the
+//! built-in theme's constants are generated from the token source (`tokens/`) by `am-tokens-gen`.
 
 pub mod colour;
+#[rustfmt::skip]
+mod generated;
 mod paint;
 mod palette;
+mod term;
 mod themes;
 
+pub use generated::{
+    Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers, CELLS, COMFORTABLE, COMPACT, GLYPHS, MOTION, NEUTRAL,
+    NEUTRAL_TOKENS, TIERS,
+};
 pub use paint::{Depth, Paint};
 pub use palette::Palette;
-pub use themes::{Look, Shade, Theme, Themes, MONO, NEUTRAL};
+pub use term::{Attrs, Glyph, Spacing, TermPaint, TextRole, TokenLook, TokenTheme};
+pub use themes::{Look, Shade, Theme, Themes, MONO};
