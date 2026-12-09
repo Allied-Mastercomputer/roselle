@@ -74,9 +74,9 @@ pub fn app_theme(names: &rust::ThemeNames, loader: &dyn Loader, light: &Path, da
     })
 }
 
-/// Every output of the Allied token set in the repository at `root` (its sources in `tokens/`).
+/// Every output of the Allied token set in the repository at `root` (its sources in `crates/am-tokens-gen/tokens/`).
 pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
-    let resolver = Resolver::load(&FsLoader, &root.join("tokens/resolver.json"))?;
+    let resolver = Resolver::load(&FsLoader, &root.join("crates/am-tokens-gen/tokens/resolver.json"))?;
     let contexts = Contexts::read(&resolver)?;
     let generated = Path::new("crates/am-tokens/src/generated");
     let web_dir = Path::new("web/tokens");

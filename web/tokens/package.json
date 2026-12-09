@@ -1,6 +1,6 @@
 {
   "name": "@allied/tokens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Allied design tokens for the web: CSS custom properties, the Tailwind v4 theme with shadcn variables, typed names",
   "license": "MIT OR Apache-2.0",
   "type": "module",

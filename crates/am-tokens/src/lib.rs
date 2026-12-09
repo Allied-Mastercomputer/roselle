@@ -7,7 +7,7 @@
 //! themes beside the built-in [`NEUTRAL`] through [`Themes`].
 //!
 //! The full terminal layer ([`TokenTheme`]: every colour role at each depth, text roles, glyphs, cells) and the
-//! built-in theme's constants are generated from the token source (`tokens/`) by `am-tokens-gen`.
+//! built-in theme's constants are generated from the token source (`crates/am-tokens-gen/tokens/`) by `am-tokens-gen`.
 
 pub mod colour;
 #[rustfmt::skip]

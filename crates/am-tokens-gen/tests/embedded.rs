@@ -17,7 +17,7 @@ fn files(dir: &Path, out: &mut Vec<String>, root: &Path) {
 
 #[test]
 fn every_source_file_is_compiled_in_as_it_is() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let mut on_disk = Vec::new();
     files(&root.join("tokens"), &mut on_disk, &root);
     on_disk.sort();

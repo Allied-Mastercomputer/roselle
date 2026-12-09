@@ -1,11 +1,11 @@
-//! Reads Allied's own token source (`tokens/` at the repository root) in every context.
+//! Reads Allied's own token source (`tokens/` in this crate) in every context.
 
 use std::path::PathBuf;
 
 use am_tokens_gen::{FsLoader, Resolver, TokenSet, Type};
 
 fn source() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tokens/resolver.json")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tokens/resolver.json")
 }
 
 #[test]

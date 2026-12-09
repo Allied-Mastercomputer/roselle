@@ -1,4 +1,4 @@
-//! Allied's token source, compiled in, so an app reads it by tag with no checkout of its own, and the way an app lays
+//! Allied's token source (`tokens/` inside this crate, so a git dependency carries it), compiled in, so an app reads it by tag with no checkout of its own, and the way an app lays
 //! its theme over it.
 
 use std::path::Path;
@@ -10,23 +10,23 @@ use crate::{Error, Loader, MapLoader, Resolver};
 /// The resolver's path inside [`allied_loader`].
 pub const ALLIED_RESOLVER: &str = "tokens/resolver.json";
 
-/// Every file of `tokens/`, by its path from the repository root.
+/// Every file of `tokens/`, by its path from this crate.
 pub const ALLIED_FILES: [(&str, &str); 15] = [
-    ("tokens/component/component.tokens.json", include_str!("../../../tokens/component/component.tokens.json")),
-    ("tokens/density/compact.tokens.json", include_str!("../../../tokens/density/compact.tokens.json")),
-    ("tokens/modes/dark.tokens.json", include_str!("../../../tokens/modes/dark.tokens.json")),
-    ("tokens/primitive/color.tokens.json", include_str!("../../../tokens/primitive/color.tokens.json")),
-    ("tokens/primitive/motion.tokens.json", include_str!("../../../tokens/primitive/motion.tokens.json")),
-    ("tokens/primitive/scale.tokens.json", include_str!("../../../tokens/primitive/scale.tokens.json")),
-    ("tokens/primitive/type.tokens.json", include_str!("../../../tokens/primitive/type.tokens.json")),
-    ("tokens/resolver.json", include_str!("../../../tokens/resolver.json")),
-    ("tokens/semantic/color.tokens.json", include_str!("../../../tokens/semantic/color.tokens.json")),
-    ("tokens/semantic/density.tokens.json", include_str!("../../../tokens/semantic/density.tokens.json")),
-    ("tokens/semantic/elevation.tokens.json", include_str!("../../../tokens/semantic/elevation.tokens.json")),
-    ("tokens/semantic/motion.tokens.json", include_str!("../../../tokens/semantic/motion.tokens.json")),
-    ("tokens/semantic/shape.tokens.json", include_str!("../../../tokens/semantic/shape.tokens.json")),
-    ("tokens/semantic/type.tokens.json", include_str!("../../../tokens/semantic/type.tokens.json")),
-    ("tokens/tui/tui.tokens.json", include_str!("../../../tokens/tui/tui.tokens.json")),
+    ("tokens/component/component.tokens.json", include_str!("../tokens/component/component.tokens.json")),
+    ("tokens/density/compact.tokens.json", include_str!("../tokens/density/compact.tokens.json")),
+    ("tokens/modes/dark.tokens.json", include_str!("../tokens/modes/dark.tokens.json")),
+    ("tokens/primitive/color.tokens.json", include_str!("../tokens/primitive/color.tokens.json")),
+    ("tokens/primitive/motion.tokens.json", include_str!("../tokens/primitive/motion.tokens.json")),
+    ("tokens/primitive/scale.tokens.json", include_str!("../tokens/primitive/scale.tokens.json")),
+    ("tokens/primitive/type.tokens.json", include_str!("../tokens/primitive/type.tokens.json")),
+    ("tokens/resolver.json", include_str!("../tokens/resolver.json")),
+    ("tokens/semantic/color.tokens.json", include_str!("../tokens/semantic/color.tokens.json")),
+    ("tokens/semantic/density.tokens.json", include_str!("../tokens/semantic/density.tokens.json")),
+    ("tokens/semantic/elevation.tokens.json", include_str!("../tokens/semantic/elevation.tokens.json")),
+    ("tokens/semantic/motion.tokens.json", include_str!("../tokens/semantic/motion.tokens.json")),
+    ("tokens/semantic/shape.tokens.json", include_str!("../tokens/semantic/shape.tokens.json")),
+    ("tokens/semantic/type.tokens.json", include_str!("../tokens/semantic/type.tokens.json")),
+    ("tokens/tui/tui.tokens.json", include_str!("../tokens/tui/tui.tokens.json")),
 ];
 
 /// A loader holding Allied's token source.
