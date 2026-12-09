@@ -105,6 +105,25 @@ impl Resolver {
         Reading { loader, base, doc: &doc }.resolver()
     }
 
+    /// The resolver with a theme laid over it: `light` as a set before the first modifier, `dark` appended to the
+    /// `dark` context of the `mode` modifier.
+    pub fn with_theme(mut self, light: Json, dark: Json) -> Result<Resolver, Error> {
+        let mode = self
+            .modifiers
+            .iter_mut()
+            .find(|m| m.name == "mode")
+            .ok_or_else(|| fault("a theme needs a mode modifier"))?;
+        let dark_context = mode
+            .contexts
+            .iter_mut()
+            .find(|(name, _)| name == "dark")
+            .ok_or_else(|| fault("the mode modifier has no dark context"))?;
+        dark_context.1.push(dark);
+        let first_modifier = self.order.iter().position(|s| matches!(s, Step::Modifier(_))).unwrap_or(self.order.len());
+        self.order.insert(first_modifier, Step::Set(vec![light]));
+        Ok(self)
+    }
+
     /// Every combination of contexts, in declaration order (the first modifier varies slowest).
     #[must_use]
     pub fn inputs(&self) -> Vec<Input> {

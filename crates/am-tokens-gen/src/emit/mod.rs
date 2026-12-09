@@ -6,7 +6,8 @@ pub mod web;
 
 use std::path::{Path, PathBuf};
 
-use crate::{Error, FsLoader, Input, Resolver, TokenSet};
+use crate::checks::{self, Finding};
+use crate::{Error, FsLoader, Input, Loader, Resolver, TokenSet};
 
 /// One generated file: its path from the repository root, and its text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -48,6 +49,29 @@ impl Contexts {
             dark_compact: at("dark", "compact")?,
         })
     }
+}
+
+/// An app theme's outputs and what the checks found in it.
+#[derive(Debug, Clone)]
+pub struct AppTheme {
+    /// The Rust constants (`<PREFIX>` and `<PREFIX>_TOKENS`), naming the token crate as `am_tokens`.
+    pub rust: String,
+    /// The CSS rules under `[data-theme="<name>"]`.
+    pub css: String,
+    /// The checks' findings on the themed set.
+    pub findings: Vec<Finding>,
+}
+
+/// The outputs of an app theme laid over Allied's compiled-in source: `light` and `dark` are DTCG files read through
+/// `loader`.
+pub fn app_theme(names: &rust::ThemeNames, loader: &dyn Loader, light: &Path, dark: &Path) -> Result<AppTheme, Error> {
+    let base = Contexts::read(&crate::allied()?)?;
+    let themed = Contexts::read(&crate::allied_with_theme(loader, light, dark)?)?;
+    Ok(AppTheme {
+        rust: rust::theme(names, &themed)?,
+        css: web::theme_block(names.name, &base, &themed),
+        findings: checks::run(&themed),
+    })
 }
 
 /// Every output of the Allied token set in the repository at `root` (its sources in `tokens/`).

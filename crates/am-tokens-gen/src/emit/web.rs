@@ -250,6 +250,18 @@ pub fn theme_css(contexts: &Contexts) -> String {
     out
 }
 
+/// An app theme's CSS: what it changes on a light ground under `[data-theme]`, and what it changes on a dark ground
+/// (against Allied's light values, so the dark rule wins over both) under the dark selectors.
+#[must_use]
+pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> String {
+    let mut out = HEADER.to_owned();
+    let light = format!("[data-theme=\"{name}\"]");
+    block(&mut out, "", &light, &changed(&base.light, &theme.light));
+    let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {light},\n[data-mode=\"dark\"] {light}");
+    block(&mut out, "", &dark, &changed(&base.light, &theme.dark));
+    out
+}
+
 /// A colour as sRGB hex.
 #[must_use]
 pub fn hex(c: &Color) -> String {
