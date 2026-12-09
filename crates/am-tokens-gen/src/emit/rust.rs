@@ -221,7 +221,7 @@ fn term_value(json: &Json, path: &str) -> Result<Paint, Error> {
 }
 
 /// The terminal values kept for a token, if it or a token it aliases carries `allied.term`: (truecolor, 256).
-fn kept_term(set: &TokenSet, token: &Token) -> Result<Option<(Paint, Paint)>, Error> {
+pub(crate) fn kept_term(set: &TokenSet, token: &Token) -> Result<Option<(Paint, Paint)>, Error> {
     let mut at = Some(token);
     while let Some(t) = at {
         if let Some(term) = t.extension("allied").and_then(|a| a.get("term")) {

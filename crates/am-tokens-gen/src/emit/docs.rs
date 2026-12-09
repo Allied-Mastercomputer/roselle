@@ -91,6 +91,20 @@ pub fn page(contexts: &Contexts) -> String {
             pair.ratio
         );
     }
+    out.push_str("</table>\n<h2>Terminal contrast</h2>\n<p>The same pairs on the terminal's truecolor values. Reported only: the kept terminal tables change with the TUI's own rework.</p>\n<table>\n<tr><th>Ground</th><th>Foreground</th><th>Ground token</th><th>Level</th><th>Ratio</th></tr>\n");
+    for pair in checks::terminal_pairs(contexts) {
+        let class = if pair.passes() { "" } else { " class=\"fail\"" };
+        let _ = writeln!(
+            out,
+            "<tr><td>{}</td><td><code>{}</code></td><td><code>{}</code></td><td>{} ({}:1)</td><td{class}>{:.2}:1</td></tr>",
+            pair.context,
+            escape(&pair.fg),
+            escape(&pair.bg),
+            pair.level.name(),
+            pair.level.min(),
+            pair.ratio
+        );
+    }
     out.push_str("</table>\n<h2>Terminal palette</h2>\n<table>\n<tr><th>Role</th><th>Token</th></tr>\n");
     for (role, path) in PALETTE_ROLES {
         let _ = writeln!(out, "<tr><td><code>{role}</code></td><td><code>{path}</code></td></tr>");

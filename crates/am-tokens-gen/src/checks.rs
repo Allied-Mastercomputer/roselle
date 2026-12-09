@@ -285,6 +285,32 @@ fn coverage(contexts: &[(&'static str, &TokenSet)]) -> Vec<Finding> {
     out
 }
 
+/// The truecolor a terminal draws a colour token in: its kept terminal value, else its colour.
+fn terminal_srgb(set: &TokenSet, token: &Token) -> Option<Srgb> {
+    match crate::emit::rust::kept_term(set, token) {
+        Ok(Some((truecolor, _))) => Srgb::from_paint(truecolor),
+        _ => srgb(token),
+    }
+}
+
+/// Every declared pair measured on the terminal's truecolor values, in the light and dark contexts. These are reported
+/// (the reference page lists them), never findings: the kept terminal tables change only with the TUI's own rework.
+#[must_use]
+pub fn terminal_pairs(contexts: &Contexts) -> Vec<Pair> {
+    let mut out = Vec::new();
+    for (context, set) in [("light terminal", &contexts.light), ("dark terminal", &contexts.dark)] {
+        for pair in pairs(context, set).0 {
+            let (Some(fg), Some(bg)) = (set.get(&pair.fg), set.get(&pair.bg)) else {
+                continue;
+            };
+            if let (Some(fg), Some(bg)) = (terminal_srgb(set, fg), terminal_srgb(set, bg)) {
+                out.push(Pair { ratio: fg.contrast(bg), ..pair });
+            }
+        }
+    }
+    out
+}
+
 /// Every pair measured in the light and dark contexts.
 #[must_use]
 pub fn all_pairs(contexts: &Contexts) -> Vec<Pair> {

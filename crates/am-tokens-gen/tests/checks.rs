@@ -13,3 +13,14 @@ fn the_allied_set_passes_every_check() {
     assert!(findings.is_empty(), "{} finding(s):\n{}", findings.len(), findings.join("\n"));
     assert!(checks::all_pairs(&contexts).len() > 200);
 }
+
+#[test]
+fn terminal_pairs_are_measured_and_reported() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tokens/resolver.json");
+    let contexts = Contexts::read(&Resolver::load(&FsLoader, &root).unwrap()).unwrap();
+    let pairs = checks::terminal_pairs(&contexts);
+    assert_eq!(pairs.len(), checks::all_pairs(&contexts).len());
+    let below: Vec<String> =
+        pairs.iter().filter(|p| !p.passes()).map(|p| checks::Finding::Contrast(p.clone()).to_string()).collect();
+    println!("{} terminal pair(s) below their level (reported, not failed):\n{}", below.len(), below.join("\n"));
+}
