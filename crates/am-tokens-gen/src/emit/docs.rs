@@ -54,7 +54,8 @@ fn term(token: Option<&Token>) -> String {
     let Some(term) = token.and_then(|t| t.extension("allied")).and_then(|a| a.get("term")) else {
         return String::new();
     };
-    format!("{} / {}", escape(&term["true"].to_string()), escape(&term["256"].to_string()))
+    let text = |v: &Json| v.as_str().map_or_else(|| v.to_string(), str::to_owned);
+    format!("{} / {}", escape(&text(&term["true"])), escape(&text(&term["256"])))
 }
 
 /// The page.
