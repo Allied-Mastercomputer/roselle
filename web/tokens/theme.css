@@ -222,10 +222,15 @@
   --spacing-padding-x: var(--am-density-padding-x);
   --spacing-padding-y: var(--am-density-padding-y);
   --spacing-sidebar-width: var(--am-component-sidebar-width);
+  --spacing-sidebar-min: var(--am-component-sidebar-min);
+  --spacing-sidebar-max: var(--am-component-sidebar-max);
+  --spacing-sidebar-rail: var(--am-component-sidebar-rail);
   --spacing-composer-min-height: var(--am-component-composer-min-height);
   --spacing-composer-max-height: var(--am-component-composer-max-height);
   --spacing-chat-width: var(--am-component-chat-width);
   --spacing-reader-measure: var(--am-component-reader-measure);
   --spacing-tool-card-padding: var(--am-component-tool-card-padding);
   --spacing-toast-width: var(--am-component-toast-width);
+  --spacing-panel-min: var(--am-component-panel-min);
+  --spacing-centre-min: var(--am-component-centre-min);
 }

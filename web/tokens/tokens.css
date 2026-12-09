@@ -343,13 +343,20 @@
   --am-density-row-gap: var(--am-primitive-space-8);
   --am-density-padding-x: var(--am-primitive-space-12);
   --am-density-padding-y: var(--am-primitive-space-8);
-  --am-component-sidebar-width: 256px;
+  --am-component-sidebar-width: 280px;
+  --am-component-sidebar-min: 264px;
+  --am-component-sidebar-max: 420px;
+  --am-component-sidebar-rail: 56px;
   --am-component-composer-min-height: 56px;
   --am-component-composer-max-height: 320px;
   --am-component-chat-width: 768px;
   --am-component-reader-measure: 684px;
   --am-component-tool-card-padding: var(--am-density-padding-x);
   --am-component-toast-width: 360px;
+  --am-component-panel-min: 300px;
+  --am-component-panel-first-share: 0.45;
+  --am-component-panel-max-share: 0.7;
+  --am-component-centre-min: 400px;
 }
 
 .dark,

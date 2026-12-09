@@ -4,9 +4,29 @@
     "sidebar": {
       "width": {
         "$value": {
-          "value": 256,
+          "value": 280,
+          "unit": "px"
+        },
+        "$description": "The expanded sidebar's starting width; the reader resizes it between min and max."
+      },
+      "min": {
+        "$value": {
+          "value": 264,
           "unit": "px"
         }
+      },
+      "max": {
+        "$value": {
+          "value": 420,
+          "unit": "px"
+        }
+      },
+      "rail": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The collapsed sidebar: icons only."
       }
     },
     "composer": {
@@ -51,6 +71,34 @@
           "value": 360,
           "unit": "px"
         }
+      }
+    },
+    "panel": {
+      "min": {
+        "$value": {
+          "value": 300,
+          "unit": "px"
+        },
+        "$description": "The right panel's narrowest push width; below it the panel closes."
+      },
+      "first-share": {
+        "$type": "number",
+        "$value": 0.45,
+        "$description": "The right panel's first width, as a share of the viewport."
+      },
+      "max-share": {
+        "$type": "number",
+        "$value": 0.7,
+        "$description": "The right panel's widest push width, as a share of the viewport."
+      }
+    },
+    "centre": {
+      "min": {
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        },
+        "$description": "The main column's narrowest width while the right panel pushes it."
       }
     }
   }

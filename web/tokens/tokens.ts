@@ -301,12 +301,19 @@ export const cssVar = {
   "density.padding-x": "--am-density-padding-x",
   "density.padding-y": "--am-density-padding-y",
   "component.sidebar.width": "--am-component-sidebar-width",
+  "component.sidebar.min": "--am-component-sidebar-min",
+  "component.sidebar.max": "--am-component-sidebar-max",
+  "component.sidebar.rail": "--am-component-sidebar-rail",
   "component.composer.min-height": "--am-component-composer-min-height",
   "component.composer.max-height": "--am-component-composer-max-height",
   "component.chat.width": "--am-component-chat-width",
   "component.reader.measure": "--am-component-reader-measure",
   "component.tool-card.padding": "--am-component-tool-card-padding",
   "component.toast.width": "--am-component-toast-width",
+  "component.panel.min": "--am-component-panel-min",
+  "component.panel.first-share": "--am-component-panel-first-share",
+  "component.panel.max-share": "--am-component-panel-max-share",
+  "component.centre.min": "--am-component-centre-min",
 } as const;
 
 /** A token path. */

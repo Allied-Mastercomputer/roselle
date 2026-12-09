@@ -242,7 +242,10 @@ pub fn theme_css(contexts: &Contexts) -> String {
             theme.push((format!("--{prefix}-{name}"), format!("var({}{suffix})", var_name(&token.path))));
         }
     }
-    for token in set.under("density").chain(set.under("component")) {
+    // Only lengths become spacing utilities; a component number (a share of the viewport) stays a plain variable.
+    for token in
+        set.under("density").chain(set.under("component")).filter(|t| matches!(t.ty, crate::value::Type::Dimension))
+    {
         let name = token.path.split_once('.').map_or("", |(_, rest)| rest).replace('.', "-");
         theme.push((format!("--spacing-{name}"), format!("var({})", var_name(&token.path))));
     }
