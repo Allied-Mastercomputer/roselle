@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-pets"
-version = "0.2.3"
+version = "0.3.0"
 dependencies = [
  "am-tokens",
  "aseprite-loader",
@@ -33,11 +33,11 @@ dependencies = [
 
 [[package]]
 name = "am-tokens"
-version = "0.2.3"
+version = "0.3.0"
 
 [[package]]
 name = "am-tokens-gen"
-version = "0.2.3"
+version = "0.3.0"
 dependencies = [
  "am-tokens",
  "serde_json",
@@ -47,7 +47,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-kit"
-version = "0.2.3"
+version = "0.3.0"
 dependencies = [
  "am-pets",
  "am-tokens",

@@ -72,12 +72,41 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
     touch $out
   '';
+
+  # the web UI primitives (web/ui): their type check against the peer versions in the package's lockfile. The pnpm
+  # store is a fixed-output derivation over the lockfile alone; after a dependency change, set its hash to "" and
+  # take the one the failed build prints.
+  web-ui = pkgs.stdenv.mkDerivation (finalAttrs: {
+    pname = "${name}-check-web-ui";
+    version = "0";
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [ ../web/ui/package.json ../web/ui/pnpm-lock.yaml ../web/ui/tsconfig.json ../web/ui/src ];
+    };
+    pnpmRoot = "web/ui";
+    pnpmDeps = pkgs.fetchPnpmDeps {
+      inherit (finalAttrs) pname version;
+      src = lib.fileset.toSource {
+        root = ../web/ui;
+        fileset = lib.fileset.unions [ ../web/ui/package.json ../web/ui/pnpm-lock.yaml ];
+      };
+      fetcherVersion = 5;
+      hash = "sha256-v5pcTQYyFzjNaX4lUqM0vyVPJKR/RPOkEx/+LQw5/Lc=";
+    };
+    nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
+    buildPhase = ''
+      runHook preBuild
+      pnpm --dir web/ui run typecheck
+      runHook postBuild
+    '';
+    installPhase = "touch $out";
+  });
 
   # cargo-deny reads its database from $CARGO_HOME/advisory-dbs/<name derived from the db URL> and wants a git repo
   # there (it reads HEAD's date): the flake input becomes a one-commit repo dated by its lastModified
