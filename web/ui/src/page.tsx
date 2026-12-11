@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
-const pageVariants = cva("mx-auto flex w-full flex-col gap-6 p-(--spacing-padding-x) md:p-6", {
+const pageVariants = cva("mx-auto flex w-full flex-col gap-card-padding p-(--spacing-padding-x) md:p-card-padding", {
   variants: {
     width: {
       full: "",

@@ -11,6 +11,15 @@
     },
     "padding-y": {
       "$value": "{primitive.space.4}"
+    },
+    "item-padding-x": {
+      "$value": "{primitive.space.6}"
+    },
+    "item-padding-y": {
+      "$value": "{primitive.space.4}"
+    },
+    "card-padding": {
+      "$value": "{primitive.space.16}"
     }
   },
   "tui": {

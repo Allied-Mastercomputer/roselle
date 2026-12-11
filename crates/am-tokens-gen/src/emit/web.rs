@@ -200,7 +200,7 @@ pub fn tokens_css(contexts: &Contexts) -> String {
 }
 
 /// `theme.css`: the shadcn variables over Allied semantics, and Tailwind's `@theme inline` over the semantic and
-/// component tokens (primitives never become utilities).
+/// component tokens and the space scale (the other primitives never become utilities).
 #[must_use]
 pub fn theme_css(contexts: &Contexts) -> String {
     let set = &contexts.light;
@@ -248,6 +248,17 @@ pub fn theme_css(contexts: &Contexts) -> String {
     {
         let name = token.path.split_once('.').map_or("", |(_, rest)| rest).replace('.', "-");
         theme.push((format!("--spacing-{name}"), format!("var({})", var_name(&token.path))));
+    }
+    // Tailwind's numeric scale reads the space primitives: `p-4` is four steps of the 4px space, so a utility and a
+    // token never disagree. A step without a token (`p-7`) is a multiple of the base.
+    theme.push(("--spacing".to_owned(), format!("var({})", var_name("primitive.space.4"))));
+    for token in set.under("primitive.space") {
+        if let Value::Dimension(d) = &token.value {
+            if d.unit == DimensionUnit::Px && d.value % 2.0 == 0.0 {
+                let key = format!("{}", d.value / 4.0).replace('.', "\\.");
+                theme.push((format!("--spacing-{key}"), format!("var({})", var_name(&token.path))));
+            }
+        }
     }
     block(&mut out, "", "@theme inline", &theme);
     out

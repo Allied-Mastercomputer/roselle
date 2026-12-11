@@ -11,7 +11,7 @@ export function EmptyState({
   readonly children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-card border border-dashed p-4">
+    <div className="flex flex-col items-start gap-row-gap rounded-card border border-dashed p-4">
       <p className="text-body">{title}</p>
       <p className="text-caption text-muted-foreground">{hint}</p>
       {children}

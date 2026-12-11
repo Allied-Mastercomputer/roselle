@@ -221,6 +221,9 @@
   --spacing-row-gap: var(--am-density-row-gap);
   --spacing-padding-x: var(--am-density-padding-x);
   --spacing-padding-y: var(--am-density-padding-y);
+  --spacing-item-padding-x: var(--am-density-item-padding-x);
+  --spacing-item-padding-y: var(--am-density-item-padding-y);
+  --spacing-card-padding: var(--am-density-card-padding);
   --spacing-sidebar-width: var(--am-component-sidebar-width);
   --spacing-sidebar-min: var(--am-component-sidebar-min);
   --spacing-sidebar-max: var(--am-component-sidebar-max);
@@ -233,4 +236,18 @@
   --spacing-toast-width: var(--am-component-toast-width);
   --spacing-panel-min: var(--am-component-panel-min);
   --spacing-centre-min: var(--am-component-centre-min);
+  --spacing: var(--am-primitive-space-4);
+  --spacing-0: var(--am-primitive-space-0);
+  --spacing-0\.5: var(--am-primitive-space-2);
+  --spacing-1: var(--am-primitive-space-4);
+  --spacing-1\.5: var(--am-primitive-space-6);
+  --spacing-2: var(--am-primitive-space-8);
+  --spacing-3: var(--am-primitive-space-12);
+  --spacing-4: var(--am-primitive-space-16);
+  --spacing-5: var(--am-primitive-space-20);
+  --spacing-6: var(--am-primitive-space-24);
+  --spacing-8: var(--am-primitive-space-32);
+  --spacing-10: var(--am-primitive-space-40);
+  --spacing-12: var(--am-primitive-space-48);
+  --spacing-16: var(--am-primitive-space-64);
 }

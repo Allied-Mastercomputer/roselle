@@ -72,7 +72,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json} ${../web/lint}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
@@ -107,6 +107,17 @@ in
     '';
     installPhase = "touch $out";
   });
+
+  # the web lint (web/lint): its own tests, then its rules over the sources of the web packages
+  web-lint = pkgs.runCommand "${name}-check-web-lint" { nativeBuildInputs = [ pkgs.nodejs ]; } ''
+    cd ${lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [ ../web/lint ../web/ui/src ../web/sample/src ];
+    }}
+    node --test web/lint/lint.test.mjs
+    node web/lint/lint.mjs web/ui/src web/sample/src
+    touch $out
+  '';
 
   # cargo-deny reads its database from $CARGO_HOME/advisory-dbs/<name derived from the db URL> and wants a git repo
   # there (it reads HEAD's date): the flake input becomes a one-commit repo dated by its lastModified

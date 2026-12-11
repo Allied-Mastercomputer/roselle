@@ -5,7 +5,7 @@ import { cn } from "./cn";
 
 /** The classes of a button by variant and size, for elements that look like one. */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-control text-label font-medium whitespace-nowrap transition-all ease-fade outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-row-gap rounded-control text-label font-medium whitespace-nowrap transition-all ease-fade outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -21,8 +21,8 @@ export const buttonVariants = cva(
       size: {
         default:
           "h-(--spacing-control-height) px-(--spacing-padding-x) has-[>svg]:px-(--spacing-padding-y)",
-        sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 px-6 has-[>svg]:px-4",
+        sm: "h-8 gap-1.5 px-padding-x has-[>svg]:px-2.5",
+        lg: "h-10 px-card-padding has-[>svg]:px-4",
         icon: "size-(--spacing-control-height)",
       },
     },

@@ -343,6 +343,9 @@
   --am-density-row-gap: var(--am-primitive-space-8);
   --am-density-padding-x: var(--am-primitive-space-12);
   --am-density-padding-y: var(--am-primitive-space-8);
+  --am-density-item-padding-x: var(--am-primitive-space-8);
+  --am-density-item-padding-y: var(--am-primitive-space-6);
+  --am-density-card-padding: var(--am-primitive-space-24);
   --am-component-sidebar-width: 280px;
   --am-component-sidebar-min: 264px;
   --am-component-sidebar-max: 420px;
@@ -472,6 +475,9 @@
   --am-density-row-gap: var(--am-primitive-space-4);
   --am-density-padding-x: var(--am-primitive-space-8);
   --am-density-padding-y: var(--am-primitive-space-4);
+  --am-density-item-padding-x: var(--am-primitive-space-6);
+  --am-density-item-padding-y: var(--am-primitive-space-4);
+  --am-density-card-padding: var(--am-primitive-space-16);
 }
 
 @media (prefers-reduced-motion: reduce) {
