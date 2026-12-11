@@ -56,7 +56,11 @@ impl WhichKey<'_> {
             rect.x,
             rect.y,
             rect.width,
-            vec![Span::styled("─", rule), Span::styled(title, t.hue(t.accent)), Span::styled("─".repeat(rule_w), rule)],
+            vec![
+                Span::styled(t.glyph(t.glyphs.rule), rule),
+                Span::styled(title, t.hue(t.accent)),
+                Span::styled(t.glyph(t.glyphs.rule).repeat(rule_w), rule),
+            ],
         );
         let (cols, rows, key_w, col_w) = self.layout(area.width);
         for (n, k) in self.keys.iter().enumerate() {

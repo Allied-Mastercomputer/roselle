@@ -296,6 +296,30 @@
             "ellipsis": {
               "unicode": "…",
               "ascii": "..."
+            },
+            "rule": {
+              "unicode": "─",
+              "ascii": "-"
+            },
+            "rule-strong": {
+              "unicode": "━",
+              "ascii": "="
+            },
+            "quote-bar": {
+              "unicode": "▎",
+              "ascii": "|"
+            },
+            "disclosure": {
+              "unicode": "▸",
+              "ascii": ">"
+            },
+            "prompt": {
+              "unicode": "❯",
+              "ascii": ">"
+            },
+            "dot": {
+              "unicode": "●",
+              "ascii": "*"
             }
           }
         }

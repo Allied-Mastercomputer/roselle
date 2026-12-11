@@ -327,7 +327,7 @@ pub fn section(f: &mut Frame<'_>, row: Rect, title: &str, count: Option<&str>, f
     let tail = right.map_or(0, |r| width(r) + 2);
     let rule_w = (row.width as usize).saturating_sub(used + tail);
     let rule_style = if t.mono { t.caption() } else { Style::new().fg(t.rule) };
-    spans.push(Span::styled("─".repeat(rule_w), rule_style));
+    spans.push(Span::styled(t.glyph(t.glyphs.rule).repeat(rule_w), rule_style));
     if let Some(r) = right {
         spans.push(Span::styled(format!("  {r}"), t.caption()));
     }
@@ -335,7 +335,7 @@ pub fn section(f: &mut Frame<'_>, row: Rect, title: &str, count: Option<&str>, f
     put(buf, row.x, row.y, row.width, spans);
     if focused && row.x >= 1 {
         let x = row.x.saturating_sub(2);
-        put(buf, x, row.y, 1, vec![Span::styled("▌", t.hue(t.accent))]);
+        put(buf, x, row.y, 1, vec![Span::styled(t.glyph(t.glyphs.caret), t.hue(t.accent))]);
     }
 }
 
@@ -374,7 +374,7 @@ impl Card {
         let inner = rect.width.saturating_sub(3);
         let buf = f.buffer_mut();
         for y in rect.top()..rect.bottom() {
-            put(buf, rect.x, y, 1, vec![Span::styled("▌", t.hue(bar))]);
+            put(buf, rect.x, y, 1, vec![Span::styled(t.glyph(t.glyphs.caret), t.hue(bar))]);
         }
         // first line: icon + title, key hint at the right
         let key_spans = self.key.as_ref().map_or_default(|(k, w)| hint(k, w));
@@ -473,18 +473,28 @@ pub fn bar(frac: f64, w: usize, hue: Color) -> Vec<Span<'static>> {
     let t = th();
     let full = ((frac.clamp(0.0, 1.0) * w as f64).round() as usize).min(w);
     let track = if t.mono { t.caption() } else { Style::new().fg(t.rule_hi) };
-    vec![Span::styled("━".repeat(full), t.hue(hue)), Span::styled("─".repeat(w - full), track)]
+    vec![
+        Span::styled(t.glyph(t.glyphs.rule_strong).repeat(full), t.hue(hue)),
+        Span::styled(t.glyph(t.glyphs.rule).repeat(w - full), track),
+    ]
 }
 
-/// The spinner frame at `ms` (80 ms a frame); with motion off a steady `●`.
+/// The spinner frame at `ms` (80 ms a frame) from the theme's spinner glyphs; with motion off a steady dot.
 #[must_use]
 pub fn spinner(ms: u64, motion: bool) -> &'static str {
-    const FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+    let t = th();
     if motion {
-        FRAMES[(ms / 80) as usize % FRAMES.len()]
+        nth_char(t.glyph(t.glyphs.spinner), (ms / 80) as usize)
     } else {
-        "●"
+        t.glyph(t.glyphs.dot)
     }
+}
+
+/// The `n`th character of `glyphs`, counting round.
+fn nth_char(glyphs: &'static str, n: usize) -> &'static str {
+    let count = glyphs.chars().count().max(1);
+    let (at, c) = glyphs.char_indices().nth(n % count).unwrap_or((0, ' '));
+    glyphs.get(at..at + c.len_utf8()).unwrap_or(glyphs)
 }
 
 /// A rounded box border around `area` in `colour` (floating things only: overlays, the focused composer, map
@@ -606,7 +616,7 @@ pub fn table(
         let y = area.y + 1 + drawn as u16;
         let is_sel = selected == Some(i);
         let marker = if is_sel {
-            Span::styled("▸", if focused { t.hue(t.accent) } else { t.caption() })
+            Span::styled(t.glyph(t.glyphs.disclosure), if focused { t.hue(t.accent) } else { t.caption() })
         } else {
             Span::raw(" ")
         };

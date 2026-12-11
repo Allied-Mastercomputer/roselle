@@ -59,8 +59,8 @@ impl ToolCard<'_> {
         let (icon, hue) = match self.state {
             ToolState::Asking => ("?", t.warn),
             ToolState::Running { frame } => (frame, t.run),
-            ToolState::Done => ("✓", t.ok),
-            ToolState::Failed => ("✗", t.fail),
+            ToolState::Done => (t.glyph(t.glyphs.status_done), t.ok),
+            ToolState::Failed => (t.glyph(t.glyphs.status_failed), t.fail),
             ToolState::Denied => ("⊘", t.t3),
         };
         let time = self.elapsed.map_or_default(|e| vec![Span::styled(e.to_string(), t.caption())]);
@@ -93,7 +93,8 @@ impl ToolCard<'_> {
         }
         let hidden = self.hidden();
         if hidden > 0 && y < rect.bottom() {
-            let more = if hidden == 1 { "… 1 more line".to_string() } else { format!("… {hidden} more lines") };
+            let dots = t.glyph(t.glyphs.ellipsis);
+            let more = if hidden == 1 { format!("{dots} 1 more line") } else { format!("{dots} {hidden} more lines") };
             put(buf, rect.x + 4, y, rect.width.saturating_sub(4), vec![Span::styled(more, t.caption())]);
         }
     }

@@ -669,6 +669,18 @@ pub struct Glyphs {
     pub caret: Glyph,
     /// `ellipsis`.
     pub ellipsis: Glyph,
+    /// `rule`.
+    pub rule: Glyph,
+    /// `rule-strong`.
+    pub rule_strong: Glyph,
+    /// `quote-bar`.
+    pub quote_bar: Glyph,
+    /// `disclosure`.
+    pub disclosure: Glyph,
+    /// `prompt`.
+    pub prompt: Glyph,
+    /// `dot`.
+    pub dot: Glyph,
 }
 
 /// Sizes in terminal cells.

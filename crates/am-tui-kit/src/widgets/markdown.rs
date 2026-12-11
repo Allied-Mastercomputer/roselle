@@ -84,7 +84,8 @@ fn inline(t: &Theme, s: &str, base: Style) -> Vec<Span<'static>> {
 fn item(s: &str) -> Option<(String, &str)> {
     for bullet in ["- ", "* ", "+ "] {
         if let Some(rest) = s.strip_prefix(bullet) {
-            return Some(("• ".to_string(), rest));
+            let t = crate::theme::theme();
+            return Some((format!("{} ", t.glyph(t.glyphs.bullet)), rest));
         }
     }
     let digits = s.chars().take_while(char::is_ascii_digit).count();
@@ -173,12 +174,12 @@ pub fn markdown(t: &Theme, src: &str, width: u16) -> Vec<Line<'static>> {
         }
         if is_rule(body) {
             flush(&mut open, &mut out);
-            out.push(Line::from(Span::styled("─".repeat(width), t.hue(t.rule))));
+            out.push(Line::from(Span::styled(t.glyph(t.glyphs.rule).repeat(width), t.hue(t.rule))));
             continue;
         }
         if let Some(quote) = body.strip_prefix('>') {
             flush(&mut open, &mut out);
-            let bar = vec![Span::styled("▎ ", t.hue(t.rule_hi))];
+            let bar = vec![Span::styled(format!("{} ", t.glyph(t.glyphs.quote_bar)), t.hue(t.rule_hi))];
             open = Some(Open { text: quote.trim_start().to_string(), style: t.label(), first: bar.clone(), rest: bar });
             continue;
         }

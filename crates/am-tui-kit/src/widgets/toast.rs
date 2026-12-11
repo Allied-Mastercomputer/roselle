@@ -29,10 +29,10 @@ pub const TOAST_WIDTH: u16 = 48;
 impl Toast<'_> {
     fn lines(&self, t: &Theme, w: u16) -> Vec<ratatui::text::Line<'static>> {
         let (icon, hue) = match self.level {
-            Level::Info => ("●", t.info),
-            Level::Done => ("✓", t.ok),
-            Level::Warn => ("▲", t.warn),
-            Level::Fail => ("✗", t.fail),
+            Level::Info => (t.glyph(t.glyphs.dot), t.info),
+            Level::Done => (t.glyph(t.glyphs.status_done), t.ok),
+            Level::Warn => (t.glyph(t.glyphs.status_warning), t.warn),
+            Level::Fail => (t.glyph(t.glyphs.status_failed), t.fail),
         };
         let first = vec![Span::styled(format!("{icon} "), t.hue(hue))];
         let rest = vec![Span::raw("  ")];
@@ -64,7 +64,7 @@ impl Toast<'_> {
         };
         for (k, line) in lines.into_iter().take(h as usize).enumerate() {
             let y = rect.y + k as u16;
-            put(buf, rect.x, y, 1, vec![Span::styled("▌", t.hue(hue))]);
+            put(buf, rect.x, y, 1, vec![Span::styled(t.glyph(t.glyphs.caret), t.hue(hue))]);
             put(buf, rect.x + 2, y, w - 3, line.spans);
         }
         rect

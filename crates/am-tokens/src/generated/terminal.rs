@@ -63,6 +63,12 @@ pub const GLYPHS: Glyphs = Glyphs {
     bullet: Glyph { unicode: "•", ascii: "*" },
     caret: Glyph { unicode: "▌", ascii: "|" },
     ellipsis: Glyph { unicode: "…", ascii: "..." },
+    rule: Glyph { unicode: "─", ascii: "-" },
+    rule_strong: Glyph { unicode: "━", ascii: "=" },
+    quote_bar: Glyph { unicode: "▎", ascii: "|" },
+    disclosure: Glyph { unicode: "▸", ascii: ">" },
+    prompt: Glyph { unicode: "❯", ascii: ">" },
+    dot: Glyph { unicode: "●", ascii: "*" },
 };
 
 /// Sizes in cells.
