@@ -72,7 +72,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json} ${../web/lint}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json} ${../web/lint} ${../web/storybook/src} ${../web/storybook/.storybook}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
@@ -108,14 +108,65 @@ in
     installPhase = "touch $out";
   });
 
-  # the web lint (web/lint): its own tests, then its rules over the sources of the web packages
+  # the design workshop (web/storybook): its type check and its static build, over the linked web/ui and web/tokens.
+  # Its pnpm store is pinned the same way as web-ui's.
+  web-storybook = pkgs.stdenv.mkDerivation (finalAttrs: {
+    pname = "${name}-check-web-storybook";
+    version = "0";
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [
+        ../web/storybook/package.json
+        ../web/storybook/pnpm-lock.yaml
+        ../web/storybook/pnpm-workspace.yaml
+        ../web/storybook/tsconfig.json
+        ../web/storybook/.storybook
+        ../web/storybook/src
+        ../web/ui/package.json
+        ../web/ui/src
+        ../web/tokens
+      ];
+    };
+    pnpmRoot = "web/storybook";
+    pnpmDeps = pkgs.fetchPnpmDeps {
+      inherit (finalAttrs) pname version;
+      src = lib.fileset.toSource {
+        root = ../web/storybook;
+        fileset = lib.fileset.unions [
+          ../web/storybook/package.json
+          ../web/storybook/pnpm-lock.yaml
+          ../web/storybook/pnpm-workspace.yaml
+        ];
+      };
+      fetcherVersion = 5;
+      hash = "sha256-wbGllNrU0ez8f1CftPumIRzwvD2rQWpucM7WLSDYQcQ=";
+    };
+    nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
+    buildPhase = ''
+      runHook preBuild
+      export HOME=$TMPDIR STORYBOOK_DISABLE_TELEMETRY=1
+      pnpm --dir web/storybook run typecheck
+      pnpm --dir web/storybook run build
+      runHook postBuild
+    '';
+    installPhase = "touch $out";
+  });
+
+  # the web lint (web/lint): its own tests, then its rules over the sources of the web packages; the token pages of
+  # the workshop show primitives on purpose and stay out of it
   web-lint = pkgs.runCommand "${name}-check-web-lint" { nativeBuildInputs = [ pkgs.nodejs ]; } ''
     cd ${lib.fileset.toSource {
       inherit root;
-      fileset = lib.fileset.unions [ ../web/lint ../web/ui/src ../web/sample/src ];
+      fileset = lib.fileset.unions [
+        ../web/lint
+        ../web/ui/src
+        ../web/sample/src
+        ../web/storybook/.storybook
+        ../web/storybook/src/components
+      ];
     }}
     node --test web/lint/lint.test.mjs
-    node web/lint/lint.mjs web/ui/src web/sample/src
+    node web/lint/lint.mjs web/ui/src web/sample/src web/storybook/.storybook web/storybook/src/components
     touch $out
   '';
 

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "@allied/tokens/theme.css";
+@import "@allied/tokens/themes.css";
+
+@source "../../ui/src";
+@source "../src";
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-body;
+  }
+}
