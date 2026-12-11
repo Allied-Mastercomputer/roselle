@@ -124,14 +124,17 @@ impl Theme {
         glyph.pick(self.unicode)
     }
 
-    /// The role a colour is (style snapshots): "t1", "bg1", …; "-" for the terminal's own, "mix" for any other
-    /// colour (a blend in flight, a mascot pixel).
+    /// The role a colour is (style snapshots): a palette role ("t1", "bg1"), else a token role ("studio.chapter.done");
+    /// "-" for the terminal's own, "mix" for any other colour (a blend in flight, a mascot pixel).
     #[must_use]
     pub fn name_of(&self, c: Color) -> &'static str {
         if c == Color::Reset {
             return "-";
         }
-        self.palette.name_of(c).unwrap_or("mix")
+        self.palette
+            .name_of(c)
+            .or_else(|| self.roles.roles().find(|(_, x)| *x == c).map(|(name, _)| name))
+            .unwrap_or("mix")
     }
 
     // ---- styles: the kit asks for roles, the theme answers in colours or (mono) in modifiers ----
@@ -431,6 +434,17 @@ mod tests {
         let ascii = Theme::resolve(&NEUTRAL, &Caps { unicode: false, ..Caps::text() });
         assert_eq!(dark.glyph(dark.glyphs.status_done), GLYPHS.status_done.unicode);
         assert_eq!(ascii.glyph(ascii.glyphs.status_done), GLYPHS.status_done.ascii);
+    }
+
+    #[test]
+    fn a_colour_outside_the_palette_is_named_by_its_token_role() {
+        let dark = Theme::resolve(&NEUTRAL, &Caps::text());
+        let (name, colour) = dark
+            .roles
+            .roles()
+            .find(|(_, c)| dark.palette.name_of(*c).is_none())
+            .expect("a token role the palette does not hold");
+        assert_eq!(dark.name_of(colour), name);
     }
 
     #[test]

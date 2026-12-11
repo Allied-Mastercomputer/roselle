@@ -681,6 +681,10 @@ pub struct Glyphs {
     pub prompt: Glyph,
     /// `dot`.
     pub dot: Glyph,
+    /// `chevron`.
+    pub chevron: Glyph,
+    /// `thinking`.
+    pub thinking: Glyph,
 }
 
 /// Sizes in terminal cells.

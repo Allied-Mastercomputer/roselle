@@ -320,6 +320,14 @@
             "dot": {
               "unicode": "●",
               "ascii": "*"
+            },
+            "chevron": {
+              "unicode": "›",
+              "ascii": ">"
+            },
+            "thinking": {
+              "unicode": "✻",
+              "ascii": "*"
             }
           }
         }

@@ -69,6 +69,8 @@ pub const GLYPHS: Glyphs = Glyphs {
     disclosure: Glyph { unicode: "▸", ascii: ">" },
     prompt: Glyph { unicode: "❯", ascii: ">" },
     dot: Glyph { unicode: "●", ascii: "*" },
+    chevron: Glyph { unicode: "›", ascii: ">" },
+    thinking: Glyph { unicode: "✻", ascii: "*" },
 };
 
 /// Sizes in cells.

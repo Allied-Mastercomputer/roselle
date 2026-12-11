@@ -124,26 +124,29 @@ pub fn width(s: &str) -> usize {
     UnicodeWidthStr::width(s)
 }
 
-/// `s` in at most `max` cells: cut with a trailing `…` when longer.
+/// `s` in at most `max` cells: cut with the theme's ellipsis (`…`, or `...` without Unicode) when longer.
 #[must_use]
 pub fn trunc(s: &str, max: usize) -> String {
     if width(s) <= max {
         return s.to_string();
     }
-    if max == 0 {
-        return String::new();
+    let t = th();
+    let dots = t.glyph(t.glyphs.ellipsis);
+    if max < width(dots) {
+        return dots.chars().take(max).collect();
     }
+    let room = max - width(dots);
     let mut out = String::new();
     let mut w = 0;
     for c in s.chars() {
         let cw = c.width().unwrap_or(0);
-        if w + cw > max - 1 {
+        if w + cw > room {
             break;
         }
         out.push(c);
         w += cw;
     }
-    out.push('…');
+    out.push_str(dots);
     out
 }
 
