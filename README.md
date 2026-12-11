@@ -26,7 +26,7 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 | `@allied/ui` (`web/ui`) | React UI primitives on those tokens, styled with Tailwind v4: button, icon button, badge, card, dialog, alert dialog, sheet, popover, tooltip, dropdown menu, command palette, select, input, textarea, switch, tabs, table, progress, skeleton, scroll area, separator, collapsible, page and section headers, empty state, markdown (CJK aware) and the toaster, plus `cn` (class merging that knows the token text roles). Visible texts come in as props. One import path per component: `@allied/ui/button`, `@allied/ui/cn`. |
 
 The web packages are TypeScript sources taken by tag and path (pnpm), for example
-`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.4.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
+`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.5.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
