@@ -1,7 +1,8 @@
+#!/usr/bin/env node
 // The web lint: components speak in tokens. It refuses a raw colour, a pixel spacing or size, and a primitive token
 // in the source of a component; a utility over the semantic, component and space tokens is the way to say it.
 //
-//   node lint.mjs <folder>...      prints every finding as file:line rule text, exits 1 when there is one
+//   allied-lint <folder>...      prints every finding as file:line rule text, exits 1 when there is one
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";

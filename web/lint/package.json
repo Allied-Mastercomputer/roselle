@@ -1,0 +1,16 @@
+{
+  "name": "@allied/lint",
+  "version": "0.5.1",
+  "description": "The Allied web lint: a component source speaks in tokens, with no raw colour, pixel spacing or primitive token",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "bin": {
+    "allied-lint": "./lint.mjs"
+  },
+  "exports": {
+    ".": "./lint.mjs"
+  },
+  "files": [
+    "lint.mjs"
+  ]
+}
