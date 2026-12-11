@@ -1,0 +1,27 @@
+{
+  "name": "@allied/workshop",
+  "version": "0.7.3",
+  "description": "The Allied design workshop's shared parts: the Storybook look switches (theme, mode, density) and the headless screenshot and accessibility commands",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./look": "./src/look.tsx"
+  },
+  "bin": {
+    "allied-shot": "./bin/shot.mjs",
+    "allied-a11y": "./bin/a11y.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "lib"
+  ],
+  "dependencies": {
+    "axe-core": "4.14.1"
+  },
+  "peerDependencies": {
+    "@allied/tokens": "*",
+    "@storybook/react-vite": "^11.0.4",
+    "react": "^19.3.1"
+  }
+}

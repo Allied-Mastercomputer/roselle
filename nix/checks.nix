@@ -72,7 +72,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json} ${../web/lint} ${../web/storybook/src} ${../web/storybook/.storybook}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json} ${../web/lint} ${../web/storybook/src} ${../web/storybook/.storybook} ${../web/workshop}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
@@ -124,6 +124,8 @@ in
         ../web/storybook/.storybook
         ../web/storybook/src
         ../web/storybook/scripts
+        ../web/storybook/a11y-allowed.json
+        ../web/workshop
         ../web/ui/package.json
         ../web/ui/src
         ../web/tokens
@@ -166,10 +168,11 @@ in
         ../web/sample/src
         ../web/storybook/.storybook
         ../web/storybook/src/components
+        ../web/workshop/src
       ];
     }}
     node --test web/lint/lint.test.mjs
-    node web/lint/lint.mjs web/ui/src web/sample/src web/storybook/.storybook web/storybook/src/components
+    node web/lint/lint.mjs web/ui/src web/sample/src web/storybook/.storybook web/storybook/src/components web/workshop/src
     touch $out
   '';
 

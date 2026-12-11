@@ -1,6 +1,6 @@
 {
   "name": "@allied/ui",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Allied web UI primitives on the design tokens: buttons, dialogs, menus, forms, tables, markdown and the class merger, as React components styled with Tailwind v4",
   "license": "MIT OR Apache-2.0",
   "type": "module",

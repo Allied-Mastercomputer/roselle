@@ -9,13 +9,14 @@
     "dev": "storybook dev -p 6006 --no-open --disable-telemetry",
     "build": "storybook build -o storybook-static --disable-telemetry --quiet",
     "typecheck": "tsc --noEmit -p .",
-    "shot": "node scripts/shot.mjs",
+    "shot": "allied-shot",
     "test": "node --test scripts/stories.test.mjs",
-    "a11y": "node scripts/a11y.mjs"
+    "a11y": "allied-a11y"
   },
   "devDependencies": {
     "@allied/tokens": "link:../tokens",
     "@allied/ui": "link:../ui",
+    "@allied/workshop": "link:../workshop",
     "@fontsource-variable/inter": "5.3.1",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource-variable/noto-sans-sc": "5.3.2",

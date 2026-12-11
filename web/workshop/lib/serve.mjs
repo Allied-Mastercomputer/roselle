@@ -1,10 +1,12 @@
-// The static Storybook build served on a free local port, and the browser the scripts drive.
+// The static Storybook build of the package the command runs in, served on a free local port, and the browser the
+// commands drive.
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize } from "node:path";
 
-export const here = resolve(import.meta.dirname, "..");
+/** The Storybook package the command runs in (pnpm runs a script in its package). */
+export const here = process.cwd();
 export const staticDir = join(here, "storybook-static");
 
 /** Builds the static Storybook when asked or when there is none yet. */

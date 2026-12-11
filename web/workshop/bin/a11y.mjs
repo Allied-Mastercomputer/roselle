@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Accessibility check of stories: axe-core over each story page in headless Chrome.
-//   pnpm a11y [--build] [--theme <name>] [--mode light|dark] [--density comfortable|compact] [<story id or prefix>…]
-// Prints every violation as story, rule, impact and nodes; exits 1 when there is one.
-import { readFileSync } from "node:fs";
+//   allied-a11y [--build] [--theme <name>] [--mode light|dark] [--density comfortable|compact] [<story id or prefix>…]
+// Prints every violation as story, rule, impact and nodes; exits 1 when there is one. A rule a story breaks on purpose
+// goes into a11y-allowed.json next to the package.json: { "<story id>": { "<rule>": "<the reason>" } }.
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { openPage } from "./browser.mjs";
-import { ensureBuilt, serve, storyIds, storyUrl } from "./serve.mjs";
+import { join } from "node:path";
+import { openPage } from "../lib/browser.mjs";
+import { ensureBuilt, here, serve, storyIds, storyUrl } from "../lib/serve.mjs";
 
 const opts = { build: false, theme: "neutral", mode: "light", density: "comfortable", ids: [] };
 const argv = process.argv.slice(2);
@@ -16,15 +18,30 @@ for (let i = 0; i < argv.length; i++) {
   else opts.ids.push(arg);
 }
 
-/** Rules a story may break on purpose, each with the reason; anything else is a finding. */
-const allowed = {
-  // an open select hides the rest of the page from assistive technology while its trigger keeps focus: the
-  // listbox library's modal behaviour, not the component's
-  "components-select--open": ["aria-hidden-focus"],
-};
+/** Rules a story breaks on purpose, by story id; each carries its reason in the file. */
+const allowedFile = join(here, "a11y-allowed.json");
+const allowed = Object.fromEntries(
+  Object.entries(existsSync(allowedFile) ? JSON.parse(readFileSync(allowedFile, "utf8")) : {}).map(([id, rules]) => [
+    id,
+    Object.keys(rules),
+  ]),
+);
 
 ensureBuilt(opts.build);
-const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+// axe-core is this package's dependency; a package linked from a checkout has no node_modules of its own, so the
+// Storybook package then provides it
+function axePath() {
+  for (const from of [import.meta.url, join(here, "package.json")]) {
+    try {
+      return createRequire(from).resolve("axe-core/axe.min.js");
+    } catch {
+      // not installed there
+    }
+  }
+  console.error("axe-core is not installed: add it to the Storybook package");
+  process.exit(1);
+}
+const axe = readFileSync(axePath(), "utf8");
 const stories = storyIds(opts.ids);
 const { server, port } = await serve();
 const page = await openPage();

@@ -11,12 +11,13 @@ pnpm build                     # storybook-static/
 pnpm shot                      # every story → shots/*.png (headless Chrome; $CHROME to choose one)
 pnpm shot components-button --theme nord --mode dark --density compact
 pnpm a11y                      # axe over every story (same flags as shot); exits 1 on a violation
+                               # (shot and a11y are @allied/workshop's allied-shot and allied-a11y)
 pnpm test                      # every @allied/ui component has a story
 ```
 
 The gate runs the type check, `pnpm test` and the static build. `pnpm a11y` needs a browser and runs locally: run it
-on the themes a change touches before committing. A rule a story breaks on purpose goes into `allowed` in
-`scripts/a11y.mjs` with its reason.
+on the themes a change touches before committing. A rule a story breaks on purpose goes into `a11y-allowed.json` with
+its reason.
 
 `@allied/ui` and `@allied/tokens` are linked from this repo, so an edit to a component shows at once. Their peer
 packages come from this package (Vite `dedupe`, TypeScript `paths`); keep the versions here equal to `web/ui`'s.

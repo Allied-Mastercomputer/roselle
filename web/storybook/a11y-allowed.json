@@ -1,0 +1,5 @@
+{
+  "components-select--open": {
+    "aria-hidden-focus": "an open select hides the rest of the page from assistive technology while its trigger keeps focus: the listbox library's modal behaviour, not the component's"
+  }
+}
