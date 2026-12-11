@@ -18,7 +18,7 @@ mod value;
 
 pub use embedded::{allied, allied_loader, allied_with_theme, ALLIED_FILES, ALLIED_RESOLVER};
 pub use error::Error;
-pub use resolver::{FsLoader, Input, Loader, MapLoader, Modifier, Resolver};
+pub use resolver::{FsLoader, Input, Loader, MapLoader, Modifier, Resolver, APP_THEME, NEUTRAL_THEME};
 pub use set::{Token, TokenSet};
 pub use value::{
     Border, Color, Dimension, DimensionUnit, Duration, Shadow, StrokeStyle, Transition, Type, Typography, Value,

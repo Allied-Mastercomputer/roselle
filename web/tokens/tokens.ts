@@ -545,3 +545,9 @@ export type ColorRole = keyof typeof colors.light;
 
 /** A ground. */
 export type Mode = keyof typeof colors;
+
+/** The shared themes, `neutral` (the base) first; `themes.css` styles every one but `neutral`. */
+export const themes = ["neutral"] as const;
+
+/** A shared theme's name. */
+export type Theme = (typeof themes)[number];

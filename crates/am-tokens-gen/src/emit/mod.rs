@@ -35,9 +35,19 @@ impl Contexts {
     /// Resolves the four contexts through a resolver with the modifiers `mode` (light, dark) and `density`
     /// (comfortable, compact).
     pub fn read(resolver: &Resolver) -> Result<Contexts, Error> {
+        Contexts::read_with(resolver, &[])
+    }
+
+    /// The contexts of the theme called `theme`, through a resolver that has it.
+    pub fn read_theme(resolver: &Resolver, theme: &str) -> Result<Contexts, Error> {
+        Contexts::read_with(resolver, &[("theme", theme)])
+    }
+
+    fn read_with(resolver: &Resolver, extra: &[(&str, &str)]) -> Result<Contexts, Error> {
         let at = |mode: &str, density: &str| {
             let input: Input = [("mode", mode), ("density", density)]
                 .iter()
+                .chain(extra)
                 .map(|(m, c)| ((*m).to_owned(), (*c).to_owned()))
                 .collect();
             TokenSet::read(&resolver.merged(&input)?)
@@ -76,20 +86,40 @@ pub fn app_theme(names: &rust::ThemeNames, loader: &dyn Loader, light: &Path, da
 
 /// Every output of the Allied token set in the repository at `root` (its sources in `crates/am-tokens-gen/tokens/`).
 pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
-    let resolver = Resolver::load(&FsLoader, &root.join("crates/am-tokens-gen/tokens/resolver.json"))?;
+    let resolver = Resolver::load_with_themes(&FsLoader, &root.join("crates/am-tokens-gen/tokens/resolver.json"))?;
     let contexts = Contexts::read(&resolver)?;
+    let shared = shared_themes(&resolver)?;
     let generated = Path::new("crates/am-tokens/src/generated");
     let web_dir = Path::new("web/tokens");
-    Ok(vec![
-        Output { path: generated.join("mod.rs"), contents: rust::module() },
+    let names: Vec<rust::SharedNames> = shared.iter().map(|(names, _)| names.clone()).collect();
+    let web_themes: Vec<(String, Contexts)> =
+        shared.iter().map(|(names, themed)| (names.name.clone(), themed.clone())).collect();
+    let theme_names: Vec<String> = names.iter().map(|n| n.name.clone()).collect();
+    let mut outputs = vec![
+        Output { path: generated.join("mod.rs"), contents: rust::module(&names) },
         Output { path: generated.join("kinds.rs"), contents: rust::kinds(&contexts)? },
         Output { path: generated.join("neutral.rs"), contents: rust::theme(&rust::ThemeNames::NEUTRAL, &contexts)? },
         Output { path: generated.join("terminal.rs"), contents: rust::terminal(&contexts)? },
+    ];
+    for (names, themed) in &shared {
+        outputs.push(Output {
+            path: generated.join(format!("{}.rs", names.module)),
+            contents: rust::shared_theme(names, themed)?,
+        });
+    }
+    outputs.extend([
         Output { path: web_dir.join("package.json"), contents: web::package_json(env!("CARGO_PKG_VERSION")) },
         Output { path: web_dir.join("tokens.css"), contents: web::tokens_css(&contexts) },
+        Output { path: web_dir.join("themes.css"), contents: web::themes_css(&contexts, &web_themes) },
         Output { path: web_dir.join("theme.css"), contents: web::theme_css(&contexts) },
-        Output { path: web_dir.join("tokens.ts"), contents: web::tokens_ts(&contexts) },
+        Output { path: web_dir.join("tokens.ts"), contents: web::tokens_ts(&contexts, &theme_names) },
         Output { path: web_dir.join("native.json"), contents: web::native_json(&contexts)? },
-        Output { path: PathBuf::from("docs/tokens.html"), contents: docs::page(&contexts) },
-    ])
+        Output { path: PathBuf::from("docs/tokens.html"), contents: docs::page(&contexts, &web_themes) },
+    ]);
+    Ok(outputs)
+}
+
+/// Every theme the resolver adds, with its names and its contexts, in name order.
+pub fn shared_themes(resolver: &Resolver) -> Result<Vec<(rust::SharedNames, Contexts)>, Error> {
+    resolver.themes().map(|name| Ok((rust::SharedNames::new(name)?, Contexts::read_theme(resolver, name)?))).collect()
 }

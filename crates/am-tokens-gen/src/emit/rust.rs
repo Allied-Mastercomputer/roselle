@@ -92,12 +92,76 @@ fn colour_roles(set: &TokenSet) -> Vec<&Token> {
     set.under("color").collect()
 }
 
-/// The generated module's root.
+/// What a shared theme's generated code is called, from its file name (`tokyo-night`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SharedNames {
+    /// The name a user selects it by (`tokyo-night`).
+    pub name: String,
+    /// The generated module (`tokyo_night`).
+    pub module: String,
+    /// The prefix of its constants (`TOKYO_NIGHT`).
+    pub prefix: String,
+    /// The theme's doc line.
+    pub doc: String,
+}
+
+impl SharedNames {
+    /// The names of the theme called `name`: lowercase letters, digits and hyphens, starting with a letter.
+    pub fn new(name: &str) -> Result<SharedNames, Error> {
+        if !name.starts_with(|c: char| c.is_ascii_lowercase()) {
+            return Err(emit_fault(format!("theme {name}: the name must start with a lowercase letter")));
+        }
+        let module = name.replace('-', "_");
+        let title: Vec<String> = name
+            .split('-')
+            .map(|word| {
+                let mut chars = word.chars();
+                chars.next().map_or_else(String::new, |first| first.to_uppercase().chain(chars).collect())
+            })
+            .collect();
+        Ok(SharedNames {
+            name: name.to_owned(),
+            prefix: module.to_uppercase(),
+            doc: format!("The {} theme, shared by Allied's apps.", title.join(" ")),
+            module,
+        })
+    }
+}
+
+/// The generated module's root: the kinds, the terminal layer, the built-in theme and the shared themes (`shared`, in
+/// name order), with the registry of the shared ones.
 #[must_use]
-pub fn module() -> String {
-    format!(
-        "{HEADER}\nmod kinds;\nmod neutral;\nmod terminal;\n\npub use kinds::{{Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers}};\npub use neutral::{{NEUTRAL, NEUTRAL_TOKENS}};\npub use terminal::{{CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, TIERS}};\n"
-    )
+pub fn module(shared: &[SharedNames]) -> String {
+    let mut modules: Vec<(String, String)> = vec![
+        ("kinds".to_owned(), "Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers".to_owned()),
+        ("neutral".to_owned(), "NEUTRAL, NEUTRAL_TOKENS".to_owned()),
+        ("terminal".to_owned(), "CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, TIERS".to_owned()),
+    ];
+    modules.extend(shared.iter().map(|s| (s.module.clone(), format!("{p}, {p}_TOKENS", p = s.prefix))));
+    modules.sort();
+    let mut out = format!("{HEADER}\n");
+    for (module, _) in &modules {
+        let _ = writeln!(out, "mod {module};");
+    }
+    out.push('\n');
+    for (module, items) in &modules {
+        let _ = writeln!(out, "pub use {module}::{{{items}}};");
+    }
+    let items: Vec<String> = shared.iter().map(|s| format!("&{}", s.prefix)).collect();
+    let line = items.join(", ");
+    out.push_str(
+        "\n/// The themes Allied shares between its apps, in name order; `NEUTRAL` is built in and not among them.\n",
+    );
+    if line.len() <= 60 {
+        let _ = writeln!(out, "pub const SHARED_THEMES: &[&crate::Theme] = &[{line}];");
+    } else {
+        out.push_str("pub const SHARED_THEMES: &[&crate::Theme] = &[\n");
+        for item in &items {
+            let _ = writeln!(out, "    {item},");
+        }
+        out.push_str("];\n");
+    }
+    out
 }
 
 /// The types whose fields are the source's role lists.
@@ -312,7 +376,15 @@ fn look_rust(out: &mut String, set: &TokenSet, krate: &str) -> Result<(), Error>
 
 /// A theme's constants: its terminal palettes and `Theme`, and its full terminal look (`TokenTheme`).
 pub fn theme(names: &ThemeNames, contexts: &Contexts) -> Result<String, Error> {
-    let (p, k) = (names.prefix, names.krate);
+    theme_of(names.name, names.prefix, names.krate, names.doc, contexts)
+}
+
+/// A shared theme's constants, inside the token crate.
+pub fn shared_theme(names: &SharedNames, contexts: &Contexts) -> Result<String, Error> {
+    theme_of(&names.name, &names.prefix, "crate", &names.doc, contexts)
+}
+
+fn theme_of(name: &str, p: &str, k: &str, doc: &str, contexts: &Contexts) -> Result<String, Error> {
     let mut out = HEADER.to_owned();
     palette_const(&mut out, &format!("{p}_DARK"), &contexts.dark, false, k)?;
     palette_const(&mut out, &format!("{p}_LIGHT"), &contexts.light, false, k)?;
@@ -320,10 +392,9 @@ pub fn theme(names: &ThemeNames, contexts: &Contexts) -> Result<String, Error> {
     palette_const(&mut out, &format!("{p}_LIGHT_256"), &contexts.light, true, k)?;
     let _ = writeln!(
         out,
-        "\n/// {}\npub const {p}: {k}::Theme = {k}::Theme {{\n    name: {:?},\n    dark: {p}_DARK,\n    light: {p}_LIGHT,\n    dark_256: {p}_DARK_256,\n    light_256: {p}_LIGHT_256,\n}};",
-        names.doc, names.name
+        "\n/// {doc}\npub const {p}: {k}::Theme = {k}::Theme {{\n    name: {name:?},\n    dark: {p}_DARK,\n    light: {p}_LIGHT,\n    dark_256: {p}_DARK_256,\n    light_256: {p}_LIGHT_256,\n}};"
     );
-    let _ = write!(out, "\n/// The theme's full terminal look: every colour role and text role.\npub const {p}_TOKENS: {k}::TokenTheme = {k}::TokenTheme {{\n    name: {:?},\n    dark: ", names.name);
+    let _ = write!(out, "\n/// The theme's full terminal look: every colour role and text role.\npub const {p}_TOKENS: {k}::TokenTheme = {k}::TokenTheme {{\n    name: {name:?},\n    dark: ");
     look_rust(&mut out, &contexts.dark, k)?;
     out.push_str(",\n    light: ");
     look_rust(&mut out, &contexts.light, k)?;

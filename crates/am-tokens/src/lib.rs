@@ -19,9 +19,9 @@ mod themes;
 
 pub use generated::{
     Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers, CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, NEUTRAL,
-    NEUTRAL_TOKENS, TIERS,
+    NEUTRAL_TOKENS, SHARED_THEMES, TIERS,
 };
 pub use paint::{Depth, Paint};
 pub use palette::Palette;
 pub use term::{Attrs, Glyph, Spacing, TermPaint, TextRole, TokenLook, TokenTheme};
-pub use themes::{Look, Shade, Theme, Themes};
+pub use themes::{shared, Look, Shade, Theme, Themes};

@@ -7,3 +7,6 @@ mod terminal;
 pub use kinds::{Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers};
 pub use neutral::{NEUTRAL, NEUTRAL_TOKENS};
 pub use terminal::{CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, TIERS};
+
+/// The themes Allied shares between its apps, in name order; `NEUTRAL` is built in and not among them.
+pub const SHARED_THEMES: &[&crate::Theme] = &[];

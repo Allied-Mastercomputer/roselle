@@ -258,10 +258,25 @@ pub fn theme_css(contexts: &Contexts) -> String {
 #[must_use]
 pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> String {
     let mut out = HEADER.to_owned();
+    theme_rules(&mut out, name, base, theme);
+    out
+}
+
+fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts) {
     let light = format!("[data-theme=\"{name}\"]");
-    block(&mut out, "", &light, &changed(&base.light, &theme.light));
+    block(out, "", &light, &changed(&base.light, &theme.light));
     let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {light},\n[data-mode=\"dark\"] {light}");
-    block(&mut out, "", &dark, &changed(&base.light, &theme.dark));
+    block(out, "", &dark, &changed(&base.light, &theme.dark));
+}
+
+/// `themes.css`: the rules of every shared theme, each under `[data-theme="<name>"]`; `neutral` is the base in
+/// `tokens.css` and has none.
+#[must_use]
+pub fn themes_css(base: &Contexts, themes: &[(String, Contexts)]) -> String {
+    let mut out = HEADER.to_owned();
+    for (name, contexts) in themes {
+        theme_rules(&mut out, name, base, contexts);
+    }
     out
 }
 
@@ -274,7 +289,7 @@ pub fn hex(c: &Color) -> String {
 
 /// `tokens.ts`: the custom property of every web token, and every semantic colour as sRGB per mode.
 #[must_use]
-pub fn tokens_ts(contexts: &Contexts) -> String {
+pub fn tokens_ts(contexts: &Contexts, themes: &[String]) -> String {
     let mut out = HEADER.to_owned();
     out.push_str("\n/** The custom property of every web token, by token path. */\nexport const cssVar = {\n");
     for token in contexts.light.iter().filter(|t| on_web(t)) {
@@ -294,6 +309,13 @@ pub fn tokens_ts(contexts: &Contexts) -> String {
         out.push_str("  },\n");
     }
     out.push_str("} as const;\n\n/** A semantic colour role. */\nexport type ColorRole = keyof typeof colors.light;\n\n/** A ground. */\nexport type Mode = keyof typeof colors;\n");
+    let names: Vec<String> =
+        std::iter::once("neutral").chain(themes.iter().map(String::as_str)).map(|t| format!("{t:?}")).collect();
+    let _ = write!(
+        out,
+        "\n/** The shared themes, `neutral` (the base) first; `themes.css` styles every one but `neutral`. */\nexport const themes = [{}] as const;\n\n/** A shared theme's name. */\nexport type Theme = (typeof themes)[number];\n",
+        names.join(", ")
+    );
     out
 }
 
@@ -301,7 +323,7 @@ pub fn tokens_ts(contexts: &Contexts) -> String {
 #[must_use]
 pub fn package_json(version: &str) -> String {
     format!(
-        "{{\n  \"name\": \"@allied/tokens\",\n  \"version\": \"{version}\",\n  \"description\": \"Allied design tokens for the web: CSS custom properties, the Tailwind v4 theme with shadcn variables, typed names\",\n  \"license\": \"MIT OR Apache-2.0\",\n  \"type\": \"module\",\n  \"exports\": {{\n    \".\": \"./tokens.ts\",\n    \"./tokens.css\": \"./tokens.css\",\n    \"./theme.css\": \"./theme.css\",\n    \"./native.json\": \"./native.json\"\n  }},\n  \"files\": [\"tokens.ts\", \"tokens.css\", \"theme.css\", \"native.json\"]\n}}\n"
+        "{{\n  \"name\": \"@allied/tokens\",\n  \"version\": \"{version}\",\n  \"description\": \"Allied design tokens for the web: CSS custom properties, the Tailwind v4 theme with shadcn variables, typed names\",\n  \"license\": \"MIT OR Apache-2.0\",\n  \"type\": \"module\",\n  \"exports\": {{\n    \".\": \"./tokens.ts\",\n    \"./tokens.css\": \"./tokens.css\",\n    \"./theme.css\": \"./theme.css\",\n    \"./themes.css\": \"./themes.css\",\n    \"./native.json\": \"./native.json\"\n  }},\n  \"files\": [\"tokens.ts\", \"tokens.css\", \"theme.css\", \"themes.css\", \"native.json\"]\n}}\n"
     )
 }
 

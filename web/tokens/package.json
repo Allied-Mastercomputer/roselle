@@ -8,7 +8,8 @@
     ".": "./tokens.ts",
     "./tokens.css": "./tokens.css",
     "./theme.css": "./theme.css",
+    "./themes.css": "./themes.css",
     "./native.json": "./native.json"
   },
-  "files": ["tokens.ts", "tokens.css", "theme.css", "native.json"]
+  "files": ["tokens.ts", "tokens.css", "theme.css", "themes.css", "native.json"]
 }

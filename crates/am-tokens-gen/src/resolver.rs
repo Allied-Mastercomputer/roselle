@@ -10,6 +10,11 @@ use crate::Error;
 pub trait Loader {
     /// The JSON document at `path`.
     fn load(&self, path: &Path) -> Result<Json, Error>;
+
+    /// The files directly in `dir`, sorted; none when the folder does not exist.
+    fn list(&self, _dir: &Path) -> Result<Vec<PathBuf>, Error> {
+        Ok(Vec::new())
+    }
 }
 
 /// Reads documents from the file system.
@@ -21,6 +26,17 @@ impl Loader for FsLoader {
         let file = path.display().to_string();
         let text = std::fs::read_to_string(path).map_err(|source| Error::Read { file: file.clone(), source })?;
         serde_json::from_str(&text).map_err(|source| Error::Json { file, source })
+    }
+
+    fn list(&self, dir: &Path) -> Result<Vec<PathBuf>, Error> {
+        let entries = match std::fs::read_dir(dir) {
+            Ok(entries) => entries,
+            Err(source) if source.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(source) => return Err(Error::Read { file: dir.display().to_string(), source }),
+        };
+        let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
+        paths.sort();
+        Ok(paths)
     }
 }
 
@@ -47,6 +63,12 @@ impl Loader for MapLoader {
             source: std::io::Error::from(std::io::ErrorKind::NotFound),
         })?;
         serde_json::from_str(text).map_err(|source| Error::Json { file, source })
+    }
+
+    fn list(&self, dir: &Path) -> Result<Vec<PathBuf>, Error> {
+        let mut paths: Vec<PathBuf> = self.files.keys().filter(|p| p.parent() == Some(dir)).cloned().collect();
+        paths.sort();
+        Ok(paths)
     }
 }
 
@@ -82,6 +104,8 @@ enum Step {
     Set(Vec<Json>),
     /// A modifier, by its index in [`Resolver::modifiers`]: the chosen context's sources apply.
     Modifier(usize),
+    /// The chosen theme's dark document, which applies on a dark ground only, after the mode's own sources.
+    ThemeDark { mode: usize, theme: usize },
 }
 
 /// A DTCG resolver document, loaded with every source it names.
@@ -92,10 +116,24 @@ pub struct Resolver {
     /// The modifiers, in the order the resolution order meets them.
     pub modifiers: Vec<Modifier>,
     order: Vec<Step>,
+    /// Each theme's dark document, by theme name.
+    dark: Vec<(String, Json)>,
 }
 
 /// The resolver version this generator reads.
 const VERSION: &str = "2025.10";
+
+/// The modifier that picks a theme.
+const THEME: &str = "theme";
+
+/// The modifier that picks a ground.
+const MODE: &str = "mode";
+
+/// The theme with no overrides: Allied's own look. It is every resolver's default.
+pub const NEUTRAL_THEME: &str = "neutral";
+
+/// The name an app theme laid over the set by [`Resolver::with_theme`] takes.
+pub const APP_THEME: &str = "app";
 
 impl Resolver {
     /// Reads the resolver at `path` and every document it refers to (paths relative to the resolver's folder).
@@ -105,23 +143,94 @@ impl Resolver {
         Reading { loader, base, doc: &doc }.resolver()
     }
 
-    /// The resolver with a theme laid over it: `light` as a set before the first modifier, `dark` appended to the
-    /// `dark` context of the `mode` modifier.
-    pub fn with_theme(mut self, light: Json, dark: Json) -> Result<Resolver, Error> {
-        let mode = self
-            .modifiers
-            .iter_mut()
-            .find(|m| m.name == "mode")
-            .ok_or_else(|| fault("a theme needs a mode modifier"))?;
-        let dark_context = mode
-            .contexts
-            .iter_mut()
-            .find(|(name, _)| name == "dark")
-            .ok_or_else(|| fault("the mode modifier has no dark context"))?;
-        dark_context.1.push(dark);
-        let first_modifier = self.order.iter().position(|s| matches!(s, Step::Modifier(_))).unwrap_or(self.order.len());
-        self.order.insert(first_modifier, Step::Set(vec![light]));
+    /// Reads the resolver at `path` and the themes in the `themes` folder beside it.
+    pub fn load_with_themes(loader: &dyn Loader, path: &Path) -> Result<Resolver, Error> {
+        let base = path.parent().map_or_else(PathBuf::new, Path::to_path_buf);
+        Resolver::load(loader, path)?.with_themes_from(loader, &base.join("themes"))
+    }
+
+    /// The resolver with every theme of `dir`: a theme is a pair `<name>.light.tokens.json` and
+    /// `<name>.dark.tokens.json`, the name in lowercase letters, digits and hyphens.
+    pub fn with_themes_from(mut self, loader: &dyn Loader, dir: &Path) -> Result<Resolver, Error> {
+        let mut pairs: BTreeMap<String, (Option<PathBuf>, Option<PathBuf>)> = BTreeMap::new();
+        for path in loader.list(dir)? {
+            let file = path.file_name().and_then(|f| f.to_str()).unwrap_or_default().to_owned();
+            if let Some(name) = file.strip_suffix(".light.tokens.json") {
+                pairs.entry(name.to_owned()).or_default().0 = Some(path);
+            } else if let Some(name) = file.strip_suffix(".dark.tokens.json") {
+                pairs.entry(name.to_owned()).or_default().1 = Some(path);
+            } else {
+                return Err(fault(format!(
+                    "{}: a theme file is <name>.light.tokens.json or <name>.dark.tokens.json",
+                    path.display()
+                )));
+            }
+        }
+        for (name, (light, dark)) in pairs {
+            let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+            if name.is_empty() || !name.chars().all(plain) {
+                return Err(fault(format!("theme name {name}: lowercase letters, digits and hyphens only")));
+            }
+            let (Some(light), Some(dark)) = (light, dark) else {
+                return Err(fault(format!("theme {name} needs both a light and a dark file")));
+            };
+            self = self.add_theme(&name, loader.load(&light)?, loader.load(&dark)?, false)?;
+        }
         Ok(self)
+    }
+
+    /// The resolver with an app theme laid over it and chosen by default: `light` applies on both grounds, `dark`
+    /// after the `mode` modifier's own sources on a dark ground.
+    pub fn with_theme(self, light: Json, dark: Json) -> Result<Resolver, Error> {
+        self.add_theme(APP_THEME, light, dark, true)
+    }
+
+    /// The resolver with a theme of its own, `light` and `dark` as in [`Resolver::with_theme`]; the default stays.
+    pub fn with_shared_theme(self, name: &str, light: Json, dark: Json) -> Result<Resolver, Error> {
+        self.add_theme(name, light, dark, false)
+    }
+
+    /// The names of the themes added to the resolver, besides [`NEUTRAL_THEME`].
+    pub fn themes(&self) -> impl Iterator<Item = &str> {
+        self.dark.iter().map(|(name, _)| name.as_str())
+    }
+
+    fn modifier_index(&self, name: &str) -> Option<usize> {
+        self.modifiers.iter().position(|m| m.name == name)
+    }
+
+    fn add_theme(mut self, name: &str, light: Json, dark: Json, default: bool) -> Result<Resolver, Error> {
+        if name == NEUTRAL_THEME || self.dark.iter().any(|(taken, _)| taken == name) {
+            return Err(fault(format!("theme {name} is declared twice")));
+        }
+        let mode = self.modifier_index(MODE).ok_or_else(|| fault("a theme needs a mode modifier"))?;
+        if self.modifier_index(THEME).is_none() {
+            self.modifiers.push(Modifier {
+                name: THEME.to_owned(),
+                default: Some(NEUTRAL_THEME.to_owned()),
+                contexts: vec![(NEUTRAL_THEME.to_owned(), Vec::new())],
+            });
+            let theme = self.modifiers.len() - 1;
+            let first = self.order.iter().position(|s| matches!(s, Step::Modifier(_))).unwrap_or(self.order.len());
+            self.order.insert(first, Step::Modifier(theme));
+            let after_mode = self.order.iter().position(|s| matches!(s, Step::Modifier(i) if *i == mode));
+            self.order.insert(after_mode.map_or(self.order.len(), |at| at + 1), Step::ThemeDark { mode, theme });
+        }
+        let index = self.modifier_index(THEME).ok_or_else(|| fault("a theme needs a theme modifier"))?;
+        let modifier = &mut self.modifiers[index];
+        modifier.contexts.push((name.to_owned(), vec![light]));
+        if default {
+            modifier.default = Some(name.to_owned());
+        }
+        self.dark.push((name.to_owned(), dark));
+        Ok(self)
+    }
+
+    fn context<'a>(modifier: &'a Modifier, input: &'a Input) -> Result<&'a String, Error> {
+        input
+            .get(&modifier.name)
+            .or(modifier.default.as_ref())
+            .ok_or_else(|| Error::MissingContext { modifier: modifier.name.clone() })
     }
 
     /// Every combination of contexts, in declaration order (the first modifier varies slowest).
@@ -154,14 +263,20 @@ impl Resolver {
                 Step::Set(sources) => sources.as_slice(),
                 Step::Modifier(index) => {
                     let modifier = &self.modifiers[*index];
-                    let context = input
-                        .get(&modifier.name)
-                        .or(modifier.default.as_ref())
-                        .ok_or_else(|| Error::MissingContext { modifier: modifier.name.clone() })?;
+                    let context = Self::context(modifier, input)?;
                     modifier.sources(context).ok_or_else(|| Error::UnknownContext {
                         modifier: modifier.name.clone(),
                         context: context.clone(),
                     })?
+                }
+                Step::ThemeDark { mode, theme } => {
+                    if Self::context(&self.modifiers[*mode], input)? == "dark" {
+                        let chosen = Self::context(&self.modifiers[*theme], input)?;
+                        if let Some((_, doc)) = self.dark.iter().find(|(name, _)| name == chosen) {
+                            merge_into(&mut tree, doc);
+                        }
+                    }
+                    continue;
                 }
             };
             for source in sources {
@@ -195,6 +310,7 @@ impl Reading<'_> {
             name: root.get("name").and_then(Json::as_str).map(str::to_owned),
             modifiers: Vec::new(),
             order: Vec::new(),
+            dark: Vec::new(),
         };
         for entry in order {
             let step = self.step(entry, &mut resolver.modifiers)?;

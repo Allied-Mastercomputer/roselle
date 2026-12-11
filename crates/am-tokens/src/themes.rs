@@ -1,4 +1,4 @@
-use crate::{Depth, Paint, Palette, MONO, NEUTRAL};
+use crate::{Depth, Paint, Palette, MONO, NEUTRAL, SHARED_THEMES};
 
 /// The ground a surface has, or the one the user picked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -47,6 +47,12 @@ impl Theme {
     }
 }
 
+/// The shared theme called `name`.
+#[must_use]
+pub fn shared(name: &str) -> Option<&'static Theme> {
+    SHARED_THEMES.iter().copied().find(|theme| theme.name == name)
+}
+
 /// The themes a frontend offers, in the order a picker lists them: the app's own in the order it added them, then the
 /// built-in [`NEUTRAL`]. The first is the default.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -70,6 +76,13 @@ impl Themes {
             self.list.insert(self.list.len() - 1, theme);
         }
         self
+    }
+
+    /// Offer the shared themes called `names`, in that order, ahead of the built-in one; a name that is no shared theme
+    /// is left out.
+    #[must_use]
+    pub fn with_shared(self, names: &[&str]) -> Self {
+        names.iter().filter_map(|name| shared(name)).fold(self, Themes::with)
     }
 
     /// Every theme on offer, the default first.
@@ -109,6 +122,16 @@ mod tests {
                 assert_eq!(palette.name_of(colour), Some(name), "{name} shares its colour with an earlier role");
             }
         }
+    }
+
+    #[test]
+    fn shared_themes_are_found_by_name_and_unknown_names_are_left_out() {
+        for theme in SHARED_THEMES {
+            assert!(shared(theme.name).is_some_and(|found| found == *theme));
+            assert_eq!(Themes::default().with_shared(&[theme.name]).position(theme.name), Some(0));
+        }
+        assert!(shared("no-such-theme").is_none());
+        assert_eq!(Themes::default().with_shared(&["no-such-theme"]), Themes::default());
     }
 
     #[test]

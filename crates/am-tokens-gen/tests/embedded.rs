@@ -23,9 +23,9 @@ fn every_source_file_is_compiled_in_as_it_is() {
     on_disk.sort();
     let mut embedded: Vec<String> = ALLIED_FILES.iter().map(|(p, _)| (*p).to_owned()).collect();
     embedded.sort();
-    assert_eq!(embedded, on_disk, "add new source files to ALLIED_FILES");
+    assert_eq!(embedded, on_disk, "every file of tokens/ is compiled in");
     for (path, json) in ALLIED_FILES {
-        assert_eq!(std::fs::read_to_string(root.join(path)).unwrap(), json, "{path}");
+        assert_eq!(std::fs::read_to_string(root.join(path)).unwrap(), *json, "{path}");
     }
     assert!(Contexts::read(&allied().unwrap()).is_ok());
 }
