@@ -27,7 +27,7 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 | `@allied/lint` (`web/lint`) | `allied-lint <folder>...`: refuses a raw colour, a pixel spacing or size and a primitive token in component sources; exits 1 on a finding. |
 
 The web packages are TypeScript sources taken by tag and path (pnpm), for example
-`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.5.1&path:/web/ui"`. An app using `@allied/ui` installs its peer
+`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.6.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
@@ -36,14 +36,19 @@ theme, the shared themes (Catppuccin, GitHub, Gruvbox, Nord, Rosé Pine, Tokyo N
 `Themes::with_shared`, `themes.css`) and the checker pack, so a new application starts with something that renders.
 The colours of the shared themes belong to their authors: see `crates/am-tokens-gen/THIRD-PARTY.md`.
 
+A theme of an application's own is one small file: `<name>.seed.json` in the themes folder gives four colours for each
+ground (`ground`, `accent`, `warm`, `cool`), and the generator derives the slots, the 105 colour roles and the terminal
+values from them, moving a foreground along lightness where a declared contrast pair needs it. `slots` and `roles` pin
+single slots or roles; a palette (`tokens/palettes/`) gives all slots as published. See `am_tokens_gen::seed`.
+
 ## Use
 
 The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.5.1" }
-am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.5.1" }
+am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.6.0" }
+am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.6.0" }
 ```
 
 ## Pets from Aseprite

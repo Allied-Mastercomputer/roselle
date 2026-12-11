@@ -1,8 +1,8 @@
 # Third-party colours
 
-The shared themes in `tokens/themes/` use the published colours of these palettes. The colours are derived by
-`tools/themes/build.mjs` in the repository; lightness may be moved where a declared contrast pair needs it, and
-each theme file says which roles moved.
+The shared themes in `tokens/themes/` use the published colours of these palettes. The theme files are derived from
+the palettes in `tokens/palettes/` by `am_tokens_gen::seed` (`AM_TOKENS_BLESS=1 cargo test -p am-tokens-gen --test seed`);
+lightness may be moved where a declared contrast pair needs it, and each theme file says which roles moved.
 
 | Theme | Variants | Source | Licence |
 |---|---|---|---|

@@ -2,7 +2,7 @@
   "name": "github",
   "title": "GitHub",
   "variants": "Light (default) and Dark Dimmed",
-  "notice": "primer/primitives and primer/github-vscode-theme, MIT, Copyright (c) 2020 Primer",
+  "notice": "primer/primitives (MIT, Copyright (c) 2018 GitHub Inc.) and primer/github-vscode-theme (MIT, Copyright (c) 2020 Primer)",
   "light": {
     "bg0": "#ffffff",
     "bg1": "#f6f8fa",

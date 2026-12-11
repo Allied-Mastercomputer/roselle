@@ -150,21 +150,38 @@ impl Resolver {
     }
 
     /// The resolver with every theme of `dir`: a theme is a pair `<name>.light.tokens.json` and
-    /// `<name>.dark.tokens.json`, the name in lowercase letters, digits and hyphens.
+    /// `<name>.dark.tokens.json`, or seed colours in `<name>.seed.json` ([`crate::seed`]); the name in lowercase
+    /// letters, digits and hyphens. A seed is expanded against the base colours in `../semantic/color.tokens.json`.
     pub fn with_themes_from(mut self, loader: &dyn Loader, dir: &Path) -> Result<Resolver, Error> {
         let mut pairs: BTreeMap<String, (Option<PathBuf>, Option<PathBuf>)> = BTreeMap::new();
+        let mut seeds: BTreeMap<String, PathBuf> = BTreeMap::new();
         for path in loader.list(dir)? {
             let file = path.file_name().and_then(|f| f.to_str()).unwrap_or_default().to_owned();
             if let Some(name) = file.strip_suffix(".light.tokens.json") {
                 pairs.entry(name.to_owned()).or_default().0 = Some(path);
             } else if let Some(name) = file.strip_suffix(".dark.tokens.json") {
                 pairs.entry(name.to_owned()).or_default().1 = Some(path);
+            } else if let Some(name) = file.strip_suffix(".seed.json") {
+                seeds.insert(name.to_owned(), path);
             } else {
                 return Err(fault(format!(
-                    "{}: a theme file is <name>.light.tokens.json or <name>.dark.tokens.json",
+                    "{}: a theme file is <name>.light.tokens.json, <name>.dark.tokens.json or <name>.seed.json",
                     path.display()
                 )));
             }
+        }
+        for (name, path) in seeds {
+            let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+            if name.is_empty() || !name.chars().all(plain) {
+                return Err(fault(format!("theme name {name}: lowercase letters, digits and hyphens only")));
+            }
+            if pairs.contains_key(&name) {
+                return Err(fault(format!("theme {name} is both a seed and a light and dark pair")));
+            }
+            let base = loader.load(&dir.parent().unwrap_or(dir).join("semantic/color.tokens.json"))?;
+            let (light, dark) =
+                crate::seed::seed_theme(&name, &path.display().to_string(), &loader.load(&path)?, &base)?;
+            self = self.add_theme(&name, light, dark, false)?;
         }
         for (name, (light, dark)) in pairs {
             let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';

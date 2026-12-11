@@ -12,6 +12,7 @@ pub mod emit;
 mod error;
 mod merge;
 mod resolver;
+pub mod seed;
 mod set;
 mod tree;
 mod value;
