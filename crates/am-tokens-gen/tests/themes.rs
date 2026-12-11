@@ -28,7 +28,7 @@ fn colour(set: &TokenSet, path: &str) -> Option<am_tokens_gen::Color> {
 #[test]
 fn a_theme_overrides_on_its_ground_and_neutral_stays_the_default() {
     let resolver = resolver(&with_dusk()).unwrap();
-    assert_eq!(resolver.themes().collect::<Vec<_>>(), ["dusk"]);
+    assert!(resolver.themes().any(|name| name == "dusk"));
     let neutral = Contexts::read(&resolver).unwrap();
     let dusk = Contexts::read_theme(&resolver, "dusk").unwrap();
     let accent = "color.accent.default";
@@ -50,7 +50,7 @@ fn a_theme_overrides_on_its_ground_and_neutral_stays_the_default() {
 fn every_theme_multiplies_the_contexts() {
     let plain = Resolver::load_with_themes(&allied_loader(), Path::new(ALLIED_RESOLVER)).unwrap();
     let themed = resolver(&with_dusk()).unwrap();
-    assert_eq!(themed.inputs().len(), plain.inputs().len() * 2);
+    assert_eq!(themed.inputs().len(), plain.inputs().len() + 4, "one more theme, four contexts of mode and density");
 }
 
 #[test]
@@ -76,17 +76,38 @@ fn a_theme_reaches_the_rust_and_web_outputs() {
     let names: Vec<rust::SharedNames> = shared.iter().map(|(n, _)| n.clone()).collect();
     let module = rust::module(&names);
     assert!(module.contains("mod dusk;") && module.contains("pub use dusk::{DUSK, DUSK_TOKENS};"));
-    assert!(module.contains("pub const SHARED_THEMES: &[&crate::Theme] = &[&DUSK];"));
-    let code = rust::shared_theme(&shared[0].0, &shared[0].1).unwrap();
+    assert!(module.contains("&DUSK"));
+    let dusk = shared.iter().find(|(n, _)| n.name == "dusk").unwrap();
+    let code = rust::shared_theme(&dusk.0, &dusk.1).unwrap();
     assert!(code.contains("pub const DUSK: crate::Theme") && code.contains("pub const DUSK_TOKENS: crate::TokenTheme"));
     let base = Contexts::read(&resolver).unwrap();
-    let web_themes = vec![("dusk".to_owned(), shared[0].1.clone())];
+    let web_themes = vec![("dusk".to_owned(), dusk.1.clone())];
     let css = web::themes_css(&base, &web_themes);
     assert!(css.contains("[data-theme=\"dusk\"] {\n  --am-color-accent-default: var(--am-primitive-color-teal-700);"));
     assert!(css.contains("--am-color-surface-ground: var(--am-primitive-color-brand-950);"));
     assert!(
         web::tokens_ts(&base, &["dusk".to_owned()]).contains("export const themes = [\"neutral\", \"dusk\"] as const;")
     );
+}
+
+#[test]
+fn the_shared_themes_are_in_the_source() {
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tokens/resolver.json");
+    let resolver = Resolver::load_with_themes(&am_tokens_gen::FsLoader, &root).unwrap();
+    let names: Vec<&str> = resolver.themes().collect();
+    assert_eq!(names, ["catppuccin", "github", "gruvbox", "nord", "rose-pine", "tokyo-night"]);
+    let neutral = Contexts::read(&resolver).unwrap();
+    for name in names {
+        let themed = Contexts::read_theme(&resolver, name).unwrap();
+        for (light, dark) in [(&themed.light, &neutral.light), (&themed.dark, &neutral.dark)] {
+            assert_ne!(colour(light, "color.surface.ground"), colour(dark, "color.surface.ground"), "{name}");
+        }
+        assert_ne!(
+            colour(&themed.light, "color.surface.ground"),
+            colour(&themed.dark, "color.surface.ground"),
+            "{name}"
+        );
+    }
 }
 
 #[test]

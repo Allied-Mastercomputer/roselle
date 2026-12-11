@@ -147,19 +147,27 @@ pub fn module(shared: &[SharedNames]) -> String {
     for (module, items) in &modules {
         let _ = writeln!(out, "pub use {module}::{{{items}}};");
     }
-    let items: Vec<String> = shared.iter().map(|s| format!("&{}", s.prefix)).collect();
-    let line = items.join(", ");
-    out.push_str(
-        "\n/// The themes Allied shares between its apps, in name order; `NEUTRAL` is built in and not among them.\n",
-    );
-    if line.len() <= 60 {
-        let _ = writeln!(out, "pub const SHARED_THEMES: &[&crate::Theme] = &[{line}];");
-    } else {
-        out.push_str("pub const SHARED_THEMES: &[&crate::Theme] = &[\n");
-        for item in &items {
-            let _ = writeln!(out, "    {item},");
+    for (registry, ty, suffix, doc) in [
+        (
+            "SHARED_THEMES",
+            "Theme",
+            "",
+            "The themes Allied shares between its apps, in name order; `NEUTRAL` is built in and not among them.",
+        ),
+        ("SHARED_TOKENS", "TokenTheme", "_TOKENS", "The full terminal looks of [`SHARED_THEMES`], in the same order."),
+    ] {
+        let items: Vec<String> = shared.iter().map(|s| format!("&{}{suffix}", s.prefix)).collect();
+        let line = items.join(", ");
+        let _ = writeln!(out, "\n/// {doc}");
+        if line.len() <= 60 {
+            let _ = writeln!(out, "pub const {registry}: &[&crate::{ty}] = &[{line}];");
+        } else {
+            let _ = writeln!(out, "pub const {registry}: &[&crate::{ty}] = &[");
+            for item in &items {
+                let _ = writeln!(out, "    {item},");
+            }
+            out.push_str("];\n");
         }
-        out.push_str("];\n");
     }
     out
 }

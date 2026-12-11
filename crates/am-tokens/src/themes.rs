@@ -1,4 +1,4 @@
-use crate::{Depth, Paint, Palette, MONO, NEUTRAL, SHARED_THEMES};
+use crate::{Depth, Paint, Palette, TokenTheme, MONO, NEUTRAL, SHARED_THEMES, SHARED_TOKENS};
 
 /// The ground a surface has, or the one the user picked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -51,6 +51,12 @@ impl Theme {
 #[must_use]
 pub fn shared(name: &str) -> Option<&'static Theme> {
     SHARED_THEMES.iter().copied().find(|theme| theme.name == name)
+}
+
+/// The full terminal look of the shared theme called `name`.
+#[must_use]
+pub fn shared_tokens(name: &str) -> Option<&'static TokenTheme> {
+    SHARED_TOKENS.iter().copied().find(|theme| theme.name == name)
 }
 
 /// The themes a frontend offers, in the order a picker lists them: the app's own in the order it added them, then the
@@ -130,7 +136,9 @@ mod tests {
             assert!(shared(theme.name).is_some_and(|found| found == *theme));
             assert_eq!(Themes::default().with_shared(&[theme.name]).position(theme.name), Some(0));
         }
-        assert!(shared("no-such-theme").is_none());
+        assert_eq!(SHARED_THEMES.len(), SHARED_TOKENS.len());
+        assert!(SHARED_THEMES.iter().all(|theme| shared_tokens(theme.name).is_some()));
+        assert!(shared("no-such-theme").is_none() && shared_tokens("no-such-theme").is_none());
         assert_eq!(Themes::default().with_shared(&["no-such-theme"]), Themes::default());
     }
 

@@ -1,0 +1,1238 @@
+{
+  "primitive": {
+    "color": {
+      "github": {
+        "$type": "color",
+        "$description": "GitHub Light (default) and Dark Dimmed (dark). Colours as published by primer/primitives and primer/github-vscode-theme, MIT, Copyright (c) 2020 Primer; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.secondary fg2 lightness 0.677 to 0.712; text.tertiary fg3 lightness 0.535 to 0.710; text.link accent lightness 0.636 to 0.711; text.section accent lightness 0.636 to 0.711; text.gloss fg3 lightness 0.535 to 0.710; line.input fg3 lightness 0.535 to 0.550; status.waiting.fg yellow lightness 0.689 to 0.699; status.running.fg blue lightness 0.636 to 0.691; status.success.fg green lightness 0.669 to 0.679; status.danger.fg red lightness 0.637 to 0.707; status.warning.fg orange lightness 0.630 to 0.700; status.info.fg cyan lightness 0.653 to 0.683; diff.hunk accent lightness 0.636 to 0.651; diff.line-number fg3 lightness 0.535 to 0.650; harness.thinking fg3 lightness 0.535 to 0.650; syntax.keyword purple lightness 0.632 to 0.682; syntax.comment fg3 lightness 0.535 to 0.665; syntax.number orange lightness 0.630 to 0.675; syntax.function blue lightness 0.636 to 0.666; syntax.type cyan lightness 0.653 to 0.658; syntax.punctuation fg3 lightness 0.535 to 0.665; markdown.code red lightness 0.637 to 0.687; markdown.list-marker accent lightness 0.636 to 0.666; tool.exec orange lightness 0.630 to 0.675; tool.read blue lightness 0.636 to 0.666; tool.web cyan lightness 0.653 to 0.658; tool.task accent lightness 0.636 to 0.666; agent.subagent cyan lightness 0.653 to 0.658; agent.plan-mode purple lightness 0.632 to 0.682; studio.finding-block red lightness 0.637 to 0.687; studio.finding-warn orange lightness 0.630 to 0.675; studio.finding-note blue lightness 0.636 to 0.666; studio.chapter-draft fg3 lightness 0.535 to 0.665; text.on-accent bg0 lightness 0.274 to 0.259.",
+        "bg0": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.129412,
+              0.156863,
+              0.188235
+            ]
+          }
+        },
+        "bg1": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.14902,
+              0.172549,
+              0.211765
+            ]
+          }
+        },
+        "bgo": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.14902,
+              0.172549,
+              0.211765
+            ]
+          }
+        },
+        "bgs": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.082353,
+              0.105882,
+              0.137255
+            ]
+          }
+        },
+        "bg3": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.239216,
+              0.266667,
+              0.301961
+            ]
+          }
+        },
+        "fg1": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.819608,
+              0.843137,
+              0.878431
+            ]
+          }
+        },
+        "fg2": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.568627,
+              0.596078,
+              0.631373
+            ]
+          }
+        },
+        "fg3": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.403922,
+              0.431373,
+              0.466667
+            ]
+          }
+        },
+        "line1": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.203922,
+              0.231373,
+              0.266667
+            ]
+          }
+        },
+        "line2": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.239216,
+              0.266667,
+              0.301961
+            ]
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.278431,
+              0.545098,
+              0.901961
+            ]
+          }
+        },
+        "red": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.898039,
+              0.32549,
+              0.294118
+            ]
+          }
+        },
+        "orange": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8,
+              0.419608,
+              0.172549
+            ]
+          }
+        },
+        "yellow": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.776471,
+              0.564706,
+              0.14902
+            ]
+          }
+        },
+        "green": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.341176,
+              0.670588,
+              0.352941
+            ]
+          }
+        },
+        "blue": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.278431,
+              0.545098,
+              0.901961
+            ]
+          }
+        },
+        "purple": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.596078,
+              0.431373,
+              0.886275
+            ]
+          }
+        },
+        "bg2": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.192157,
+              0.219608,
+              0.254902
+            ]
+          }
+        },
+        "cyan": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.286275,
+              0.623529,
+              0.654902
+            ]
+          }
+        }
+      }
+    }
+  },
+  "color": {
+    "$type": "color",
+    "surface": {
+      "ground": {
+        "$value": "{primitive.color.github.bg0}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 235,
+              "true": "#212830"
+            }
+          }
+        }
+      },
+      "raised": {
+        "$value": "{primitive.color.github.bg1}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 236,
+              "true": "#262C36"
+            }
+          }
+        }
+      },
+      "overlay": {
+        "$value": "{primitive.color.github.bgo}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 236,
+              "true": "#262C36"
+            }
+          }
+        }
+      },
+      "sunken": {
+        "$value": "{primitive.color.github.bgs}"
+      },
+      "selected": {
+        "$value": "{primitive.color.github.bg2}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 237,
+              "true": "#313841"
+            }
+          }
+        }
+      },
+      "hover": {
+        "$value": "{primitive.color.github.bg1}"
+      },
+      "active": {
+        "$value": "{primitive.color.github.bg3}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 238,
+              "true": "#3D444D"
+            }
+          }
+        }
+      },
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.164706,
+            0.235294,
+            0.329412
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 237,
+              "true": "#2A3C54"
+            }
+          }
+        }
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.082353,
+            0.105882,
+            0.137255
+          ],
+          "alpha": 0.6
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{primitive.color.github.fg1}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 188,
+              "true": "#D1D7E0"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.611765,
+            0.639216,
+            0.67451
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 248,
+              "true": "#9CA3AC"
+            }
+          }
+        }
+      },
+      "tertiary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.607843,
+            0.635294,
+            0.67451
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 247,
+              "true": "#9BA2AC"
+            }
+          }
+        }
+      },
+      "inverse": {
+        "$value": "{primitive.color.github.bg0}"
+      },
+      "link": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.368627,
+            0.639216,
+            1
+          ]
+        }
+      },
+      "on-accent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.113725,
+            0.141176,
+            0.172549
+          ]
+        }
+      },
+      "section": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.368627,
+            0.639216,
+            1
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 75,
+              "true": "#5EA3FF"
+            }
+          }
+        }
+      },
+      "gloss": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.607843,
+            0.635294,
+            0.67451
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 247,
+              "true": "#9BA2AC"
+            }
+          }
+        }
+      }
+    },
+    "line": {
+      "subtle": {
+        "$value": "{primitive.color.github.line1}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 237,
+              "true": "#343B44"
+            }
+          }
+        }
+      },
+      "strong": {
+        "$value": "{primitive.color.github.line2}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 238,
+              "true": "#3D444D"
+            }
+          }
+        }
+      },
+      "input": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.419608,
+            0.447059,
+            0.482353
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 243,
+              "true": "#6B727B"
+            }
+          }
+        }
+      },
+      "focus": {
+        "$value": "{primitive.color.github.accent}"
+      }
+    },
+    "accent": {
+      "default": {
+        "$value": "{primitive.color.github.accent}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 68,
+              "true": "#478BE6"
+            }
+          }
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.419608,
+            0.623529,
+            0.901961
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 74,
+              "true": "#6B9FE6"
+            }
+          }
+        }
+      },
+      "subtle": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.152941,
+            0.207843,
+            0.278431
+          ]
+        }
+      }
+    },
+    "diff": {
+      "add": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.164706,
+            0.231373,
+            0.219608
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 236,
+              "true": "#2A3B38"
+            }
+          }
+        }
+      },
+      "del": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.247059,
+            0.192157,
+            0.211765
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 237,
+              "true": "#3F3136"
+            }
+          }
+        }
+      },
+      "add-word": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.196078,
+            0.309804,
+            0.25098
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 238,
+              "true": "#324F40"
+            }
+          }
+        }
+      },
+      "del-word": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.364706,
+            0.227451,
+            0.231373
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 238,
+              "true": "#5D3A3B"
+            }
+          }
+        }
+      },
+      "hunk": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.298039,
+            0.564706,
+            0.921569
+          ]
+        }
+      },
+      "line-number": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.537255,
+            0.564706,
+            0.6
+          ]
+        }
+      }
+    },
+    "gutter": {
+      "block": {
+        "$value": "{primitive.color.github.red}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 167,
+              "true": "#E5534B"
+            }
+          }
+        }
+      },
+      "warn": {
+        "$value": "{primitive.color.github.orange}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 166,
+              "true": "#CC6B2C"
+            }
+          }
+        }
+      },
+      "stale": {
+        "$value": "{primitive.color.github.line2}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 238,
+              "true": "#3D444D"
+            }
+          }
+        }
+      }
+    },
+    "harness": {
+      "tool-card": {
+        "$value": "{primitive.color.github.bg1}"
+      },
+      "approval": {
+        "$value": "{primitive.color.github.yellow}"
+      },
+      "thinking": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.537255,
+            0.564706,
+            0.6
+          ]
+        }
+      },
+      "caret": {
+        "$value": "{primitive.color.github.accent}"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{primitive.color.github.accent}"
+      },
+      "2": {
+        "$value": "{primitive.color.github.orange}"
+      },
+      "3": {
+        "$value": "{primitive.color.github.cyan}"
+      },
+      "4": {
+        "$value": "{primitive.color.github.red}"
+      },
+      "5": {
+        "$value": "{primitive.color.github.green}"
+      }
+    },
+    "syntax": {
+      "keyword": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.654902,
+            0.494118,
+            0.952941
+          ]
+        }
+      },
+      "string": {
+        "$value": "{primitive.color.github.green}"
+      },
+      "comment": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.552941,
+            0.584314,
+            0.619608
+          ]
+        }
+      },
+      "number": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.858824,
+            0.47451,
+            0.235294
+          ]
+        }
+      },
+      "function": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.313725,
+            0.580392,
+            0.941176
+          ]
+        }
+      },
+      "type": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.294118,
+            0.631373,
+            0.662745
+          ]
+        }
+      },
+      "variable": {
+        "$value": "{primitive.color.github.fg1}"
+      },
+      "operator": {
+        "$value": "{primitive.color.github.fg2}"
+      },
+      "punctuation": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.552941,
+            0.584314,
+            0.619608
+          ]
+        }
+      }
+    },
+    "markdown": {
+      "heading": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.419608,
+            0.623529,
+            0.901961
+          ]
+        }
+      },
+      "code": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.968627,
+            0.392157,
+            0.352941
+          ]
+        }
+      },
+      "code-ground": {
+        "$value": "{primitive.color.github.bg1}"
+      },
+      "quote": {
+        "$value": "{primitive.color.github.fg2}"
+      },
+      "list-marker": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.313725,
+            0.580392,
+            0.941176
+          ]
+        }
+      },
+      "rule": {
+        "$value": "{primitive.color.github.line2}"
+      }
+    },
+    "tool": {
+      "exec": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.858824,
+            0.47451,
+            0.235294
+          ]
+        }
+      },
+      "read": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.313725,
+            0.580392,
+            0.941176
+          ]
+        }
+      },
+      "write": {
+        "$value": "{primitive.color.github.green}"
+      },
+      "web": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.294118,
+            0.631373,
+            0.662745
+          ]
+        }
+      },
+      "task": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.313725,
+            0.580392,
+            0.941176
+          ]
+        }
+      }
+    },
+    "agent": {
+      "user-message": {
+        "$value": "{primitive.color.github.bg1}"
+      },
+      "subagent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.294118,
+            0.631373,
+            0.662745
+          ]
+        }
+      },
+      "plan-mode": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.654902,
+            0.494118,
+            0.952941
+          ]
+        }
+      },
+      "context-system": {
+        "$value": "{primitive.color.github.fg3}"
+      },
+      "context-prompt": {
+        "$value": "{primitive.color.github.accent}"
+      },
+      "context-assistant": {
+        "$value": "{primitive.color.github.green}"
+      },
+      "context-thinking": {
+        "$value": "{primitive.color.github.line2}"
+      },
+      "context-tools": {
+        "$value": "{primitive.color.github.orange}"
+      }
+    },
+    "studio": {
+      "finding-block": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.968627,
+            0.392157,
+            0.352941
+          ]
+        }
+      },
+      "finding-warn": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.858824,
+            0.47451,
+            0.235294
+          ]
+        }
+      },
+      "finding-note": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.313725,
+            0.580392,
+            0.941176
+          ]
+        }
+      },
+      "chapter-draft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.552941,
+            0.584314,
+            0.619608
+          ]
+        }
+      },
+      "chapter-review": {
+        "$value": "{primitive.color.github.yellow}"
+      },
+      "chapter-done": {
+        "$value": "{primitive.color.github.green}"
+      },
+      "timeline": {
+        "$value": "{primitive.color.github.accent}"
+      },
+      "arc": {
+        "$value": "{primitive.color.github.cyan}"
+      }
+    },
+    "shimmer": {
+      "accent": {
+        "base": {
+          "$value": "{primitive.color.github.accent}"
+        },
+        "crest": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.529412,
+              0.686275,
+              0.898039
+            ]
+          }
+        }
+      },
+      "running": {
+        "base": {
+          "$value": "{primitive.color.github.blue}"
+        },
+        "crest": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.529412,
+              0.686275,
+              0.898039
+            ]
+          }
+        }
+      },
+      "thinking": {
+        "base": {
+          "$value": "{primitive.color.github.fg3}"
+        },
+        "crest": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.584314,
+              0.611765,
+              0.647059
+            ]
+          }
+        }
+      }
+    },
+    "wordmark": {
+      "from": {
+        "$value": "{primitive.color.github.accent}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 68,
+              "true": "#478BE6"
+            }
+          }
+        }
+      },
+      "to": {
+        "$value": "{primitive.color.github.cyan}",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 73,
+              "true": "#499FA7"
+            }
+          }
+        }
+      },
+      "sheen": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.741176,
+            0.8,
+            0.886275
+          ]
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 152,
+              "true": "#BDCCE2"
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "waiting": {
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.788235,
+              0.576471,
+              0.164706
+            ]
+          },
+          "$extensions": {
+            "allied": {
+              "term": {
+                "256": 172,
+                "true": "#C9932A"
+              }
+            }
+          }
+        },
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2,
+              0.203922,
+              0.2
+            ]
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.368627,
+              0.313725,
+              0.219608
+            ]
+          }
+        }
+      },
+      "running": {
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.345098,
+              0.611765,
+              0.976471
+            ]
+          },
+          "$extensions": {
+            "allied": {
+              "term": {
+                "256": 75,
+                "true": "#589CF9"
+              }
+            }
+          }
+        },
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.14902,
+              0.2,
+              0.262745
+            ]
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.192157,
+              0.305882,
+              0.454902
+            ]
+          }
+        }
+      },
+      "success": {
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.352941,
+              0.682353,
+              0.364706
+            ]
+          },
+          "$extensions": {
+            "allied": {
+              "term": {
+                "256": 71,
+                "true": "#5AAE5D"
+              }
+            }
+          }
+        },
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.156863,
+              0.211765,
+              0.211765
+            ]
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.215686,
+              0.34902,
+              0.262745
+            ]
+          }
+        }
+      },
+      "danger": {
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.996078,
+              0.415686,
+              0.376471
+            ]
+          },
+          "$extensions": {
+            "allied": {
+              "term": {
+                "256": 203,
+                "true": "#FE6A60"
+              }
+            }
+          }
+        },
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.219608,
+              0.184314,
+              0.203922
+            ]
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.423529,
+              0.243137,
+              0.243137
+            ]
+          }
+        }
+      },
+      "warning": {
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.894118,
+              0.505882,
+              0.266667
+            ]
+          },
+          "$extensions": {
+            "allied": {
+              "term": {
+                "256": 173,
+                "true": "#E48144"
+              }
+            }
+          }
+        },
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.203922,
+              0.192157,
+              0.2
+            ]
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.384314,
+              0.266667,
+              0.211765
+            ]
+          }
+        }
+      },
+      "info": {
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.32549,
+              0.658824,
+              0.690196
+            ]
+          },
+          "$extensions": {
+            "allied": {
+              "term": {
+                "256": 73,
+                "true": "#53A8B0"
+              }
+            }
+          }
+        },
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.152941,
+              0.207843,
+              0.239216
+            ]
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2,
+              0.329412,
+              0.364706
+            ]
+          }
+        }
+      }
+    }
+  }
+}

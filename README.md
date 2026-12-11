@@ -30,8 +30,10 @@ The web packages are TypeScript sources taken by tag and path (pnpm), for exampl
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
-An application fills the registries (`Themes`, `Packs`) with its own themes and pets. roselle ships one neutral
-theme and the checker pack, so a new application starts with something that renders.
+An application fills the registries (`Themes`, `Packs`) with its own themes and pets. roselle ships the neutral
+theme, the shared themes (Catppuccin, GitHub, Gruvbox, Nord, Rosé Pine, Tokyo Night, each light and dark; `am_tokens::shared`,
+`Themes::with_shared`, `themes.css`) and the checker pack, so a new application starts with something that renders.
+The colours of the shared themes belong to their authors: see `crates/am-tokens-gen/THIRD-PARTY.md`.
 
 ## Use
 
