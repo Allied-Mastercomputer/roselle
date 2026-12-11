@@ -108,7 +108,8 @@ in
     installPhase = "touch $out";
   });
 
-  # the design workshop (web/storybook): its type check and its static build, over the linked web/ui and web/tokens.
+  # the design workshop (web/storybook): its type check, a story for every component, and its static build over the
+  # linked web/ui and web/tokens.
   # Its pnpm store is pinned the same way as web-ui's.
   web-storybook = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "${name}-check-web-storybook";
@@ -122,6 +123,7 @@ in
         ../web/storybook/tsconfig.json
         ../web/storybook/.storybook
         ../web/storybook/src
+        ../web/storybook/scripts
         ../web/ui/package.json
         ../web/ui/src
         ../web/tokens
@@ -139,13 +141,14 @@ in
         ];
       };
       fetcherVersion = 5;
-      hash = "sha256-wbGllNrU0ez8f1CftPumIRzwvD2rQWpucM7WLSDYQcQ=";
+      hash = "sha256-+yjqQMl7Xf3gMaMDunPdLmWwS4LOAU9urcXJUlJLzk0=";
     };
     nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
     buildPhase = ''
       runHook preBuild
       export HOME=$TMPDIR STORYBOOK_DISABLE_TELEMETRY=1
       pnpm --dir web/storybook run typecheck
+      pnpm --dir web/storybook test
       pnpm --dir web/storybook run build
       runHook postBuild
     '';
