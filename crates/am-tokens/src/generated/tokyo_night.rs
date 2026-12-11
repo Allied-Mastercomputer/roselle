@@ -147,6 +147,7 @@ pub const TOKYO_NIGHT: crate::Theme = crate::Theme {
     light: TOKYO_NIGHT_LIGHT,
     dark_256: TOKYO_NIGHT_DARK_256,
     light_256: TOKYO_NIGHT_LIGHT_256,
+    tokens: &TOKYO_NIGHT_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.

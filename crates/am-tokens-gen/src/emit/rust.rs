@@ -175,7 +175,7 @@ pub fn module(shared: &[SharedNames]) -> String {
 /// The types whose fields are the source's role lists.
 pub fn kinds(contexts: &Contexts) -> Result<String, Error> {
     let set = &contexts.light;
-    let mut out = format!("{HEADER}\nuse crate::{{Glyph, TermPaint, TextRole}};\n");
+    let mut out = format!("{HEADER}\nuse crate::{{Depth, Glyph, Palette, TermPaint, TextRole}};\n");
     let roles = colour_roles(set);
     let names: Vec<String> = roles.iter().map(|t| t.path.trim_start_matches("color.").to_owned()).collect();
     out.push_str("\n/// Every colour role of the token set, in any colour type `C`.\n#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]\npub struct Roles<C = TermPaint> {\n");
@@ -196,6 +196,11 @@ pub fn kinds(contexts: &Contexts) -> Result<String, Error> {
         let _ = writeln!(out, "            ({name:?}, self.{}),", field(name));
     }
     out.push_str("        ]\n        .into_iter()\n    }\n}\n");
+    out.push_str("\nimpl Roles<TermPaint> {\n    /// The terminal palette these roles fill, at a surface's `depth`.\n    #[must_use]\n    pub fn palette(&self, depth: Depth) -> Palette {\n        Palette {\n");
+    for (role, path) in PALETTE_ROLES {
+        let _ = writeln!(out, "            {role}: self.{}.at(depth),", field(path.trim_start_matches("color.")));
+    }
+    out.push_str("        }\n    }\n}\n");
     struct_of(
         &mut out,
         "TextRoles",
@@ -400,7 +405,7 @@ fn theme_of(name: &str, p: &str, k: &str, doc: &str, contexts: &Contexts) -> Res
     palette_const(&mut out, &format!("{p}_LIGHT_256"), &contexts.light, true, k)?;
     let _ = writeln!(
         out,
-        "\n/// {doc}\npub const {p}: {k}::Theme = {k}::Theme {{\n    name: {name:?},\n    dark: {p}_DARK,\n    light: {p}_LIGHT,\n    dark_256: {p}_DARK_256,\n    light_256: {p}_LIGHT_256,\n}};"
+        "\n/// {doc}\npub const {p}: {k}::Theme = {k}::Theme {{\n    name: {name:?},\n    dark: {p}_DARK,\n    light: {p}_LIGHT,\n    dark_256: {p}_DARK_256,\n    light_256: {p}_LIGHT_256,\n    tokens: &{p}_TOKENS,\n}};"
     );
     let _ = write!(out, "\n/// The theme's full terminal look: every colour role and text role.\npub const {p}_TOKENS: {k}::TokenTheme = {k}::TokenTheme {{\n    name: {name:?},\n    dark: ");
     look_rust(&mut out, &contexts.dark, k)?;

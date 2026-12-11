@@ -12,7 +12,7 @@
     reason = "colour maths on 0..=255 channels; colours are written as 0xRRGGBB"
 )]
 
-use am_tokens::{Look, Paint, Palette};
+use am_tokens::{Attrs, Glyph, Glyphs, Look, Paint, Palette, Roles, TextRole, TextRoles, GLYPHS};
 use ratatui::style::{Color, Modifier, Style};
 use std::ops::Deref;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -37,20 +37,41 @@ pub struct Caps {
     pub ground: bool,
     /// The terminal's cell in pixels, when it said (kitty probe).
     pub cell_px: Option<(u16, u16)>,
+    /// The terminal shows Unicode glyphs; without it they fall back to ASCII.
+    pub unicode: bool,
 }
 
 impl Caps {
     /// The deterministic capabilities of every snapshot: truecolor, dark, text-tier map, painted ground.
     #[must_use]
     pub const fn text() -> Caps {
-        Caps { depth: Depth::True, shade: Shade::Dark, graphics: Graphics::Text, ground: true, cell_px: None }
+        Caps {
+            depth: Depth::True,
+            shade: Shade::Dark,
+            graphics: Graphics::Text,
+            ground: true,
+            cell_px: None,
+            unicode: true,
+        }
     }
 }
 
-/// A resolved theme in ratatui colours. Its roles are reached through `Deref` (`t.accent`, `t.t3`).
+/// A resolved theme in ratatui colours. Its palette roles are reached through `Deref` (`t.accent`, `t.t3`); every
+/// colour role of the token set is in [`Theme::roles`], the text roles in [`Theme::text`] (drawn with
+/// [`Theme::style`]) and the glyph sets in [`Theme::glyphs`] (drawn with [`Theme::glyph`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Theme {
     pub palette: Palette<Color>,
+    /// Every colour role of the token set, at the terminal's depth.
+    pub roles: Roles<Color>,
+    /// The text roles: a colour at each depth and the attributes drawn with it, or in mono.
+    pub text: TextRoles,
+    /// The glyph sets.
+    pub glyphs: Glyphs,
+    /// The depth the text roles are drawn at.
+    pub depth: Depth,
+    /// Glyphs are drawn in Unicode; otherwise in their ASCII fallback.
+    pub unicode: bool,
     /// No colours: the style helpers use modifiers instead.
     pub mono: bool,
     /// The screen's ground (`bg0`) is painted; otherwise the terminal's own background shows under everything that
@@ -70,11 +91,37 @@ impl Theme {
     /// `theme` for a terminal: at the terminal's depth and shade, on its ground.
     #[must_use]
     pub fn resolve(theme: &am_tokens::Theme, caps: &Caps) -> Theme {
-        Theme::from_look(&theme.look(caps.depth, caps.shade, caps.ground))
+        Theme::from_look(theme, &theme.look(caps.depth, caps.shade, caps.ground), caps.depth, caps.shade, caps.unicode)
     }
 
-    fn from_look(look: &Look) -> Theme {
-        Theme { palette: look.palette.map(color), mono: look.mono, ground: look.ground }
+    fn from_look(theme: &am_tokens::Theme, look: &Look, depth: Depth, shade: Shade, unicode: bool) -> Theme {
+        let tokens = theme.tokens_on(shade);
+        Theme {
+            palette: look.palette.map(color),
+            roles: tokens.roles.map(|p| color(p.at(depth))),
+            text: tokens.text,
+            glyphs: GLYPHS,
+            depth,
+            unicode,
+            mono: look.mono,
+            ground: look.ground,
+        }
+    }
+
+    /// A text role as a style: its colour at the theme's depth with its attributes, or in mono its mono attributes.
+    #[must_use]
+    pub fn style(&self, role: TextRole) -> Style {
+        if self.mono {
+            modifiers(Style::new(), role.mono)
+        } else {
+            modifiers(Style::new().fg(color(role.paint.at(self.depth))), role.attrs)
+        }
+    }
+
+    /// A glyph set's characters as this terminal draws them: Unicode, or the ASCII fallback.
+    #[must_use]
+    pub fn glyph(&self, glyph: Glyph) -> &'static str {
+        glyph.pick(self.unicode)
     }
 
     /// The role a colour is (style snapshots): "t1", "bg1", …; "-" for the terminal's own, "mix" for any other
@@ -150,6 +197,24 @@ impl Theme {
     }
 }
 
+/// `attrs` added to `style`.
+fn modifiers(style: Style, attrs: Attrs) -> Style {
+    let mut m = Modifier::empty();
+    for (on, bit) in [
+        (attrs.bold, Modifier::BOLD),
+        (attrs.dim, Modifier::DIM),
+        (attrs.italic, Modifier::ITALIC),
+        (attrs.underline, Modifier::UNDERLINED),
+        (attrs.reverse, Modifier::REVERSED),
+        (attrs.strike, Modifier::CROSSED_OUT),
+    ] {
+        if on {
+            m |= bit;
+        }
+    }
+    style.add_modifier(m)
+}
+
 /// A token colour in ratatui.
 #[must_use]
 pub const fn color(p: Paint) -> Color {
@@ -165,6 +230,7 @@ pub const fn color(p: Paint) -> Color {
 pub fn sprite_colour(p: Paint) -> Color {
     match caps().depth {
         Depth::Ansi256 => color(p.to_256()),
+        Depth::Ansi16 => color(p.to_16()),
         Depth::True | Depth::Mono => color(p),
     }
 }
@@ -191,7 +257,11 @@ impl Installed {
     fn new(caps: Caps, themes: Themes) -> Installed {
         let resolved = themes
             .iter()
-            .map(|t| (Theme::resolve(t, &caps), Theme::from_look(&t.look(Depth::True, caps.shade, true))))
+            .map(|t| {
+                let full =
+                    Theme::from_look(t, &t.look(Depth::True, caps.shade, true), Depth::True, caps.shade, caps.unicode);
+                (Theme::resolve(t, &caps), full)
+            })
             .collect();
         Installed { caps, themes, resolved, current: AtomicUsize::new(0) }
     }
@@ -211,7 +281,12 @@ pub fn install(caps: Caps, themes: Themes) {
 
 fn installed() -> &'static Installed {
     INSTALLED.get_or_init(|| {
-        let caps = Caps { depth: env_depth(), shade: env_shade(None).unwrap_or(Shade::Dark), ..Caps::text() };
+        let caps = Caps {
+            depth: env_depth(),
+            shade: env_shade(None).unwrap_or(Shade::Dark),
+            unicode: env_unicode(),
+            ..Caps::text()
+        };
         Installed::new(caps, Themes::default())
     })
 }
@@ -235,17 +310,36 @@ pub fn caps() -> &'static Caps {
     &installed().caps
 }
 
-/// Colour depth from the environment: `NO_COLOR` / `TERM=dumb` → mono; `COLORTERM` truecolor/24bit → true; else 256.
+/// Colour depth from the environment: `COLORTERM` truecolor/24bit → true; `NO_COLOR` / `TERM=dumb` → mono; a
+/// 16-colour `TERM` (`*-16color`, `linux`, `ansi`, `vt100`) → 16; else 256.
 #[must_use]
 pub fn env_depth() -> Depth {
     let var = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
     if var("COLORTERM").is_some_and(|v| matches!(v.to_ascii_lowercase().as_str(), "truecolor" | "24bit")) {
         return Depth::True;
     }
-    if var("NO_COLOR").is_some() || var("TERM").is_some_and(|t| t == "dumb") {
+    let term = var("TERM").unwrap_or_default();
+    if var("NO_COLOR").is_some() || term == "dumb" {
         return Depth::Mono;
     }
+    if term.ends_with("-16color") || matches!(term.as_str(), "linux" | "ansi" | "vt100" | "vt220") {
+        return Depth::Ansi16;
+    }
     Depth::Ansi256
+}
+
+/// Unicode from the environment: not on the Linux console or a dumb terminal, nor when the locale (`LC_ALL`, else
+/// `LC_CTYPE`, else `LANG`) names no UTF-8; an unset locale is taken as UTF-8.
+#[must_use]
+pub fn env_unicode() -> bool {
+    let var = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
+    if var("TERM").is_some_and(|t| matches!(t.as_str(), "linux" | "dumb" | "vt100" | "vt220")) {
+        return false;
+    }
+    ["LC_ALL", "LC_CTYPE", "LANG"].iter().find_map(|k| var(k)).is_none_or(|locale| {
+        let l = locale.to_ascii_lowercase();
+        l.contains("utf-8") || l.contains("utf8")
+    })
 }
 
 /// Light or dark from the environment: the app's variable `var` (`light` or `dark`), else `COLORFGBG` ("15;0": the
@@ -320,6 +414,23 @@ mod tests {
         assert_eq!(t256.accent, Color::Indexed(74));
         let mono = Theme::resolve(&NEUTRAL, &Caps { depth: Depth::Mono, ..Caps::text() });
         assert!(mono.mono && !mono.ground && mono.caption().add_modifier.contains(Modifier::DIM));
+    }
+
+    #[test]
+    fn text_roles_and_glyphs_follow_the_depth_and_the_terminal() {
+        let dark = Theme::resolve(&NEUTRAL, &Caps::text());
+        assert_eq!(dark.style(dark.text.heading), dark.title(), "the heading role is the title style");
+        assert_eq!(dark.style(dark.text.caption).fg, dark.caption().fg);
+        let mono = Theme::resolve(&NEUTRAL, &Caps { depth: Depth::Mono, ..Caps::text() });
+        assert_eq!(mono.style(mono.text.caption), mono.caption(), "in mono a caption is dim");
+        let sixteen = Theme::resolve(&NEUTRAL, &Caps { depth: Depth::Ansi16, ..Caps::text() });
+        assert!(
+            matches!(sixteen.accent, Color::Indexed(0..=15))
+                && matches!(sixteen.roles.text_primary, Color::Indexed(0..=15))
+        );
+        let ascii = Theme::resolve(&NEUTRAL, &Caps { unicode: false, ..Caps::text() });
+        assert_eq!(dark.glyph(dark.glyphs.status_done), GLYPHS.status_done.unicode);
+        assert_eq!(ascii.glyph(ascii.glyphs.status_done), GLYPHS.status_done.ascii);
     }
 
     #[test]

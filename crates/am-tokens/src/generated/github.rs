@@ -147,6 +147,7 @@ pub const GITHUB: crate::Theme = crate::Theme {
     light: GITHUB_LIGHT,
     dark_256: GITHUB_DARK_256,
     light_256: GITHUB_LIGHT_256,
+    tokens: &GITHUB_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.

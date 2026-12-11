@@ -147,6 +147,7 @@ pub const ROSE_PINE: crate::Theme = crate::Theme {
     light: ROSE_PINE_LIGHT,
     dark_256: ROSE_PINE_DARK_256,
     light_256: ROSE_PINE_LIGHT_256,
+    tokens: &ROSE_PINE_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.

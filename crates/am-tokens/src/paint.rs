@@ -13,6 +13,8 @@ pub enum Depth {
     True,
     /// The xterm-256 palette.
     Ansi256,
+    /// The 16 ANSI colours, as the terminal's own palette shows them.
+    Ansi16,
     /// No colour at all: widgets fall back to bold, dim and reverse.
     Mono,
 }
@@ -73,12 +75,43 @@ impl Paint {
         }
     }
 
+    /// The nearest of the 16 ANSI colours, by their usual xterm values; a colour that is not RGB stays as it is.
+    #[must_use]
+    pub fn to_16(self) -> Paint {
+        const ANSI: [(u8, u8, u8); 16] = [
+            (0, 0, 0),
+            (205, 0, 0),
+            (0, 205, 0),
+            (205, 205, 0),
+            (0, 0, 238),
+            (205, 0, 205),
+            (0, 205, 205),
+            (229, 229, 229),
+            (127, 127, 127),
+            (255, 0, 0),
+            (0, 255, 0),
+            (255, 255, 0),
+            (92, 92, 255),
+            (255, 0, 255),
+            (0, 255, 255),
+            (255, 255, 255),
+        ];
+        let Paint::Rgb(r, g, b) = self else { return self };
+        let dist = |entry: (u8, u8, u8)| {
+            let sq = |p: u8, q: u8| (i32::from(p) - i32::from(q)).pow(2);
+            sq(entry.0, r) + sq(entry.1, g) + sq(entry.2, b)
+        };
+        let near = (0..16).min_by_key(|&i| dist(ANSI[i]));
+        Paint::Indexed(near.unwrap_or(0) as u8)
+    }
+
     /// The colour as a surface of `depth` shows it.
     #[must_use]
     pub fn fit(self, depth: Depth) -> Paint {
         match depth {
             Depth::True => self,
             Depth::Ansi256 => self.to_256(),
+            Depth::Ansi16 => self.to_16(),
             Depth::Mono => Paint::Terminal,
         }
     }
@@ -104,5 +137,13 @@ mod tests {
         assert_eq!(Paint::Indexed(7).to_256(), Paint::Indexed(7));
         assert_eq!(Paint::hex(0xA891F0).fit(Depth::Mono), Paint::Terminal);
         assert_eq!(Paint::hex(0xA891F0).fit(Depth::True), Paint::Rgb(0xA8, 0x91, 0xF0));
+    }
+
+    #[test]
+    fn fitting_to_16_takes_the_nearest_ansi_colour() {
+        assert_eq!(Paint::Rgb(0, 0, 0).to_16(), Paint::Indexed(0));
+        assert_eq!(Paint::Rgb(250, 250, 250).to_16(), Paint::Indexed(15));
+        assert_eq!(Paint::Rgb(200, 10, 10).fit(Depth::Ansi16), Paint::Indexed(1));
+        assert_eq!(Paint::Indexed(141).to_16(), Paint::Indexed(141));
     }
 }

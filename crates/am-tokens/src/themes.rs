@@ -1,4 +1,4 @@
-use crate::{Depth, Paint, Palette, TokenTheme, MONO, NEUTRAL, SHARED_THEMES, SHARED_TOKENS};
+use crate::{Depth, Paint, Palette, TokenLook, TokenTheme, MONO, NEUTRAL, SHARED_THEMES, SHARED_TOKENS};
 
 /// The ground a surface has, or the one the user picked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -18,6 +18,8 @@ pub struct Theme {
     pub light: Palette,
     pub dark_256: Palette,
     pub light_256: Palette,
+    /// The full terminal look: every colour role at each depth, the text roles.
+    pub tokens: &'static TokenTheme,
 }
 
 /// A theme resolved for one surface.
@@ -42,8 +44,20 @@ impl Theme {
             (Depth::True, Shade::Light) => self.light,
             (Depth::Ansi256, Shade::Dark) => self.dark_256.map(Paint::to_256),
             (Depth::Ansi256, Shade::Light) => self.light_256.map(Paint::to_256),
+            (Depth::Ansi16, shade) => self.tokens_on(shade).roles.palette(Depth::Ansi16),
         };
         Look { palette, mono: depth == Depth::Mono, ground: ground && depth != Depth::Mono }
+    }
+}
+
+impl Theme {
+    /// The full terminal look on a ground of `shade`.
+    #[must_use]
+    pub fn tokens_on(&self, shade: Shade) -> &'static TokenLook {
+        match shade {
+            Shade::Dark => &self.tokens.dark,
+            Shade::Light => &self.tokens.light,
+        }
     }
 }
 
@@ -140,6 +154,21 @@ mod tests {
         assert!(SHARED_THEMES.iter().all(|theme| shared_tokens(theme.name).is_some()));
         assert!(shared("no-such-theme").is_none() && shared_tokens("no-such-theme").is_none());
         assert_eq!(Themes::default().with_shared(&["no-such-theme"]), Themes::default());
+    }
+
+    #[test]
+    fn every_theme_palette_is_its_tokens_palette() {
+        for theme in SHARED_THEMES.iter().copied().chain([&NEUTRAL]) {
+            for (shade, true_palette, table) in
+                [(Shade::Dark, theme.dark, theme.dark_256), (Shade::Light, theme.light, theme.light_256)]
+            {
+                let roles = theme.tokens_on(shade).roles;
+                assert_eq!(roles.palette(Depth::True), true_palette, "{} {shade:?}", theme.name);
+                assert_eq!(roles.palette(Depth::Ansi256), table.map(Paint::to_256), "{} {shade:?} 256", theme.name);
+                let sixteen = theme.look(Depth::Ansi16, shade, true).palette;
+                assert!(sixteen.roles().all(|(_, c)| matches!(c, Paint::Indexed(0..=15))), "{}", theme.name);
+            }
+        }
     }
 
     #[test]

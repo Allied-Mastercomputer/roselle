@@ -147,6 +147,7 @@ pub const NEUTRAL: crate::Theme = crate::Theme {
     light: NEUTRAL_LIGHT,
     dark_256: NEUTRAL_DARK_256,
     light_256: NEUTRAL_LIGHT_256,
+    tokens: &NEUTRAL_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.

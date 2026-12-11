@@ -4,7 +4,7 @@
 //! background, the kitty graphics query), each answer awaited at most 100 ms, behind a DA1 sentinel so a terminal that
 //! ignores a query costs nothing.
 
-use crate::theme::{env_depth, env_shade, shade_of_osc11, Caps, Graphics, Shade, Themes};
+use crate::theme::{env_depth, env_shade, env_unicode, shade_of_osc11, Caps, Graphics, Shade, Themes};
 use am_pets::Packs;
 use std::io::Write as _;
 use std::time::{Duration, Instant};
@@ -95,6 +95,7 @@ pub fn quiet(prefs: &Prefs) -> Caps {
         graphics: Graphics::Text,
         ground: prefs.background.as_deref() == Some("paint"),
         cell_px: None,
+        unicode: env_unicode(),
     }
 }
 
@@ -174,6 +175,7 @@ pub fn describe(caps: &Caps) -> String {
     let depth = match caps.depth {
         crate::theme::Depth::True => "truecolor",
         crate::theme::Depth::Ansi256 => "256 colours",
+        crate::theme::Depth::Ansi16 => "16 colours",
         crate::theme::Depth::Mono => "no colour",
     };
     let shade = if caps.shade == Shade::Light { "light" } else { "dark" };

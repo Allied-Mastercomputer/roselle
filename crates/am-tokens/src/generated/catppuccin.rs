@@ -147,6 +147,7 @@ pub const CATPPUCCIN: crate::Theme = crate::Theme {
     light: CATPPUCCIN_LIGHT,
     dark_256: CATPPUCCIN_DARK_256,
     light_256: CATPPUCCIN_LIGHT_256,
+    tokens: &CATPPUCCIN_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.

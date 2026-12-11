@@ -22,6 +22,7 @@ impl TermPaint {
         match depth {
             Depth::True => self.rgb,
             Depth::Ansi256 => self.ansi256.to_256(),
+            Depth::Ansi16 => Paint::Indexed(self.ansi16),
             Depth::Mono => Paint::Terminal,
         }
     }

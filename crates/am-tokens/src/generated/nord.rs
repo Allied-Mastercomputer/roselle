@@ -147,6 +147,7 @@ pub const NORD: crate::Theme = crate::Theme {
     light: NORD_LIGHT,
     dark_256: NORD_DARK_256,
     light_256: NORD_LIGHT_256,
+    tokens: &NORD_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.

@@ -147,6 +147,7 @@ pub const GRUVBOX: crate::Theme = crate::Theme {
     light: GRUVBOX_LIGHT,
     dark_256: GRUVBOX_DARK_256,
     light_256: GRUVBOX_LIGHT_256,
+    tokens: &GRUVBOX_TOKENS,
 };
 
 /// The theme's full terminal look: every colour role and text role.
