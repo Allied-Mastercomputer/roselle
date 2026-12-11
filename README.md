@@ -14,9 +14,9 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 
 | Crate | Purpose |
 |---|---|
-| `am-tokens` | Colour roles and themes as data (truecolor, fixed 256-colour tables, monochrome) and colour fitting to the terminal's depth. No rendering library. |
+| `am-tokens` | Colour roles and themes as data (truecolor, fixed 256-colour tables, the 16 ANSI colours, monochrome), text roles, glyph sets with ASCII fallbacks, and colour fitting to the terminal's depth. No rendering library. |
 | `am-pets` | The pet port: a `Mascot` has frames per size, mood and tick, drawn in half blocks in token colours. Packs load from data (`LetterPack`). Ships the checker test pack and the `new-cat` pet. |
-| `am-tui-kit` | The ratatui side: the resolved `Theme`, the terminal capability probe, pet drawing and stateless widgets (input box, float, tool card, diff, markdown, which-key, toast), plus snapshot helpers for tests. |
+| `am-tui-kit` | The ratatui side: the resolved `Theme` (every colour role, the text roles as styles, the glyphs in Unicode or ASCII), the terminal capability probe, pet drawing and stateless widgets (input box, float, tool card, diff, markdown, which-key, toast), plus snapshot helpers for tests. |
 
 ## Web packages
 
@@ -27,7 +27,7 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 | `@allied/lint` (`web/lint`) | `allied-lint <folder>...`: refuses a raw colour, a pixel spacing or size and a primitive token in component sources; exits 1 on a finding. |
 
 The web packages are TypeScript sources taken by tag and path (pnpm), for example
-`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.6.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
+`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.7.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
@@ -47,8 +47,8 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.6.0" }
-am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.6.0" }
+am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.7.0" }
+am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.7.0" }
 ```
 
 ## Pets from Aseprite

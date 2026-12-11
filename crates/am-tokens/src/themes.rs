@@ -172,6 +172,24 @@ mod tests {
     }
 
     #[test]
+    fn every_shared_theme_draws_the_app_side_roles() {
+        for theme in SHARED_TOKENS.iter().copied().chain([&crate::NEUTRAL_TOKENS]) {
+            for look in [theme.dark, theme.light] {
+                let r = look.roles;
+                for (name, role) in [
+                    ("studio_finding_block", r.studio_finding_block),
+                    ("studio_chapter_done", r.studio_chapter_done),
+                    ("studio_timeline", r.studio_timeline),
+                    ("text_gloss", r.text_gloss),
+                    ("wordmark_from", r.wordmark_from),
+                ] {
+                    assert!(matches!(role.rgb, Paint::Rgb(..)), "{} leaves {name} to the terminal", theme.name);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn mono_has_no_colour_and_no_ground() {
         let look = NEUTRAL.look(Depth::Mono, Shade::Light, true);
         assert!(look.mono && !look.ground);
