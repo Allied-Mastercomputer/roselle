@@ -86,6 +86,7 @@ export function harnessVite({ root, plugins = [], server = {} }) {
       chunkSizeWarningLimit: 640,
       rolldownOptions: { output: { codeSplitting: { groups: chunkGroups } } },
     },
-    test: { projects: testProjects },
+    // the shared test setup imports CSS as text (`?inline`), which only Vite resolves: Vitest runs it through Vite
+    test: { projects: testProjects, server: { deps: { inline: ["@allied/web-config"] } } },
   };
 }
