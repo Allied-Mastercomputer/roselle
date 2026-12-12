@@ -262,6 +262,9 @@
   --spacing-popover-width: var(--am-component-popover-width);
   --spacing-dialog-width: var(--am-component-dialog-width);
   --spacing-dialog-narrow: var(--am-component-dialog-narrow);
+  --spacing-header-height: var(--am-component-header-height);
+  --spacing-placeholder-height: var(--am-component-placeholder-height);
+  --spacing-textarea-min-height: var(--am-component-textarea-min-height);
   --spacing: var(--am-primitive-space-4);
   --spacing-0: var(--am-primitive-space-0);
   --spacing-0\.5: var(--am-primitive-space-2);

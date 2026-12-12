@@ -386,6 +386,9 @@
   --am-component-popover-width: 288px;
   --am-component-dialog-width: 512px;
   --am-component-dialog-narrow: 448px;
+  --am-component-header-height: 56px;
+  --am-component-placeholder-height: 96px;
+  --am-component-textarea-min-height: 64px;
 }
 
 .dark,

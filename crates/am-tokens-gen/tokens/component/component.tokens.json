@@ -173,6 +173,33 @@
         },
         "$description": "A narrow dialog or a form."
       }
+    },
+    "header": {
+      "height": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The app header and the panel tab strip."
+      }
+    },
+    "placeholder": {
+      "height": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "A loading placeholder block."
+      }
+    },
+    "textarea": {
+      "min-height": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "The smallest a multi-line field gets."
+      }
     }
   }
 }

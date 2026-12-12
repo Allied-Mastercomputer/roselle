@@ -343,6 +343,9 @@ export const cssVar = {
   "component.popover.width": "--am-component-popover-width",
   "component.dialog.width": "--am-component-dialog-width",
   "component.dialog.narrow": "--am-component-dialog-narrow",
+  "component.header.height": "--am-component-header-height",
+  "component.placeholder.height": "--am-component-placeholder-height",
+  "component.textarea.min-height": "--am-component-textarea-min-height",
 } as const;
 
 /** A token path. */

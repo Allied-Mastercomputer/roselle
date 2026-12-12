@@ -6,7 +6,7 @@ export default meta;
 
 export const Long: StoryObj = {
   render: () => (
-    <ScrollArea className="h-menu-width max-w-dialog-narrow rounded-card border border-border">
+    <ScrollArea className="h-menu-max-height max-w-dialog-narrow rounded-card border border-border">
       <div className="flex flex-col gap-row-gap p-panel-padding">
         {Array.from({ length: 30 }, (_, i) => (
           <p key={i} className="text-body">
