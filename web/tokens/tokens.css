@@ -389,6 +389,8 @@
   --am-component-header-height: 56px;
   --am-component-placeholder-height: 96px;
   --am-component-textarea-min-height: 64px;
+  --am-component-editor-min-height: 480px;
+  --am-component-pane-min-height: 192px;
 }
 
 .dark,

@@ -346,6 +346,8 @@ export const cssVar = {
   "component.header.height": "--am-component-header-height",
   "component.placeholder.height": "--am-component-placeholder-height",
   "component.textarea.min-height": "--am-component-textarea-min-height",
+  "component.editor.min-height": "--am-component-editor-min-height",
+  "component.pane.min-height": "--am-component-pane-min-height",
 } as const;
 
 /** A token path. */

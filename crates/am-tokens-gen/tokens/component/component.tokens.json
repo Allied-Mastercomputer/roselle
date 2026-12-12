@@ -200,6 +200,24 @@
         },
         "$description": "The smallest a multi-line field gets."
       }
+    },
+    "editor": {
+      "min-height": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "The least height of a long-text editor (a chapter, a file)."
+      }
+    },
+    "pane": {
+      "min-height": {
+        "$value": {
+          "value": 192,
+          "unit": "px"
+        },
+        "$description": "The least height of a pane inside a split view."
+      }
     }
   }
 }
