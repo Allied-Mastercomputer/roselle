@@ -25,6 +25,9 @@
       toolchainFor = pkgs: pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
     in
     {
+      # the nix side of a harness web package (its pnpm store and its check), for the repos that have one
+      lib.web = import ./nix/web.nix;
+
       checks = forAllSystems (pkgs:
         import ./nix/checks.nix { inherit pkgs advisory-db; name = "roselle"; toolchain = toolchainFor pkgs; });
 

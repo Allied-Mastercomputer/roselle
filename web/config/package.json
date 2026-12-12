@@ -1,0 +1,104 @@
+{
+  "name": "@allied/web-config",
+  "version": "0.8.0",
+  "description": "The web setup every Allied harness app and workshop shares: ESLint, Prettier, TypeScript, Vite, Vitest and Storybook presets, the tool versions, and the check that an app carries no copy of them",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./eslint": {
+      "types": "./eslint.d.ts",
+      "default": "./eslint.js"
+    },
+    "./prettier": {
+      "types": "./prettier.d.ts",
+      "default": "./prettier.js"
+    },
+    "./vite": {
+      "types": "./vite.d.ts",
+      "default": "./vite.js"
+    },
+    "./storybook": {
+      "types": "./storybook.d.ts",
+      "default": "./storybook.js"
+    },
+    "./test-setup": {
+      "types": "./test-setup.d.ts",
+      "default": "./test-setup.js"
+    },
+    "./tsconfig/app.json": "./tsconfig/app.json",
+    "./tsconfig/node.json": "./tsconfig/node.json",
+    "./prettierignore": "./prettierignore",
+    "./versions.json": "./versions.json"
+  },
+  "bin": {
+    "allied-web-setup": "./bin/setup.mjs"
+  },
+  "files": [
+    "*.js",
+    "*.d.ts",
+    "eslint",
+    "tsconfig",
+    "bin",
+    "lib",
+    "prettierignore",
+    "versions.json"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-boundaries": "7.4.5",
+    "eslint-plugin-check-file": "3.3.2",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "typescript-eslint": "8.75.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "storybook": "^11.0.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "@allied/tokens": "*",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "prettier": {
+      "optional": true
+    },
+    "storybook": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    },
+    "@allied/tokens": {
+      "optional": true
+    },
+    "@testing-library/jest-dom": {
+      "optional": true
+    },
+    "@testing-library/react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "typescript": "6.0.3"
+  }
+}

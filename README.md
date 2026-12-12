@@ -29,7 +29,7 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 | `@allied/lint` (`web/lint`) | `allied-lint <folder>...`: refuses a raw colour, a pixel spacing or size and a primitive token in component sources; exits 1 on a finding. |
 
 The web packages are TypeScript sources taken by tag and path (pnpm), for example
-`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.7.3&path:/web/ui"`. An app using `@allied/ui` installs its peer
+`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.8.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
@@ -49,8 +49,8 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.7.3" }
-am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.7.3" }
+am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.8.0" }
+am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.8.0" }
 ```
 
 ## Pets from Aseprite

@@ -33,5 +33,17 @@ export function lookGlobalTypes(extraThemes: readonly string[] = []) {
   };
 }
 
+/**
+ * Stores the toolbar's look under `storageKey` (as `{ theme, mode, density }`), where an app's theme settings read it,
+ * so an app rendered whole keeps the look its story is shown in.
+ */
+export function withStoredLook(storageKey: string): Decorator {
+  return (Story, context) => {
+    const { theme, mode, density } = context.globals as { theme: string; mode: string; density: string };
+    localStorage.setItem(storageKey, JSON.stringify({ theme, mode, density }));
+    return <Story />;
+  };
+}
+
 /** The look a story opens in; `theme` is the app's default theme. */
 export const lookInitialGlobals = (theme = "neutral") => ({ theme, mode: "light", density: "comfortable" });

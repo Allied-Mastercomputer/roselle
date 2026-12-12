@@ -5,6 +5,7 @@
 { pkgs, toolchain, advisory-db, name }:
 let
   inherit (pkgs) lib;
+  web = import ./web.nix;
   rustPlatform = pkgs.makeRustPlatform { cargo = toolchain; rustc = toolchain; };
   root = ../.;
   src = lib.fileset.toSource {
@@ -108,12 +109,11 @@ in
     installPhase = "touch $out";
   });
 
-  # the design workshop (web/storybook): its type check, a story for every component, and its static build over the
-  # linked web/ui and web/tokens.
-  # Its pnpm store is pinned the same way as web-ui's.
-  web-storybook = pkgs.stdenv.mkDerivation (finalAttrs: {
+  # the design workshop (web/storybook): its check (type check, the shared-setup check and the static build over the
+  # linked web/ui and web/tokens) and a story for every component
+  web-storybook = web.check {
+    inherit pkgs;
     pname = "${name}-check-web-storybook";
-    version = "0";
     src = lib.fileset.toSource {
       inherit root;
       fileset = lib.fileset.unions [
@@ -121,10 +121,12 @@ in
         ../web/storybook/pnpm-lock.yaml
         ../web/storybook/pnpm-workspace.yaml
         ../web/storybook/tsconfig.json
+        ../web/storybook/vite.config.ts
         ../web/storybook/.storybook
         ../web/storybook/src
         ../web/storybook/scripts
         ../web/storybook/a11y-allowed.json
+        ../web/config
         ../web/workshop
         ../web/ui/package.json
         ../web/ui/src
@@ -132,30 +134,29 @@ in
       ];
     };
     pnpmRoot = "web/storybook";
-    pnpmDeps = pkgs.fetchPnpmDeps {
-      inherit (finalAttrs) pname version;
-      src = lib.fileset.toSource {
-        root = ../web/storybook;
-        fileset = lib.fileset.unions [
-          ../web/storybook/package.json
-          ../web/storybook/pnpm-lock.yaml
-          ../web/storybook/pnpm-workspace.yaml
-        ];
-      };
-      fetcherVersion = 5;
-      hash = "sha256-+yjqQMl7Xf3gMaMDunPdLmWwS4LOAU9urcXJUlJLzk0=";
+    pnpmDeps = web.pnpmDeps {
+      inherit pkgs;
+      pname = "${name}-web-storybook";
+      root = ../web;
+      workspace = "storybook";
+      files = [ ../web/config/package.json ];
+      hash = "sha256-3WJMxqCu6oDN0V0GUf58groYAFFhUN8JaeEbciuMWJo=";
     };
-    nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
-    buildPhase = ''
-      runHook preBuild
-      export HOME=$TMPDIR STORYBOOK_DISABLE_TELEMETRY=1
-      pnpm --dir web/storybook run typecheck
-      pnpm --dir web/storybook test
-      pnpm --dir web/storybook run build
-      runHook postBuild
-    '';
-    installPhase = "touch $out";
-  });
+  };
+
+  # the shared web setup (web/config): its tests (the setup rules, the colour rule, the app config)
+  web-config = web.check {
+    inherit pkgs;
+    pname = "${name}-check-web-config";
+    src = lib.fileset.toSource { inherit root; fileset = ../web/config; };
+    pnpmRoot = "web/config";
+    pnpmDeps = web.pnpmDeps {
+      inherit pkgs;
+      pname = "${name}-web-config";
+      root = ../web/config;
+      hash = "sha256-Ijz8poGZ/tzg7dI77MEY3u3xr88MJwer/MkUWcSjqx4=";
+    };
+  };
 
   # the web lint (web/lint): its own tests, then its rules over the sources of the web packages; the token pages of
   # the workshop show primitives on purpose and stay out of it

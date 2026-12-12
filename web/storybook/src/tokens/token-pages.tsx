@@ -86,7 +86,7 @@ export const swatch = (variable: string) => (
 export function ColorRoles() {
   const groups = new Map<string, string[]>();
   for (const role of Object.keys(colors.light)) {
-    const group = role.split(".")[0];
+    const [group = role] = role.split(".");
     groups.set(group, [...(groups.get(group) ?? []), role]);
   }
   return (

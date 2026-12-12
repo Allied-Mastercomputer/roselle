@@ -1,0 +1,8 @@
+# the peers are the consuming package's; this workspace installs only what the tests need
+autoInstallPeers: false
+
+# eslint-plugin-react and eslint-plugin-jsx-a11y run on ESLint 10 but still declare ESLint 9 as their newest peer
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: "10"
+    eslint-plugin-react>eslint: "10"

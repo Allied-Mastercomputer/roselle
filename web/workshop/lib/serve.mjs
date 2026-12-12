@@ -12,7 +12,7 @@ export const staticDir = join(here, "storybook-static");
 /** Builds the static Storybook when asked or when there is none yet. */
 export function ensureBuilt(force) {
   if (!force && existsSync(join(staticDir, "index.json"))) return;
-  const built = spawnSync("pnpm", ["run", "build"], { cwd: here, stdio: "inherit" });
+  const built = spawnSync("pnpm", ["run", "build-storybook"], { cwd: here, stdio: "inherit" });
   if (built.status !== 0) process.exit(built.status ?? 1);
 }
 
