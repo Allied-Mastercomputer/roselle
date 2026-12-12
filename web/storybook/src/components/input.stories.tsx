@@ -6,7 +6,7 @@ export default meta;
 
 export const States: StoryObj = {
   render: () => (
-    <div className="flex max-w-sm flex-col gap-3">
+    <div className="flex max-w-dialog-narrow flex-col gap-stack-gap">
       <Input aria-label="Title" placeholder="Chapter title" />
       <Input aria-label="Title" defaultValue="The letter from the north" />
       <Input aria-label="Title" aria-invalid defaultValue="" placeholder="A title is needed" />

@@ -26,10 +26,10 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 | `@allied/ui` (`web/ui`) | React UI primitives on those tokens, styled with Tailwind v4: button, icon button, badge, card, dialog, alert dialog, sheet, popover, tooltip, dropdown menu, command palette, select, input, textarea, switch, tabs, table, progress, skeleton, scroll area, separator, collapsible, page and section headers, empty state, markdown (CJK aware) and the toaster, plus `cn` (class merging that knows the token text roles). Visible texts come in as props. One import path per component: `@allied/ui/button`, `@allied/ui/cn`. |
 | `@allied/storybook` (`web/storybook`, private) | The design workshop: token pages and a story for every `@allied/ui` component on the real tokens, with theme, mode and density switches; its `pnpm shot` and `pnpm a11y` come from `@allied/workshop`. Not published; see its README. |
 | `@allied/workshop` (`web/workshop`) | The shared parts of an app's Storybook: the theme, mode and density switches (`@allied/workshop/look`) and the `allied-shot` and `allied-a11y` commands (headless screenshots and axe over every story). |
-| `@allied/lint` (`web/lint`) | `allied-lint <folder>...`: refuses a raw colour, a pixel spacing or size and a primitive token in component sources; exits 1 on a finding. |
+| `@allied/lint` (`web/lint`) | `allied-lint <folder>...`: refuses a raw colour, a palette colour, a pixel spacing or size, a Tailwind scale step or arbitrary value (`gap-2`, `size-4`, `w-64`, `text-sm`, `rounded-md`, `w-[…]`) and a primitive token in component sources; exits 1 on a finding. Spacing and sizes come from the semantic roles (`gap-inline-gap`, `gap-row-gap`, `gap-stack-gap`, `p-inset`, `p-panel-padding`, `size-icon`, `size-indicator`, `h-control-sm`, `w-menu-width`, `max-w-dialog-width`…), which follow the density; an app that wants other values overrides the token for the whole app in its theme layer, never one place. |
 
 The web packages are TypeScript sources taken by tag and path (pnpm), for example
-`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.8.1&path:/web/ui"`. An app using `@allied/ui` installs its peer
+`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.9.0&path:/web/ui"`. An app using `@allied/ui` installs its peer
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
@@ -49,8 +49,8 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.8.1" }
-am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.8.1" }
+am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.9.0" }
+am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.9.0" }
 ```
 
 ## Pets from Aseprite

@@ -22,6 +22,74 @@
     },
     "card-padding": {
       "$value": "{primitive.space.24}"
+    },
+    "inline-gap": {
+      "$value": "{primitive.space.4}",
+      "$description": "Between an icon and its text, or items of one line."
+    },
+    "stack-gap": {
+      "$value": "{primitive.space.12}",
+      "$description": "Between the blocks of one group."
+    },
+    "section-gap": {
+      "$value": "{primitive.space.16}",
+      "$description": "Between the groups of a page."
+    },
+    "region-gap": {
+      "$value": "{primitive.space.24}",
+      "$description": "Between the regions of a page."
+    },
+    "inset-tight": {
+      "$value": "{primitive.space.4}",
+      "$description": "Inside chips, badges and menu frames."
+    },
+    "inset": {
+      "$value": "{primitive.space.8}",
+      "$description": "Inside small boxes: list rows, code chips."
+    },
+    "inset-wide": {
+      "$value": "{primitive.space.12}",
+      "$description": "Inside medium boxes: menus' items, callouts."
+    },
+    "panel-padding": {
+      "$value": "{primitive.space.16}",
+      "$description": "Inside panels and popovers."
+    },
+    "indicator": {
+      "$value": "{primitive.space.8}",
+      "$description": "A status dot."
+    },
+    "bar": {
+      "$value": "{primitive.space.6}",
+      "$description": "The height of a thin bar (progress, a status mix)."
+    },
+    "icon-sm": {
+      "$value": "{primitive.size.icon.14}",
+      "$description": "A small icon, inside badges and dense rows."
+    },
+    "icon": {
+      "$value": "{primitive.size.icon.16}",
+      "$description": "An icon beside text."
+    },
+    "icon-lg": {
+      "$value": "{primitive.size.icon.20}",
+      "$description": "A standalone icon."
+    },
+    "icon-xl": {
+      "$value": "{primitive.size.icon.24}",
+      "$description": "An empty state's or a header's icon."
+    },
+    "control-xs": {
+      "$value": "{primitive.space.24}",
+      "$description": "An inline icon button inside a row."
+    },
+    "control-sm": {
+      "$value": "{primitive.size.control.32}",
+      "$description": "A small control: an icon button in a toolbar."
+    },
+    "control-lg": {
+      "$value": "{primitive.size.control.40}",
+      "$description": "A large control."
     }
   }
 }

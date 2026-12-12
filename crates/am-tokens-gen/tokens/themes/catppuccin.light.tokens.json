@@ -251,12 +251,19 @@
         "$value": "{primitive.color.catppuccin.bg1}"
       },
       "active": {
-        "$value": "{primitive.color.catppuccin.bg3}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.776471,
+            0.792157,
+            0.835294
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 251,
-              "true": "#BCC0CC"
+              "256": 252,
+              "true": "#C6CAD5"
             }
           }
         }

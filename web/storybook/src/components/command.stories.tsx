@@ -14,7 +14,7 @@ export default meta;
 
 export const Palette: StoryObj = {
   render: () => (
-    <div className="max-w-md rounded-card border border-border">
+    <div className="max-w-dialog-narrow rounded-card border border-border">
       <Command>
         <CommandInput placeholder="Type a command" />
         <CommandList>

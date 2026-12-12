@@ -1,6 +1,6 @@
 {
   "name": "@allied/workshop",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "The Allied design workshop's shared parts: the Storybook look switches (theme, mode, density) and the headless screenshot and accessibility commands",
   "license": "MIT OR Apache-2.0",
   "type": "module",

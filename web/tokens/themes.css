@@ -26,7 +26,7 @@
   --am-color-surface-sunken: var(--am-primitive-color-catppuccin-bgs);
   --am-color-surface-selected: var(--am-primitive-color-catppuccin-bg2);
   --am-color-surface-hover: var(--am-primitive-color-catppuccin-bg1);
-  --am-color-surface-active: var(--am-primitive-color-catppuccin-bg3);
+  --am-color-surface-active: oklch(0.8392 0.0159 269.9574);
   --am-color-surface-highlight: oklch(0.894 0.0424 272.29);
   --am-color-surface-scrim: oklch(0.4355 0.043 279.3249 / 0.5);
   --am-color-text-primary: oklch(0.4318 0.0431 279.3046);

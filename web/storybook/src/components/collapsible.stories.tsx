@@ -7,13 +7,13 @@ export default meta;
 
 export const Open: StoryObj = {
   render: () => (
-    <Collapsible defaultOpen className="flex max-w-md flex-col gap-2">
+    <Collapsible defaultOpen className="flex max-w-dialog-narrow flex-col gap-row-gap">
       <CollapsibleTrigger asChild>
         <Button variant="outline" className="self-start">
           Tool output
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent className="rounded-card border border-border bg-card p-4 font-mono text-code">
+      <CollapsibleContent className="rounded-card border border-border bg-card p-panel-padding font-mono text-code">
         read 3 files, 412 lines
       </CollapsibleContent>
     </Collapsible>
@@ -22,7 +22,7 @@ export const Open: StoryObj = {
 
 export const Closed: StoryObj = {
   render: () => (
-    <Collapsible className="flex max-w-md flex-col gap-2">
+    <Collapsible className="flex max-w-dialog-narrow flex-col gap-row-gap">
       <CollapsibleTrigger asChild>
         <Button variant="outline" className="self-start">
           Tool output

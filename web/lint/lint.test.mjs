@@ -18,10 +18,22 @@ test("a palette colour is refused", () => {
 });
 
 test("a pixel spacing or size is refused, the scale and density are not", () => {
-  assert.deepEqual(rules('<div className="p-[12px] -mt-[3px]" />'), ["px-spacing"]);
+  assert.deepEqual(rules('<div className="p-[12px] -mt-[3px]" />'), ["px-spacing", "scale-step"]);
   assert.deepEqual(rules('<div style={{ padding: "8px" }} />'), ["px-spacing"]);
-  assert.deepEqual(rules('<div className="p-4 gap-row-gap px-padding-x h-(--spacing-control-height)" />'), []);
+  assert.deepEqual(rules('<div className="p-panel-padding gap-row-gap px-padding-x h-(--spacing-control-height)" />'), []);
   assert.deepEqual(rules('<div className="ring-[3px] border-[1px]" />'), []);
+});
+
+test("a scale step is refused, a semantic utility and the keywords are not", () => {
+  for (const step of ["gap-2", "p-4", "py-0.5", "-mt-1", "size-4", "w-64", "max-w-md", "h-px", "w-1/2", "min-w-[8rem]",
+    "text-sm", "text-2xl", "rounded-md", "rounded-full", "rounded-t-lg", "leading-tight", "tracking-wide", "sm:gap-3"]) {
+    assert.deepEqual(rules(`<div className="${step}" />`), ["scale-step"], step);
+  }
+  assert.deepEqual(
+    rules('<div className="gap-inline-gap p-inset size-icon w-menu-width max-w-dialog-width text-body rounded-control rounded-pill" />'),
+    [],
+  );
+  assert.deepEqual(rules('<div className="w-full h-full min-w-0 inset-0 m-auto h-screen w-fit grid-cols-2 col-span-3" />'), []);
 });
 
 test("a primitive token is refused, a semantic one is not", () => {

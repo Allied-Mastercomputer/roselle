@@ -25,8 +25,8 @@ fn main() {
 | The gate | 13 |
 `;
 
-export const Static: StoryObj = { render: () => <Markdown text={text} className="max-w-2xl" /> };
+export const Static: StoryObj = { render: () => <Markdown text={text} className="max-w-reader-measure" /> };
 
 export const Streaming: StoryObj = {
-  render: () => <Markdown text={text.slice(0, 120)} streaming className="max-w-2xl" />,
+  render: () => <Markdown text={text.slice(0, 120)} streaming className="max-w-reader-measure" />,
 };

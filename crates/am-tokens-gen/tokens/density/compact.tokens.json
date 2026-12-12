@@ -20,6 +20,57 @@
     },
     "card-padding": {
       "$value": "{primitive.space.16}"
+    },
+    "inline-gap": {
+      "$value": "{primitive.space.2}"
+    },
+    "stack-gap": {
+      "$value": "{primitive.space.8}"
+    },
+    "section-gap": {
+      "$value": "{primitive.space.12}"
+    },
+    "region-gap": {
+      "$value": "{primitive.space.16}"
+    },
+    "inset-tight": {
+      "$value": "{primitive.space.2}"
+    },
+    "inset": {
+      "$value": "{primitive.space.6}"
+    },
+    "inset-wide": {
+      "$value": "{primitive.space.8}"
+    },
+    "panel-padding": {
+      "$value": "{primitive.space.12}"
+    },
+    "indicator": {
+      "$value": "{primitive.space.6}"
+    },
+    "bar": {
+      "$value": "{primitive.space.4}"
+    },
+    "icon-sm": {
+      "$value": "{primitive.space.12}"
+    },
+    "icon": {
+      "$value": "{primitive.size.icon.14}"
+    },
+    "icon-lg": {
+      "$value": "{primitive.size.icon.16}"
+    },
+    "icon-xl": {
+      "$value": "{primitive.size.icon.20}"
+    },
+    "control-xs": {
+      "$value": "{primitive.space.20}"
+    },
+    "control-sm": {
+      "$value": "{primitive.space.24}"
+    },
+    "control-lg": {
+      "$value": "{primitive.size.control.36}"
     }
   },
   "tui": {

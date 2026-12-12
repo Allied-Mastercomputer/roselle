@@ -21,7 +21,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control text-label font-medium transition-colors ease-fade outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 h-(--spacing-control-height) px-(--spacing-padding-x)",
+  "inline-flex items-center justify-center gap-row-gap whitespace-nowrap rounded-control text-label font-medium transition-colors ease-fade outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 h-(--spacing-control-height) px-(--spacing-padding-x)",
   {
     variants: {
       variant: {
@@ -54,7 +54,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
 
 /** A card's header. */
 export function CardHeader({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("flex flex-col gap-1 p-(--spacing-padding-x)", className)} {...props} />;
+  return <div className={cn("flex flex-col gap-inline-gap p-(--spacing-padding-x)", className)} {...props} />;
 }
 
 /** A card's title. */
@@ -85,7 +85,7 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
   );
 }
 
-const badgeVariants = cva("inline-flex items-center rounded-pill border px-2 py-0.5 text-caption font-medium", {
+const badgeVariants = cva("inline-flex items-center rounded-pill border px-item-padding-x py-inset-tight text-caption font-medium", {
   variants: {
     status: {
       waiting: "bg-status-waiting-bg text-status-waiting-fg border-status-waiting-border",
@@ -120,7 +120,7 @@ export const Tabs = TabsPrimitive.Root;
 
 /** The row of tab triggers. */
 export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
-  return <TabsPrimitive.List className={cn("inline-flex rounded-control bg-muted p-1 text-muted-foreground", className)} {...props} />;
+  return <TabsPrimitive.List className={cn("inline-flex rounded-control bg-muted p-inset-tight text-muted-foreground", className)} {...props} />;
 }
 
 /** One tab trigger. */
@@ -128,7 +128,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "rounded-control px-3 py-1 text-label data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-card",
+        "rounded-control px-padding-x py-item-padding-y text-label data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-card",
         className,
       )}
       {...props}
@@ -152,7 +152,7 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
       <DialogPrimitive.Overlay className="fixed inset-0 bg-surface-scrim" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-overlay border bg-popover p-6 text-popover-foreground shadow-modal",
+          "fixed left-inset-tight/2 top-inset-tight/2 w-full max-w-dialog-narrow -translate-x-1/2 -translate-y-1/2 rounded-overlay border bg-popover p-card-padding text-popover-foreground shadow-modal",
           className,
         )}
         {...props}

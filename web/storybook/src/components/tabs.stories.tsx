@@ -6,7 +6,7 @@ export default meta;
 
 export const Three: StoryObj = {
   render: () => (
-    <Tabs defaultValue="outline" className="max-w-md">
+    <Tabs defaultValue="outline" className="max-w-dialog-narrow">
       <TabsList>
         <TabsTrigger value="outline">Outline</TabsTrigger>
         <TabsTrigger value="review">Review</TabsTrigger>
@@ -14,10 +14,10 @@ export const Three: StoryObj = {
           Notes
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="outline" className="pt-3 text-text-secondary">
+      <TabsContent value="outline" className="pt-inset-wide text-text-secondary">
         Twelve events, three arcs.
       </TabsContent>
-      <TabsContent value="review" className="pt-3 text-text-secondary">
+      <TabsContent value="review" className="pt-inset-wide text-text-secondary">
         Two findings wait.
       </TabsContent>
     </Tabs>

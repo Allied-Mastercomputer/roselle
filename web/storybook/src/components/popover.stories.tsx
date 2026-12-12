@@ -11,7 +11,7 @@ export const Open: StoryObj = {
       <PopoverTrigger asChild>
         <Button variant="outline">Details</Button>
       </PopoverTrigger>
-      <PopoverContent align="start" aria-label="Chapter details" className="flex flex-col gap-1">
+      <PopoverContent align="start" aria-label="Chapter details" className="flex flex-col gap-inline-gap">
         <p className="text-label">Chapter 12</p>
         <p className="text-caption text-muted-foreground">3 412 characters, drafted today.</p>
       </PopoverContent>

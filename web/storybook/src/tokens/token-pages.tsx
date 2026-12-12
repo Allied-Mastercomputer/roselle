@@ -54,8 +54,8 @@ function useComputed(path: TokenPath): [React.RefObject<HTMLDivElement | null>, 
 function Row({ path, sample }: { path: TokenPath; sample: (variable: string) => React.ReactNode }) {
   const [ref, value] = useComputed(path);
   return (
-    <div ref={ref} className="flex items-center gap-4 border-b border-border py-2">
-      <div className="w-64 shrink-0">{sample(`var(${cssVar[path]})`)}</div>
+    <div ref={ref} className="flex items-center gap-section-gap border-b border-border py-padding-y">
+      <div className="w-field-width shrink-0">{sample(`var(${cssVar[path]})`)}</div>
       <div className="flex min-w-0 flex-col">
         <code className="font-mono text-code">{path}</code>
         <code className="font-mono text-caption text-muted-foreground">
@@ -79,7 +79,7 @@ export function TokenList({ prefix, sample }: { prefix: string; sample: (variabl
 }
 
 export const swatch = (variable: string) => (
-  <div className="h-8 w-full rounded-control border border-border" style={{ background: variable }} />
+  <div className="h-control-sm w-full rounded-control border border-border" style={{ background: variable }} />
 );
 
 /** The semantic colour roles, grouped by their first segment (surface, text, status…). */
@@ -90,11 +90,11 @@ export function ColorRoles() {
     groups.set(group, [...(groups.get(group) ?? []), role]);
   }
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-region-gap">
       {[...groups].map(([group, roles]) => (
-        <section key={group} className="flex flex-col gap-2">
+        <section key={group} className="flex flex-col gap-row-gap">
           <h2 className="text-heading">{group}</h2>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-stack-gap">
             {roles.map((role) => (
               <RoleSwatch key={role} role={role} />
             ))}
@@ -110,9 +110,9 @@ function RoleSwatch({ role }: { role: string }) {
   const known = path in cssVar;
   const [ref, value] = useComputed(known ? path : ("color.surface.ground" as TokenPath));
   return (
-    <div ref={ref} className="flex flex-col gap-1">
+    <div ref={ref} className="flex flex-col gap-inline-gap">
       <div
-        className="h-12 rounded-control border border-border"
+        className="h-control-lg rounded-control border border-border"
         style={{ background: known ? `var(${cssVar[path]})` : undefined }}
       />
       <code className="font-mono text-caption">{role}</code>

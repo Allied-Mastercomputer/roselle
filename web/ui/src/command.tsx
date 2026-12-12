@@ -23,12 +23,12 @@ export function CommandInput({
   ...props
 }: ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="flex h-12 items-center gap-row-gap border-b px-padding-x">
-      <SearchIcon className="size-4 shrink-0 opacity-50" />
+    <div data-slot="command-input-wrapper" className="flex h-control-lg items-center gap-row-gap border-b px-padding-x">
+      <SearchIcon className="size-icon shrink-0 opacity-50" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "flex h-10 w-full bg-transparent py-3 text-body outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-control-lg w-full bg-transparent py-inset-wide text-body outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
         {...props}
@@ -43,7 +43,7 @@ export function CommandList({ className, ...props }: ComponentProps<typeof Comma
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "max-h-[min(60dvh,24rem)] scroll-py-1 overflow-x-hidden overflow-y-auto",
+        "max-h-menu-max-height scroll-py-inset-tight overflow-x-hidden overflow-y-auto",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ export function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-item-padding-x [&_[cmdk-group-heading]]:py-item-padding-y [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:text-muted-foreground",
+        "overflow-hidden p-inset-tight text-foreground [&_[cmdk-group-heading]]:px-item-padding-x [&_[cmdk-group-heading]]:py-item-padding-y [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:text-muted-foreground",
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ export function CommandItem({ className, ...props }: ComponentProps<typeof Comma
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "relative flex cursor-default items-center gap-row-gap rounded-control px-item-padding-x py-item-padding-y text-body outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-row-gap rounded-control px-item-padding-x py-item-padding-y text-body outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
         className,
       )}
       {...props}
@@ -98,7 +98,7 @@ export function CommandShortcut({ className, ...props }: ComponentProps<"span">)
   return (
     <span
       data-slot="command-shortcut"
-      className={cn("ml-auto text-caption tracking-widest text-muted-foreground", className)}
+      className={cn("ml-auto text-caption text-muted-foreground", className)}
       {...props}
     />
   );

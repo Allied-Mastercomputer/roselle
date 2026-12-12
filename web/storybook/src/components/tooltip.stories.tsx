@@ -7,7 +7,7 @@ export default meta;
 
 export const Open: StoryObj = {
   render: () => (
-    <div className="p-12">
+    <div className="p-card-padding">
       <TooltipProvider>
         <Tooltip defaultOpen>
           <TooltipTrigger asChild>

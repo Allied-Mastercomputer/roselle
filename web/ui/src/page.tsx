@@ -33,7 +33,7 @@ export function PageHeader({
   readonly children?: ReactNode;
 }) {
   return (
-    <header data-slot="page-header" className="flex flex-col gap-1">
+    <header data-slot="page-header" className="flex flex-col gap-inline-gap">
       <h1 className="text-title">{title}</h1>
       <p className="text-body text-muted-foreground">{description}</p>
       {children}

@@ -15,7 +15,7 @@ const items = (
 export const Closed: StoryObj = {
   render: () => (
     <Select defaultValue="review">
-      <SelectTrigger aria-label="State" className="w-48">
+      <SelectTrigger aria-label="State" className="w-menu-width">
         <SelectValue />
       </SelectTrigger>
       {items}
@@ -26,7 +26,7 @@ export const Closed: StoryObj = {
 export const Open: StoryObj = {
   render: () => (
     <Select defaultValue="review" defaultOpen>
-      <SelectTrigger aria-label="State" className="w-48">
+      <SelectTrigger aria-label="State" className="w-menu-width">
         <SelectValue />
       </SelectTrigger>
       {items}

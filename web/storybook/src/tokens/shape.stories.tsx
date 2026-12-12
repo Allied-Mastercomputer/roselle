@@ -5,7 +5,7 @@ const meta: Meta = { title: "Tokens/Shape" };
 export default meta;
 
 const box = (style: React.CSSProperties) => (
-  <div className="h-12 w-24 border border-border bg-card" style={style} />
+  <div className="h-control-lg w-menu-min border border-border bg-card" style={style} />
 );
 
 /** Corner radii by role. */

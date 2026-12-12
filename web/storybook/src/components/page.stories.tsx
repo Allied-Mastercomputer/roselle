@@ -7,7 +7,7 @@ export default meta;
 
 const header = (
   <PageHeader title="Library" description="Every book, its state and its last session.">
-    <div className="flex gap-2 pt-2">
+    <div className="flex gap-row-gap pt-inset">
       <Button size="sm">New book</Button>
     </div>
   </PageHeader>

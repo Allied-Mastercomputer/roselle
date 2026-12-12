@@ -21,7 +21,7 @@ export function CommandDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         closeLabel={closeLabel}
-        className="top-[15%] translate-y-0 overflow-hidden p-0 [&_[data-slot=command-input-wrapper]]:pr-10"
+        className="top-region-gap bottom-auto overflow-hidden p-0 [&_[data-slot=command-input-wrapper]]:pr-control-sm"
       >
         <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>
         <Command>{children}</Command>

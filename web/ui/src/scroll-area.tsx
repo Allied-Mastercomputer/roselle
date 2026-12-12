@@ -28,11 +28,11 @@ export function ScrollArea({
   );
 }
 
-const scrollBarVariants = cva("flex touch-none p-px transition-colors select-none", {
+const scrollBarVariants = cva("flex touch-none p-inset-tight transition-colors select-none", {
   variants: {
     orientation: {
-      vertical: "h-full w-2.5 border-l border-l-transparent",
-      horizontal: "h-2.5 flex-col border-t border-t-transparent",
+      vertical: "h-full w-indicator border-l border-l-transparent",
+      horizontal: "h-indicator flex-col border-t border-t-transparent",
     },
   },
   defaultVariants: { orientation: "vertical" },

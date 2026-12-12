@@ -19,7 +19,7 @@ export const Default: Story = {};
 /** Every variant side by side. */
 export const Variants: Story = {
   render: (args) => (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-row-gap">
       {(["default", "secondary", "outline", "ghost", "destructive", "link"] as const).map((variant) => (
         <Button key={variant} {...args} variant={variant}>
           {variant}

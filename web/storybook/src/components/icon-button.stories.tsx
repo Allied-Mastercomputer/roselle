@@ -7,7 +7,7 @@ export default meta;
 
 export const Variants: StoryObj = {
   render: () => (
-    <div className="flex gap-2">
+    <div className="flex gap-row-gap">
       <IconButton label="Search">
         <Search />
       </IconButton>

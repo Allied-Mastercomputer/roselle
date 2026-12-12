@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The web lint: components speak in tokens. It refuses a raw colour, a pixel spacing or size, and a primitive token
-// in the source of a component; a utility over the semantic, component and space tokens is the way to say it.
+// The web lint: components speak in tokens. It refuses a raw colour, a pixel spacing or size, a Tailwind scale step
+// and a primitive token in the source of a component; a utility over the semantic and component tokens is the way to
+// say it (`gap-row-gap`, `p-inset`, `size-icon`, `w-menu-width`, `text-body`, `rounded-control`).
 //
 //   allied-lint <folder>...      prints every finding as file:line rule text, exits 1 when there is one
 
@@ -13,6 +14,9 @@ const PALETTE =
 const PAINT = "bg|text|border|ring|fill|stroke|from|via|to|outline|divide|shadow|accent|caret|decoration";
 const BOX =
   "p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|min-h|max-w|max-h|top|right|bottom|left|inset|inset-x|inset-y|basis";
+
+/** A step of Tailwind's scale: a number other than 0, a fraction, `px`, a named size or an arbitrary value. */
+const STEP = String.raw`(?:0\.\d+|[1-9]\d*(?:\.\d+)?|\d+/\d+|px|\[[^\]]*\d[^\]]*\]|\d?xs|sm|md|lg|\d?xl|prose)`;
 
 /** The rules: a name, what it refuses, and the pattern that finds it. */
 export const RULES = [
@@ -30,6 +34,16 @@ export const RULES = [
     name: "px-spacing",
     what: "a pixel size or spacing; use the space scale or a density utility",
     pattern: new RegExp(`(?<![\\w-])-?(?:${BOX})-\\[-?\\d*\\.?\\d+px\\]|style=\\{\\{[^}]*\\d\\s*px`),
+  },
+  {
+    name: "scale-step",
+    what: "a Tailwind scale step or arbitrary value; use a semantic or component token utility",
+    pattern: new RegExp(
+      `(?<![\\w-])-?(?:${BOX})-${STEP}(?![\\w-])` +
+        String.raw`|(?<![\w-])text-(?:xs|sm|base|lg|\d?xl)(?![\w-])` +
+        String.raw`|(?<![\w-])rounded(?:-[trblse]{1,2})?-(?:xs|sm|md|lg|\d?xl|full|\[[^\]]*\d[^\]]*\])(?![\w-])` +
+        String.raw`|(?<![\w-])(?:leading-(?:none|tight|snug|normal|relaxed|loose|\d+)|tracking-(?:tighter|tight|normal|wide|wider|widest))(?![\w-])`,
+    ),
   },
   {
     name: "primitive-token",

@@ -4,7 +4,7 @@ import { TokenList } from "./token-pages";
 const meta: Meta = { title: "Tokens/Motion" };
 export default meta;
 
-const dot = () => <div className="size-3 rounded-full bg-primary" />;
+const dot = () => <div className="size-icon-sm rounded-pill bg-primary" />;
 
 /** Motion roles (fade, slide, expand, exit) with their duration and easing. */
 export const Roles: StoryObj = { render: () => <TokenList prefix="motion." sample={dot} /> };
@@ -12,7 +12,7 @@ export const Roles: StoryObj = { render: () => <TokenList prefix="motion." sampl
 /** Primitive durations and easings. */
 export const Primitives: StoryObj = {
   render: () => (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-region-gap">
       <TokenList prefix="primitive.duration." sample={dot} />
       <TokenList prefix="primitive.easing." sample={dot} />
     </div>

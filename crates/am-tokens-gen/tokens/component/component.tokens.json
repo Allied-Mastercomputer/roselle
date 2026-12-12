@@ -100,6 +100,79 @@
         },
         "$description": "The main column's narrowest width while the right panel pushes it."
       }
+    },
+    "hairline": {
+      "width": {
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "A one-pixel rule or bar."
+      }
+    },
+    "menu": {
+      "width": {
+        "$value": {
+          "value": 224,
+          "unit": "px"
+        },
+        "$description": "A dropdown or context menu."
+      },
+      "min": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        },
+        "$description": "The narrowest a menu or a select list gets."
+      },
+      "max-height": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
+        "$description": "The tallest a menu or list gets before it scrolls."
+      }
+    },
+    "field": {
+      "width": {
+        "$value": {
+          "value": 256,
+          "unit": "px"
+        },
+        "$description": "A free-standing input or filter."
+      },
+      "narrow": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        },
+        "$description": "A narrow field: a select beside others."
+      }
+    },
+    "popover": {
+      "width": {
+        "$value": {
+          "value": 288,
+          "unit": "px"
+        },
+        "$description": "A popover or hover card."
+      }
+    },
+    "dialog": {
+      "width": {
+        "$value": {
+          "value": 512,
+          "unit": "px"
+        },
+        "$description": "A dialog."
+      },
+      "narrow": {
+        "$value": {
+          "value": 448,
+          "unit": "px"
+        },
+        "$description": "A narrow dialog or a form."
+      }
     }
   }
 }

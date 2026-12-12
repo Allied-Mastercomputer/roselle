@@ -1,6 +1,6 @@
 {
   "name": "@allied/web-config",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "The web setup every Allied harness app and workshop shares: ESLint, Prettier, TypeScript, Vite, Vitest and Storybook presets, the tool versions, and the check that an app carries no copy of them",
   "license": "MIT OR Apache-2.0",
   "type": "module",

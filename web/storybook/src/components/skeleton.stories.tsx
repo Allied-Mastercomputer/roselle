@@ -6,10 +6,10 @@ export default meta;
 
 export const Card: StoryObj = {
   render: () => (
-    <div className="flex max-w-sm flex-col gap-2">
-      <Skeleton className="h-6 w-1/2" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-4/5" />
+    <div className="flex max-w-dialog-narrow flex-col gap-row-gap">
+      <Skeleton className="h-icon-xl w-bar/2" />
+      <Skeleton className="h-icon w-full" />
+      <Skeleton className="h-icon w-icon/5" />
     </div>
   ),
 };

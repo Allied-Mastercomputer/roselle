@@ -9,7 +9,7 @@ const variants = ["default", "secondary", "destructive", "outline", "waiting", "
 /** Every variant: the plain ones, then the run states. */
 export const Variants: StoryObj = {
   render: () => (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-row-gap">
       {variants.map((variant) => (
         <Badge key={variant} variant={variant}>
           {variant}

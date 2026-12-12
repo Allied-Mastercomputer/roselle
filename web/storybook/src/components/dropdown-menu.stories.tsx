@@ -27,7 +27,7 @@ export const Open: StoryObj = {
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Chapter</Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-56">
+      <DropdownMenuContent align="start" className="w-menu-width">
         <DropdownMenuLabel>Chapter 12</DropdownMenuLabel>
         <DropdownMenuGroup>
           <DropdownMenuItem>

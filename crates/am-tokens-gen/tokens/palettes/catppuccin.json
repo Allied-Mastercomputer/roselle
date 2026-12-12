@@ -44,5 +44,10 @@
     "cyan": "#94e2d5",
     "blue": "#89b4fa",
     "purple": "#cba6f7"
+  },
+  "roles": {
+    "light": {
+      "surface.active": "mix(bg2,bg3,0.35)"
+    }
   }
 }

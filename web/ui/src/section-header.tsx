@@ -15,9 +15,9 @@ export function SectionHeader({
   readonly children?: ReactNode;
 }) {
   return (
-    <div className="flex min-h-8 items-center justify-between gap-row-gap">
+    <div className="flex min-h-control-sm items-center justify-between gap-row-gap">
       <h2 id={id} className="flex items-center gap-row-gap text-label text-muted-foreground uppercase">
-        {Icon && <Icon aria-hidden className="size-4" />}
+        {Icon && <Icon aria-hidden className="size-icon" />}
         {title}
       </h2>
       {children}

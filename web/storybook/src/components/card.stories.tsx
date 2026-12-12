@@ -7,7 +7,7 @@ export default meta;
 
 export const Full: StoryObj = {
   render: () => (
-    <Card className="max-w-md">
+    <Card className="max-w-dialog-narrow">
       <CardHeader>
         <CardTitle>Chapter 12</CardTitle>
         <CardDescription>Drafted, waiting for review.</CardDescription>
@@ -18,7 +18,7 @@ export const Full: StoryObj = {
         </CardAction>
       </CardHeader>
       <CardContent className="text-text-secondary">Twelve events, three arcs, two findings.</CardContent>
-      <CardFooter className="gap-2">
+      <CardFooter className="gap-row-gap">
         <Button size="sm">Review</Button>
         <Button size="sm" variant="outline">
           Later
@@ -30,7 +30,7 @@ export const Full: StoryObj = {
 
 export const Plain: StoryObj = {
   render: () => (
-    <Card className="max-w-md">
+    <Card className="max-w-dialog-narrow">
       <CardContent>A card with content only.</CardContent>
     </Card>
   ),

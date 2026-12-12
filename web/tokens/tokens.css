@@ -346,6 +346,23 @@
   --am-density-item-padding-x: var(--am-primitive-space-8);
   --am-density-item-padding-y: var(--am-primitive-space-6);
   --am-density-card-padding: var(--am-primitive-space-24);
+  --am-density-inline-gap: var(--am-primitive-space-4);
+  --am-density-stack-gap: var(--am-primitive-space-12);
+  --am-density-section-gap: var(--am-primitive-space-16);
+  --am-density-region-gap: var(--am-primitive-space-24);
+  --am-density-inset-tight: var(--am-primitive-space-4);
+  --am-density-inset: var(--am-primitive-space-8);
+  --am-density-inset-wide: var(--am-primitive-space-12);
+  --am-density-panel-padding: var(--am-primitive-space-16);
+  --am-density-indicator: var(--am-primitive-space-8);
+  --am-density-bar: var(--am-primitive-space-6);
+  --am-density-icon-sm: var(--am-primitive-size-icon-14);
+  --am-density-icon: var(--am-primitive-size-icon-16);
+  --am-density-icon-lg: var(--am-primitive-size-icon-20);
+  --am-density-icon-xl: var(--am-primitive-size-icon-24);
+  --am-density-control-xs: var(--am-primitive-space-24);
+  --am-density-control-sm: var(--am-primitive-size-control-32);
+  --am-density-control-lg: var(--am-primitive-size-control-40);
   --am-component-sidebar-width: 280px;
   --am-component-sidebar-min: 264px;
   --am-component-sidebar-max: 420px;
@@ -360,6 +377,15 @@
   --am-component-panel-first-share: 0.45;
   --am-component-panel-max-share: 0.7;
   --am-component-centre-min: 400px;
+  --am-component-hairline-width: 1px;
+  --am-component-menu-width: 224px;
+  --am-component-menu-min: 128px;
+  --am-component-menu-max-height: 320px;
+  --am-component-field-width: 256px;
+  --am-component-field-narrow: 160px;
+  --am-component-popover-width: 288px;
+  --am-component-dialog-width: 512px;
+  --am-component-dialog-narrow: 448px;
 }
 
 .dark,
@@ -478,6 +504,23 @@
   --am-density-item-padding-x: var(--am-primitive-space-6);
   --am-density-item-padding-y: var(--am-primitive-space-4);
   --am-density-card-padding: var(--am-primitive-space-16);
+  --am-density-inline-gap: var(--am-primitive-space-2);
+  --am-density-stack-gap: var(--am-primitive-space-8);
+  --am-density-section-gap: var(--am-primitive-space-12);
+  --am-density-region-gap: var(--am-primitive-space-16);
+  --am-density-inset-tight: var(--am-primitive-space-2);
+  --am-density-inset: var(--am-primitive-space-6);
+  --am-density-inset-wide: var(--am-primitive-space-8);
+  --am-density-panel-padding: var(--am-primitive-space-12);
+  --am-density-indicator: var(--am-primitive-space-6);
+  --am-density-bar: var(--am-primitive-space-4);
+  --am-density-icon-sm: var(--am-primitive-space-12);
+  --am-density-icon: var(--am-primitive-size-icon-14);
+  --am-density-icon-lg: var(--am-primitive-size-icon-16);
+  --am-density-icon-xl: var(--am-primitive-size-icon-20);
+  --am-density-control-xs: var(--am-primitive-space-20);
+  --am-density-control-sm: var(--am-primitive-space-24);
+  --am-density-control-lg: var(--am-primitive-size-control-36);
 }
 
 @media (prefers-reduced-motion: reduce) {
