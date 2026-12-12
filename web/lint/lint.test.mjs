@@ -26,7 +26,7 @@ test("a pixel spacing or size is refused, the scale and density are not", () => 
 
 test("a scale step is refused, a semantic utility and the keywords are not", () => {
   for (const step of ["gap-2", "p-4", "py-0.5", "-mt-1", "size-4", "w-64", "max-w-md", "h-px", "w-1/2", "min-w-[8rem]",
-    "text-sm", "text-2xl", "rounded-md", "rounded-full", "rounded-t-lg", "leading-tight", "tracking-wide", "sm:gap-3"]) {
+    "text-sm", "text-2xl", "top-inset-tight/2", "rounded-md", "rounded-full", "rounded-t-lg", "leading-tight", "tracking-wide", "sm:gap-3"]) {
     assert.deepEqual(rules(`<div className="${step}" />`), ["scale-step"], step);
   }
   assert.deepEqual(

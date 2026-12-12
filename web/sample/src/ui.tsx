@@ -152,7 +152,7 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
       <DialogPrimitive.Overlay className="fixed inset-0 bg-surface-scrim" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-inset-tight/2 top-inset-tight/2 w-full max-w-dialog-narrow -translate-x-1/2 -translate-y-1/2 rounded-overlay border bg-popover p-card-padding text-popover-foreground shadow-modal",
+          "fixed inset-x-padding-x inset-y-0 m-auto h-fit max-w-dialog-narrow rounded-overlay border bg-popover p-card-padding text-popover-foreground shadow-modal",
           className,
         )}
         {...props}

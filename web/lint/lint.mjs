@@ -16,7 +16,7 @@ const BOX =
   "p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|min-h|max-w|max-h|top|right|bottom|left|inset|inset-x|inset-y|basis";
 
 /** A step of Tailwind's scale: a number other than 0, a fraction, `px`, a named size or an arbitrary value. */
-const STEP = String.raw`(?:0\.\d+|[1-9]\d*(?:\.\d+)?|\d+/\d+|px|\[[^\]]*\d[^\]]*\]|\d?xs|sm|md|lg|\d?xl|prose)`;
+const STEP = String.raw`(?:\d+/\d+|0\.\d+|[1-9]\d*(?:\.\d+)?|px|\[[^\]]*\d[^\]]*\]|\d?xs|sm|md|lg|\d?xl|prose)`;
 
 /** The rules: a name, what it refuses, and the pattern that finds it. */
 export const RULES = [
@@ -40,6 +40,7 @@ export const RULES = [
     what: "a Tailwind scale step or arbitrary value; use a semantic or component token utility",
     pattern: new RegExp(
       `(?<![\\w-])-?(?:${BOX})-${STEP}(?![\\w-])` +
+        `|(?<![\\w-])-?(?:${BOX})-[a-z][\\w-]*/\\d` +
         String.raw`|(?<![\w-])text-(?:xs|sm|base|lg|\d?xl)(?![\w-])` +
         String.raw`|(?<![\w-])rounded(?:-[trblse]{1,2})?-(?:xs|sm|md|lg|\d?xl|full|\[[^\]]*\d[^\]]*\])(?![\w-])` +
         String.raw`|(?<![\w-])(?:leading-(?:none|tight|snug|normal|relaxed|loose|\d+)|tracking-(?:tighter|tight|normal|wide|wider|widest))(?![\w-])`,

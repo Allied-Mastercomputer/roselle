@@ -29,7 +29,7 @@ Rust on [ratatui](https://ratatui.rs), and only `am-tui-kit` depends on a render
 | `@allied/lint` (`web/lint`) | `allied-lint <folder>...`: refuses a raw colour, a palette colour, a pixel spacing or size, a Tailwind scale step or arbitrary value (`gap-2`, `size-4`, `w-64`, `text-sm`, `rounded-md`, `w-[…]`) and a primitive token in component sources; exits 1 on a finding. Spacing and sizes come from the semantic roles (`gap-inline-gap`, `gap-row-gap`, `gap-stack-gap`, `p-inset`, `p-panel-padding`, `size-icon`, `size-indicator`, `h-control-sm`, `w-menu-width`, `max-w-dialog-width`…), which follow the density; an app that wants other values overrides the token for the whole app in its theme layer, never one place. |
 
 The web packages are TypeScript sources taken by tag and path (pnpm), for example
-`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.9.2&path:/web/ui"`. An app using `@allied/ui` installs its peer
+`"@allied/ui": "github:Allied-Mastercomputer/roselle#v0.9.3&path:/web/ui"`. An app using `@allied/ui` installs its peer
 dependencies and lets Tailwind scan the package: `@source "../node_modules/@allied/ui/src";` in its stylesheet (the
 path from the stylesheet to the app's `node_modules`).
 
@@ -49,8 +49,8 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.9.2" }
-am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.9.2" }
+am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.9.3" }
+am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.9.3" }
 ```
 
 ## Pets from Aseprite

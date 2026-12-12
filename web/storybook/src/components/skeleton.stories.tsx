@@ -7,9 +7,9 @@ export default meta;
 export const Card: StoryObj = {
   render: () => (
     <div className="flex max-w-dialog-narrow flex-col gap-row-gap">
-      <Skeleton className="h-icon-xl w-bar/2" />
+      <Skeleton className="h-icon-xl w-field-narrow" />
       <Skeleton className="h-icon w-full" />
-      <Skeleton className="h-icon w-icon/5" />
+      <Skeleton className="h-icon w-field-width" />
     </div>
   ),
 };
