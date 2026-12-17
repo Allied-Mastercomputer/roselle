@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<div class="cover">
+<style>
+  html, body { margin: 0; }
+  .cover { width: 960px; height: 288px; background: var(--am-color-surface-ground); position: relative; overflow: hidden; }
+  .band { display: block; }
+  .b { rx: var(--am-radius-card); }
+  .accent { fill: var(--am-color-accent-default); }
+  .running { fill: var(--am-color-status-running-fg); }
+  .gold { fill: var(--am-color-harness-approval); }
+  .sunken { fill: var(--am-color-surface-sunken); }
+  .ink { fill: var(--am-color-text-primary); }
+  .dot { fill: var(--am-color-surface-ground); opacity: 0.5; }
+  .text { position: absolute; left: 32px; bottom: 32px; max-width: 900px; }
+  .name { font-family: var(--font-sans); font-weight: 700; font-size: 64px; line-height: 0.95; color: var(--am-color-text-primary); }
+  .tag { margin-top: 12px; font-family: var(--font-sans); font-size: 14px; color: var(--am-color-text-secondary); }
+</style>
+<!--
+blocks: am-color-accent-default 240x112, am-color-status-running-fg 160x112, am-color-harness-approval 120x112, am-color-surface-sunken 200x112, am-color-text-primary 104x112
+arrangement: one top band of unequal blocks bleeding off the right edge; the name below it (too wide for the left zone)
+pattern: dot grid at --am-density-inset (8px) in --am-color-surface-ground over the accent and ink blocks — precise, technical, mono-friendly interface system on a 4px grid
+steps and radii: gaps --am-density-inline-gap (4px), radius --am-radius-card (8px) on block corners
+-->
+<svg class="band" viewBox="0 0 960 112" width="960" height="112" aria-hidden="true">
+  <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle class="dot" cx="4" cy="4" r="1"/></pattern></defs>
+  <rect class="b accent" x="0" y="0" width="240" height="112"/>
+  <rect class="b running" x="244" y="0" width="160" height="112"/>
+  <rect class="b gold" x="408" y="0" width="120" height="112"/>
+  <rect class="b sunken" x="532" y="0" width="200" height="112"/>
+  <rect class="b ink" x="736" y="0" width="240" height="112"/>
+  <rect x="0" y="0" width="240" height="112" fill="url(#dots)"/>
+  <rect x="736" y="0" width="240" height="112" fill="url(#dots)"/>
+</svg>
+<div class="text">
+  <div class="name">Allied Design System</div>
+  <div class="tag">Semantic tokens shared by every Allied-Mastercomputer app.</div>
+</div>
+</div>
+<script></script>

@@ -20,6 +20,8 @@ let
       ../rust-toolchain.toml
       ../crates
       ../web/tokens
+      ../web/design-system/tokens.json
+      ../web/design-system/tokens.css
       ../docs/tokens.html
     ];
   };

@@ -56,7 +56,7 @@ fn on_web(token: &Token) -> bool {
     !token.path.starts_with("tui.")
 }
 
-fn number(n: f64) -> String {
+pub(crate) fn number(n: f64) -> String {
     let s = format!("{n:.4}");
     let s = s.trim_end_matches('0').trim_end_matches('.');
     if s == "-0" {
@@ -77,7 +77,7 @@ pub fn colour(c: &Color) -> String {
     }
 }
 
-fn dimension(d: Dimension) -> String {
+pub(crate) fn dimension(d: Dimension) -> String {
     let unit = match d.unit {
         DimensionUnit::Px => "px",
         DimensionUnit::Rem => "rem",
@@ -85,15 +85,15 @@ fn dimension(d: Dimension) -> String {
     format!("{}{unit}", number(d.value))
 }
 
-fn duration(d: Duration) -> String {
+pub(crate) fn duration(d: Duration) -> String {
     format!("{}ms", number(d.ms))
 }
 
-fn bezier(b: [f64; 4]) -> String {
+pub(crate) fn bezier(b: [f64; 4]) -> String {
     format!("cubic-bezier({}, {}, {}, {})", number(b[0]), number(b[1]), number(b[2]), number(b[3]))
 }
 
-fn families(list: &[String]) -> String {
+pub(crate) fn families(list: &[String]) -> String {
     const GENERIC: [&str; 6] = ["serif", "sans-serif", "monospace", "system-ui", "ui-monospace", "cursive"];
     list.iter()
         .map(|f| if GENERIC.contains(&f.as_str()) { f.clone() } else { format!("\"{f}\"") })

@@ -1,0 +1,461 @@
+//! The design-system outputs in `web/design-system/`: `tokens.json`, the tokens as flat lists (colours and shadows
+//! per theme, type styles, spacing with its compact value, radius, border width, layout sizes, durations and
+//! easings), and `tokens.css`, the custom properties that list compiles to. With the hand-written `README.md` and
+//! cover in the same folder they form a browsable design system that tools read and design with.
+
+use std::fmt::Write as _;
+
+use serde_json::{json, Map, Value as Json};
+
+use super::web::{bezier, colour, dimension, duration, families, number, var_name};
+use super::Contexts;
+use crate::{Color, Error, Shadow, Token, TokenSet, Value};
+
+/// The most themes a design-system document shows.
+pub const MAX_THEMES: usize = 8;
+
+/// The first line of `tokens.css`, which names the file it is compiled from.
+const CSS_HEADER: &str = "/* Allied Design System — generated from tokens.json */\n";
+
+/// A token with one value.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Listed {
+    /// The custom property without its dashes (`am-density-inset`).
+    pub name: String,
+    /// The CSS value.
+    pub value: String,
+    /// When to use it.
+    pub usage: String,
+}
+
+/// A token with one value per theme, in theme order.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Themed {
+    /// The custom property without its dashes.
+    pub name: String,
+    /// The CSS value in each theme.
+    pub values: Vec<String>,
+    /// When to use it.
+    pub usage: String,
+}
+
+/// A text style: one typography role.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Style {
+    /// The class name (`am-typography-body`).
+    pub name: String,
+    /// The key of its family stack (`sans`).
+    pub family: String,
+    /// Font size.
+    pub size: String,
+    /// Font weight.
+    pub weight: u16,
+    /// Line height, unitless.
+    pub line_height: String,
+    /// Letter spacing.
+    pub letter_spacing: String,
+    /// When to use it.
+    pub usage: String,
+}
+
+/// A family of single-value tokens, under its key in `tokens.json`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Family {
+    /// The key (`spacing`, `borderWidth`).
+    pub key: &'static str,
+    /// A note on the whole family.
+    pub note: Option<&'static str>,
+    /// Its tokens.
+    pub tokens: Vec<Listed>,
+}
+
+/// Everything `tokens.json` and `tokens.css` hold.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Document {
+    /// Each theme's id and display name: neutral light and dark, then the dark ground of each shared theme.
+    pub themes: Vec<(String, String)>,
+    /// The semantic colours.
+    pub colours: Vec<Themed>,
+    /// The elevations.
+    pub shadows: Vec<Themed>,
+    /// The family stacks by key.
+    pub stacks: Vec<(String, String)>,
+    /// The text styles by group name, with the group's stack key.
+    pub groups: Vec<(String, String, Vec<Style>)>,
+    /// Spacing, radius and the other single-value families.
+    pub families: Vec<Family>,
+}
+
+/// The custom property of a path without its leading dashes.
+fn bare(path: &str) -> String {
+    var_name(path).trim_start_matches('-').to_owned()
+}
+
+/// A token's usage: its description, or its path read as words (`density.padding-x` gives `Density: padding x.`).
+fn usage(token: &Token) -> String {
+    if let Some(description) = &token.description {
+        return description.clone();
+    }
+    let mut parts = token.path.split('.');
+    let group = parts.next().unwrap_or_default();
+    let mut words: Vec<String> = parts.map(|p| p.replace('-', " ")).collect();
+    let head = capitalised(group);
+    if words.is_empty() {
+        return format!("{head}.");
+    }
+    if group == "color" {
+        let sub = words.remove(0);
+        return format!("{}: {}.", capitalised(&sub), if words.is_empty() { sub.clone() } else { words.join(" ") });
+    }
+    format!("{head}: {}.", words.join(" "))
+}
+
+fn capitalised(word: &str) -> String {
+    match word.split_at_checked(1) {
+        Some((first, rest)) => format!("{}{rest}", first.to_uppercase()),
+        None => String::new(),
+    }
+}
+
+/// A theme name as a title (`tokyo-night` gives `Tokyo Night`).
+fn title(name: &str) -> String {
+    name.split('-').map(capitalised).collect::<Vec<_>>().join(" ")
+}
+
+/// A colour as the document writes it: `oklch()` when opaque, `#rrggbbaa` with alpha (the list format takes plain
+/// function arguments only).
+#[must_use]
+pub fn colour_value(color: &Color) -> String {
+    if color.alpha >= 1.0 {
+        return colour(color);
+    }
+    let (r, g, b) = color.oklch.to_srgb().to_u8();
+    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to 0–255 and rounded")]
+    let alpha = (color.alpha.clamp(0.0, 1.0) * 255.0).round() as u8;
+    format!("#{r:02x}{g:02x}{b:02x}{alpha:02x}")
+}
+
+fn shadow_value(layers: &[Shadow]) -> String {
+    layers
+        .iter()
+        .map(|s| {
+            let inset = if s.inset { "inset " } else { "" };
+            format!(
+                "{inset}{} {} {} {} {}",
+                dimension(s.offset_x),
+                dimension(s.offset_y),
+                dimension(s.blur),
+                dimension(s.spread),
+                colour_value(&s.color)
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// The value of `path` in every theme, through `show`; a theme without it is an error.
+fn per_theme(themes: &[&TokenSet], path: &str, show: impl Fn(&Value) -> Option<String>) -> Result<Vec<String>, Error> {
+    themes
+        .iter()
+        .map(|set| {
+            set.get(path)
+                .and_then(|t| show(&t.value))
+                .ok_or_else(|| Error::Emit { what: format!("the design system needs {path} in every theme") })
+        })
+        .collect()
+}
+
+fn single(set: &TokenSet, group: &str) -> Vec<Listed> {
+    set.under(group)
+        .filter_map(|t| {
+            let value = match &t.value {
+                Value::Dimension(d) => dimension(*d),
+                Value::Number(n) => number(*n),
+                _ => return None,
+            };
+            Some(Listed { name: bare(&t.path), value, usage: usage(t) })
+        })
+        .collect()
+}
+
+/// The document of the neutral contexts `base` and the shared themes, each by name.
+pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Document, Error> {
+    let mut themes =
+        vec![("light".to_owned(), "Neutral light".to_owned()), ("dark".to_owned(), "Neutral dark".to_owned())];
+    let mut sets = vec![&base.light, &base.dark];
+    for (name, contexts) in shared {
+        themes.push((format!("{name}-dark"), format!("{} dark", title(name))));
+        sets.push(&contexts.dark);
+    }
+    if themes.len() > MAX_THEMES {
+        return Err(Error::Emit {
+            what: format!("the design system shows {MAX_THEMES} themes at most, the set has {}", themes.len()),
+        });
+    }
+    let set = &base.light;
+    let colours = set
+        .under("color")
+        .filter(|t| matches!(t.value, Value::Color(_)))
+        .map(|t| {
+            let values = per_theme(&sets, &t.path, |v| match v {
+                Value::Color(c) => Some(colour_value(c)),
+                _ => None,
+            })?;
+            Ok(Themed { name: bare(&t.path), values, usage: usage(t) })
+        })
+        .collect::<Result<Vec<_>, Error>>()?;
+    let shadows = set
+        .under("elevation")
+        .map(|t| {
+            let values = per_theme(&sets, &t.path, |v| match v {
+                Value::Shadow(s) => Some(shadow_value(s)),
+                _ => None,
+            })?;
+            Ok(Themed { name: bare(&t.path), values, usage: usage(t) })
+        })
+        .collect::<Result<Vec<_>, Error>>()?;
+    let (stacks, groups) = typography(set)?;
+    let spacing = set
+        .under("density")
+        .filter_map(|t| {
+            let Value::Dimension(d) = &t.value else { return None };
+            let mut usage = usage(t);
+            if let Some(Value::Dimension(compact)) = base.light_compact.get(&t.path).map(|c| &c.value) {
+                if compact != d {
+                    let _ = write!(usage, " Compact: {}.", dimension(*compact));
+                }
+            }
+            Some(Listed { name: bare(&t.path), value: dimension(*d), usage })
+        })
+        .collect();
+    let mut durations = Vec::new();
+    let mut easings = Vec::new();
+    for token in set.under("motion") {
+        if let Value::Transition(t) = &token.value {
+            let name = bare(&token.path);
+            let what = usage(token);
+            let what = what.trim_end_matches('.');
+            durations.push(Listed {
+                name: format!("{name}-duration"),
+                value: duration(t.duration),
+                usage: format!("{what}: duration."),
+            });
+            durations.push(Listed {
+                name: format!("{name}-delay"),
+                value: duration(t.delay),
+                usage: format!("{what}: delay."),
+            });
+            easings.push(Listed {
+                name: format!("{name}-easing"),
+                value: bezier(t.timing),
+                usage: format!("{what}: easing."),
+            });
+        }
+    }
+    let families = vec![
+        Family {
+            key: "spacing",
+            note: Some("Comfortable density; each usage gives the compact value."),
+            tokens: spacing,
+        },
+        Family { key: "radius", note: None, tokens: single(set, "radius") },
+        Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
+        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
+        Family {
+            key: "duration",
+            note: Some("Every duration is 0ms under prefers-reduced-motion."),
+            tokens: durations,
+        },
+        Family { key: "easing", note: None, tokens: easings },
+    ];
+    Ok(Document { themes, colours, shadows, stacks, groups, families })
+}
+
+/// The family stacks (sans from the body role, serif from prose, mono from code) and the text styles grouped by them.
+#[allow(clippy::type_complexity, reason = "the two lists are only built together here")]
+fn typography(set: &TokenSet) -> Result<(Vec<(String, String)>, Vec<(String, String, Vec<Style>)>), Error> {
+    let stack = |role: &str| match set.get(&format!("typography.{role}")).map(|t| &t.value) {
+        Some(Value::Typography(t)) => Ok(families(&t.font_family)),
+        _ => Err(Error::Emit { what: format!("the design system reads typography.{role}, which is no typography") }),
+    };
+    let stacks = vec![
+        ("sans".to_owned(), stack("body")?),
+        ("serif".to_owned(), stack("prose")?),
+        ("mono".to_owned(), stack("code")?),
+    ];
+    let mut groups: Vec<(String, String, Vec<Style>)> =
+        stacks.iter().map(|(key, _)| (capitalised(key), key.clone(), Vec::new())).collect();
+    for token in set.under("typography") {
+        let Value::Typography(t) = &token.value else { continue };
+        let stack = families(&t.font_family);
+        let Some(i) = stacks.iter().position(|(_, s)| *s == stack) else {
+            return Err(Error::Emit { what: format!("{} uses a family stack no role names", token.path) });
+        };
+        groups[i].2.push(Style {
+            name: bare(&token.path),
+            family: stacks[i].0.clone(),
+            size: dimension(t.font_size),
+            weight: t.font_weight,
+            line_height: number(t.line_height),
+            letter_spacing: dimension(t.letter_spacing),
+            usage: usage(token),
+        });
+    }
+    groups.retain(|(_, _, styles)| !styles.is_empty());
+    Ok((stacks, groups))
+}
+
+fn themed_json(ids: &[(String, String)], token: &Themed) -> Json {
+    let values: Map<String, Json> = ids.iter().zip(&token.values).map(|((id, _), v)| (id.clone(), json!(v))).collect();
+    json!({ "name": token.name, "value": values, "usage": token.usage })
+}
+
+/// `tokens.json`: the document as the design-system list format.
+pub fn tokens_json(doc: &Document, version: &str) -> Result<String, Error> {
+    let mut root = Map::new();
+    root.insert("version".to_owned(), json!(1));
+    root.insert(
+        "meta".to_owned(),
+        json!({
+            "source": "github",
+            "repo": "Allied-Mastercomputer/roselle",
+            "ref": format!("v{version}"),
+            "package": "web/design-system",
+            "paths": { "tokens": ["crates/am-tokens-gen/tokens"] }
+        }),
+    );
+    root.insert(
+        "color".to_owned(),
+        json!({
+            "themes": doc.themes.iter().map(|(id, name)| json!({ "id": id, "name": name })).collect::<Vec<_>>(),
+            "tokens": doc.colours.iter().map(|t| themed_json(&doc.themes, t)).collect::<Vec<_>>(),
+        }),
+    );
+    let styles = |styles: &[Style]| -> Vec<Json> {
+        styles
+            .iter()
+            .map(|s| {
+                json!({
+                    "name": s.name,
+                    "family": s.family,
+                    "fontSize": s.size,
+                    "fontWeight": s.weight,
+                    "lineHeight": s.line_height,
+                    "letterSpacing": s.letter_spacing,
+                    "usage": s.usage,
+                })
+            })
+            .collect()
+    };
+    root.insert(
+        "type".to_owned(),
+        json!({
+            "fonts": [],
+            "families": doc.stacks.iter().map(|(k, v)| (k.clone(), json!(v))).collect::<Map<_, _>>(),
+            "groups": doc.groups.iter().map(|(name, family, s)| json!({ "name": name, "family": family, "styles": styles(s) })).collect::<Vec<_>>(),
+        }),
+    );
+    root.insert(
+        "shadow".to_owned(),
+        json!({ "tokens": doc.shadows.iter().map(|t| themed_json(&doc.themes, t)).collect::<Vec<_>>() }),
+    );
+    for family in &doc.families {
+        let mut object = Map::new();
+        if let Some(note) = family.note {
+            object.insert("note".to_owned(), json!(note));
+        }
+        let tokens: Vec<Json> =
+            family.tokens.iter().map(|t| json!({ "name": t.name, "value": t.value, "usage": t.usage })).collect();
+        object.insert("tokens".to_owned(), Json::Array(tokens));
+        root.insert(family.key.to_owned(), Json::Object(object));
+    }
+    let mut out = serde_json::to_string_pretty(&Json::Object(root))
+        .map_err(|e| Error::Emit { what: format!("tokens.json: {e}") })?;
+    out.push('\n');
+    Ok(out)
+}
+
+/// `tokens.css`: the first theme on `:root` and under its id, each further theme under its id, the single-value
+/// families and the family stacks on `:root`, and a class per text style.
+#[must_use]
+pub fn tokens_css(doc: &Document) -> String {
+    let mut out = CSS_HEADER.to_owned();
+    for (i, (id, _)) in doc.themes.iter().enumerate() {
+        let selector = if i == 0 { format!(":root, [data-theme=\"{id}\"]") } else { format!("[data-theme=\"{id}\"]") };
+        let _ = writeln!(out, "\n{selector} {{");
+        for token in doc.colours.iter().chain(&doc.shadows) {
+            let _ = writeln!(out, "  --{}: {};", token.name, token.values[i]);
+        }
+        out.push_str("}\n");
+    }
+    out.push_str("\n:root {\n");
+    for token in doc.families.iter().flat_map(|f| &f.tokens) {
+        let _ = writeln!(out, "  --{}: {};", token.name, token.value);
+    }
+    for (key, stack) in &doc.stacks {
+        let _ = writeln!(out, "  --font-{key}: {stack};");
+    }
+    out.push_str("}\n");
+    for style in doc.groups.iter().flat_map(|(_, _, s)| s) {
+        let _ = write!(
+            out,
+            "\n.{} {{\n  font-family: var(--font-{});\n  font-size: {};\n  font-weight: {};\n  line-height: {};\n  letter-spacing: {};\n}}\n",
+            style.name, style.family, style.size, style.weight, style.line_height, style.letter_spacing
+        );
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::emit::shared_themes;
+
+    fn allied_document() -> Document {
+        let resolver = crate::allied().unwrap();
+        let base = Contexts::read(&resolver).unwrap();
+        let shared: Vec<(String, Contexts)> =
+            shared_themes(&resolver).unwrap().into_iter().map(|(names, c)| (names.name, c)).collect();
+        document(&base, &shared).unwrap()
+    }
+
+    #[test]
+    fn the_document_fits_the_list_format() {
+        let doc = allied_document();
+        assert!(doc.themes.len() <= MAX_THEMES);
+        let names = doc
+            .colours
+            .iter()
+            .chain(&doc.shadows)
+            .map(|t| &t.name)
+            .chain(doc.families.iter().flat_map(|f| f.tokens.iter().map(|t| &t.name)));
+        let mut seen = std::collections::HashSet::new();
+        for name in names {
+            assert!(name.len() <= 64 && name.chars().all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c)), "{name}");
+            assert!(seen.insert(name.clone()), "{name} twice");
+        }
+        for token in doc.colours.iter().chain(&doc.shadows) {
+            assert_eq!(token.values.len(), doc.themes.len(), "{}", token.name);
+            assert!(token.values.iter().all(|v| !v.contains("var(") && !v.contains(" / ")), "{}", token.name);
+        }
+        for family in &doc.families {
+            assert!(family.tokens.len() <= 60, "{}", family.key);
+            assert!(family.tokens.iter().all(|t| t.value.len() <= 200 && !t.value.contains("var(")), "{}", family.key);
+        }
+    }
+
+    #[test]
+    fn alpha_colours_become_hex_with_alpha() {
+        let c = Color { oklch: am_tokens::colour::Oklch::new(0.0, 0.0, 0.0), alpha: 0.5 };
+        assert_eq!(colour_value(&c), "#00000080");
+    }
+
+    #[test]
+    fn usage_falls_back_to_the_path() {
+        let doc = allied_document();
+        let ground = doc.colours.iter().find(|t| t.name == "am-color-surface-ground").unwrap();
+        assert_eq!(ground.usage, "Surface: ground.");
+        let padding = doc.families[0].tokens.iter().find(|t| t.name == "am-density-padding-x").unwrap();
+        assert_eq!(padding.usage, "Density: padding x. Compact: 8px.");
+    }
+}

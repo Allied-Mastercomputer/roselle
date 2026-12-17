@@ -1,5 +1,6 @@
 //! The outputs: each emitter writes one surface's files from the resolved contexts.
 
+pub mod design_system;
 pub mod docs;
 pub mod rust;
 pub mod web;
@@ -95,6 +96,8 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
     let web_themes: Vec<(String, Contexts)> =
         shared.iter().map(|(names, themed)| (names.name.clone(), themed.clone())).collect();
     let theme_names: Vec<String> = names.iter().map(|n| n.name.clone()).collect();
+    let design = design_system::document(&contexts, &web_themes)?;
+    let design_dir = Path::new("web/design-system");
     let mut outputs = vec![
         Output { path: generated.join("mod.rs"), contents: rust::module(&names) },
         Output { path: generated.join("kinds.rs"), contents: rust::kinds(&contexts)? },
@@ -115,6 +118,11 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
         Output { path: web_dir.join("tokens.ts"), contents: web::tokens_ts(&contexts, &theme_names) },
         Output { path: web_dir.join("native.json"), contents: web::native_json(&contexts)? },
         Output { path: PathBuf::from("docs/tokens.html"), contents: docs::page(&contexts, &web_themes) },
+        Output {
+            path: design_dir.join("tokens.json"),
+            contents: design_system::tokens_json(&design, env!("CARGO_PKG_VERSION"))?,
+        },
+        Output { path: design_dir.join("tokens.css"), contents: design_system::tokens_css(&design) },
     ]);
     Ok(outputs)
 }
