@@ -5,7 +5,8 @@ shape, elevation and motion, used by every web and terminal surface.
 
 **Source of truth.** The tokens live in roselle (`crates/am-tokens-gen/tokens`, DTCG). `am-tokens-gen` generates
 `tokens.json` and `tokens.css` in this folder with the other outputs; `pnpm design-system` in `web/storybook` builds
-`components/` and `manifest.json` from `@allied/ui` and its stories and copies `fonts/` from the font packages; this README and the cover are written by hand.
+`components/` from `@allied/ui` and its stories and copies `fonts/` from the font packages; this README and the
+cover are written by hand.
 Change a value or a component at its source and regenerate; an edit made to a copy of this folder is lost at the next
 sync.
 The version is in `tokens.json` (`meta.ref`).
@@ -61,7 +62,8 @@ generated from its source (what it is for, its props, its parts).
 - `components/bundle.css` holds the components' styles, read through the tokens above. Their `dark:` styles follow the
   dark themes here (`dark`, `*-dark`) as well as `data-mode="dark"`.
 - The components use React 19, which has no ready browser build: `components/lib/` holds React and ReactDOM 19 built
-  for the page (`window.React`, `window.ReactDOM` with `createRoot`), listed in `manifest.json`.
+  for the page (`window.React`, `window.ReactDOM` with `createRoot`); line 1 of each is its entry for the index's
+  `libraries`.
 - A tooltip, `IconButton` among them, needs a `TooltipProvider` above it; toasts need one `Toaster` on the page.
 
 ## Not shown

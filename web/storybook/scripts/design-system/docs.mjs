@@ -1,8 +1,6 @@
-// The text files of the design system's components: the types, each card's guidelines and the manifest.
+// The text files of the design system's components: the types and each card's guidelines.
 
 const code = (text) => `\`${text.replaceAll("|", "\\|").replaceAll("\n", " ")}\``;
-const firstSentence = (text) =>
-  (/^[\s\S]*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text).replace(/\s+/g, " ").trim();
 const words = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
 const jsDoc = (text, indent = "") =>
   text
@@ -128,31 +126,6 @@ export function cardReadme({ namespace, card, module, stories, shown, notes = []
     "",
   );
   return lines.join("\n");
-}
-
-/** The summary of a card for the manifest: the first sentence of its doc comment. */
-export const summaryOf = (module, card) =>
-  firstSentence(module.exports.find((one) => one.name === card).doc);
-
-/** `manifest.json`: the namespace, the libraries the previews load and the catalogue of cards. */
-export function manifest({ name, namespace, libraries, cards }) {
-  return (
-    JSON.stringify(
-      {
-        manifestVersion: 3,
-        name,
-        namespace,
-        libraries,
-        components: cards.map(({ name: card, group, summary }) => ({
-          name: card,
-          group,
-          summary,
-        })),
-      },
-      null,
-      2,
-    ) + "\n"
-  );
 }
 
 /** The bundle's first line: its format, namespace and cards in order. */

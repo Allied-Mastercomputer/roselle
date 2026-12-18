@@ -1,6 +1,6 @@
-// The design system's generated files are a fresh build: its components (web/design-system `components/`,
-// `manifest.json`) of @allied/ui and its stories, its `fonts/` and their list (crates/am-tokens-gen/fonts.json) of the
-// font packages. After a change to a component, a story, the tokens or a font package, run `pnpm design-system`.
+// The design system's generated files are a fresh build: its components (web/design-system `components/`) of
+// @allied/ui and its stories, its `fonts/`, their list (crates/am-tokens-gen/fonts.json) and the workshop's
+// .storybook/fonts.css of the font packages. After a change to a component, a story, the tokens or a font package, run `pnpm design-system`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { generate, same, stale } from "./design-system/build.mjs";

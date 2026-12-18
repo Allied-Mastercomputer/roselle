@@ -1,7 +1,8 @@
 // Builds the components and fonts of the design system: from @allied/ui and its stories, the bundle on
 // `window.Allied` with its stylesheet and types, React as packed libraries, and for each component a live preview and
-// its guidelines (web/design-system `components/`, `manifest.json`); from the font packages, `fonts/` and the list
-// of its faces that am-tokens-gen writes into tokens.json and tokens.css (crates/am-tokens-gen/fonts.json). Run it
+// its guidelines (web/design-system `components/`); from the font packages, `fonts/`, the list of its faces that
+// am-tokens-gen writes into tokens.json and tokens.css (crates/am-tokens-gen/fonts.json) and the workshop's
+// .storybook/fonts.css, the same faces under the names the token stacks use. Run it
 // after changing a component, a story, the tokens or a font package: `pnpm design-system`. The test
 // `design-system.test.mjs` fails while the committed files differ from a fresh build.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -9,9 +10,9 @@ import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { components, libraries, preview, versionOf } from "./bundle.mjs";
 import { cardWidth, cards } from "./cards.mjs";
-import { fontFaces } from "./fonts.mjs";
+import { fontFaceCss, fontFaces } from "./fonts.mjs";
 import { entryCss } from "./css.mjs";
-import { bundleHeader, cardReadme, indexTypes, manifest, summaryOf } from "./docs.mjs";
+import { bundleHeader, cardReadme, indexTypes } from "./docs.mjs";
 import { readLibrary, readStories } from "./types.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
@@ -23,7 +24,6 @@ export const designSystem = join(web, "design-system");
 const ds = "web/design-system";
 const fontList = "crates/am-tokens-gen/fonts.json";
 
-const name = "Allied Design System";
 const namespace = "Allied";
 
 /** The folders under components/ that are written by hand, not by this build. */
@@ -82,8 +82,7 @@ export async function generate() {
 
   const files = {};
   const libs = await libraries({ root, scratch });
-  files["components/lib/react.js"] = inlineSafe(libs.react);
-  files["components/lib/react-dom.js"] = inlineSafe(libs.reactDom);
+  // line 1 of each library is its entry for the index's `libraries`, which the page reads in this order
   const libraryList = [
     {
       name: "react",
@@ -98,6 +97,12 @@ export async function generate() {
       file: "components/lib/react-dom.js",
     },
   ];
+  for (const [entry, js] of [
+    [libraryList[0], libs.react],
+    [libraryList[1], libs.reactDom],
+  ]) {
+    files[entry.file] = `/* library: ${JSON.stringify(entry)} */\n${inlineSafe(js)}`;
+  }
 
   const cssEntry = await scratch(
     "bundle.css",
@@ -164,17 +169,6 @@ export async function generate() {
     });
   }
 
-  files["manifest.json"] = manifest({
-    name,
-    namespace,
-    libraries: libraryList,
-    cards: shown.map((one) => ({
-      name: one.card,
-      group: one.group,
-      summary: summaryOf(one.module, one.card),
-    })),
-  });
-
   const fonts = fontFaces(root);
   for (const [file, bytes] of Object.entries(fonts.files)) files[`fonts/${file}`] = bytes;
 
@@ -191,6 +185,10 @@ export async function generate() {
     "The font faces of web/design-system/fonts, written by pnpm design-system in web/storybook from the font " +
     "packages; am-tokens-gen lists them in the design system's tokens.json and tokens.css.";
   outputs[fontList] = `${JSON.stringify({ note, faces: fonts.faces }, null, 2)}\n`;
+  outputs["web/storybook/.storybook/fonts.css"] = fontFaceCss(
+    fonts.faces,
+    "../../design-system/fonts",
+  );
   return outputs;
 }
 

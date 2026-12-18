@@ -2,10 +2,7 @@
 @import "tw-animate-css";
 @import "@allied/tokens/theme.css";
 @import "@allied/tokens/themes.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/noto-sans-sc";
-@import "@fontsource-variable/noto-serif-sc";
+@import "./fonts.css";
 
 /* the classes of the components, of the stories and of the markdown renderer */
 @source "../../ui/src";
