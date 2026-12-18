@@ -96,7 +96,11 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
     let web_themes: Vec<(String, Contexts)> =
         shared.iter().map(|(names, themed)| (names.name.clone(), themed.clone())).collect();
     let theme_names: Vec<String> = names.iter().map(|n| n.name.clone()).collect();
-    let design = design_system::document(&contexts, &web_themes)?;
+    let mut design = design_system::document(&contexts, &web_themes)?;
+    let fonts = root.join(design_system::FONTS);
+    design.fonts = design_system::faces(
+        &std::fs::read_to_string(&fonts).map_err(|source| Error::Read { file: fonts.display().to_string(), source })?,
+    )?;
     let design_dir = Path::new("web/design-system");
     let mut outputs = vec![
         Output { path: generated.join("mod.rs"), contents: rust::module(&names) },

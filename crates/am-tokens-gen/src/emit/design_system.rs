@@ -1,7 +1,8 @@
 //! The design-system outputs in `web/design-system/`: `tokens.json`, the tokens as flat lists (colours and shadows
 //! per theme, type styles, spacing with its compact value, radius, border width, layout sizes, durations and
-//! easings), and `tokens.css`, the custom properties that list compiles to. With the hand-written `README.md` and
-//! cover in the same folder they form a browsable design system that tools read and design with.
+//! easings, and the font faces in `fonts/`), and `tokens.css`, the custom properties and font faces that list compiles
+//! to. With the hand-written `README.md` and cover in the same folder they form a browsable design system that tools
+//! read and design with.
 
 use std::fmt::Write as _;
 
@@ -16,6 +17,48 @@ pub const MAX_THEMES: usize = 8;
 
 /// The first line of `tokens.css`, which names the file it is compiled from.
 const CSS_HEADER: &str = "/* Allied Design System — generated from tokens.json */\n";
+
+/// The font faces the design system ships in `fonts/`, from the repository root; `pnpm design-system` in
+/// `web/storybook` writes the list and the files from the font packages.
+pub const FONTS: &str = "crates/am-tokens-gen/fonts.json";
+
+/// A font face in `fonts/`: one file of a family, with the weights and characters it covers.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Face {
+    /// The family name the stacks use (`Inter`).
+    pub family: String,
+    /// The file's name in `fonts/`.
+    pub file: String,
+    /// The weight descriptor (`100 900` for a variable face).
+    pub weight: String,
+    /// `normal` or `italic`.
+    pub style: String,
+    /// The characters it covers (`U+0000-00FF, U+0131`), or all.
+    pub unicode_range: Option<String>,
+}
+
+/// The faces listed in the text of `fonts.json` (`{"faces": [{family, file, weight, style, unicodeRange?}]}`).
+///
+/// # Errors
+/// The text is not JSON of that shape.
+pub fn faces(text: &str) -> Result<Vec<Face>, Error> {
+    let bad = |what: &str| Error::Emit { what: format!("{FONTS}: {what}") };
+    let json: Json = serde_json::from_str(text).map_err(|source| Error::Json { file: FONTS.to_owned(), source })?;
+    let list = json.get("faces").and_then(Json::as_array).ok_or_else(|| bad("no faces list"))?;
+    list.iter()
+        .map(|face| {
+            let field = |key: &str| face.get(key).and_then(Json::as_str).map(str::to_owned);
+            let need = |key: &str| field(key).ok_or_else(|| bad(&format!("a face without {key}")));
+            Ok(Face {
+                family: need("family")?,
+                file: need("file")?,
+                weight: need("weight")?,
+                style: need("style")?,
+                unicode_range: field("unicodeRange"),
+            })
+        })
+        .collect()
+}
 
 /// A token with one value.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -84,6 +127,8 @@ pub struct Document {
     pub groups: Vec<(String, String, Vec<Style>)>,
     /// Spacing, radius and the other single-value families.
     pub families: Vec<Family>,
+    /// The font faces in `fonts/`.
+    pub fonts: Vec<Face>,
 }
 
 /// The custom property of a path without its leading dashes.
@@ -268,7 +313,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
         },
         Family { key: "easing", note: None, tokens: easings },
     ];
-    Ok(Document { themes, colours, shadows, stacks, groups, families })
+    Ok(Document { themes, colours, shadows, stacks, groups, families, fonts: Vec::new() })
 }
 
 /// The family stacks (sans from the body role, serif from prose, mono from code) and the text styles grouped by them.
@@ -350,7 +395,7 @@ pub fn tokens_json(doc: &Document, version: &str) -> Result<String, Error> {
     root.insert(
         "type".to_owned(),
         json!({
-            "fonts": [],
+            "fonts": doc.fonts.iter().map(face_json).collect::<Vec<_>>(),
             "families": doc.stacks.iter().map(|(k, v)| (k.clone(), json!(v))).collect::<Map<_, _>>(),
             "groups": doc.groups.iter().map(|(name, family, s)| json!({ "name": name, "family": family, "styles": styles(s) })).collect::<Vec<_>>(),
         }),
@@ -375,11 +420,35 @@ pub fn tokens_json(doc: &Document, version: &str) -> Result<String, Error> {
     Ok(out)
 }
 
-/// `tokens.css`: the first theme on `:root` and under its id, each further theme under its id, the single-value
-/// families and the family stacks on `:root`, and a class per text style.
+/// A face as `tokens.json` lists it.
+fn face_json(face: &Face) -> Json {
+    let mut object = Map::new();
+    object.insert("family".to_owned(), json!(face.family));
+    object.insert("file".to_owned(), json!(face.file));
+    object.insert("weight".to_owned(), json!(face.weight));
+    object.insert("style".to_owned(), json!(face.style));
+    if let Some(range) = &face.unicode_range {
+        object.insert("unicodeRange".to_owned(), json!(range));
+    }
+    Json::Object(object)
+}
+
+/// `tokens.css`: a font face per file in `fonts/`, the first theme on `:root` and under its id, each further theme
+/// under its id, the single-value families and the family stacks on `:root`, and a class per text style.
 #[must_use]
 pub fn tokens_css(doc: &Document) -> String {
     let mut out = CSS_HEADER.to_owned();
+    for face in &doc.fonts {
+        let _ = write!(
+            out,
+            "\n@font-face {{\n  font-family: \"{}\";\n  font-style: {};\n  font-weight: {};\n  font-display: swap;\n  src: url(\"fonts/{}\") format(\"woff2\");\n",
+            face.family, face.style, face.weight, face.file
+        );
+        if let Some(range) = &face.unicode_range {
+            let _ = writeln!(out, "  unicode-range: {range};");
+        }
+        out.push_str("}\n");
+    }
     for (i, (id, _)) in doc.themes.iter().enumerate() {
         let selector = if i == 0 { format!(":root, [data-theme=\"{id}\"]") } else { format!("[data-theme=\"{id}\"]") };
         let _ = writeln!(out, "\n{selector} {{");
@@ -457,5 +526,24 @@ mod tests {
         assert_eq!(ground.usage, "Surface: ground.");
         let padding = doc.families[0].tokens.iter().find(|t| t.name == "am-density-padding-x").unwrap();
         assert_eq!(padding.usage, "Density: padding x. Compact: 8px.");
+    }
+
+    #[test]
+    fn font_faces_reach_both_files() {
+        let mut doc = allied_document();
+        doc.fonts = faces(
+            r#"{"faces": [{"family": "Inter", "file": "inter-latin.woff2", "weight": "100 900", "style": "normal",
+                "unicodeRange": "U+0000-00FF, U+0131"}, {"family": "Inter", "file": "all.woff2", "weight": "400",
+                "style": "normal"}]}"#,
+        )
+        .unwrap();
+        let json: Json = serde_json::from_str(&tokens_json(&doc, "0.0.0").unwrap()).unwrap();
+        assert_eq!(json["type"]["fonts"][0]["unicodeRange"], "U+0000-00FF, U+0131");
+        assert!(json["type"]["fonts"][1].get("unicodeRange").is_none());
+        let css = tokens_css(&doc);
+        assert!(css.contains(
+            "src: url(\"fonts/inter-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131;"
+        ));
+        assert!(faces(r#"{"faces": [{"family": "Inter"}]}"#).is_err());
     }
 }

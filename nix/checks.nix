@@ -134,6 +134,7 @@ in
         ../web/ui/src
         ../web/tokens
         ../web/design-system
+        ../crates/am-tokens-gen/fonts.json
       ];
     };
     pnpmRoot = "web/storybook";

@@ -1,12 +1,15 @@
-// Builds the components of the design system from @allied/ui and its stories: the bundle on `window.Allied` with its
-// stylesheet and types, React as packed libraries, and for each component a live preview and its guidelines, into
-// web/design-system (`components/`, `manifest.json`). Run it after changing a component, a story or the tokens:
-// `pnpm design-system`. The test `design-system.test.mjs` fails while the committed files differ from a fresh build.
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+// Builds the components and fonts of the design system: from @allied/ui and its stories, the bundle on
+// `window.Allied` with its stylesheet and types, React as packed libraries, and for each component a live preview and
+// its guidelines (web/design-system `components/`, `manifest.json`); from the font packages, `fonts/` and the list
+// of its faces that am-tokens-gen writes into tokens.json and tokens.css (crates/am-tokens-gen/fonts.json). Run it
+// after changing a component, a story, the tokens or a font package: `pnpm design-system`. The test
+// `design-system.test.mjs` fails while the committed files differ from a fresh build.
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { components, libraries, preview, versionOf } from "./bundle.mjs";
 import { cardWidth, cards } from "./cards.mjs";
+import { fontFaces } from "./fonts.mjs";
 import { entryCss } from "./css.mjs";
 import { bundleHeader, cardReadme, indexTypes, manifest, summaryOf } from "./docs.mjs";
 import { readLibrary, readStories } from "./types.mjs";
@@ -15,7 +18,10 @@ const root = resolve(import.meta.dirname, "..", "..");
 const web = resolve(root, "..");
 const uiDir = join(web, "ui", "src");
 const storiesDir = join(root, "src", "components");
+export const repository = resolve(web, "..");
 export const designSystem = join(web, "design-system");
+const ds = "web/design-system";
+const fontList = "crates/am-tokens-gen/fonts.json";
 
 const name = "Allied Design System";
 const namespace = "Allied";
@@ -31,12 +37,13 @@ const caps = [
   [/^components\/index\.d\.ts$/, 1.5 * 1024 * 1024],
   [/\/preview\.html$/, 256 * 1024],
   [/\/README\.md$/, 64 * 1024],
+  [/^fonts\//, 1024 * 1024],
 ];
 
 /** Script text safe inside an inline `<script>`: no `</script` or `<!--`, which would end or escape it. */
 const inlineSafe = (js) => js.replaceAll("</script", "<\\/script").replaceAll("<!--", "\\x3C!--");
 
-/** Every generated file, by its path under web/design-system. */
+/** Every generated file, by its path from the repository root: text, or bytes for a font. */
 export async function generate() {
   const cache = join(root, "node_modules", ".design-system");
   rmSync(cache, { recursive: true, force: true });
@@ -168,35 +175,68 @@ export async function generate() {
     })),
   });
 
+  const fonts = fontFaces(root);
+  for (const [file, bytes] of Object.entries(fonts.files)) files[`fonts/${file}`] = bytes;
+
   for (const [path, text] of Object.entries(files)) {
     const cap = caps.find(([pattern]) => pattern.test(path))?.[1];
     if (cap && Buffer.byteLength(text) > cap)
       throw new Error(`${path} is ${Buffer.byteLength(text)} bytes, over ${cap}`);
   }
   rmSync(cache, { recursive: true, force: true });
-  return files;
+  const outputs = Object.fromEntries(
+    Object.entries(files).map(([path, text]) => [`${ds}/${path}`, text]),
+  );
+  const note =
+    "The font faces of web/design-system/fonts, written by pnpm design-system in web/storybook from the font " +
+    "packages; am-tokens-gen lists them in the design system's tokens.json and tokens.css.";
+  outputs[fontList] = `${JSON.stringify({ note, faces: fonts.faces }, null, 2)}\n`;
+  return outputs;
 }
 
-/** The component folders under components/ this build does not write (a removed component's leftovers). */
-export function staleFolders(files, dir = designSystem) {
-  const written = new Set(Object.keys(files).map((path) => path.split("/")[1]));
-  const folder = join(dir, "components");
-  if (!existsSync(folder)) return [];
-  return readdirSync(folder, { withFileTypes: true })
-    .filter(
-      (entry) =>
-        entry.isDirectory() && !handWritten.includes(entry.name) && !written.has(entry.name),
-    )
-    .map((entry) => entry.name);
+/**
+ * What this build no longer writes, by its path from the repository root: a removed component's folder, a font file
+ * the packages no longer have.
+ */
+export function stale(outputs) {
+  const written = new Set(Object.keys(outputs));
+  const under = (folder, keep) => {
+    const dir = join(designSystem, folder);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true })
+      .filter(keep)
+      .map((entry) => `${ds}/${folder}/${entry.name}`);
+  };
+  const folders = new Set([...written].map((path) => path.split("/").slice(0, 4).join("/")));
+  return [
+    ...under(
+      "components",
+      (entry) => entry.isDirectory() && !handWritten.includes(entry.name),
+    ).filter((path) => !folders.has(path)),
+    ...under("fonts", (entry) => entry.isFile()).filter((path) => !written.has(path)),
+  ];
+}
+
+/** Whether the committed file at `path` (from the repository root) holds `text`. */
+export function same(path, text) {
+  const full = join(repository, path);
+  return existsSync(full) && readFileSync(full).equals(Buffer.from(text));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const files = await generate();
-  for (const stale of staleFolders(files))
-    rmSync(join(designSystem, "components", stale), { recursive: true });
-  for (const [path, text] of Object.entries(files)) {
-    mkdirSync(dirname(join(designSystem, path)), { recursive: true });
-    writeFileSync(join(designSystem, path), text);
+  const outputs = await generate();
+  const fontsChanged = !same(fontList, outputs[fontList]);
+  for (const path of stale(outputs)) rmSync(join(repository, path), { recursive: true });
+  for (const [path, text] of Object.entries(outputs)) {
+    if (same(path, text)) continue;
+    mkdirSync(dirname(join(repository, path)), { recursive: true });
+    writeFileSync(join(repository, path), text);
   }
-  console.log(`design system: ${Object.keys(files).length} files in ${designSystem}`);
+  console.log(`design system: ${Object.keys(outputs).length} files`);
+  if (fontsChanged) {
+    console.log(
+      "the font list changed: regenerate tokens.json and tokens.css with " +
+        "AM_TOKENS_BLESS=1 cargo test -p am-tokens-gen --test outputs",
+    );
+  }
 }
