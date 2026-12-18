@@ -74,13 +74,14 @@ generated from its source (what it is for, its props, its parts).
 ## Third-party fonts
 
 The files in `fonts/` are copied unchanged from their `@fontsource-variable` packages and are licensed under the SIL
-Open Font License 1.1, whose text follows.
+Open Font License 1.1, whose text follows. The copyright lines are those the fonts carry.
 
 | Family | Copyright |
 |---|---|
 | Inter | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) |
 | JetBrains Mono | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) |
-| Noto Sans SC, Noto Serif SC | Copyright Google Inc. |
+| Noto Sans SC | (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' |
+| Noto Serif SC | (c) 2017-2024 Adobe (http://www.adobe.com/) |
 
 ### SIL Open Font License 1.1
 
