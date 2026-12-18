@@ -12,7 +12,9 @@ pnpm shot                      # every story → shots/*.png (headless Chrome; $
 pnpm shot components-button --theme nord --mode dark --density compact
 pnpm a11y                      # axe over every story (same flags as shot); exits 1 on a violation
                                # (shot and a11y are @allied/workshop's allied-shot and allied-a11y)
-pnpm test                      # every @allied/ui component has a story
+pnpm test                      # every @allied/ui component has a story; the design system's components are fresh
+pnpm design-system             # builds web/design-system/components and manifest.json (below)
+pnpm design-system:look        # renders each component card as the design system frames it → shots/design-system/
 ```
 
 The gate runs `pnpm check`: the type check, the shared-setup check, `pnpm test` and the static build. `pnpm a11y` needs a browser and runs locally: run it
@@ -26,3 +28,15 @@ packages come from this package (the shared Vite preset's `dedupe`, TypeScript `
 Stories live in `src/`: `tokens/` for the token pages, `components/` for one file per component, named after its
 source file in `web/ui/src`. Overlays (dialogs, menus, sheets, popovers) open by default so a screenshot shows them. Stories use token
 utilities and `var(--am-…)` only, like the components (`@allied/lint`).
+
+## The design system's components
+
+`pnpm design-system` (`scripts/design-system/`) builds the components of `web/design-system` from `@allied/ui` and the
+stories here: `components/bundle.js` (every export on `window.Allied`, one classic script over the page's React),
+`bundle.css` (Tailwind over the shared theme; the variables the design system's `tokens.css` lacks are added),
+`index.d.ts` and each component's `README.md` (read from the TypeScript source and its doc comments), React and
+ReactDOM 19 as scripts in `components/lib/`, `manifest.json`, and a `preview.html` per component that mounts its
+stories. `scripts/design-system/cards.mjs` holds each card's height and, for an overlay that covers the frame, the one
+story shown; `pnpm design-system:look` renders every card in headless Chrome, reports script errors and the measured
+heights, and writes screenshots (`--theme <id>` for another theme). `pnpm test` fails while the committed files differ
+from a fresh build, so run `pnpm design-system` after changing a component, a story or the tokens.

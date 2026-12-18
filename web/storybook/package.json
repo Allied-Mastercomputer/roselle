@@ -8,7 +8,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "lint:setup": "allied-web-setup workshop",
-    "test": "node --test scripts/stories.test.mjs",
+    "test": "node --test scripts/stories.test.mjs scripts/design-system.test.mjs",
+    "design-system": "node scripts/design-system/build.mjs",
+    "design-system:look": "node scripts/design-system/look.mjs",
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "storybook:lan": "storybook dev -p 6006 --host 0.0.0.0 --disable-telemetry",
     "build-storybook": "storybook build -o storybook-static --disable-telemetry --quiet",

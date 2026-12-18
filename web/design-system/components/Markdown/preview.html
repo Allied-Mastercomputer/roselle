@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" height=776 width=720 -->
+<div id="root"></div>
+<script>(function(){var e=Object.defineProperty,t=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),n=(t,n)=>{let r=Object.setPrototypeOf({},null);for(var i in t)e(r,i,{get:t[i],enumerable:!0});return n&1||e(r,Symbol.toStringTag,{value:`Module`}),n&2?r:Object.preventExtensions(r)},r=t(((e,t)=>{t.exports=globalThis.Allied}))(),i=globalThis.React;i.Fragment;function a(e,t,n){return i.createElement(e,n===void 0?t:Object.assign({},t,{key:n}))}var o=a,s=n({Static:()=>u,Streaming:()=>d,default:()=>c}),c={title:`Components/Markdown`,component:r.Markdown},l=`## Review of chapter 12
+
+Two findings, **one** blocks:
+
+1. The letter arrives before it is sent.
+2. Kagetora's rank changes between scenes.
+
+> 风从北方吹来，带着雪的气息。
+
+\`\`\`rust
+fn main() {
+    println!("tokens");
+}
+\`\`\`
+
+| Event | Chapter |
+| --- | --- |
+| The letter | 12 |
+| The gate | 13 |
+`,u={render:()=>a(r.Markdown,{text:l,className:`max-w-reader-measure`})},d={render:()=>a(r.Markdown,{text:l.slice(0,120),streaming:!0,className:`max-w-reader-measure`})},f=t(((e,t)=>{t.exports=globalThis.ReactDOM}))(),p=e=>e.replace(/([a-z0-9])([A-Z])/g,`$1 $2`);function m({meta:e,story:t}){let n={...e.args,...t.args},r={args:n},i=t.component??e.component,o=()=>t.render?t.render(n,r):a(i,{...n});for(let n of[...t.decorators??[],...e.decorators??[]]){let e=o;o=()=>n(e,r)}return a(o,{})}function h(e,t){let n=e.default;(0,f.createRoot)(document.getElementById(`root`)).render(a(`div`,{className:`flex flex-col gap-section-gap p-card-padding`,children:t.map(r=>o(`section`,{className:`flex flex-col gap-row-gap`,children:[t.length>1&&a(`p`,{className:`text-caption text-muted-foreground`,children:e[r].name??p(r)}),a(`div`,{children:a(m,{meta:n,story:e[r]})})]},r))}))}h(s,[`Static`,`Streaming`])})();</script>

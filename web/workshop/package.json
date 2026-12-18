@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     "./look": "./src/look.tsx",
-    "./stage": "./src/stage.tsx"
+    "./stage": "./src/stage.tsx",
+    "./browser": "./lib/browser.mjs"
   },
   "bin": {
     "allied-shot": "./bin/shot.mjs",

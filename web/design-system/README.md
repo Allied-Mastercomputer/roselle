@@ -4,8 +4,10 @@ The shared design system of the Allied-Mastercomputer apps: one set of semantic 
 shape, elevation and motion, used by every web and terminal surface.
 
 **Source of truth.** The tokens live in roselle (`crates/am-tokens-gen/tokens`, DTCG). `am-tokens-gen` generates
-`tokens.json` and `tokens.css` in this folder with the other outputs; this README and the cover are written by hand.
-Change a value in the token source and regenerate; an edit made to a copy of this folder is lost at the next sync.
+`tokens.json` and `tokens.css` in this folder with the other outputs; `pnpm design-system` in `web/storybook` builds
+`components/` and `manifest.json` from `@allied/ui` and its stories; this README and the cover are written by hand.
+Change a value or a component at its source and regenerate; an edit made to a copy of this folder is lost at the next
+sync.
 The version is in `tokens.json` (`meta.ref`).
 
 ## Rules
@@ -47,11 +49,23 @@ Durations, delays and easings are listed in their own sections, as `am-motion-<n
 `-easing` (fade, slide, expand, exit); `var(--am-motion-<name>)` in code is the three as one transition shorthand.
 Every duration is 0ms under `prefers-reduced-motion: reduce`.
 
+## Components
+
+The components of `@allied/ui`, each with a live preview made from its stories in the design workshop and a README
+generated from its source (what it is for, its props, its parts).
+
+- `components/bundle.js` puts every component and part on `window.Allied` (`Allied.Button`, `Allied.DialogContent`),
+  with `Allied.toast` for toasts and `Allied.cn` for joining class names; `components/index.d.ts` types them.
+- `components/bundle.css` holds the components' styles, read through the tokens above. Their `dark:` styles follow the
+  dark themes here (`dark`, `*-dark`) as well as `data-mode="dark"`.
+- The components use React 19, which has no ready browser build: `components/lib/` holds React and ReactDOM 19 built
+  for the page (`window.React`, `window.ReactDOM` with `createRoot`), listed in `manifest.json`.
+- A tooltip, `IconButton` among them, needs a `TooltipProvider` above it; toasts need one `Toaster` on the page.
+
 ## Not shown
 
 - The light variants of the six shared themes (eight themes at most here).
 - Primitive tokens (`--am-primitive-*`: colour scales, space, radius, shadow, layer, breakpoint, size, duration).
-- Components: `@allied/ui` is not bundled here yet.
 
 ## Third-party colours
 

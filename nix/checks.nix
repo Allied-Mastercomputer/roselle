@@ -112,7 +112,7 @@ in
   });
 
   # the design workshop (web/storybook): its check (type check, the shared-setup check and the static build over the
-  # linked web/ui and web/tokens) and a story for every component
+  # linked web/ui and web/tokens), a story for every component and the design system's components built afresh
   web-storybook = web.check {
     inherit pkgs;
     pname = "${name}-check-web-storybook";
@@ -133,6 +133,7 @@ in
         ../web/ui/package.json
         ../web/ui/src
         ../web/tokens
+        ../web/design-system
       ];
     };
     pnpmRoot = "web/storybook";
