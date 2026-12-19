@@ -46,6 +46,16 @@ code (mono).
 Comfortable by default; a `data-density="compact"` context tightens spacing, control heights and icon sizes. Each
 spacing token's note gives its compact value.
 
+## Layers
+
+The tokens are a shared core. An app sets `data-layer` (`workspace`, `reading`) on a container to lay its own shape,
+type and spacing over the core; a layer never changes colour. Compact density keeps its own values in every layer.
+
+## Glass
+
+Each glass level is a class, `am-material-glass-<level>`: a translucent fill, a hairline border, a backdrop blur with
+saturation and brightness, and a shadow. Its parts are the `am-glass-<level>-*` properties, per theme.
+
 ## Motion
 
 Durations, delays and easings are listed in their own sections, as `am-motion-<name>-duration`, `-delay` and

@@ -180,12 +180,16 @@ pub fn block(out: &mut String, indent: &str, selector: &str, declarations: &[(St
     let _ = writeln!(out, "{indent}}}");
 }
 
-/// `tokens.css`: light and comfortable in `:root`, then what dark, compact and reduced motion change.
+/// `tokens.css`: light and comfortable in `:root`, then what dark, each app layer, compact and reduced motion change.
+/// A layer comes before compact density, so compact keeps its own values in every layer.
 #[must_use]
 pub fn tokens_css(contexts: &Contexts) -> String {
     let mut out = HEADER.to_owned();
     block(&mut out, "", ":root", &all_declarations(&contexts.light));
     block(&mut out, "", ".dark,\n[data-mode=\"dark\"]", &changed(&contexts.light, &contexts.dark));
+    for (name, layer) in &contexts.layers {
+        block(&mut out, "", &format!("[data-layer=\"{name}\"]"), &changed(&contexts.light, layer));
+    }
     block(&mut out, "", "[data-density=\"compact\"]", &changed(&contexts.light, &contexts.light_compact));
     let still: Vec<(String, String)> = contexts
         .light
@@ -261,6 +265,47 @@ pub fn theme_css(contexts: &Contexts) -> String {
         }
     }
     block(&mut out, "", "@theme inline", &theme);
+    for level in glass_levels(set) {
+        let _ = write!(out, "\n@utility {} {{\n{}}}\n", glass_class(&level), glass_rules(&level, "  "));
+    }
+    out
+}
+
+/// The glass levels of a set: the groups under `glass` (`glass.panel.fill` gives `panel`), in source order.
+#[must_use]
+pub fn glass_levels(set: &TokenSet) -> Vec<String> {
+    let mut levels: Vec<String> = Vec::new();
+    for token in set.under("glass") {
+        if let Some(level) = token.path.split('.').nth(1) {
+            if !levels.iter().any(|l| l == level) {
+                levels.push(level.to_owned());
+            }
+        }
+    }
+    levels
+}
+
+/// The class of a glass level (`am-material-glass-panel`).
+#[must_use]
+pub fn glass_class(level: &str) -> String {
+    format!("am-material-glass-{level}")
+}
+
+/// The declarations of a glass level over its custom properties, one per line, each indented by `indent`.
+#[must_use]
+pub fn glass_rules(level: &str, indent: &str) -> String {
+    let v = |part: &str| format!("var({})", var_name(&format!("glass.{level}.{part}")));
+    let filter = format!("blur({}) saturate({}) brightness({})", v("blur"), v("saturate"), v("brightness"));
+    let mut out = String::new();
+    for (property, value) in [
+        ("background-color", v("fill")),
+        ("border", format!("var({}) solid {}", var_name("border-width.default"), v("border"))),
+        ("-webkit-backdrop-filter", filter.clone()),
+        ("backdrop-filter", filter),
+        ("box-shadow", v("shadow")),
+    ] {
+        let _ = writeln!(out, "{indent}{property}: {value};");
+    }
     out
 }
 

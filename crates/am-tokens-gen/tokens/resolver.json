@@ -39,6 +39,9 @@
         },
         {
           "$ref": "semantic/density.tokens.json"
+        },
+        {
+          "$ref": "semantic/glass.tokens.json"
         }
       ]
     },
@@ -58,6 +61,23 @@
     }
   },
   "modifiers": {
+    "layer": {
+      "description": "The shared core, or an app layer over it: shape, type and spacing only, never colour.",
+      "contexts": {
+        "core": [],
+        "workspace": [
+          {
+            "$ref": "layers/workspace.tokens.json"
+          }
+        ],
+        "reading": [
+          {
+            "$ref": "layers/reading.tokens.json"
+          }
+        ]
+      },
+      "default": "core"
+    },
     "mode": {
       "description": "Light or dark ground.",
       "contexts": {
@@ -95,6 +115,9 @@
     },
     {
       "$ref": "#/sets/tui"
+    },
+    {
+      "$ref": "#/modifiers/layer"
     },
     {
       "$ref": "#/modifiers/mode"

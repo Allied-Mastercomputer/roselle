@@ -19,7 +19,10 @@ pub struct Output {
     pub contents: String,
 }
 
-/// The token set resolved in each context the outputs need: mode × density.
+/// The modifier that picks an app layer: a set of overrides an app lays over the shared core.
+pub const LAYER: &str = "layer";
+
+/// The token set resolved in each context the outputs need: mode × density, and each app layer.
 #[derive(Debug, Clone)]
 pub struct Contexts {
     /// Light ground, comfortable density.
@@ -30,11 +33,13 @@ pub struct Contexts {
     pub light_compact: TokenSet,
     /// Dark ground, compact density.
     pub dark_compact: TokenSet,
+    /// Each app layer but the default (the core), by name, on a light ground at comfortable density.
+    pub layers: Vec<(String, TokenSet)>,
 }
 
 impl Contexts {
     /// Resolves the four contexts through a resolver with the modifiers `mode` (light, dark) and `density`
-    /// (comfortable, compact).
+    /// (comfortable, compact), and each context of its `layer` modifier, if it has one.
     pub fn read(resolver: &Resolver) -> Result<Contexts, Error> {
         Contexts::read_with(resolver, &[])
     }
@@ -45,19 +50,29 @@ impl Contexts {
     }
 
     fn read_with(resolver: &Resolver, extra: &[(&str, &str)]) -> Result<Contexts, Error> {
-        let at = |mode: &str, density: &str| {
+        let at = |mode: &str, density: &str, layer: &[(&str, &str)]| {
             let input: Input = [("mode", mode), ("density", density)]
                 .iter()
                 .chain(extra)
+                .chain(layer)
                 .map(|(m, c)| ((*m).to_owned(), (*c).to_owned()))
                 .collect();
             TokenSet::read(&resolver.merged(&input)?)
         };
+        let layers = match resolver.modifiers.iter().find(|m| m.name == LAYER) {
+            Some(modifier) => modifier
+                .context_names()
+                .filter(|name| modifier.default.as_deref() != Some(*name))
+                .map(|name| Ok((name.to_owned(), at("light", "comfortable", &[(LAYER, name)])?)))
+                .collect::<Result<Vec<_>, Error>>()?,
+            None => Vec::new(),
+        };
         Ok(Contexts {
-            light: at("light", "comfortable")?,
-            dark: at("dark", "comfortable")?,
-            light_compact: at("light", "compact")?,
-            dark_compact: at("dark", "compact")?,
+            light: at("light", "comfortable", &[])?,
+            dark: at("dark", "comfortable", &[])?,
+            light_compact: at("light", "compact", &[])?,
+            dark_compact: at("dark", "compact", &[])?,
+            layers,
         })
     }
 }

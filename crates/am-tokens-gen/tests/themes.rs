@@ -50,7 +50,11 @@ fn a_theme_overrides_on_its_ground_and_neutral_stays_the_default() {
 fn every_theme_multiplies_the_contexts() {
     let plain = Resolver::load_with_themes(&allied_loader(), Path::new(ALLIED_RESOLVER)).unwrap();
     let themed = resolver(&with_dusk()).unwrap();
-    assert_eq!(themed.inputs().len(), plain.inputs().len() + 4, "one more theme, four contexts of mode and density");
+    assert_eq!(
+        themed.inputs().len(),
+        plain.inputs().len() + 12,
+        "one more theme, twelve contexts of layer, mode and density"
+    );
 }
 
 #[test]

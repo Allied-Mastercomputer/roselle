@@ -8,7 +8,9 @@ use std::fmt::Write as _;
 
 use serde_json::{json, Map, Value as Json};
 
-use super::web::{bezier, colour, dimension, duration, families, number, var_name};
+use super::web::{
+    bezier, colour, dimension, duration, families, glass_class, glass_levels, glass_rules, number, var_name,
+};
 use super::Contexts;
 use crate::{Color, Error, Shadow, Token, TokenSet, Value};
 
@@ -101,6 +103,17 @@ pub struct Style {
     pub usage: String,
 }
 
+/// What one app layer changes against the core, as `tokens.css` writes it under `[data-layer]`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Layer {
+    /// The layer's name (`reading`).
+    pub name: String,
+    /// The single-value tokens it changes, as custom properties.
+    pub values: Vec<Listed>,
+    /// The text styles it changes, whole.
+    pub styles: Vec<Style>,
+}
+
 /// A family of single-value tokens, under its key in `tokens.json`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Family {
@@ -121,6 +134,12 @@ pub struct Document {
     pub colours: Vec<Themed>,
     /// The elevations.
     pub shadows: Vec<Themed>,
+    /// Every part of every glass level, per theme; `tokens.css` only, the list format has no glass family.
+    pub glass: Vec<Themed>,
+    /// The glass levels, by name.
+    pub glass_levels: Vec<String>,
+    /// What each app layer changes: its name, the single-value tokens and the text styles that differ from the core.
+    pub layers: Vec<Layer>,
     /// The family stacks by key.
     pub stacks: Vec<(String, String)>,
     /// The text styles by group name, with the group's stack key.
@@ -259,6 +278,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
             Ok(Themed { name: bare(&t.path), values, usage: usage(t) })
         })
         .collect::<Result<Vec<_>, Error>>()?;
+    let glass = glass_parts(set, &sets)?;
     let (stacks, groups) = typography(set)?;
     let spacing = set
         .under("density")
@@ -273,6 +293,47 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
             Some(Listed { name: bare(&t.path), value: dimension(*d), usage })
         })
         .collect();
+    let (durations, easings) = motion(set);
+    let families = vec![
+        Family {
+            key: "spacing",
+            note: Some("Comfortable density; each usage gives the compact value."),
+            tokens: spacing,
+        },
+        Family { key: "radius", note: None, tokens: single(set, "radius") },
+        Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
+        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
+        Family {
+            key: "duration",
+            note: Some("Every duration is 0ms under prefers-reduced-motion."),
+            tokens: durations,
+        },
+        Family { key: "easing", note: None, tokens: easings },
+    ];
+    let layers = base
+        .layers
+        .iter()
+        .map(|(name, layer)| {
+            let over = Contexts { light: layer.clone(), layers: Vec::new(), ..base.clone() };
+            Ok(layer_changes(name, &families, &groups, &document(&over, shared)?))
+        })
+        .collect::<Result<Vec<_>, Error>>()?;
+    Ok(Document {
+        themes,
+        colours,
+        shadows,
+        glass,
+        glass_levels: glass_levels(set),
+        layers,
+        stacks,
+        groups,
+        families,
+        fonts: Vec::new(),
+    })
+}
+
+/// The motion tokens as durations, delays and easings.
+fn motion(set: &TokenSet) -> (Vec<Listed>, Vec<Listed>) {
     let mut durations = Vec::new();
     let mut easings = Vec::new();
     for token in set.under("motion") {
@@ -297,23 +358,32 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
             });
         }
     }
-    let families = vec![
-        Family {
-            key: "spacing",
-            note: Some("Comfortable density; each usage gives the compact value."),
-            tokens: spacing,
-        },
-        Family { key: "radius", note: None, tokens: single(set, "radius") },
-        Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
-        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
-        Family {
-            key: "duration",
-            note: Some("Every duration is 0ms under prefers-reduced-motion."),
-            tokens: durations,
-        },
-        Family { key: "easing", note: None, tokens: easings },
-    ];
-    Ok(Document { themes, colours, shadows, stacks, groups, families, fonts: Vec::new() })
+    (durations, easings)
+}
+
+/// Every part of every glass level, valued per theme.
+fn glass_parts(set: &TokenSet, sets: &[&TokenSet]) -> Result<Vec<Themed>, Error> {
+    set.under("glass")
+        .map(|t| {
+            let values = per_theme(sets, &t.path, |v| match v {
+                Value::Color(c) => Some(colour_value(c)),
+                Value::Shadow(s) => Some(shadow_value(s)),
+                Value::Dimension(d) => Some(dimension(*d)),
+                Value::Number(n) => Some(number(*n)),
+                _ => None,
+            })?;
+            Ok(Themed { name: bare(&t.path), values, usage: usage(t) })
+        })
+        .collect()
+}
+
+/// What the document of a layer (`over`) changes against the core's families and text style groups.
+fn layer_changes(name: &str, families: &[Family], groups: &[(String, String, Vec<Style>)], over: &Document) -> Layer {
+    let core: Vec<&Listed> = families.iter().flat_map(|f| &f.tokens).collect();
+    let values = over.families.iter().flat_map(|f| &f.tokens).filter(|t| !core.contains(t)).cloned().collect();
+    let core: Vec<&Style> = groups.iter().flat_map(|(_, _, s)| s).collect();
+    let styles = over.groups.iter().flat_map(|(_, _, s)| s).filter(|s| !core.contains(s)).cloned().collect();
+    Layer { name: name.to_owned(), values, styles }
 }
 
 /// The family stacks (sans from the body role, serif from prose, mono from code) and the text styles grouped by them.
@@ -452,7 +522,7 @@ pub fn tokens_css(doc: &Document) -> String {
     for (i, (id, _)) in doc.themes.iter().enumerate() {
         let selector = if i == 0 { format!(":root, [data-theme=\"{id}\"]") } else { format!("[data-theme=\"{id}\"]") };
         let _ = writeln!(out, "\n{selector} {{");
-        for token in doc.colours.iter().chain(&doc.shadows) {
+        for token in doc.colours.iter().chain(&doc.shadows).chain(&doc.glass) {
             let _ = writeln!(out, "  --{}: {};", token.name, token.values[i]);
         }
         out.push_str("}\n");
@@ -471,6 +541,26 @@ pub fn tokens_css(doc: &Document) -> String {
             "\n.{} {{\n  font-family: var(--font-{});\n  font-size: {};\n  font-weight: {};\n  line-height: {};\n  letter-spacing: {};\n}}\n",
             style.name, style.family, style.size, style.weight, style.line_height, style.letter_spacing
         );
+    }
+    for layer in &doc.layers {
+        let selector = format!("[data-layer=\"{}\"]", layer.name);
+        if !layer.values.is_empty() {
+            let _ = writeln!(out, "\n{selector} {{");
+            for token in &layer.values {
+                let _ = writeln!(out, "  --{}: {};", token.name, token.value);
+            }
+            out.push_str("}\n");
+        }
+        for style in &layer.styles {
+            let _ = write!(
+                out,
+                "\n{selector} .{} {{\n  font-family: var(--font-{});\n  font-size: {};\n  font-weight: {};\n  line-height: {};\n  letter-spacing: {};\n}}\n",
+                style.name, style.family, style.size, style.weight, style.line_height, style.letter_spacing
+            );
+        }
+    }
+    for level in &doc.glass_levels {
+        let _ = write!(out, "\n.{} {{\n{}}}\n", glass_class(level), glass_rules(level, "  "));
     }
     out
 }

@@ -8,16 +8,17 @@ use serde_json::Value as Json;
 use unicode_width::UnicodeWidthChar;
 
 use crate::emit::Contexts;
-use crate::{Token, TokenSet, Value};
+use crate::{Token, TokenSet, Type, Value};
 
 /// The top-level groups a token may live in.
-pub const TOP_LEVELS: [&str; 10] = [
+pub const TOP_LEVELS: [&str; 11] = [
     "primitive",
     "color",
     "typography",
     "radius",
     "border-width",
     "elevation",
+    "glass",
     "motion",
     "density",
     "component",
@@ -135,6 +136,29 @@ pub enum Finding {
         /// The glyph set.
         name: String,
     },
+    /// An app layer that changes a colour or terminal token: colour belongs to the core and its themes.
+    LayerColour {
+        /// The layer.
+        layer: String,
+        /// The token.
+        path: String,
+    },
+    /// An app layer that adds a token the core lacks: a layer only overrides.
+    LayerOnly {
+        /// The layer.
+        layer: String,
+        /// The token.
+        path: String,
+    },
+    /// A glass level missing a part, or with a part of the wrong type.
+    Glass {
+        /// The level (`glass.panel`).
+        level: String,
+        /// The part (`blur`).
+        part: &'static str,
+        /// The type the part must have.
+        ty: &'static str,
+    },
 }
 
 impl fmt::Display for Finding {
@@ -160,6 +184,11 @@ impl fmt::Display for Finding {
                 write!(f, "{path}: the prose face must lead with a CJK family and end with a generic one")
             }
             Finding::Glyph { name } => write!(f, "glyph {name}: one cell per character, ASCII fallback in ASCII"),
+            Finding::LayerColour { layer, path } => {
+                write!(f, "layer {layer}: changes {path}; colour belongs to the core and its themes")
+            }
+            Finding::LayerOnly { layer, path } => write!(f, "layer {layer}: adds {path}, which the core lacks"),
+            Finding::Glass { level, part, ty } => write!(f, "{level}: needs a {part} of type {ty}"),
         }
     }
 }
@@ -267,6 +296,45 @@ fn glyphs(set: &TokenSet) -> Vec<Finding> {
         .collect()
 }
 
+/// The parts of a glass level and the type each must have.
+pub const GLASS_PARTS: [(&str, Type); 6] = [
+    ("fill", Type::Color),
+    ("border", Type::Color),
+    ("blur", Type::Dimension),
+    ("saturate", Type::Number),
+    ("brightness", Type::Number),
+    ("shadow", Type::Shadow),
+];
+
+fn glass(set: &TokenSet) -> Vec<Finding> {
+    let mut out = Vec::new();
+    for level in crate::emit::web::glass_levels(set) {
+        for (part, ty) in GLASS_PARTS {
+            if set.get(&format!("glass.{level}.{part}")).is_none_or(|t| t.ty != ty) {
+                out.push(Finding::Glass { level: format!("glass.{level}"), part, ty: ty.name() });
+            }
+        }
+    }
+    out
+}
+
+fn layers(contexts: &Contexts) -> Vec<Finding> {
+    let mut out = Vec::new();
+    for (layer, set) in &contexts.layers {
+        for token in set.iter() {
+            let Some(core) = contexts.light.get(&token.path) else {
+                out.push(Finding::LayerOnly { layer: layer.clone(), path: token.path.clone() });
+                continue;
+            };
+            let colour = matches!(token.ty, Type::Color) || token.path.starts_with("tui.");
+            if colour && (core.value != token.value || core.alias != token.alias) {
+                out.push(Finding::LayerColour { layer: layer.clone(), path: token.path.clone() });
+            }
+        }
+    }
+    out
+}
+
 fn coverage(contexts: &[(&'static str, &TokenSet)]) -> Vec<Finding> {
     let mut out = Vec::new();
     for (context, set) in contexts {
@@ -338,6 +406,8 @@ pub fn run(contexts: &Contexts) -> Vec<Finding> {
     out.extend(component_aliases(&contexts.light));
     out.extend(cjk(&contexts.light));
     out.extend(glyphs(&contexts.light));
+    out.extend(glass(&contexts.light));
+    out.extend(layers(contexts));
     out
 }
 
