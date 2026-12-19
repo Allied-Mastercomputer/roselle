@@ -38,8 +38,25 @@ syntax, markdown, tool, agent, studio, shimmer and wordmark.
 Three families: sans (Inter with CJK fallbacks) for interface text, serif (Noto Serif SC) for long-form prose, mono
 (JetBrains Mono) for code. The four faces (Inter, Noto Sans SC, Noto Serif SC, JetBrains Mono) are in `fonts/`, with
 variable weights, upright only, each split by character range so a page loads only the parts its text needs; past
-them each stack falls back to system faces. Roles: display, title, heading, body, label, caption (sans), prose (serif),
-code (mono).
+them each stack falls back to system faces. Text styles come in four kinds, each at a few sizes, with
+line height, weight and letter spacing set together: copy (13, 14, 16) for running text, label (12, 13, 14, and mono
+12 and 13) for single lines, button (12, 14, 16, weight 500) for controls, heading (14 to 32, weight 600, tighter
+letter spacing as they grow). Roles name the ones an app reaches for: display, title, heading, body, secondary,
+label, caption (sans), prose (serif), code and code-inline (mono), and markdown-h1 to h3 for rendered headings.
+
+## Where the foundations come from
+
+One documented reference system is the spine: its neutral scale, text styles, materials, control sizes and spacing
+are taken whole, from its published values and from what its own pages render, never retuned by eye. Another source
+is used only where the spine has nothing: glass for floating layers and the stacking order of the layers
+that float over a page. Colour roles keep their names; only the neutral steps under them changed.
+
+- Neutral scale: ten steps by role (100-300 grounds, 400-600 borders, 700-800 strong fills, 900 secondary text, 1000
+  primary text), plus two page grounds; every step flips with the ground.
+- Materials: each elevation is one shadow list: a 1px ring, the shadows, and an outer 1px ring in the frame colour.
+  On-page levels (base, small, medium, large) and floating ones (tooltip, menu, modal, fullscreen).
+- Controls: 32, 36 and 40px high with 6, 10 and 14px side padding.
+- The accent is the palette's own, kept for links, focus and a few marks.
 
 ## Density
 

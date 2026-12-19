@@ -2,13 +2,26 @@
   "radius": {
     "$type": "dimension",
     "control": {
-      "$value": "{primitive.radius.md}"
+      "$value": "{primitive.radius.md}",
+      "$description": "Controls and on-page small materials."
+    },
+    "control-lg": {
+      "$value": "{primitive.radius.lg}",
+      "$description": "A large (40px) control."
     },
     "card": {
-      "$value": "{primitive.radius.lg}"
+      "$value": "{primitive.radius.xl}",
+      "$description": "On-page raised materials: panels, cards."
     },
     "overlay": {
-      "$value": "{primitive.radius.xl}"
+      "$value": "{primitive.radius.xl}",
+      "$description": "Menus, popovers and dialogs."
+    },
+    "tooltip": {
+      "$value": "{primitive.radius.md}"
+    },
+    "fullscreen": {
+      "$value": "{primitive.radius.2xl}"
     },
     "pill": {
       "$value": "{primitive.radius.full}"

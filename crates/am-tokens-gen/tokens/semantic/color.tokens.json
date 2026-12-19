@@ -3,7 +3,7 @@
     "$type": "color",
     "surface": {
       "ground": {
-        "$value": "{primitive.color.neutral.50}",
+        "$value": "{primitive.color.background.100}",
         "$extensions": {
           "allied": {
             "term": {
@@ -14,7 +14,7 @@
         }
       },
       "raised": {
-        "$value": "{primitive.color.neutral.100}",
+        "$value": "{primitive.color.gray.100}",
         "$extensions": {
           "allied": {
             "term": {
@@ -25,7 +25,7 @@
         }
       },
       "overlay": {
-        "$value": "{primitive.color.neutral.50}",
+        "$value": "{primitive.color.background.100}",
         "$extensions": {
           "allied": {
             "term": {
@@ -36,10 +36,10 @@
         }
       },
       "sunken": {
-        "$value": "{primitive.color.neutral.200}"
+        "$value": "{primitive.color.background.200}"
       },
       "selected": {
-        "$value": "{primitive.color.neutral.200}",
+        "$value": "{primitive.color.gray.200}",
         "$extensions": {
           "allied": {
             "term": {
@@ -50,10 +50,10 @@
         }
       },
       "hover": {
-        "$value": "{primitive.color.neutral.100}"
+        "$value": "{primitive.color.gray.100}"
       },
       "active": {
-        "$value": "{primitive.color.neutral.300}",
+        "$value": "{primitive.color.gray.300}",
         "$extensions": {
           "allied": {
             "term": {
@@ -89,7 +89,7 @@
     },
     "text": {
       "primary": {
-        "$value": "{primitive.color.neutral.950}",
+        "$value": "{primitive.color.gray.1000}",
         "$extensions": {
           "allied": {
             "term": {
@@ -150,7 +150,7 @@
         }
       },
       "secondary": {
-        "$value": "{primitive.color.neutral.700}",
+        "$value": "{primitive.color.gray.900}",
         "$extensions": {
           "allied": {
             "term": {
@@ -179,7 +179,7 @@
         }
       },
       "tertiary": {
-        "$value": "{primitive.color.neutral.600}",
+        "$value": "{primitive.color.gray.900}",
         "$extensions": {
           "allied": {
             "term": {
@@ -208,7 +208,7 @@
         }
       },
       "inverse": {
-        "$value": "{primitive.color.neutral.50}",
+        "$value": "{primitive.color.background.100}",
         "$extensions": {
           "allied": {
             "contrast": [
@@ -292,7 +292,7 @@
         }
       },
       "gloss": {
-        "$value": "{primitive.color.neutral.600}",
+        "$value": "{primitive.color.gray.900}",
         "$extensions": {
           "allied": {
             "term": {
@@ -323,7 +323,7 @@
     },
     "line": {
       "subtle": {
-        "$value": "{primitive.color.neutral.200}",
+        "$value": "{primitive.color.gray.400}",
         "$extensions": {
           "allied": {
             "term": {
@@ -334,7 +334,7 @@
         }
       },
       "strong": {
-        "$value": "{primitive.color.neutral.300}",
+        "$value": "{primitive.color.gray.500}",
         "$extensions": {
           "allied": {
             "term": {
@@ -345,7 +345,7 @@
         }
       },
       "input": {
-        "$value": "{primitive.color.neutral.500}",
+        "$value": "{primitive.color.gray.700}",
         "$extensions": {
           "allied": {
             "term": {

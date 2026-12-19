@@ -20,7 +20,7 @@ fn every_context_of_the_source_reads() {
             assert_eq!(token.ty, Type::Color, "{}", token.path);
         }
         let ground = set.get("color.surface.ground").unwrap();
-        assert!(ground.alias.as_deref().is_some_and(|a| a.starts_with("primitive.color.neutral.")));
+        assert!(ground.alias.as_deref().is_some_and(|a| a.starts_with("primitive.color.background.")));
         let term = &ground.extension("allied").unwrap()["term"];
         assert!(term["true"].is_string() && term["256"].is_u64(), "{input:?}: {term}");
         assert!(set.group_extension("tui.glyph", "allied").is_some());

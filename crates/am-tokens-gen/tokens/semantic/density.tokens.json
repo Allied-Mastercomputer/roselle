@@ -90,6 +90,18 @@
     "control-lg": {
       "$value": "{primitive.size.control.40}",
       "$description": "A large control."
+    },
+    "control-padding-sm": {
+      "$value": "{primitive.space.6}",
+      "$description": "Side padding of a small (32px) control."
+    },
+    "control-padding": {
+      "$value": "{primitive.space.10}",
+      "$description": "Side padding of a control."
+    },
+    "control-padding-lg": {
+      "$value": "{primitive.space.14}",
+      "$description": "Side padding of a large (40px) control."
     }
   }
 }

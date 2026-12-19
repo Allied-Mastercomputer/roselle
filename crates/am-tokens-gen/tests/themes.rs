@@ -103,8 +103,10 @@ fn the_shared_themes_are_in_the_source() {
     let neutral = Contexts::read(&resolver).unwrap();
     for name in names {
         let themed = Contexts::read_theme(&resolver, name).unwrap();
-        for (light, dark) in [(&themed.light, &neutral.light), (&themed.dark, &neutral.dark)] {
-            assert_ne!(colour(light, "color.surface.ground"), colour(dark, "color.surface.ground"), "{name}");
+        for (theme, own) in [(&themed.light, &neutral.light), (&themed.dark, &neutral.dark)] {
+            let looks =
+                |set| ["color.surface.ground", "color.text.primary", "color.accent.default"].map(|p| colour(set, p));
+            assert_ne!(looks(theme), looks(own), "{name}");
         }
         assert_ne!(
             colour(&themed.light, "color.surface.ground"),

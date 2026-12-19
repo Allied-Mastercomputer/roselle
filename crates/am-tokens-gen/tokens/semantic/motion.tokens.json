@@ -3,28 +3,28 @@
     "$type": "transition",
     "fade": {
       "$value": {
-        "duration": "{primitive.duration.normal}",
+        "duration": "{primitive.duration.quick}",
         "delay": "{primitive.duration.instant}",
-        "timingFunction": "{primitive.easing.standard}"
+        "timingFunction": "{primitive.easing.ease}"
       }
     },
     "slide": {
       "$value": {
-        "duration": "{primitive.duration.normal}",
+        "duration": "{primitive.duration.regular}",
         "delay": "{primitive.duration.instant}",
-        "timingFunction": "{primitive.easing.enter}"
+        "timingFunction": "{primitive.easing.ease}"
       }
     },
     "expand": {
       "$value": {
-        "duration": "{primitive.duration.slow}",
+        "duration": "{primitive.duration.regular}",
         "delay": "{primitive.duration.instant}",
-        "timingFunction": "{primitive.easing.standard}"
+        "timingFunction": "{primitive.easing.ease}"
       }
     },
     "exit": {
       "$value": {
-        "duration": "{primitive.duration.fast}",
+        "duration": "{primitive.duration.quick}",
         "delay": "{primitive.duration.instant}",
         "timingFunction": "{primitive.easing.exit}"
       }

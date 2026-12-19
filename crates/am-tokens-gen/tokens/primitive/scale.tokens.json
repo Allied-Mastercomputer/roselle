@@ -31,9 +31,21 @@
           "unit": "px"
         }
       },
+      "10": {
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        }
+      },
       "12": {
         "$value": {
           "value": 12,
+          "unit": "px"
+        }
+      },
+      "14": {
+        "$value": {
+          "value": 14,
           "unit": "px"
         }
       },
@@ -61,6 +73,12 @@
           "unit": "px"
         }
       },
+      "36": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
       "40": {
         "$value": {
           "value": 40,
@@ -76,6 +94,12 @@
       "64": {
         "$value": {
           "value": 64,
+          "unit": "px"
+        }
+      },
+      "72": {
+        "$value": {
+          "value": 72,
           "unit": "px"
         }
       },

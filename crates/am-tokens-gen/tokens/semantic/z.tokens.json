@@ -1,0 +1,38 @@
+{
+  "z": {
+    "$type": "number",
+    "$description": "Stacking order of the layers that float over a page.",
+    "cover": {
+      "$value": 5,
+      "$description": "A cover over page content."
+    },
+    "dock": {
+      "$value": 10,
+      "$description": "A side dock."
+    },
+    "status": {
+      "$value": 15,
+      "$description": "The status bar."
+    },
+    "popover": {
+      "$value": 30
+    },
+    "modal": {
+      "$value": 50
+    },
+    "notice": {
+      "$value": 60,
+      "$description": "Toasts and notices."
+    },
+    "menu": {
+      "$value": 65
+    },
+    "tooltip": {
+      "$value": 70
+    },
+    "drag": {
+      "$value": 80,
+      "$description": "An item being dragged."
+    }
+  }
+}

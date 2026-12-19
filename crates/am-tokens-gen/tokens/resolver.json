@@ -42,6 +42,9 @@
         },
         {
           "$ref": "semantic/glass.tokens.json"
+        },
+        {
+          "$ref": "semantic/z.tokens.json"
         }
       ]
     },

@@ -218,6 +218,22 @@
         },
         "$description": "The least height of a pane inside a split view."
       }
+    },
+    "shell": {
+      "inset": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "The frame around the one content panel."
+      },
+      "header": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "A panel header."
+      }
     }
   }
 }

@@ -11,7 +11,7 @@ use crate::emit::Contexts;
 use crate::{Token, TokenSet, Type, Value};
 
 /// The top-level groups a token may live in.
-pub const TOP_LEVELS: [&str; 11] = [
+pub const TOP_LEVELS: [&str; 12] = [
     "primitive",
     "color",
     "typography",
@@ -19,6 +19,7 @@ pub const TOP_LEVELS: [&str; 11] = [
     "border-width",
     "elevation",
     "glass",
+    "z",
     "motion",
     "density",
     "component",

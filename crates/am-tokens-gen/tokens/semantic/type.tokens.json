@@ -1,41 +1,54 @@
 {
   "typography": {
     "$type": "typography",
+    "$description": "Text styles: copy for running text, label for single lines, button for controls, heading for titles; mono variants for code and paths.",
     "display": {
-      "$value": {
-        "fontFamily": "{primitive.font.family.sans}",
-        "fontSize": "{primitive.font.size.36}",
-        "fontWeight": "{primitive.font.weight.bold}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.tight}"
-      }
+      "$value": "{typography.heading-32}",
+      "$description": "The largest title on a page."
     },
     "title": {
-      "$value": {
-        "fontFamily": "{primitive.font.family.sans}",
-        "fontSize": "{primitive.font.size.24}",
-        "fontWeight": "{primitive.font.weight.semibold}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.tight}"
-      }
+      "$value": "{typography.heading-24}",
+      "$description": "A page or dialog title."
     },
     "heading": {
-      "$value": {
-        "fontFamily": "{primitive.font.family.sans}",
-        "fontSize": "{primitive.font.size.18}",
-        "fontWeight": "{primitive.font.weight.semibold}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.normal}"
-      }
+      "$value": "{typography.heading-20}",
+      "$description": "A section heading."
     },
     "body": {
-      "$value": {
-        "fontFamily": "{primitive.font.family.sans}",
-        "fontSize": "{primitive.font.size.14}",
-        "fontWeight": "{primitive.font.weight.regular}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.normal}"
-      }
+      "$value": "{typography.copy-14}",
+      "$description": "Running interface text."
+    },
+    "secondary": {
+      "$value": "{typography.copy-13}",
+      "$description": "Supporting text beside the body: steps, metadata, hints."
+    },
+    "label": {
+      "$value": "{typography.label-13}",
+      "$description": "A single line naming something: fields, list rows."
+    },
+    "caption": {
+      "$value": "{typography.label-12}",
+      "$description": "The smallest text: timestamps, counts."
+    },
+    "code": {
+      "$value": "{typography.copy-13-mono}",
+      "$description": "Code blocks."
+    },
+    "code-inline": {
+      "$value": "{typography.label-12-mono}",
+      "$description": "Paths and code inside a line of text."
+    },
+    "markdown-h1": {
+      "$value": "{typography.heading-24}",
+      "$description": "A first-level heading in rendered markdown."
+    },
+    "markdown-h2": {
+      "$value": "{typography.heading-20}",
+      "$description": "A second-level heading in rendered markdown."
+    },
+    "markdown-h3": {
+      "$value": "{typography.heading-16}",
+      "$description": "A third-level heading in rendered markdown."
     },
     "prose": {
       "$value": {
@@ -47,31 +60,259 @@
       },
       "$description": "The chapter reader and editor: serif CJK, a measure of about 38 characters (component.reader.measure)."
     },
-    "label": {
+    "heading-32": {
       "$value": {
         "fontFamily": "{primitive.font.family.sans}",
-        "fontSize": "{primitive.font.size.13}",
-        "fontWeight": "{primitive.font.weight.medium}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.normal}"
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": {
+          "value": -1.28,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
       }
     },
-    "caption": {
+    "heading-24": {
       "$value": {
         "fontFamily": "{primitive.font.family.sans}",
-        "fontSize": "{primitive.font.size.12}",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": {
+          "value": -0.96,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      }
+    },
+    "heading-20": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": {
+          "value": -0.4,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      }
+    },
+    "heading-16": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": {
+          "value": -0.32,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      }
+    },
+    "heading-14": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.semibold}",
+        "letterSpacing": {
+          "value": -0.28,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      }
+    },
+    "copy-16": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
         "fontWeight": "{primitive.font.weight.regular}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.normal}"
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
       }
     },
-    "code": {
+    "copy-14": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      }
+    },
+    "copy-13": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3846
+      }
+    },
+    "copy-13-mono": {
       "$value": {
         "fontFamily": "{primitive.font.family.mono}",
-        "fontSize": "{primitive.font.size.13}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
         "fontWeight": "{primitive.font.weight.regular}",
-        "letterSpacing": "{primitive.font.tracking.none}",
-        "lineHeight": "{primitive.font.line-height.normal}"
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3846
+      }
+    },
+    "label-14": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      }
+    },
+    "label-13": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.2308
+      }
+    },
+    "label-12": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      }
+    },
+    "label-13-mono": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.mono}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5385
+      }
+    },
+    "label-12-mono": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.mono}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      }
+    },
+    "button-16": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
+      }
+    },
+    "button-14": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      }
+    },
+    "button-12": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
       }
     }
   }
