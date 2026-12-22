@@ -113,7 +113,7 @@ export function TerminalOutput({
       <span
         key={i}
         className={cn(
-          fg !== undefined && FG[bold === true && fg < 8 ? fg + 8 : fg],
+          fg !== undefined && FG[fg],
           bg !== undefined && BG[bg],
           bold === true && "font-semibold",
           dim === true && "opacity-60",

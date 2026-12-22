@@ -2,7 +2,7 @@ import { Command as CommandPrimitive } from "cmdk";
 import { SearchIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
-import { menuRow } from "./styles";
+import { menuRowBase } from "./styles";
 
 /** A filterable list of actions driven by the keyboard. */
 export function Command({ className, ...props }: ComponentProps<typeof CommandPrimitive>) {
@@ -86,7 +86,7 @@ export function CommandItem({ className, ...props }: ComponentProps<typeof Comma
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        menuRow,
+        menuRowBase,
         "min-h-control-lg data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-surface-hover",
         className,
       )}

@@ -101,6 +101,7 @@ export function SidebarItem({
 }
 
 /** The sidebar's bottom block: the account, settings. */
+/** The bottom of the sidebar; its items go in a `SidebarSection`, so each row sits in a list. */
 export function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="sidebar-footer" className={cn("mt-auto flex flex-col", className)} {...props} />;
 }

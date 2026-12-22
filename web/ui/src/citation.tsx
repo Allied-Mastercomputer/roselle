@@ -25,7 +25,7 @@ export function Citation({
     <PopoverPrimitive.Root>
       <PopoverPrimitive.Trigger
         data-slot="citation"
-        aria-label={title}
+        aria-label={`${String(index)} ${title}`}
         className={cn(
           focusRing,
           marker,

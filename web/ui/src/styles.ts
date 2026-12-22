@@ -15,9 +15,12 @@ export const floatingPanel = "rounded-overlay bg-surface-overlay text-text-prima
 export const floatingMotion =
   "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
 
-/** One row of a menu or list. */
-export const menuRow =
-  "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary";
+/** One row of a menu or list, without a disabled look: for rows that mark their own disabled state. */
+export const menuRowBase =
+  "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary";
+
+/** One row of a menu or list; a row with the `data-disabled` attribute is dimmed and takes no pointer. */
+export const menuRow = `${menuRowBase} data-[disabled]:pointer-events-none data-[disabled]:opacity-50`;
 
 /** The scrim behind a modal window. */
 export const scrim =

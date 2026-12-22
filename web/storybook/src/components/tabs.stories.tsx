@@ -35,6 +35,9 @@ export const Segmented: StoryObj = {
         <TabsTrigger value="source">Source</TabsTrigger>
         <TabsTrigger value="diff">Diff</TabsTrigger>
       </TabsList>
+      <TabsContent value="preview" className="text-text-secondary">The page as a reader sees it.</TabsContent>
+      <TabsContent value="source" className="text-text-secondary">The Markdown behind it.</TabsContent>
+      <TabsContent value="diff" className="text-text-secondary">What the last build changed.</TabsContent>
     </Tabs>
   ),
 };

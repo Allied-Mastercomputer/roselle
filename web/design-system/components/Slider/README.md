@@ -1,6 +1,6 @@
 # Slider
 
-A value, or a range with two thumbs when `value` holds two, picked along a track.
+`aria-label` names each thumb, which is the control assistive technology reaches.
 
 ## Props
 

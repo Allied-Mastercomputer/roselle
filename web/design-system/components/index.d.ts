@@ -1906,7 +1906,7 @@ export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> 
 export declare function SidebarItem(props: SidebarItemProps): React.JSX.Element;
 
 /**
- * The sidebar's bottom block: the account, settings.
+ * The bottom of the sidebar; its items go in a `SidebarSection`, so each row sits in a list.
  */
 export interface SidebarFooterProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function SidebarFooter(props: SidebarFooterProps): React.JSX.Element;
@@ -1922,7 +1922,7 @@ export declare function Skeleton(props: SkeletonProps): React.JSX.Element;
 // slider
 
 /**
- * A value, or a range with two thumbs when `value` holds two, picked along a track.
+ * `aria-label` names each thumb, which is the control assistive technology reaches.
  */
 export interface SliderProps extends React.ComponentPropsWithRef<"span"> {
   name?: string;
@@ -2053,9 +2053,14 @@ export declare const floatingPanel: "rounded-overlay bg-surface-overlay text-tex
 export declare const floatingMotion: "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
 
 /**
- * One row of a menu or list.
+ * One row of a menu or list, without a disabled look: for rows that mark their own disabled state.
  */
-export declare const menuRow: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary";
+export declare const menuRowBase: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary";
+
+/**
+ * One row of a menu or list; a row with the `data-disabled` attribute is dimmed and takes no pointer.
+ */
+export declare const menuRow: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 /**
  * The scrim behind a modal window.

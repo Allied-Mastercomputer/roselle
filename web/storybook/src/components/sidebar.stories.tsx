@@ -30,7 +30,9 @@ export const Navigation: StoryObj = {
           <SidebarItem icon={MessageSquareIcon}>Which modules read the cache</SidebarItem>
         </SidebarSection>
         <SidebarFooter>
-          <SidebarItem icon={SettingsIcon}>Settings</SidebarItem>
+          <SidebarSection>
+            <SidebarItem icon={SettingsIcon}>Settings</SidebarItem>
+          </SidebarSection>
         </SidebarFooter>
       </Sidebar>
     </div>

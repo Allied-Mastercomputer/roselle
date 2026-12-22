@@ -4,7 +4,14 @@ import { cn } from "./cn";
 import { focusRing } from "./styles";
 
 /** A value, or a range with two thumbs when `value` holds two, picked along a track. */
-export function Slider({ className, value, defaultValue, ...props }: ComponentProps<typeof SliderPrimitive.Root>) {
+/** `aria-label` names each thumb, which is the control assistive technology reaches. */
+export function Slider({
+  className,
+  value,
+  defaultValue,
+  "aria-label": label,
+  ...props
+}: ComponentProps<typeof SliderPrimitive.Root>) {
   const thumbs = (value ?? defaultValue ?? [0]).length;
   return (
     <SliderPrimitive.Root
@@ -23,6 +30,7 @@ export function Slider({ className, value, defaultValue, ...props }: ComponentPr
       {Array.from({ length: thumbs }, (_, i) => (
         <SliderPrimitive.Thumb
           key={i}
+          aria-label={label}
           className={cn(
             focusRing,
             "block h-icon w-inset rounded-check bg-surface-ground shadow-small transition-colors disabled:pointer-events-none dark:bg-text-primary",

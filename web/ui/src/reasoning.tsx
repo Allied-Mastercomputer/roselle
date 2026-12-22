@@ -29,7 +29,8 @@ export function Reasoning({
           "group/reasoning flex w-fit items-center gap-inline-gap rounded-control text-copy-13 text-text-secondary transition-colors ease-fade hover:text-text-primary",
         )}
       >
-        <span className={cn(streaming && "animate-pulse")}>{label}</span>
+        {streaming && <span aria-hidden className="size-indicator animate-pulse rounded-pill bg-text-tertiary motion-reduce:animate-none" />}
+        <span>{label}</span>
         <ChevronRightIcon
           aria-hidden
           className="size-icon-sm transition-transform ease-expand group-data-[state=open]/reasoning:rotate-90"

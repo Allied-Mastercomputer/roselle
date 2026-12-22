@@ -3,7 +3,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { cn } from "./cn";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "./command";
-import { fieldFrame, floatingPanel } from "./styles";
+import { fieldFrame, floatingPanel, focusRing } from "./styles";
 
 /** One choice of a combobox or a multi-select. */
 export interface ComboboxOption {
@@ -167,37 +167,40 @@ export function MultiSelect({
       className="inline-flex h-control-xs items-center gap-inline-gap rounded-control bg-surface-active pr-inset-tight pl-inset text-label-12 text-text-primary"
     >
       {o.label}
-      <span
-        role="button"
-        tabIndex={0}
+      <button
+        type="button"
+        disabled={disabled}
         aria-label={removeLabel.replace("{label}", o.label)}
-        onPointerDown={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
+        onClick={() => {
           toggle(o.value);
         }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            toggle(o.value);
-          }
-        }}
-        className="flex items-center rounded-check text-text-tertiary hover:text-text-primary"
+        className={cn(focusRing, "flex items-center rounded-check text-text-tertiary hover:text-text-primary")}
       >
         <XIcon className="size-icon-sm" />
-      </span>
+      </button>
     </span>
   ));
   return (
     <PopoverPrimitive.Root>
-      <PopoverPrimitive.Trigger
+      <PopoverPrimitive.Anchor
         data-slot="multi-select"
-        disabled={disabled}
-        className={cn(trigger, "h-auto min-h-control-height flex-wrap py-inset-tight", className)}
+        className={cn(
+          trigger,
+          "h-auto min-h-control-height flex-wrap py-inset-tight has-[button:focus-visible]:border-line-focus",
+          disabled && "opacity-50",
+          className,
+        )}
       >
-        {picked.length === 0 ? <span className="flex-1 text-text-tertiary">{placeholder}</span> : chips}
-        <ChevronsUpDownIcon aria-hidden className="ml-auto size-icon shrink-0 text-text-tertiary" />
-      </PopoverPrimitive.Trigger>
+        {chips}
+        <PopoverPrimitive.Trigger
+          disabled={disabled}
+          aria-label={placeholder}
+          className="flex min-w-0 flex-1 items-center gap-inline-gap self-stretch text-left outline-none disabled:cursor-not-allowed"
+        >
+          <span className="min-w-0 flex-1 truncate text-text-tertiary">{picked.length === 0 ? placeholder : ""}</span>
+          <ChevronsUpDownIcon aria-hidden className="size-icon shrink-0 text-text-tertiary" />
+        </PopoverPrimitive.Trigger>
+      </PopoverPrimitive.Anchor>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
           align="start"

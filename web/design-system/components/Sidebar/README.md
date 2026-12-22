@@ -36,7 +36,7 @@ One place in the navigation: `active` marks the one shown, `trailing` holds a co
 
 ### SidebarFooter
 
-The sidebar's bottom block: the account, settings. `SidebarFooter` takes the attributes of `<div>`.
+The bottom of the sidebar; its items go in a `SidebarSection`, so each row sits in a list. `SidebarFooter` takes the attributes of `<div>`.
 
 ## Preview
 
