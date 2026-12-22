@@ -1,6 +1,10 @@
 {
   "radius": {
     "$type": "dimension",
+    "check": {
+      "$value": "{primitive.radius.sm}",
+      "$description": "Check boxes, slider thumbs and other marks smaller than a control."
+    },
     "control": {
       "$value": "{primitive.radius.md}",
       "$description": "Controls and on-page small materials."

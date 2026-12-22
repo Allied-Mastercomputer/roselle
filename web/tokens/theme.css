@@ -302,6 +302,7 @@
   --text-button-12--line-height: var(--am-typography-button-12-line-height);
   --text-button-12--font-weight: var(--am-typography-button-12-font-weight);
   --text-button-12--letter-spacing: var(--am-typography-button-12-letter-spacing);
+  --radius-check: var(--am-radius-check);
   --radius-control: var(--am-radius-control);
   --radius-control-lg: var(--am-radius-control-lg);
   --radius-card: var(--am-radius-card);

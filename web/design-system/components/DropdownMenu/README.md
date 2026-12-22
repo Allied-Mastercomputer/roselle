@@ -35,7 +35,7 @@ One item; `inset` lines it up with items that carry an indicator. `DropdownMenuI
 
 ### DropdownMenuCheckboxItem
 
-An item that toggles on and off. `DropdownMenuCheckboxItem` takes the props of radix-ui's `DropdownMenu.CheckboxItem`: `onSelect`, `asChild`, `disabled`, `checked`, `textValue`, `onCheckedChange`.
+An item that toggles on and off. `DropdownMenuCheckboxItem` takes the props of radix-ui's `DropdownMenu.CheckboxItem`: `onSelect`, `asChild`, `disabled`, `checked`, `onCheckedChange`, `textValue`.
 
 ### DropdownMenuRadioGroup
 

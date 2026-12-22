@@ -1,0 +1,218 @@
+import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "lucide-react";
+import { Popover as PopoverPrimitive } from "radix-ui";
+import { useState, type ReactNode } from "react";
+import { cn } from "./cn";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "./command";
+import { fieldFrame, floatingPanel } from "./styles";
+
+/** One choice of a combobox or a multi-select. */
+export interface ComboboxOption {
+  readonly value: string;
+  readonly label: string;
+  readonly description?: string;
+}
+
+const trigger = cn(
+  fieldFrame,
+  "flex h-control-height w-full min-w-0 items-center gap-row-gap rounded-control px-inset-wide text-left text-copy-14",
+);
+
+/** The list both pickers open: a filter field and the options, each with a tick when it is picked. */
+function OptionList({
+  options,
+  picked,
+  onPick,
+  searchPlaceholder,
+  emptyLabel,
+}: {
+  readonly options: readonly ComboboxOption[];
+  readonly picked: (value: string) => boolean;
+  readonly onPick: (value: string) => void;
+  readonly searchPlaceholder: string;
+  readonly emptyLabel: string;
+}) {
+  return (
+    <Command>
+      <CommandInput placeholder={searchPlaceholder} />
+      <CommandList>
+        <CommandEmpty>{emptyLabel}</CommandEmpty>
+        <CommandGroup>
+          {options.map((option) => (
+            <CommandItem
+              key={option.value}
+              value={`${option.label} ${option.value}`}
+              onSelect={() => {
+                onPick(option.value);
+              }}
+            >
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">{option.label}</span>
+                {option.description !== undefined && (
+                  <span className="truncate text-copy-13 text-text-secondary">{option.description}</span>
+                )}
+              </span>
+              <CheckIcon className={cn("size-icon-sm", picked(option.value) ? "opacity-100" : "opacity-0")} />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+}
+
+/**
+ * A field that opens a filtered list and picks one option. The closed field shows the picked option, or
+ * `placeholder`; a clear button (`clearLabel`) empties it.
+ */
+export function Combobox({
+  options,
+  value,
+  onValueChange,
+  placeholder,
+  searchPlaceholder,
+  emptyLabel,
+  clearLabel,
+  disabled = false,
+  className,
+}: {
+  readonly options: readonly ComboboxOption[];
+  readonly value: string | undefined;
+  readonly onValueChange: (value: string | undefined) => void;
+  readonly placeholder: string;
+  readonly searchPlaceholder: string;
+  readonly emptyLabel: string;
+  readonly clearLabel: string;
+  readonly disabled?: boolean;
+  readonly className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const current = options.find((o) => o.value === value);
+  return (
+    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+      <div data-slot="combobox" className={cn("relative flex items-center", className)}>
+        <PopoverPrimitive.Trigger disabled={disabled} className={trigger}>
+          <SearchIcon aria-hidden className="size-icon shrink-0 text-text-tertiary" />
+          <span className={cn("min-w-0 flex-1 truncate", current === undefined && "text-text-tertiary")}>
+            {current?.label ?? placeholder}
+          </span>
+          {current === undefined && <ChevronsUpDownIcon aria-hidden className="size-icon shrink-0 text-text-tertiary" />}
+        </PopoverPrimitive.Trigger>
+        {current !== undefined && !disabled && (
+          <button
+            type="button"
+            aria-label={clearLabel}
+            onClick={() => {
+              onValueChange(undefined);
+            }}
+            className="absolute right-inset flex size-control-xs items-center justify-center rounded-control text-text-tertiary hover:bg-surface-hover hover:text-text-primary"
+          >
+            <XIcon className="size-icon-sm" />
+          </button>
+        )}
+      </div>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          align="start"
+          sideOffset={4}
+          className={cn(floatingPanel, "z-50 w-(--radix-popover-trigger-width) min-w-menu-width overflow-hidden")}
+        >
+          <OptionList
+            options={options}
+            picked={(v) => v === value}
+            onPick={(v) => {
+              onValueChange(v === value ? undefined : v);
+              setOpen(false);
+            }}
+            searchPlaceholder={searchPlaceholder}
+            emptyLabel={emptyLabel}
+          />
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  );
+}
+
+/**
+ * A field that picks several options: each picked one shows as a chip with a remove button (`removeLabel` names it,
+ * `{label}` standing for the option), and the list stays open while you pick.
+ */
+export function MultiSelect({
+  options,
+  value,
+  onValueChange,
+  placeholder,
+  searchPlaceholder,
+  emptyLabel,
+  removeLabel,
+  disabled = false,
+  className,
+}: {
+  readonly options: readonly ComboboxOption[];
+  readonly value: readonly string[];
+  readonly onValueChange: (value: string[]) => void;
+  readonly placeholder: string;
+  readonly searchPlaceholder: string;
+  readonly emptyLabel: string;
+  readonly removeLabel: string;
+  readonly disabled?: boolean;
+  readonly className?: string;
+}) {
+  const picked = options.filter((o) => value.includes(o.value));
+  const toggle = (v: string) => {
+    onValueChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  };
+  const chips: ReactNode = picked.map((o) => (
+    <span
+      key={o.value}
+      className="inline-flex h-control-xs items-center gap-inline-gap rounded-control bg-surface-active pr-inset-tight pl-inset text-label-12 text-text-primary"
+    >
+      {o.label}
+      <span
+        role="button"
+        tabIndex={0}
+        aria-label={removeLabel.replace("{label}", o.label)}
+        onPointerDown={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          toggle(o.value);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggle(o.value);
+          }
+        }}
+        className="flex items-center rounded-check text-text-tertiary hover:text-text-primary"
+      >
+        <XIcon className="size-icon-sm" />
+      </span>
+    </span>
+  ));
+  return (
+    <PopoverPrimitive.Root>
+      <PopoverPrimitive.Trigger
+        data-slot="multi-select"
+        disabled={disabled}
+        className={cn(trigger, "h-auto min-h-control-height flex-wrap py-inset-tight", className)}
+      >
+        {picked.length === 0 ? <span className="flex-1 text-text-tertiary">{placeholder}</span> : chips}
+        <ChevronsUpDownIcon aria-hidden className="ml-auto size-icon shrink-0 text-text-tertiary" />
+      </PopoverPrimitive.Trigger>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          align="start"
+          sideOffset={4}
+          className={cn(floatingPanel, "z-50 w-(--radix-popover-trigger-width) min-w-menu-width overflow-hidden")}
+        >
+          <OptionList
+            options={options}
+            picked={(v) => value.includes(v)}
+            onPick={toggle}
+            searchPlaceholder={searchPlaceholder}
+            emptyLabel={emptyLabel}
+          />
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  );
+}

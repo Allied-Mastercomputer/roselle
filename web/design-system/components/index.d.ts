@@ -225,6 +225,67 @@ export declare function CardContent(props: CardContentProps): React.JSX.Element;
 export interface CardFooterProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function CardFooter(props: CardFooterProps): React.JSX.Element;
 
+// checkbox
+
+/**
+ * A box that is checked, unchecked or, with `checked="indeterminate"`, part of a set that is partly checked.
+ */
+export interface CheckboxProps extends React.ComponentPropsWithRef<"button"> {
+  checked?: CheckboxPrimitive.CheckedState;
+  defaultChecked?: CheckboxPrimitive.CheckedState;
+  required?: boolean;
+  onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void;
+  asChild?: boolean;
+}
+export declare function Checkbox(props: CheckboxProps): React.JSX.Element;
+
+// choicebox
+
+/**
+ * A set of large choices of which one is picked; lays its items out in a grid.
+ */
+export interface ChoiceboxProps extends React.ComponentPropsWithRef<"div"> {
+  name?: string;
+  form?: string;
+  required?: boolean;
+  disabled?: boolean;
+  dir?: Direction;
+  orientation?: Orientation;
+  loop?: boolean;
+  defaultValue?: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  asChild?: boolean;
+}
+export declare function Choicebox(props: ChoiceboxProps): React.JSX.Element;
+
+/**
+ * One large choice: a title, a line under it, and the round mark on the right.
+ */
+export interface ChoiceboxItemProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+  value: string;
+  checked?: boolean;
+  required?: boolean;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ChoiceboxItem(props: ChoiceboxItemProps): React.JSX.Element;
+
+/**
+ * A large choice that is on or off by itself, for a set where several can be picked.
+ */
+export interface ChoiceboxCheckProps extends React.ComponentPropsWithRef<"button"> {
+  defaultChecked?: CheckboxPrimitive.CheckedState;
+  asChild?: boolean;
+  checked?: CheckboxPrimitive.CheckedState;
+  required?: boolean;
+  onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ChoiceboxCheck(props: ChoiceboxCheckProps): React.JSX.Element;
+
 // citation
 
 /**
@@ -356,6 +417,53 @@ export interface CollapsibleContentProps extends React.ComponentPropsWithRef<"di
   asChild?: boolean;
 }
 export declare function CollapsibleContent(props: CollapsibleContentProps): React.JSX.Element;
+
+// combobox
+
+/**
+ * One choice of a combobox or a multi-select.
+ */
+export declare const ComboboxOption: any;
+
+/**
+ * A field that opens a filtered list and picks one option. The closed field shows the picked option, or
+ * `placeholder`; a clear button (`clearLabel`) empties it.
+ */
+export interface ComboboxProps {
+  options: readonly ComboboxOption[];
+  value: string | undefined;
+  onValueChange: (value: string | undefined) => void;
+  placeholder: string;
+  searchPlaceholder: string;
+  emptyLabel: string;
+  clearLabel: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function Combobox(props: ComboboxProps): React.JSX.Element;
+
+/**
+ * A field that picks several options: each picked one shows as a chip with a remove button (`removeLabel` names it,
+ * `{label}` standing for the option), and the list stays open while you pick.
+ */
+export interface MultiSelectProps {
+  options: readonly ComboboxOption[];
+  value: readonly string[];
+  onValueChange: (value: string[]) => void;
+  placeholder: string;
+  searchPlaceholder: string;
+  emptyLabel: string;
+  removeLabel: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function MultiSelect(props: MultiSelectProps): React.JSX.Element;
 
 // command-dialog
 
@@ -809,8 +917,8 @@ export interface DropdownMenuCheckboxItemProps extends React.ComponentPropsWithR
   asChild?: boolean;
   disabled?: boolean;
   checked?: CheckedState;
-  textValue?: string;
   onCheckedChange?: (checked: boolean) => void;
+  textValue?: string;
 }
 export declare function DropdownMenuCheckboxItem(props: DropdownMenuCheckboxItemProps): React.JSX.Element;
 
@@ -930,6 +1038,34 @@ export interface EmptyStateProps {
 }
 export declare function EmptyState(props: EmptyStateProps): React.JSX.Element;
 
+// field
+
+/**
+ * One control with its label above, a description under it and, when `error` is set, the error in its place. The
+ * single child (an input, a select trigger, a textarea) gets the id, `aria-describedby` and `aria-invalid`.
+ */
+export interface FieldProps {
+  label: ReactNode;
+  description?: string | number | bigint | boolean | ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  error?: string | number | bigint | boolean | ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function Field(props: FieldProps): React.JSX.Element;
+
+// fieldset
+
+/**
+ * Related controls in one framed group: the legend and a line under it, the controls, and a sunken footer for a hint
+ * and the actions. `disabled` turns every control inside off at once.
+ */
+export interface FieldsetProps extends React.ComponentPropsWithRef<"fieldset"> {
+  legend: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  footer?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Fieldset(props: FieldsetProps): React.JSX.Element;
+
 // highlight
 
 /**
@@ -982,6 +1118,16 @@ export declare function Input(props: InputProps): React.JSX.Element;
  */
 export interface KbdProps extends React.ComponentPropsWithRef<"kbd"> {}
 export declare function Kbd(props: KbdProps): React.JSX.Element;
+
+// label
+
+/**
+ * The name of a control, read out with it; a field's label sits above its control.
+ */
+export interface LabelProps extends React.ComponentPropsWithRef<"label"> {
+  asChild?: boolean;
+}
+export declare function Label(props: LabelProps): React.JSX.Element;
 
 // markdown
 
@@ -1156,6 +1302,37 @@ export interface ProgressProps extends React.ComponentPropsWithRef<"div"> {
   asChild?: boolean;
 }
 export declare function Progress(props: ProgressProps): React.JSX.Element;
+
+// radio-group
+
+/**
+ * A set of choices of which one is picked.
+ */
+export interface RadioGroupProps extends React.ComponentPropsWithRef<"div"> {
+  name?: string;
+  form?: string;
+  required?: boolean;
+  disabled?: boolean;
+  dir?: Direction;
+  orientation?: Orientation;
+  loop?: boolean;
+  defaultValue?: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  asChild?: boolean;
+}
+export declare function RadioGroup(props: RadioGroupProps): React.JSX.Element;
+
+/**
+ * One choice: a round mark with a dot when picked.
+ */
+export interface RadioGroupItemProps extends React.ComponentPropsWithRef<"button"> {
+  value: string;
+  asChild?: boolean;
+  checked?: boolean;
+  required?: boolean;
+}
+export declare function RadioGroupItem(props: RadioGroupItemProps): React.JSX.Element;
 
 // reasoning
 
@@ -1504,6 +1681,36 @@ export declare function SidebarFooter(props: SidebarFooterProps): React.JSX.Elem
  */
 export interface SkeletonProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function Skeleton(props: SkeletonProps): React.JSX.Element;
+
+// slider
+
+/**
+ * A value, or a range with two thumbs when `value` holds two, picked along a track.
+ */
+export interface SliderProps extends React.ComponentPropsWithRef<"span"> {
+  name?: string;
+  disabled?: boolean;
+  orientation?: Orientation;
+  dir?: Direction;
+  min?: number;
+  max?: number;
+  step?: number;
+  minStepsBetweenThumbs?: number;
+  /**
+   * When `true`, thumbs keep their relative order and won't cross over one
+   * another while dragging. Each thumb is constrained to the values of its
+   * neighbors instead of swapping positions when dragged past them.
+   */
+  preserveThumbOrder?: boolean;
+  value?: number[];
+  defaultValue?: number[];
+  onValueChange?: (value: number[]) => void;
+  onValueCommit?: (value: number[]) => void;
+  inverted?: boolean;
+  form?: string;
+  asChild?: boolean;
+}
+export declare function Slider(props: SliderProps): React.JSX.Element;
 
 // snippet
 

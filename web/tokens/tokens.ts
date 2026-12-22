@@ -343,6 +343,7 @@ export const cssVar = {
   "typography.button-16": "--am-typography-button-16",
   "typography.button-14": "--am-typography-button-14",
   "typography.button-12": "--am-typography-button-12",
+  "radius.check": "--am-radius-check",
   "radius.control": "--am-radius-control",
   "radius.control-lg": "--am-radius-control-lg",
   "radius.card": "--am-radius-card",
