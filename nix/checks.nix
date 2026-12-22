@@ -144,7 +144,7 @@ in
       root = ../web;
       workspace = "storybook";
       files = [ ../web/config/package.json ];
-      hash = "sha256-3WJMxqCu6oDN0V0GUf58groYAFFhUN8JaeEbciuMWJo=";
+      hash = "sha256-Px7eI2O2RRmpoI5DvHv54vHV2hP5CC/babh6aG78K+I=";
     };
   };
 

@@ -5,6 +5,7 @@
         "$type": "fontFamily",
         "sans": {
           "$value": [
+            "Geist",
             "Inter",
             "Noto Sans SC",
             "Source Han Sans SC",
@@ -27,6 +28,7 @@
         },
         "mono": {
           "$value": [
+            "Geist Mono",
             "JetBrains Mono",
             "Noto Sans Mono CJK SC",
             "ui-monospace",

@@ -5,6 +5,8 @@ import { join } from "node:path";
 
 /** The families the token stacks name, by the package that holds their files. */
 export const fontFamilies = [
+  { family: "Geist", package: "@fontsource-variable/geist" },
+  { family: "Geist Mono", package: "@fontsource-variable/geist-mono" },
   { family: "Inter", package: "@fontsource-variable/inter" },
   { family: "JetBrains Mono", package: "@fontsource-variable/jetbrains-mono" },
   { family: "Noto Sans SC", package: "@fontsource-variable/noto-sans-sc" },

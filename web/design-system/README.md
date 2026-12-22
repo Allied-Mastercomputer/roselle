@@ -35,9 +35,9 @@ syntax, markdown, tool, agent, studio, shimmer and wordmark.
 
 ## Typography
 
-Three families: sans (Inter with CJK fallbacks) for interface text, serif (Noto Serif SC) for long-form prose, mono
-(JetBrains Mono) for code. The four faces (Inter, Noto Sans SC, Noto Serif SC, JetBrains Mono) are in `fonts/`, with
-variable weights, upright only, each split by character range so a page loads only the parts its text needs; past
+Three families: sans (Geist, then Inter, with CJK fallbacks) for interface text, serif (Noto Serif SC) for long-form
+prose, mono (Geist Mono, then JetBrains Mono) for code. The six faces (Geist, Geist Mono, Inter, JetBrains Mono, Noto
+Sans SC, Noto Serif SC) are in `fonts/`, with variable weights, upright only, each split by character range so a page loads only the parts its text needs; past
 them each stack falls back to system faces. Text styles come in four kinds, each at a few sizes, with
 line height, weight and letter spacing set together: copy (13, 14, 16) for running text, label (12, 13, 14, and mono
 12 and 13) for single lines, button (12, 14, 16, weight 500) for controls, heading (14 to 32, weight 600, tighter
@@ -105,6 +105,8 @@ Open Font License 1.1, whose text follows. The copyright lines are those the fon
 
 | Family | Copyright |
 |---|---|
+| Geist | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) |
+| Geist Mono | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) |
 | Inter | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) |
 | JetBrains Mono | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) |
 | Noto Sans SC | (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' |
