@@ -11,16 +11,17 @@ function Toasts() {
   useEffect(() => {
     // after the toaster has mounted and subscribed
     const timer = setTimeout(() => {
-      toast("Chapter saved");
-      toast.success("Review done: no findings");
-      toast.error("The model did not answer");
+      toast("Settings saved");
+      toast.success("Scan done", { description: "2,412 files in 2 repositories." });
+      toast.warning("The index is behind main by 14 commits", { action: { label: "Update", onClick: () => undefined } });
+      toast.error("The model did not answer", { action: { label: "Retry", onClick: () => undefined } });
     }, 0);
     return () => clearTimeout(timer);
   }, []);
   return <Button onClick={() => toast("Another toast")}>Toast</Button>;
 }
 
-/** Plain, success and error toasts on the tokens. */
+/** Plain, success, warning with an action and error with an action. */
 export const Kinds: StoryObj = {
   render: () => (
     <>

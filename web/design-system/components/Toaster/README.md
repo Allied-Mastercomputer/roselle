@@ -1,6 +1,6 @@
 # Toaster
 
-Where toasts appear, in the token colours; `theme` is the app's colour mode.
+Where toasts appear, on the menu material: `toast.success`, `toast.error`, `toast.warning` and `toast.info` show their state's icon, and an `action` shows as a small button; `theme` is the app's colour mode.
 
 ## Props
 
@@ -8,7 +8,7 @@ Where toasts appear, in the token colours; `theme` is the app's colour mode.
 
 ## Preview
 
-- **Kinds**: Plain, success and error toasts on the tokens.
+- **Kinds**: Plain, success, warning with an action and error with an action.
 
 ## In a design
 

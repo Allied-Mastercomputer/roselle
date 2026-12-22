@@ -1038,6 +1038,30 @@ export interface EmptyStateProps {
 }
 export declare function EmptyState(props: EmptyStateProps): React.JSX.Element;
 
+// error-card
+
+/**
+ * A failure that stops a whole area (an answer that could not be made, a scan that broke): the icon, the `title`, a
+ * line of what to do, and an `action` to try again.
+ */
+export interface ErrorCardProps {
+  title: ReactNode;
+  children?: React.ReactNode;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  className?: string;
+}
+export declare function ErrorCard(props: ErrorCardProps): React.JSX.Element;
+
+// error-text
+
+/**
+ * What went wrong, said in one red line under or beside what it concerns; `label` names the place in bold first.
+ */
+export interface ErrorTextProps extends React.ComponentPropsWithRef<"p"> {
+  label?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ErrorText(props: ErrorTextProps): React.JSX.Element;
+
 // field
 
 /**
@@ -1065,6 +1089,32 @@ export interface FieldsetProps extends React.ComponentPropsWithRef<"fieldset"> {
   footer?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
 }
 export declare function Fieldset(props: FieldsetProps): React.JSX.Element;
+
+// gauge
+
+/**
+ * A share from 0 to 100 as a ring with a gap at the top. `tone` colours it; `auto` goes from danger through warning
+ * to success as the share grows. `showValue` prints the number inside (not at the small size); `label` names the
+ * share for assistive technology.
+ */
+export interface GaugeProps {
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
+  value: number;
+  label: string;
+  /**
+   * @default "auto"
+   */
+  tone?: "auto" | "accent" | "success" | "danger" | "warning";
+  /**
+   * @default false
+   */
+  showValue?: boolean;
+  className?: string;
+}
+export declare function Gauge(props: GaugeProps): React.JSX.Element;
 
 // highlight
 
@@ -1129,6 +1179,17 @@ export interface LabelProps extends React.ComponentPropsWithRef<"label"> {
 }
 export declare function Label(props: LabelProps): React.JSX.Element;
 
+// loading-dots
+
+/**
+ * Three dots that pulse in turn while something is on its way; `label` is read out in their place.
+ */
+export interface LoadingDotsProps {
+  label: string;
+  className?: string;
+}
+export declare function LoadingDots(props: LoadingDotsProps): React.JSX.Element;
+
 // markdown
 
 /**
@@ -1168,6 +1229,26 @@ export declare function Message(props: MessageProps): React.JSX.Element;
  */
 export interface ConversationProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function Conversation(props: ConversationProps): React.JSX.Element;
+
+// note
+
+/**
+ * A line that asks for attention or adds a fact: an icon, an optional bold `label` ("Note:"), the text, and an
+ * `action` (a small button) on the right. `variant` colours it by the status it reports.
+ */
+export interface NoteProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * @default "default"
+   */
+  variant?: "default" | "success" | "danger" | "warning" | "info";
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm";
+  label?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Note(props: NoteProps): React.JSX.Element;
 
 // page
 
@@ -1732,7 +1813,8 @@ export declare function Snippet(props: SnippetProps): React.JSX.Element;
 // sonner
 
 /**
- * Where toasts appear, in the token colours; `theme` is the app's colour mode.
+ * Where toasts appear, on the menu material: `toast.success`, `toast.error`, `toast.warning` and `toast.info` show
+ * their state's icon, and an `action` shows as a small button; `theme` is the app's colour mode.
  */
 export interface ToasterProps {
   id?: string;
