@@ -420,7 +420,7 @@ pub const NEUTRAL_TOKENS: crate::TokenTheme = crate::TokenTheme {
             terminal_blue: crate::TermPaint { rgb: crate::Paint::Rgb(46, 99, 176), ansi256: crate::Paint::Indexed(25), ansi16: 12 },
             terminal_magenta: crate::TermPaint { rgb: crate::Paint::Rgb(114, 77, 169), ansi256: crate::Paint::Indexed(61), ansi16: 12 },
             terminal_cyan: crate::TermPaint { rgb: crate::Paint::Rgb(0, 117, 109), ansi256: crate::Paint::Indexed(30), ansi16: 8 },
-            terminal_white: crate::TermPaint { rgb: crate::Paint::Rgb(112, 117, 123), ansi256: crate::Paint::Indexed(243), ansi16: 8 },
+            terminal_white: crate::TermPaint { rgb: crate::Paint::Rgb(60, 66, 71), ansi256: crate::Paint::Indexed(238), ansi16: 8 },
             terminal_bright_black: crate::TermPaint { rgb: crate::Paint::Rgb(79, 85, 90), ansi256: crate::Paint::Indexed(240), ansi16: 8 },
             terminal_bright_red: crate::TermPaint { rgb: crate::Paint::Rgb(205, 70, 78), ansi256: crate::Paint::Indexed(167), ansi16: 1 },
             terminal_bright_green: crate::TermPaint { rgb: crate::Paint::Rgb(54, 145, 80), ansi256: crate::Paint::Indexed(29), ansi16: 8 },
@@ -428,7 +428,7 @@ pub const NEUTRAL_TOKENS: crate::TokenTheme = crate::TokenTheme {
             terminal_bright_blue: crate::TermPaint { rgb: crate::Paint::Rgb(62, 122, 211), ansi256: crate::Paint::Indexed(32), ansi16: 12 },
             terminal_bright_magenta: crate::TermPaint { rgb: crate::Paint::Rgb(140, 97, 203), ansi256: crate::Paint::Indexed(98), ansi16: 12 },
             terminal_bright_cyan: crate::TermPaint { rgb: crate::Paint::Rgb(13, 143, 134), ansi256: crate::Paint::Indexed(30), ansi16: 8 },
-            terminal_bright_white: crate::TermPaint { rgb: crate::Paint::Rgb(209, 213, 216), ansi256: crate::Paint::Indexed(188), ansi16: 7 },
+            terminal_bright_white: crate::TermPaint { rgb: crate::Paint::Rgb(79, 85, 90), ansi256: crate::Paint::Indexed(240), ansi16: 8 },
         },
         text: crate::TextRoles {
             heading: crate::TextRole { paint: crate::TermPaint { rgb: crate::Paint::Rgb(36, 39, 43), ansi256: crate::Paint::Indexed(235), ansi16: 0 }, attrs: crate::Attrs { bold: true, dim: false, italic: false, underline: false, reverse: false, strike: false }, mono: crate::Attrs { bold: true, dim: false, italic: false, underline: false, reverse: false, strike: false } },

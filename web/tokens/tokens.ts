@@ -611,7 +611,7 @@ export const colors = {
     "terminal.blue": "#2e63b0",
     "terminal.magenta": "#724da9",
     "terminal.cyan": "#00756d",
-    "terminal.white": "#70757b",
+    "terminal.white": "#3c4247",
     "terminal.bright-black": "#4f555a",
     "terminal.bright-red": "#cd464e",
     "terminal.bright-green": "#369150",
@@ -619,7 +619,7 @@ export const colors = {
     "terminal.bright-blue": "#3e7ad3",
     "terminal.bright-magenta": "#8c61cb",
     "terminal.bright-cyan": "#0d8f86",
-    "terminal.bright-white": "#d1d5d8",
+    "terminal.bright-white": "#4f555a",
   },
   dark: {
     "surface.ground": "#0a0a0a",

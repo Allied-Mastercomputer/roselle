@@ -2156,7 +2156,7 @@
   --am-color-terminal-blue: oklch(0.505 0.135 258);
   --am-color-terminal-magenta: oklch(0.505 0.144 300);
   --am-color-terminal-cyan: oklch(0.505 0.09 187);
-  --am-color-terminal-white: oklch(0.56 0.011 250);
+  --am-color-terminal-white: oklch(0.375 0.012 250);
   --am-color-terminal-bright-black: oklch(0.445 0.012 250);
   --am-color-terminal-bright-red: oklch(0.585 0.17 21);
   --am-color-terminal-bright-green: oklch(0.585 0.13 150);
@@ -2164,7 +2164,7 @@
   --am-color-terminal-bright-blue: oklch(0.585 0.15 258);
   --am-color-terminal-bright-magenta: oklch(0.585 0.16 300);
   --am-color-terminal-bright-cyan: oklch(0.585 0.1 187);
-  --am-color-terminal-bright-white: oklch(0.87 0.006 250);
+  --am-color-terminal-bright-white: oklch(0.445 0.012 250);
   --am-elevation-base: 0px 0px 0px 1px #00000014, 0px 0px 0px 1px oklch(0.9848 0 89.8756);
   --am-elevation-small: 0px 0px 0px 1px #00000014, 0px 2px 2px 0px #0000000a, 0px 0px 0px 1px oklch(0.9848 0 89.8756);
   --am-elevation-medium: 0px 0px 0px 1px #00000014, 0px 2px 2px 0px #0000000a, 0px 8px 8px -8px #0000000a, 0px 0px 0px 1px oklch(0.9848 0 89.8756);

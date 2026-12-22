@@ -331,7 +331,7 @@
   --am-color-terminal-blue: var(--am-primitive-color-blue-700);
   --am-color-terminal-magenta: var(--am-primitive-color-purple-700);
   --am-color-terminal-cyan: var(--am-primitive-color-teal-700);
-  --am-color-terminal-white: var(--am-primitive-color-neutral-500);
+  --am-color-terminal-white: var(--am-primitive-color-neutral-700);
   --am-color-terminal-bright-black: var(--am-primitive-color-neutral-600);
   --am-color-terminal-bright-red: var(--am-primitive-color-red-600);
   --am-color-terminal-bright-green: var(--am-primitive-color-green-600);
@@ -339,7 +339,7 @@
   --am-color-terminal-bright-blue: var(--am-primitive-color-blue-600);
   --am-color-terminal-bright-magenta: var(--am-primitive-color-purple-600);
   --am-color-terminal-bright-cyan: var(--am-primitive-color-teal-600);
-  --am-color-terminal-bright-white: var(--am-primitive-color-neutral-300);
+  --am-color-terminal-bright-white: var(--am-primitive-color-neutral-600);
   --am-typography-display-font-family: "Geist", "Inter", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --am-typography-display-font-size: 32px;
   --am-typography-display-font-weight: 600;

@@ -1576,7 +1576,7 @@
         "$value": "{primitive.color.teal.700}"
       },
       "white": {
-        "$value": "{primitive.color.neutral.500}"
+        "$value": "{primitive.color.neutral.700}"
       },
       "bright-black": {
         "$value": "{primitive.color.neutral.600}"
@@ -1600,7 +1600,7 @@
         "$value": "{primitive.color.teal.600}"
       },
       "bright-white": {
-        "$value": "{primitive.color.neutral.300}"
+        "$value": "{primitive.color.neutral.600}"
       }
     }
   }
