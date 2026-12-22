@@ -2035,6 +2035,7 @@
 }
 
 :root, [data-theme="light"] {
+  color-scheme: light;
   --am-color-surface-ground: oklch(1 0 89.8756);
   --am-color-surface-raised: oklch(0.9619 0 89.8756);
   --am-color-surface-overlay: oklch(1 0 89.8756);
@@ -2172,6 +2173,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.1457 0 89.8756);
   --am-color-surface-raised: oklch(0.2156 0 89.8756);
   --am-color-surface-overlay: oklch(0.1457 0 89.8756);
@@ -2309,6 +2311,7 @@
 }
 
 [data-theme="catppuccin-dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.2429 0.0304 283.911);
   --am-color-surface-raised: oklch(0.2837 0.0311 281.596);
   --am-color-surface-overlay: oklch(0.324 0.0319 281.9788);
@@ -2446,6 +2449,7 @@
 }
 
 [data-theme="github-dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.2735 0.0179 251.9174);
   --am-color-surface-raised: oklch(0.2916 0.0202 260.6217);
   --am-color-surface-overlay: oklch(0.2916 0.0202 260.6217);
@@ -2583,6 +2587,7 @@
 }
 
 [data-theme="gruvbox-dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.2768 0 89.8756);
   --am-color-surface-raised: oklch(0.3441 0.0066 48.5229);
   --am-color-surface-overlay: oklch(0.3441 0.0066 48.5229);
@@ -2720,6 +2725,7 @@
 }
 
 [data-theme="nord-dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.3244 0.0229 264.1813);
   --am-color-surface-raised: oklch(0.3792 0.029 266.4705);
   --am-color-surface-overlay: oklch(0.3792 0.029 266.4705);
@@ -2857,6 +2863,7 @@
 }
 
 [data-theme="rose-pine-dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.2134 0.0255 291.131);
   --am-color-surface-raised: oklch(0.2413 0.0322 289.1364);
   --am-color-surface-overlay: oklch(0.2708 0.0423 289.2333);
@@ -2994,6 +3001,7 @@
 }
 
 [data-theme="tokyo-night-dark"] {
+  color-scheme: dark;
   --am-color-surface-ground: oklch(0.2263 0.0214 280.4877);
   --am-color-surface-raised: oklch(0.2612 0.0283 278.3572);
   --am-color-surface-overlay: oklch(0.2808 0.0319 273.949);

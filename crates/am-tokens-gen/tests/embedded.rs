@@ -44,7 +44,8 @@ fn an_app_theme_lays_over_both_grounds() {
     assert!(theme.rust.contains("pub const DUSK_TOKENS: am_tokens::TokenTheme"));
     assert!(theme
         .css
-        .contains("[data-theme=\"dusk\"] {\n  --am-color-accent-default: var(--am-primitive-color-teal-700);"));
+        .contains("[data-theme=\"dusk\"] {\n  color-scheme: light;\n  --am-color-accent-default: var(--am-primitive-color-teal-700);"));
+    assert!(theme.css.contains("[data-mode=\"dark\"] [data-theme=\"dusk\"] {\n  color-scheme: dark;"));
     assert!(theme.css.contains("--am-color-surface-ground: var(--am-primitive-color-brand-950);"));
     let base = Contexts::read(&allied().unwrap()).unwrap();
     let themed =

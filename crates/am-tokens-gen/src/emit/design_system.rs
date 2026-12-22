@@ -522,6 +522,9 @@ pub fn tokens_css(doc: &Document) -> String {
     for (i, (id, _)) in doc.themes.iter().enumerate() {
         let selector = if i == 0 { format!(":root, [data-theme=\"{id}\"]") } else { format!("[data-theme=\"{id}\"]") };
         let _ = writeln!(out, "\n{selector} {{");
+        // a dark theme is `dark` or `<name>-dark`; the scheme tells the browser the ground is already dark
+        let scheme = if id == "dark" || id.ends_with("-dark") { "dark" } else { "light" };
+        let _ = writeln!(out, "  color-scheme: {scheme};");
         for token in doc.colours.iter().chain(&doc.shadows).chain(&doc.glass) {
             let _ = writeln!(out, "  --{}: {};", token.name, token.values[i]);
         }

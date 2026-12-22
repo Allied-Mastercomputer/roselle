@@ -168,6 +168,13 @@ pub fn changed(base: &TokenSet, over: &TokenSet) -> Vec<(String, String)> {
     all_declarations(over).into_iter().filter(|d| !base.contains(d)).collect()
 }
 
+/// Declarations led by the `color-scheme` their colours are drawn for, so the browser's own controls and any dark mode
+/// it forces on pages know the ground is already light or dark.
+fn with_scheme(scheme: &str, mut declarations: Vec<(String, String)>) -> Vec<(String, String)> {
+    declarations.insert(0, ("color-scheme".to_owned(), scheme.to_owned()));
+    declarations
+}
+
 /// A CSS rule with one declaration per line, indented by `indent`.
 pub fn block(out: &mut String, indent: &str, selector: &str, declarations: &[(String, String)]) {
     if declarations.is_empty() {
@@ -185,8 +192,8 @@ pub fn block(out: &mut String, indent: &str, selector: &str, declarations: &[(St
 #[must_use]
 pub fn tokens_css(contexts: &Contexts) -> String {
     let mut out = HEADER.to_owned();
-    block(&mut out, "", ":root", &all_declarations(&contexts.light));
-    block(&mut out, "", ".dark,\n[data-mode=\"dark\"]", &changed(&contexts.light, &contexts.dark));
+    block(&mut out, "", ":root", &with_scheme("light", all_declarations(&contexts.light)));
+    block(&mut out, "", ".dark,\n[data-mode=\"dark\"]", &with_scheme("dark", changed(&contexts.light, &contexts.dark)));
     for (name, layer) in &contexts.layers {
         block(&mut out, "", &format!("[data-layer=\"{name}\"]"), &changed(&contexts.light, layer));
     }
@@ -320,9 +327,9 @@ pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> String {
 
 fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts) {
     let light = format!("[data-theme=\"{name}\"]");
-    block(out, "", &light, &changed(&base.light, &theme.light));
+    block(out, "", &light, &with_scheme("light", changed(&base.light, &theme.light)));
     let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {light},\n[data-mode=\"dark\"] {light}");
-    block(out, "", &dark, &changed(&base.light, &theme.dark));
+    block(out, "", &dark, &with_scheme("dark", changed(&base.light, &theme.dark)));
 }
 
 /// `themes.css`: the rules of every shared theme, each under `[data-theme="<name>"]`; `neutral` is the base in
