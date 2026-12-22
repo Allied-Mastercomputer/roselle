@@ -373,12 +373,19 @@
     },
     "line": {
       "subtle": {
-        "$value": "{primitive.color.catppuccin.line1}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.231373,
+            0.235294,
+            0.309804
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 237,
-              "true": "#313244"
+              "256": 238,
+              "true": "#3B3C4F"
             }
           }
         }
@@ -392,6 +399,17 @@
               "true": "#45475A"
             }
           }
+        }
+      },
+      "ring": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.803922,
+            0.839216,
+            0.956863
+          ],
+          "alpha": 0.15
         }
       },
       "input": {

@@ -401,12 +401,19 @@
     },
     "line": {
       "subtle": {
-        "$value": "{primitive.color.tokyo-night.line1}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.713725,
+            0.733333,
+            0.827451
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 252,
-              "true": "#C4C8DA"
+              "256": 146,
+              "true": "#B6BBD3"
             }
           }
         }
@@ -420,6 +427,17 @@
               "true": "#A8AECB"
             }
           }
+        }
+      },
+      "ring": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.215686,
+            0.376471,
+            0.74902
+          ],
+          "alpha": 0.08
         }
       },
       "input": {

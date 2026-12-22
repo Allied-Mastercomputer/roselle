@@ -92,6 +92,7 @@
   --color-line-strong: var(--am-color-line-strong);
   --color-line-input: var(--am-color-line-input);
   --color-line-focus: var(--am-color-line-focus);
+  --color-line-ring: var(--am-color-line-ring);
   --color-accent-default: var(--am-color-accent-default);
   --color-accent-strong: var(--am-color-accent-strong);
   --color-accent-subtle: var(--am-color-accent-subtle);

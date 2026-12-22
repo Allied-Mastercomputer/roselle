@@ -220,6 +220,7 @@
   --am-color-line-strong: var(--am-primitive-color-gray-500);
   --am-color-line-input: var(--am-primitive-color-gray-700);
   --am-color-line-focus: var(--am-primitive-color-brand-600);
+  --am-color-line-ring: oklch(0 0 0 / 0.078);
   --am-color-accent-default: var(--am-primitive-color-brand-700);
   --am-color-accent-strong: var(--am-primitive-color-brand-800);
   --am-color-accent-subtle: var(--am-primitive-color-brand-100);
@@ -605,6 +606,7 @@
   --am-color-text-on-accent: var(--am-primitive-color-neutral-950);
   --am-color-text-section: var(--am-primitive-color-brand-300);
   --am-color-line-focus: var(--am-primitive-color-brand-400);
+  --am-color-line-ring: oklch(1 0 89.8756 / 0.145);
   --am-color-accent-default: var(--am-primitive-color-brand-400);
   --am-color-accent-strong: var(--am-primitive-color-brand-300);
   --am-color-accent-subtle: var(--am-primitive-color-brand-900);

@@ -427,6 +427,25 @@
       },
       "focus": {
         "$value": "{primitive.color.brand.400}"
+      },
+      "ring": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.145
+        },
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 236,
+              "true": "#24272B"
+            }
+          }
+        }
       }
     },
     "accent": {
@@ -871,15 +890,7 @@
     "base": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -898,14 +909,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -928,15 +932,7 @@
     "small": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -982,14 +978,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1012,15 +1001,7 @@
     "medium": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1093,14 +1074,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1123,15 +1097,7 @@
     "large": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1204,14 +1170,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1234,15 +1193,7 @@
     "tooltip": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1315,14 +1266,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1345,15 +1289,7 @@
     "menu": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1453,14 +1389,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1483,15 +1412,7 @@
     "modal": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1591,14 +1512,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1621,15 +1535,7 @@
     "fullscreen": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              1,
-              1,
-              1
-            ],
-            "alpha": 0.145
-          },
+          "color": "{color.line.ring}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -1729,14 +1635,7 @@
           }
         },
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ]
-          },
+          "color": "{color.surface.sunken}",
           "offsetX": {
             "value": 0,
             "unit": "px"

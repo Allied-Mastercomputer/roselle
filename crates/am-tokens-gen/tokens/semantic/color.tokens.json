@@ -377,6 +377,26 @@
             ]
           }
         }
+      },
+      "ring": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.078
+        },
+        "$description": "The 1px ring of a material.",
+        "$extensions": {
+          "allied": {
+            "term": {
+              "256": 252,
+              "true": "#DCDCD8"
+            }
+          }
+        }
       }
     },
     "accent": {

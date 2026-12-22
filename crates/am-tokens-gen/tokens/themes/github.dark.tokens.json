@@ -401,12 +401,19 @@
     },
     "line": {
       "subtle": {
-        "$value": "{primitive.color.github.line1}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.219608,
+            0.247059,
+            0.282353
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 237,
-              "true": "#343B44"
+              "256": 238,
+              "true": "#383F48"
             }
           }
         }
@@ -420,6 +427,17 @@
               "true": "#3D444D"
             }
           }
+        }
+      },
+      "ring": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.819608,
+            0.843137,
+            0.878431
+          ],
+          "alpha": 0.15
         }
       },
       "input": {

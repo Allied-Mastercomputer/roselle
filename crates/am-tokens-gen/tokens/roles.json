@@ -19,8 +19,12 @@
   "text.on-accent": "bg0",
   "text.section": "accent",
   "text.gloss": "fg3",
-  "line.subtle": "line1",
+  "line.subtle": "mix(line1,line2,0.5)",
   "line.strong": "line2",
+  "line.ring": {
+    "light": "alpha(fg1,0.08)",
+    "dark": "alpha(fg1,0.15)"
+  },
   "line.input": "fg3",
   "line.focus": "accent",
   "accent.default": "accent",

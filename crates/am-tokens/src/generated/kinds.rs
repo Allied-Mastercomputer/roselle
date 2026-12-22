@@ -47,6 +47,8 @@ pub struct Roles<C = TermPaint> {
     pub line_input: C,
     /// `color.line.focus`.
     pub line_focus: C,
+    /// The 1px ring of a material.
+    pub line_ring: C,
     /// `color.accent.default`.
     pub accent_default: C,
     /// `color.accent.strong`.
@@ -241,6 +243,7 @@ impl<C: Copy> Roles<C> {
         "line.strong",
         "line.input",
         "line.focus",
+        "line.ring",
         "accent.default",
         "accent.strong",
         "accent.subtle",
@@ -353,6 +356,7 @@ impl<C: Copy> Roles<C> {
             line_strong: f(self.line_strong),
             line_input: f(self.line_input),
             line_focus: f(self.line_focus),
+            line_ring: f(self.line_ring),
             accent_default: f(self.accent_default),
             accent_strong: f(self.accent_strong),
             accent_subtle: f(self.accent_subtle),
@@ -465,6 +469,7 @@ impl<C: Copy> Roles<C> {
             ("line.strong", self.line_strong),
             ("line.input", self.line_input),
             ("line.focus", self.line_focus),
+            ("line.ring", self.line_ring),
             ("accent.default", self.accent_default),
             ("accent.strong", self.accent_strong),
             ("accent.subtle", self.accent_subtle),
