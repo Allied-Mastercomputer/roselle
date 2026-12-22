@@ -23,9 +23,8 @@ The version is in `tokens.json` (`meta.ref`).
 ## Themes
 
 In code a theme is two attributes: `data-mode="light|dark"` and `data-theme="<name>"` (absent = neutral). This
-system shows eight of the fourteen combinations: neutral light and dark, and the dark variant of each shared theme
-(`catppuccin-dark`, `github-dark`, `gruvbox-dark`, `nord-dark`, `rose-pine-dark`, `tokyo-night-dark`). The
-light variants of the shared themes exist in roselle and are not shown here.
+system shows five themes: neutral light and dark, `github-dark`, and `steel-light` and `steel-dark`. The other
+shared themes exist in roselle and are not shown here, so the design tool keeps room for the themes of each app.
 
 ## Colour roles
 
@@ -113,7 +112,7 @@ generated from its source (what it is for, its props, its parts).
 
 ## Not shown
 
-- The light variants of the six shared themes (eight themes at most here).
+- The shared themes other than `github` and `steel`, and the light variant of `github` (eight themes at most here).
 - Primitive tokens (`--am-primitive-*`: colour scales, space, radius, shadow, layer, breakpoint, size, duration).
 
 ## Third-party fonts
@@ -224,12 +223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 | Theme | Variants | Source | Licence |
 |---|---|---|---|
-| `catppuccin` | Latte, Mocha | catppuccin/palette | MIT, Copyright (c) 2021 Catppuccin |
 | `github` | Light, Dark Dimmed | primer/primitives (Copyright (c) 2018 GitHub Inc.) and primer/github-vscode-theme (Copyright (c) 2020 Primer) | MIT |
-| `gruvbox` | light, dark (medium contrast) | morhetz/gruvbox, Pavel Pertsev | MIT/X11, as stated in its README |
-| `nord` | Snow Storm light (built here from the Snow Storm colours), Polar Night dark | nordtheme/nord | MIT, Copyright (c) 2016-present Sven Greb |
-| `rose-pine` | Dawn, Main | rose-pine/rose-pine-palette | MIT, Copyright (c) mvllow |
-| `tokyo-night` | Day, Night | enkia/tokyo-night-vscode-theme (Copyright (c) 2018-present Enkia), colours as published in folke/tokyonight.nvim | MIT; the nvim port is Apache-2.0 |
 
 ### MIT licence
 
@@ -245,8 +239,3 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-### Apache License 2.0 (folke/tokyonight.nvim)
-
-The Tokyo Night colours are read from folke/tokyonight.nvim, which is licensed under the Apache License, Version 2.0
-(https://www.apache.org/licenses/LICENSE-2.0). Only colour values are used.

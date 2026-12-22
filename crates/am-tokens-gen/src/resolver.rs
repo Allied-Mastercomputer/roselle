@@ -170,28 +170,28 @@ impl Resolver {
                 )));
             }
         }
-        for (name, path) in seeds {
+        let mut names: Vec<String> = seeds.keys().chain(pairs.keys()).cloned().collect();
+        names.sort();
+        names.dedup();
+        for name in names {
             let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
             if name.is_empty() || !name.chars().all(plain) {
                 return Err(fault(format!("theme name {name}: lowercase letters, digits and hyphens only")));
             }
-            if pairs.contains_key(&name) {
-                return Err(fault(format!("theme {name} is both a seed and a light and dark pair")));
+            if let Some(path) = seeds.get(&name) {
+                if pairs.contains_key(&name) {
+                    return Err(fault(format!("theme {name} is both a seed and a light and dark pair")));
+                }
+                let base = loader.load(&dir.parent().unwrap_or(dir).join("semantic/color.tokens.json"))?;
+                let (light, dark) =
+                    crate::seed::seed_theme(&name, &path.display().to_string(), &loader.load(path)?, &base)?;
+                self = self.add_theme(&name, light, dark, false)?;
+            } else if let Some((light, dark)) = pairs.get(&name) {
+                let (Some(light), Some(dark)) = (light, dark) else {
+                    return Err(fault(format!("theme {name} needs both a light and a dark file")));
+                };
+                self = self.add_theme(&name, loader.load(light)?, loader.load(dark)?, false)?;
             }
-            let base = loader.load(&dir.parent().unwrap_or(dir).join("semantic/color.tokens.json"))?;
-            let (light, dark) =
-                crate::seed::seed_theme(&name, &path.display().to_string(), &loader.load(&path)?, &base)?;
-            self = self.add_theme(&name, light, dark, false)?;
-        }
-        for (name, (light, dark)) in pairs {
-            let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
-            if name.is_empty() || !name.chars().all(plain) {
-                return Err(fault(format!("theme name {name}: lowercase letters, digits and hyphens only")));
-            }
-            let (Some(light), Some(dark)) = (light, dark) else {
-                return Err(fault(format!("theme {name} needs both a light and a dark file")));
-            };
-            self = self.add_theme(&name, loader.load(&light)?, loader.load(&dark)?, false)?;
         }
         Ok(self)
     }

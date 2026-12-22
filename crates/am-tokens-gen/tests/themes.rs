@@ -99,7 +99,7 @@ fn the_shared_themes_are_in_the_source() {
     let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tokens/resolver.json");
     let resolver = Resolver::load_with_themes(&am_tokens_gen::FsLoader, &root).unwrap();
     let names: Vec<&str> = resolver.themes().collect();
-    assert_eq!(names, ["catppuccin", "github", "gruvbox", "nord", "rose-pine", "tokyo-night"]);
+    assert_eq!(names, ["catppuccin", "github", "gruvbox", "nord", "rose-pine", "steel", "tokyo-night"]);
     let neutral = Contexts::read(&resolver).unwrap();
     for name in names {
         let themed = Contexts::read_theme(&resolver, name).unwrap();

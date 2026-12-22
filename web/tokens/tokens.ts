@@ -761,7 +761,7 @@ export type ColorRole = keyof typeof colors.light;
 export type Mode = keyof typeof colors;
 
 /** The shared themes, `neutral` (the base) first; `themes.css` styles every one but `neutral`. */
-export const themes = ["neutral", "catppuccin", "github", "gruvbox", "nord", "rose-pine", "tokyo-night"] as const;
+export const themes = ["neutral", "catppuccin", "github", "gruvbox", "nord", "rose-pine", "steel", "tokyo-night"] as const;
 
 /** A shared theme's name. */
 export type Theme = (typeof themes)[number];

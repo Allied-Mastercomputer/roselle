@@ -1,0 +1,55 @@
+{
+  "title": "Steel",
+  "light": {
+    "ground": "#fcfaf5",
+    "accent": "#4e6976",
+    "warm": "#ad7040",
+    "cool": "#129390"
+  },
+  "dark": {
+    "ground": "#151a1d",
+    "accent": "#97afbb",
+    "warm": "#ad7040",
+    "cool": "#129390"
+  },
+  "slots": {
+    "light": {
+      "bg0": "#fcfaf5",
+      "bg1": "#f4f1ea",
+      "bgo": "#fcfaf5",
+      "bgs": "#f6f3eb",
+      "bg2": "#ede9e1",
+      "bg3": "#e6e3d9",
+      "fg1": "#131f24",
+      "fg2": "#49555a",
+      "line1": "#e9e6dd",
+      "line2": "#c8c4ba",
+      "red": "#954c47",
+      "orange": "#8e5422",
+      "yellow": "#7b6109",
+      "green": "#347445",
+      "cyan": "#007673",
+      "blue": "#44649e",
+      "purple": "#725592"
+    },
+    "dark": {
+      "bg0": "#151a1d",
+      "bg1": "#1e2427",
+      "bgo": "#191f22",
+      "bgs": "#0f1316",
+      "bg2": "#232a2d",
+      "bg3": "#2b3235",
+      "fg1": "#d2d7d9",
+      "fg2": "#98a0a3",
+      "line1": "#2d3438",
+      "line2": "#444c50",
+      "red": "#e3928b",
+      "orange": "#da9b6a",
+      "yellow": "#c3a85d",
+      "green": "#7cbd89",
+      "cyan": "#51bfbb",
+      "blue": "#88abea",
+      "purple": "#b99bde"
+    }
+  }
+}

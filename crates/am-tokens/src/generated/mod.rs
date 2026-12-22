@@ -7,6 +7,7 @@ mod kinds;
 mod neutral;
 mod nord;
 mod rose_pine;
+mod steel;
 mod terminal;
 mod tokyo_night;
 
@@ -17,6 +18,7 @@ pub use kinds::{Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers};
 pub use neutral::{NEUTRAL, NEUTRAL_TOKENS};
 pub use nord::{NORD, NORD_TOKENS};
 pub use rose_pine::{ROSE_PINE, ROSE_PINE_TOKENS};
+pub use steel::{STEEL, STEEL_TOKENS};
 pub use terminal::{CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, TIERS};
 pub use tokyo_night::{TOKYO_NIGHT, TOKYO_NIGHT_TOKENS};
 
@@ -27,6 +29,7 @@ pub const SHARED_THEMES: &[&crate::Theme] = &[
     &GRUVBOX,
     &NORD,
     &ROSE_PINE,
+    &STEEL,
     &TOKYO_NIGHT,
 ];
 
@@ -37,5 +40,6 @@ pub const SHARED_TOKENS: &[&crate::TokenTheme] = &[
     &GRUVBOX_TOKENS,
     &NORD_TOKENS,
     &ROSE_PINE_TOKENS,
+    &STEEL_TOKENS,
     &TOKYO_NIGHT_TOKENS,
 ];

@@ -17,6 +17,10 @@ use crate::{Color, Error, Shadow, Token, TokenSet, Value};
 /// The most themes a design-system document shows.
 pub const MAX_THEMES: usize = 8;
 
+/// The shared themes the design tool shows when the set has them, each with whether its light ground is shown beside
+/// its dark one. The rest stay in the token set; the tool keeps room for the themes of each app.
+const SHOWN: [(&str, bool); 2] = [("github", false), ("steel", true)];
+
 /// The first line of `tokens.css`, which names the file it is compiled from.
 const CSS_HEADER: &str = "/* Allied Design System — generated from tokens.json */\n";
 
@@ -247,7 +251,12 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
     let mut themes =
         vec![("light".to_owned(), "Neutral light".to_owned()), ("dark".to_owned(), "Neutral dark".to_owned())];
     let mut sets = vec![&base.light, &base.dark];
-    for (name, contexts) in shared {
+    for (shown, with_light) in SHOWN {
+        let Some((name, contexts)) = shared.iter().find(|(name, _)| name == shown) else { continue };
+        if with_light {
+            themes.push((format!("{name}-light"), format!("{} light", title(name))));
+            sets.push(&contexts.light);
+        }
         themes.push((format!("{name}-dark"), format!("{} dark", title(name))));
         sets.push(&contexts.dark);
     }
