@@ -155,6 +155,23 @@ export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
 }
 export declare function Badge(props: BadgeProps): React.JSX.Element;
 
+// breadcrumbs
+
+/**
+ * One step of the path: a link, or plain text when it has no `href`; the last one is where you are.
+ */
+export declare const Crumb: any;
+
+/**
+ * Where the open page sits: each level a link, split by chevrons, the last one marked as the current page.
+ */
+export interface BreadcrumbsProps {
+  items: readonly Crumb[];
+  label: string;
+  className?: string;
+}
+export declare function Breadcrumbs(props: BreadcrumbsProps): React.JSX.Element;
+
 // button
 
 /**
@@ -1038,6 +1055,34 @@ export interface EmptyStateProps {
 }
 export declare function EmptyState(props: EmptyStateProps): React.JSX.Element;
 
+// entity
+
+/**
+ * One thing in a list (a project, a source, a person): `leading` (an avatar or icon), a `title` and a line under it on
+ * the left, and `trailing` (a time, a status, actions) on the right. `loading` shows its shape before the data comes.
+ */
+export interface EntityProps {
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  title?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  loading?: boolean;
+  className?: string;
+}
+export declare function Entity(props: EntityProps): React.JSX.Element;
+
+/**
+ * Entities one under the other, split by hairlines.
+ */
+export interface EntityListProps {
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function EntityList(props: EntityListProps): React.JSX.Element;
+
 // error-card
 
 /**
@@ -1156,10 +1201,48 @@ export declare function IconButton(props: IconButtonProps): React.JSX.Element;
 // input
 
 /**
- * A single-line text field.
+ * A single-line text field in three heights. `leading` and `trailing` sit inside its frame: text ("https://", ".md")
+ * shows in a sunken box split off by a hairline, anything else (an icon, a button, a key) sits on the field itself.
  */
-export interface InputProps extends React.ComponentPropsWithRef<"input"> {}
+export interface InputProps extends React.ComponentPropsWithRef<"input"> {
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
 export declare function Input(props: InputProps): React.JSX.Element;
+
+/**
+ * A search field: the magnifier in front, a clear button (`clearLabel`) once something is typed, and `shortcut` (a
+ * `Kbd` pair) while it is empty.
+ */
+export interface SearchInputProps extends React.ComponentPropsWithRef<"input"> {
+  size?: "default" | "sm" | "lg";
+  value: string;
+  onValueChange: (value: string) => void;
+  clearLabel: string;
+  shortcut?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function SearchInput(props: SearchInputProps): React.JSX.Element;
+
+// json-view
+
+/**
+ * A JSON value as a tree that opens and closes, in the syntax colours: levels above `openDepth` start open (1 opens
+ * only the top level). Text stays selectable.
+ */
+export interface JsonViewProps {
+  value: Json;
+  /**
+   * @default 1
+   */
+  openDepth?: number;
+  label: string;
+  className?: string;
+}
+export declare function JsonView(props: JsonViewProps): React.JSX.Element;
 
 // kbd
 
@@ -1230,6 +1313,23 @@ export declare function Message(props: MessageProps): React.JSX.Element;
 export interface ConversationProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function Conversation(props: ConversationProps): React.JSX.Element;
 
+// middle-truncate
+
+/**
+ * Text that is cut in the middle when it does not fit, so both ends stay readable: branch names, paths, ids. `keep`
+ * is how many characters of the end always show; the full text is in the title.
+ */
+export interface MiddleTruncateProps {
+  text: string;
+  keep?: number;
+  /**
+   * @default false
+   */
+  mono?: boolean;
+  className?: string;
+}
+export declare function MiddleTruncate(props: MiddleTruncateProps): React.JSX.Element;
+
 // note
 
 /**
@@ -1272,6 +1372,22 @@ export interface PageHeaderProps {
   children?: React.ReactNode;
 }
 export declare function PageHeader(props: PageHeaderProps): React.JSX.Element;
+
+// pagination
+
+/**
+ * Links to the page before and the page after in a sequence (pages of a domain, steps of a guide). Leave a side out at
+ * either end rather than showing it disabled.
+ */
+export interface PaginationProps {
+  previous?: Sibling;
+  next?: Sibling;
+  previousLabel: string;
+  nextLabel: string;
+  label: string;
+  className?: string;
+}
+export declare function Pagination(props: PaginationProps): React.JSX.Element;
 
 // popover
 
@@ -1435,6 +1551,27 @@ export interface ReasoningProps {
   className?: string;
 }
 export declare function Reasoning(props: ReasoningProps): React.JSX.Element;
+
+// relative-time
+
+/**
+ * `date` against `now` in the largest unit that fits ("5 minutes ago", "yesterday", "in 2 days").
+ */
+export declare const relativeTime: (date: number, now: number, locale?: string) => string;
+
+/**
+ * A time told as how long ago it was; hovering or focusing shows the exact local time and the UTC time under
+ * `localLabel` and `utcLabel`. `now` fixes the reference time (tests, stories); it defaults to the clock.
+ */
+export interface RelativeTimeProps {
+  date: number | Date;
+  now?: number;
+  locale?: string;
+  localLabel: string;
+  utcLabel: string;
+  className?: string;
+}
+export declare function RelativeTime(props: RelativeTimeProps): React.JSX.Element;
 
 // scroll-area
 
@@ -1706,6 +1843,25 @@ export interface SheetDescriptionProps extends React.ComponentPropsWithRef<"p"> 
 }
 export declare function SheetDescription(props: SheetDescriptionProps): React.JSX.Element;
 
+// show-more
+
+/**
+ * The control under a cut list or text: a pill on a hairline that says `moreLabel` or `lessLabel`. It does not
+ * hide anything itself; the caller shows more when `expanded` turns true.
+ */
+export interface ShowMoreProps {
+  expanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
+  moreLabel: string;
+  lessLabel: string;
+  /**
+   * @default true
+   */
+  line?: boolean;
+  className?: string;
+}
+export declare function ShowMore(props: ShowMoreProps): React.JSX.Element;
+
 // sidebar
 
 /**
@@ -1935,13 +2091,21 @@ export declare function Switch(props: SwitchProps): React.JSX.Element;
 /**
  * A data table that scrolls sideways on narrow screens.
  */
-export interface TableProps extends React.ComponentPropsWithRef<"table"> {}
+export interface TableProps extends React.ComponentPropsWithRef<"table"> {
+  containerClassName?: string;
+}
 export declare function Table(props: TableProps): React.JSX.Element;
 
 /**
- * The table's header rows.
+ * The table's header rows. `sticky` keeps them in view while the rows scroll; give the table a `containerClassName`
+ * with a height and `overflow-auto` so the container is what scrolls.
  */
-export interface TableHeaderProps extends React.ComponentPropsWithRef<"thead"> {}
+export interface TableHeaderProps extends React.ComponentPropsWithRef<"thead"> {
+  /**
+   * @default false
+   */
+  sticky?: boolean;
+}
 export declare function TableHeader(props: TableHeaderProps): React.JSX.Element;
 
 /**
@@ -1967,6 +2131,18 @@ export declare function TableHead(props: TableHeadProps): React.JSX.Element;
  */
 export interface TableCellProps extends React.ComponentPropsWithRef<"td"> {}
 export declare function TableCell(props: TableCellProps): React.JSX.Element;
+
+/**
+ * A header cell that sorts its column: `direction` is the current order of this column (undefined when another
+ * column sorts), and `onSort` asks for the next one.
+ */
+export interface TableSortHeadProps {
+  direction: "ascending" | "descending" | undefined;
+  onSort: () => void;
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function TableSortHead(props: TableSortHeadProps): React.JSX.Element;
 
 // tabs
 

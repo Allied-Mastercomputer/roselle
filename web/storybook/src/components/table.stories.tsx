@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "@allied/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@allied/ui/table";
+import { useState } from "react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSortHead } from "@allied/ui/table";
 
 const meta: Meta = { title: "Components/Table", component: Table };
 export default meta;
@@ -35,3 +36,39 @@ export const Chapters: StoryObj = {
     </Table>
   ),
 };
+
+const pages = Array.from({ length: 14 }, (_, i) => ({ name: `Page ${String(i + 1).padStart(2, "0")}`, links: (i * 7) % 23 }));
+
+function Sorted() {
+  const [direction, setDirection] = useState<"ascending" | "descending" | undefined>("descending");
+  const sorted =
+    direction === undefined ? pages : [...pages].sort((a, b) => (direction === "ascending" ? a.links - b.links : b.links - a.links));
+  return (
+    <Table containerClassName="max-h-menu-max-height overflow-auto">
+      <TableHeader sticky>
+        <TableRow>
+          <TableHead>Page</TableHead>
+          <TableSortHead
+            direction={direction}
+            onSort={() => {
+              setDirection(direction === "descending" ? "ascending" : direction === "ascending" ? undefined : "descending");
+            }}
+          >
+            Links in
+          </TableSortHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {sorted.map((p) => (
+          <TableRow key={p.name}>
+            <TableCell>{p.name}</TableCell>
+            <TableCell>{p.links}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+/** A column that sorts, and a header that stays while the rows scroll. */
+export const SortedAndSticky: StoryObj = { render: () => <Sorted /> };
