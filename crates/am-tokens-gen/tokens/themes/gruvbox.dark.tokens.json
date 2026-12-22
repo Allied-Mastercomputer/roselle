@@ -3,7 +3,7 @@
     "color": {
       "gruvbox": {
         "$type": "color",
-        "$description": "Gruvbox light and dark, medium contrast (dark). Colours as published by morhetz/gruvbox, MIT/X11 (as stated in its README), Pavel Pertsev; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.690 to 0.790; text.link accent lightness 0.693 to 0.788; text.section accent lightness 0.693 to 0.788; text.gloss fg3 lightness 0.690 to 0.790; status.running.fg blue lightness 0.693 to 0.708; status.danger.fg red lightness 0.660 to 0.800; syntax.keyword purple lightness 0.705 to 0.725; syntax.comment fg3 lightness 0.690 to 0.715; syntax.function blue lightness 0.693 to 0.708; syntax.punctuation fg3 lightness 0.690 to 0.715; markdown.code red lightness 0.660 to 0.800; markdown.list-marker accent lightness 0.693 to 0.708; tool.read blue lightness 0.693 to 0.708; tool.task accent lightness 0.693 to 0.708; agent.plan-mode purple lightness 0.705 to 0.725; studio.finding-block red lightness 0.660 to 0.800; studio.finding-note blue lightness 0.693 to 0.708; studio.chapter-draft fg3 lightness 0.690 to 0.715.",
+        "$description": "Gruvbox light and dark, medium contrast (dark). Colours as published by morhetz/gruvbox, MIT/X11 (as stated in its README), Pavel Pertsev; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.690 to 0.790; text.link accent lightness 0.693 to 0.788; text.section accent lightness 0.693 to 0.788; text.gloss fg3 lightness 0.690 to 0.790; status.running.fg blue lightness 0.693 to 0.708; status.danger.fg red lightness 0.660 to 0.800; syntax.keyword purple lightness 0.705 to 0.725; syntax.comment fg3 lightness 0.690 to 0.715; syntax.function blue lightness 0.693 to 0.708; syntax.punctuation fg3 lightness 0.690 to 0.715; syntax.builtin purple lightness 0.705 to 0.725; syntax.tag red lightness 0.660 to 0.800; markdown.code red lightness 0.660 to 0.800; markdown.list-marker accent lightness 0.693 to 0.708; tool.read blue lightness 0.693 to 0.708; tool.task accent lightness 0.693 to 0.708; agent.plan-mode purple lightness 0.705 to 0.725; studio.finding-block red lightness 0.660 to 0.800; studio.finding-note blue lightness 0.693 to 0.708; studio.chapter-draft fg3 lightness 0.690 to 0.715.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -683,6 +683,41 @@
             0.54902
           ]
         }
+      },
+      "constant": {
+        "$value": "{primitive.color.gruvbox.orange}"
+      },
+      "builtin": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.854902,
+            0.54902,
+            0.631373
+          ]
+        }
+      },
+      "property": {
+        "$value": "{primitive.color.gruvbox.fg2}"
+      },
+      "attribute": {
+        "$value": "{primitive.color.gruvbox.cyan}"
+      },
+      "tag": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.482353,
+            0.384314
+          ]
+        }
+      },
+      "parameter": {
+        "$value": "{primitive.color.gruvbox.yellow}"
+      },
+      "escape": {
+        "$value": "{primitive.color.gruvbox.cyan}"
       }
     },
     "markdown": {

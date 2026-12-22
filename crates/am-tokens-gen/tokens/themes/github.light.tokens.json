@@ -683,6 +683,27 @@
             0.494118
           ]
         }
+      },
+      "constant": {
+        "$value": "{primitive.color.github.orange}"
+      },
+      "builtin": {
+        "$value": "{primitive.color.github.purple}"
+      },
+      "property": {
+        "$value": "{primitive.color.github.fg2}"
+      },
+      "attribute": {
+        "$value": "{primitive.color.github.cyan}"
+      },
+      "tag": {
+        "$value": "{primitive.color.github.red}"
+      },
+      "parameter": {
+        "$value": "{primitive.color.github.yellow}"
+      },
+      "escape": {
+        "$value": "{primitive.color.github.cyan}"
       }
     },
     "markdown": {

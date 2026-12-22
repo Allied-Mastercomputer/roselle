@@ -641,6 +641,27 @@
       },
       "punctuation": {
         "$value": "{primitive.color.catppuccin.fg3}"
+      },
+      "constant": {
+        "$value": "{primitive.color.catppuccin.orange}"
+      },
+      "builtin": {
+        "$value": "{primitive.color.catppuccin.purple}"
+      },
+      "property": {
+        "$value": "{primitive.color.catppuccin.fg2}"
+      },
+      "attribute": {
+        "$value": "{primitive.color.catppuccin.cyan}"
+      },
+      "tag": {
+        "$value": "{primitive.color.catppuccin.red}"
+      },
+      "parameter": {
+        "$value": "{primitive.color.catppuccin.yellow}"
+      },
+      "escape": {
+        "$value": "{primitive.color.catppuccin.cyan}"
       }
     },
     "markdown": {

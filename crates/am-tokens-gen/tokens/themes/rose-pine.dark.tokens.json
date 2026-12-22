@@ -676,6 +676,27 @@
             0.631373
           ]
         }
+      },
+      "constant": {
+        "$value": "{primitive.color.rose-pine.orange}"
+      },
+      "builtin": {
+        "$value": "{primitive.color.rose-pine.purple}"
+      },
+      "property": {
+        "$value": "{primitive.color.rose-pine.fg2}"
+      },
+      "attribute": {
+        "$value": "{primitive.color.rose-pine.cyan}"
+      },
+      "tag": {
+        "$value": "{primitive.color.rose-pine.red}"
+      },
+      "parameter": {
+        "$value": "{primitive.color.rose-pine.yellow}"
+      },
+      "escape": {
+        "$value": "{primitive.color.rose-pine.cyan}"
       }
     },
     "markdown": {

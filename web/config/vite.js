@@ -35,6 +35,7 @@ export const linkedPeers = [
   "react",
   "react-dom",
   "react-router",
+  "shiki",
   "sonner",
   "streamdown",
   "tailwind-merge",

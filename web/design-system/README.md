@@ -58,6 +58,24 @@ that float over a page. Colour roles keep their names; only the neutral steps un
 - Controls: 32, 36 and 40px high with 6, 10 and 14px side padding.
 - The accent is the palette's own, kept for links, focus and a few marks.
 
+## Syntax roles
+
+Code is coloured by sixteen `color.syntax.*` roles, each named after the tree-sitter highlight capture it stands for, so
+an editor theme, a terminal and a web page can colour the same code the same way. Every theme sets all sixteen.
+
+| Role | Captures | Role | Captures |
+|---|---|---|---|
+| keyword | `@keyword` | constant | `@constant`, `@boolean` |
+| string | `@string` | builtin | `@variable.builtin`, `@function.builtin`, `@type.builtin` |
+| comment | `@comment` | property | `@property`, `@variable.member` |
+| number | `@number`, `@float` | attribute | `@attribute` |
+| function | `@function`, `@function.method` | tag | `@tag` |
+| type | `@type`, `@module` | parameter | `@variable.parameter` |
+| variable | `@variable` | escape | `@string.escape`, `@string.regexp` |
+| operator | `@operator` | punctuation | `@punctuation.*` |
+
+`CodeBlock` maps text-mate scopes onto the same roles, so its colours follow the theme.
+
 ## Density
 
 Comfortable by default; a `data-density="compact"` context tightens spacing, control heights and icon sizes. Each

@@ -1015,6 +1015,132 @@
             ]
           }
         }
+      },
+      "constant": {
+        "$value": "{primitive.color.amber.700}",
+        "$description": "Constants and literals that are not numbers: true, null, enum members.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
+      },
+      "builtin": {
+        "$value": "{primitive.color.brand.800}",
+        "$description": "Names the language provides: self, this, built-in types and functions.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
+      },
+      "property": {
+        "$value": "{primitive.color.neutral.800}",
+        "$description": "Fields and properties.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
+      },
+      "attribute": {
+        "$value": "{primitive.color.teal.700}",
+        "$description": "Attributes, annotations and decorators.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
+      },
+      "tag": {
+        "$value": "{primitive.color.red.700}",
+        "$description": "Markup tags.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
+      },
+      "parameter": {
+        "$value": "{primitive.color.gold.700}",
+        "$description": "Parameters of a function.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
+      },
+      "escape": {
+        "$value": "{primitive.color.teal.800}",
+        "$description": "Escape sequences and interpolations inside strings.",
+        "$extensions": {
+          "allied": {
+            "contrast": [
+              {
+                "on": "color.markdown.code-ground",
+                "level": "body"
+              },
+              {
+                "on": "color.surface.ground",
+                "level": "body"
+              }
+            ]
+          }
+        }
       }
     },
     "markdown": {

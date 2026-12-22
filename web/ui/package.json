@@ -7,6 +7,7 @@
   "exports": {
     "./cn": "./src/cn.ts",
     "./styles": "./src/styles.ts",
+    "./highlight": "./src/highlight.ts",
     "./*": "./src/*.tsx"
   },
   "files": [
@@ -16,17 +17,17 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "peerDependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "radix-ui": "^1.8.4",
+    "@streamdown/cjk": "^1.0.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "tailwind-merge": "^3.7.3",
-    "lucide-react": "^1.89.0",
     "cmdk": "^1.1.1",
+    "lucide-react": "^1.89.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sonner": "^2.0.8",
     "streamdown": "^2.8.0",
-    "@streamdown/cjk": "^1.0.5"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@streamdown/cjk": "1.0.5",
@@ -43,5 +44,8 @@
     "streamdown": "2.8.0",
     "tailwind-merge": "3.7.3",
     "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "shiki": "^3.23.0"
   }
 }

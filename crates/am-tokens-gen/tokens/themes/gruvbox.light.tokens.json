@@ -3,7 +3,7 @@
     "color": {
       "gruvbox": {
         "$type": "color",
-        "$description": "Gruvbox light and dark, medium contrast (light). Colours as published by morhetz/gruvbox, MIT/X11 (as stated in its README), Pavel Pertsev; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.550 to 0.490; text.gloss fg3 lightness 0.550 to 0.490; status.waiting.fg yellow lightness 0.618 to 0.508; status.success.fg green lightness 0.546 to 0.496; status.info.fg cyan lightness 0.534 to 0.489; diff.line-number fg3 lightness 0.550 to 0.530; harness.approval yellow lightness 0.618 to 0.538; harness.thinking fg3 lightness 0.550 to 0.530; syntax.string green lightness 0.546 to 0.506; syntax.comment fg3 lightness 0.550 to 0.510; syntax.type cyan lightness 0.534 to 0.499; syntax.punctuation fg3 lightness 0.550 to 0.510; tool.write green lightness 0.546 to 0.506; tool.web cyan lightness 0.534 to 0.499; agent.subagent cyan lightness 0.534 to 0.499; studio.chapter-draft fg3 lightness 0.550 to 0.510; studio.chapter-review yellow lightness 0.618 to 0.513; studio.chapter-done green lightness 0.546 to 0.506.",
+        "$description": "Gruvbox light and dark, medium contrast (light). Colours as published by morhetz/gruvbox, MIT/X11 (as stated in its README), Pavel Pertsev; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.550 to 0.490; text.gloss fg3 lightness 0.550 to 0.490; status.waiting.fg yellow lightness 0.618 to 0.508; status.success.fg green lightness 0.546 to 0.496; status.info.fg cyan lightness 0.534 to 0.489; diff.line-number fg3 lightness 0.550 to 0.530; harness.approval yellow lightness 0.618 to 0.538; harness.thinking fg3 lightness 0.550 to 0.530; syntax.string green lightness 0.546 to 0.506; syntax.comment fg3 lightness 0.550 to 0.510; syntax.type cyan lightness 0.534 to 0.499; syntax.punctuation fg3 lightness 0.550 to 0.510; syntax.attribute cyan lightness 0.534 to 0.499; syntax.parameter yellow lightness 0.618 to 0.513; syntax.escape cyan lightness 0.534 to 0.499; tool.write green lightness 0.546 to 0.506; tool.web cyan lightness 0.534 to 0.499; agent.subagent cyan lightness 0.534 to 0.499; studio.chapter-draft fg3 lightness 0.550 to 0.510; studio.chapter-review yellow lightness 0.618 to 0.513; studio.chapter-done green lightness 0.546 to 0.506.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -688,6 +688,48 @@
             0.439216,
             0.392157,
             0.34902
+          ]
+        }
+      },
+      "constant": {
+        "$value": "{primitive.color.gruvbox.orange}"
+      },
+      "builtin": {
+        "$value": "{primitive.color.gruvbox.purple}"
+      },
+      "property": {
+        "$value": "{primitive.color.gruvbox.fg2}"
+      },
+      "attribute": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.219608,
+            0.443137,
+            0.305882
+          ]
+        }
+      },
+      "tag": {
+        "$value": "{primitive.color.gruvbox.red}"
+      },
+      "parameter": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.576471,
+            0.341176,
+            0
+          ]
+        }
+      },
+      "escape": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.219608,
+            0.443137,
+            0.305882
           ]
         }
       }

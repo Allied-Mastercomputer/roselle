@@ -270,6 +270,13 @@
   --am-color-syntax-variable: var(--am-primitive-color-neutral-950);
   --am-color-syntax-operator: var(--am-primitive-color-neutral-700);
   --am-color-syntax-punctuation: var(--am-primitive-color-neutral-600);
+  --am-color-syntax-constant: var(--am-primitive-color-amber-700);
+  --am-color-syntax-builtin: var(--am-primitive-color-brand-800);
+  --am-color-syntax-property: var(--am-primitive-color-neutral-800);
+  --am-color-syntax-attribute: var(--am-primitive-color-teal-700);
+  --am-color-syntax-tag: var(--am-primitive-color-red-700);
+  --am-color-syntax-parameter: var(--am-primitive-color-gold-700);
+  --am-color-syntax-escape: var(--am-primitive-color-teal-800);
   --am-color-markdown-heading: var(--am-primitive-color-brand-800);
   --am-color-markdown-code: var(--am-primitive-color-red-700);
   --am-color-markdown-code-ground: var(--am-primitive-color-neutral-100);
@@ -657,6 +664,13 @@
   --am-color-syntax-variable: var(--am-primitive-color-neutral-50);
   --am-color-syntax-operator: var(--am-primitive-color-neutral-300);
   --am-color-syntax-punctuation: var(--am-primitive-color-neutral-400);
+  --am-color-syntax-constant: var(--am-primitive-color-amber-300);
+  --am-color-syntax-builtin: var(--am-primitive-color-brand-200);
+  --am-color-syntax-property: var(--am-primitive-color-neutral-200);
+  --am-color-syntax-attribute: var(--am-primitive-color-teal-300);
+  --am-color-syntax-tag: var(--am-primitive-color-red-300);
+  --am-color-syntax-parameter: var(--am-primitive-color-gold-300);
+  --am-color-syntax-escape: var(--am-primitive-color-teal-200);
   --am-color-markdown-heading: var(--am-primitive-color-brand-200);
   --am-color-markdown-code: var(--am-primitive-color-red-300);
   --am-color-markdown-code-ground: var(--am-primitive-color-neutral-900);

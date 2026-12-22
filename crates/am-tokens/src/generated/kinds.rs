@@ -145,6 +145,20 @@ pub struct Roles<C = TermPaint> {
     pub syntax_operator: C,
     /// `color.syntax.punctuation`.
     pub syntax_punctuation: C,
+    /// Constants and literals that are not numbers: true, null, enum members.
+    pub syntax_constant: C,
+    /// Names the language provides: self, this, built-in types and functions.
+    pub syntax_builtin: C,
+    /// Fields and properties.
+    pub syntax_property: C,
+    /// Attributes, annotations and decorators.
+    pub syntax_attribute: C,
+    /// Markup tags.
+    pub syntax_tag: C,
+    /// Parameters of a function.
+    pub syntax_parameter: C,
+    /// Escape sequences and interpolations inside strings.
+    pub syntax_escape: C,
     /// `color.markdown.heading`.
     pub markdown_heading: C,
     /// `color.markdown.code`.
@@ -292,6 +306,13 @@ impl<C: Copy> Roles<C> {
         "syntax.variable",
         "syntax.operator",
         "syntax.punctuation",
+        "syntax.constant",
+        "syntax.builtin",
+        "syntax.property",
+        "syntax.attribute",
+        "syntax.tag",
+        "syntax.parameter",
+        "syntax.escape",
         "markdown.heading",
         "markdown.code",
         "markdown.code-ground",
@@ -405,6 +426,13 @@ impl<C: Copy> Roles<C> {
             syntax_variable: f(self.syntax_variable),
             syntax_operator: f(self.syntax_operator),
             syntax_punctuation: f(self.syntax_punctuation),
+            syntax_constant: f(self.syntax_constant),
+            syntax_builtin: f(self.syntax_builtin),
+            syntax_property: f(self.syntax_property),
+            syntax_attribute: f(self.syntax_attribute),
+            syntax_tag: f(self.syntax_tag),
+            syntax_parameter: f(self.syntax_parameter),
+            syntax_escape: f(self.syntax_escape),
             markdown_heading: f(self.markdown_heading),
             markdown_code: f(self.markdown_code),
             markdown_code_ground: f(self.markdown_code_ground),
@@ -518,6 +546,13 @@ impl<C: Copy> Roles<C> {
             ("syntax.variable", self.syntax_variable),
             ("syntax.operator", self.syntax_operator),
             ("syntax.punctuation", self.syntax_punctuation),
+            ("syntax.constant", self.syntax_constant),
+            ("syntax.builtin", self.syntax_builtin),
+            ("syntax.property", self.syntax_property),
+            ("syntax.attribute", self.syntax_attribute),
+            ("syntax.tag", self.syntax_tag),
+            ("syntax.parameter", self.syntax_parameter),
+            ("syntax.escape", self.syntax_escape),
             ("markdown.heading", self.markdown_heading),
             ("markdown.code", self.markdown_code),
             ("markdown.code-ground", self.markdown_code_ground),

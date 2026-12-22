@@ -136,6 +136,13 @@
   --color-syntax-variable: var(--am-color-syntax-variable);
   --color-syntax-operator: var(--am-color-syntax-operator);
   --color-syntax-punctuation: var(--am-color-syntax-punctuation);
+  --color-syntax-constant: var(--am-color-syntax-constant);
+  --color-syntax-builtin: var(--am-color-syntax-builtin);
+  --color-syntax-property: var(--am-color-syntax-property);
+  --color-syntax-attribute: var(--am-color-syntax-attribute);
+  --color-syntax-tag: var(--am-color-syntax-tag);
+  --color-syntax-parameter: var(--am-color-syntax-parameter);
+  --color-syntax-escape: var(--am-color-syntax-escape);
   --color-markdown-heading: var(--am-color-markdown-heading);
   --color-markdown-code: var(--am-color-markdown-code);
   --color-markdown-code-ground: var(--am-color-markdown-code-ground);

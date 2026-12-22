@@ -270,13 +270,48 @@ export declare const cn: (...inputs: ClassValue[]) => string;
 // code-block
 
 /**
- * A block of code with a header: the file name or language on the left and a copy button on the right
- * (`copyLabel` names it for assistive technology).
+ * A block of code, coloured by the theme's syntax roles. A header with the file name, the language and a copy button
+ * shows when there is a `title`; without one the copy button appears over the block. Lines are numbered (from
+ * `startLine`) unless `lineNumbers` is off; `highlight`, `added` and `removed` mark lines by number, and a `diff`
+ * block marks its own + and − lines. A block longer than `collapseAfter` lines opens with a "show more" row.
  */
 export interface CodeBlockProps {
   code: string;
+  language?: string;
   title?: string;
   copyLabel: string;
+  /**
+   * @default true
+   */
+  lineNumbers?: boolean;
+  /**
+   * @default 1
+   */
+  startLine?: number;
+  /**
+   * @default []
+   */
+  highlight?: readonly number[];
+  /**
+   * @default []
+   */
+  added?: readonly number[];
+  /**
+   * @default []
+   */
+  removed?: readonly number[];
+  /**
+   * @default 20
+   */
+  collapseAfter?: number;
+  /**
+   * @default "Show {count} more lines"
+   */
+  moreLabel?: string;
+  /**
+   * @default "Show fewer lines"
+   */
+  lessLabel?: string;
   className?: string;
 }
 export declare function CodeBlock(props: CodeBlockProps): React.JSX.Element;
@@ -504,6 +539,23 @@ export interface ComposerProps {
   className?: string;
 }
 export declare function Composer(props: ComposerProps): React.JSX.Element;
+
+// copy-button
+
+/**
+ * A small button that copies `text` and shows a tick for a moment; `label` names it for assistive technology and
+ * `copiedLabel` is read out once the text is copied.
+ */
+export interface CopyButtonProps {
+  text: string;
+  label: string;
+  /**
+   * @default label
+   */
+  copiedLabel?: string;
+  className?: string;
+}
+export declare function CopyButton(props: CopyButtonProps): React.JSX.Element;
 
 // dialog
 
@@ -878,6 +930,23 @@ export interface EmptyStateProps {
 }
 export declare function EmptyState(props: EmptyStateProps): React.JSX.Element;
 
+// highlight
+
+/**
+ * One coloured run of text in a line.
+ */
+export declare const Token: any;
+
+/**
+ * The language a fence's name stands for, when it is one the blocks highlight.
+ */
+export declare const languageOf: (name: string | undefined) => string | undefined;
+
+/**
+ * The coloured lines of `code` in `language`, or `undefined` when the language is not one the blocks highlight.
+ */
+export declare const highlight: (code: string, language: string | undefined) => Promise<Token[][] | undefined>;
+
 // icon-button
 
 /**
@@ -917,8 +986,10 @@ export declare function Kbd(props: KbdProps): React.JSX.Element;
 // markdown
 
 /**
- * Markdown from the model, CJK aware. `streaming` renders unfinished blocks (an open code fence, half a table) as
- * they will end up, so text does not jump while it arrives.
+ * Markdown from the model, CJK aware. Fenced code is drawn by `CodeBlock` (a fence's meta may give
+ * `title="file.ts"` and `{2,5-7}` for marked lines) and inline code by `InlineCode`, so an answer's code looks like
+ * every other code block. `streaming` renders unfinished blocks (an open code fence, half a table) as they will end
+ * up, so text does not jump while it arrives; `copyLabel` names the copy button of each block.
  */
 export interface MarkdownProps {
   text: string;
@@ -926,6 +997,10 @@ export interface MarkdownProps {
    * @default false
    */
   streaming?: boolean;
+  /**
+   * @default "Copy code"
+   */
+  copyLabel?: string;
   className?: string;
 }
 export declare function Markdown(props: MarkdownProps): React.JSX.Element;
@@ -1429,6 +1504,23 @@ export declare function SidebarFooter(props: SidebarFooterProps): React.JSX.Elem
  */
 export interface SkeletonProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function Skeleton(props: SkeletonProps): React.JSX.Element;
+
+// snippet
+
+/**
+ * A command to copy and run: one line or a few, each after a prompt sign unless `prompt` is off, with a copy button
+ * that copies the commands without their prompts.
+ */
+export interface SnippetProps {
+  text: string | readonly string[];
+  /**
+   * @default true
+   */
+  prompt?: boolean;
+  copyLabel: string;
+  className?: string;
+}
+export declare function Snippet(props: SnippetProps): React.JSX.Element;
 
 // sonner
 

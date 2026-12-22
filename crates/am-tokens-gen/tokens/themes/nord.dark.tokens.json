@@ -3,7 +3,7 @@
     "color": {
       "nord": {
         "$type": "color",
-        "$description": "Nord Snow Storm light (built here), Polar Night dark (dark). Colours as published by nordtheme/nord, MIT, Copyright (c) 2016-present Sven Greb; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.669 to 0.799; text.link accent lightness 0.775 to 0.790; text.section accent lightness 0.775 to 0.790; text.gloss fg3 lightness 0.669 to 0.799; status.running.fg blue lightness 0.697 to 0.752; status.danger.fg red lightness 0.606 to 0.766; status.warning.fg orange lightness 0.693 to 0.763; diff.line-number fg3 lightness 0.669 to 0.694; harness.thinking fg3 lightness 0.669 to 0.694; syntax.keyword purple lightness 0.692 to 0.762; syntax.comment fg3 lightness 0.669 to 0.754; syntax.number orange lightness 0.693 to 0.763; syntax.function blue lightness 0.697 to 0.752; syntax.punctuation fg3 lightness 0.669 to 0.754; markdown.code red lightness 0.606 to 0.766; tool.exec orange lightness 0.693 to 0.763; tool.read blue lightness 0.697 to 0.752; agent.plan-mode purple lightness 0.692 to 0.762; studio.finding-block red lightness 0.606 to 0.766; studio.finding-warn orange lightness 0.693 to 0.763; studio.finding-note blue lightness 0.697 to 0.752; studio.chapter-draft fg3 lightness 0.669 to 0.754.",
+        "$description": "Nord Snow Storm light (built here), Polar Night dark (dark). Colours as published by nordtheme/nord, MIT, Copyright (c) 2016-present Sven Greb; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.669 to 0.799; text.link accent lightness 0.775 to 0.790; text.section accent lightness 0.775 to 0.790; text.gloss fg3 lightness 0.669 to 0.799; status.running.fg blue lightness 0.697 to 0.752; status.danger.fg red lightness 0.606 to 0.766; status.warning.fg orange lightness 0.693 to 0.763; diff.line-number fg3 lightness 0.669 to 0.694; harness.thinking fg3 lightness 0.669 to 0.694; syntax.keyword purple lightness 0.692 to 0.762; syntax.comment fg3 lightness 0.669 to 0.754; syntax.number orange lightness 0.693 to 0.763; syntax.function blue lightness 0.697 to 0.752; syntax.punctuation fg3 lightness 0.669 to 0.754; syntax.constant orange lightness 0.693 to 0.763; syntax.builtin purple lightness 0.692 to 0.762; syntax.tag red lightness 0.606 to 0.766; markdown.code red lightness 0.606 to 0.766; tool.exec orange lightness 0.693 to 0.763; tool.read blue lightness 0.697 to 0.752; agent.plan-mode purple lightness 0.692 to 0.762; studio.finding-block red lightness 0.606 to 0.766; studio.finding-warn orange lightness 0.693 to 0.763; studio.finding-note blue lightness 0.697 to 0.752; studio.chapter-draft fg3 lightness 0.669 to 0.754.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -704,6 +704,48 @@
             0.737255
           ]
         }
+      },
+      "constant": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.909804,
+            0.615686,
+            0.521569
+          ]
+        }
+      },
+      "builtin": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.792157,
+            0.643137,
+            0.764706
+          ]
+        }
+      },
+      "property": {
+        "$value": "{primitive.color.nord.fg2}"
+      },
+      "attribute": {
+        "$value": "{primitive.color.nord.cyan}"
+      },
+      "tag": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.964706,
+            0.572549,
+            0.603922
+          ]
+        }
+      },
+      "parameter": {
+        "$value": "{primitive.color.nord.yellow}"
+      },
+      "escape": {
+        "$value": "{primitive.color.nord.cyan}"
       }
     },
     "markdown": {
