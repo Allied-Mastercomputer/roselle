@@ -3,18 +3,18 @@ import { cn } from "./cn";
 
 /**
  * One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs
- * the full width with no frame, and `actions` (copy, retry) follow it in a quiet row.
+ * the full width with no frame (`sender` names who wrote it), and `actions` (copy, retry) follow it in a quiet row.
  */
 export function Message({
-  from,
+  sender,
   actions,
   className,
   children,
   ...props
-}: ComponentProps<"div"> & { readonly from: "user" | "assistant"; readonly actions?: ReactNode }) {
-  if (from === "user") {
+}: ComponentProps<"div"> & { readonly sender: "user" | "assistant"; readonly actions?: ReactNode }) {
+  if (sender === "user") {
     return (
-      <div data-slot="message" data-from="user" className={cn("flex justify-end", className)} {...props}>
+      <div data-slot="message" data-sender="user" className={cn("flex justify-end", className)} {...props}>
         <div className="max-w-chat-bubble rounded-card bg-surface-raised px-control-padding-lg py-control-padding text-copy-14 whitespace-pre-wrap text-text-primary">
           {children}
         </div>
@@ -24,7 +24,7 @@ export function Message({
   return (
     <div
       data-slot="message"
-      data-from="assistant"
+      data-sender="assistant"
       className={cn("flex flex-col gap-row-gap text-copy-14 text-text-primary", className)}
       {...props}
     >

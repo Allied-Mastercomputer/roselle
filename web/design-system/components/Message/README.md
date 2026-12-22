@@ -1,6 +1,6 @@
 # Message
 
-One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs the full width with no frame, and `actions` (copy, retry) follow it in a quiet row.
+One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs the full width with no frame (`sender` names who wrote it), and `actions` (copy, retry) follow it in a quiet row.
 
 ## Props
 
@@ -8,7 +8,7 @@ One turn of a conversation. The person's words sit in a raised bubble on the rig
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `from` (required) | `"user" \| "assistant"` |  |  |
+| `sender` (required) | `"user" \| "assistant"` |  |  |
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 
 ## Parts

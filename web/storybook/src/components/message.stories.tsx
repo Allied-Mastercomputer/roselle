@@ -11,9 +11,9 @@ export default meta;
 export const Exchange: StoryObj = {
   render: () => (
     <Conversation>
-      <Message from="user">How does the search rank pages?</Message>
+      <Message sender="user">How does the search rank pages?</Message>
       <Message
-        from="assistant"
+        sender="assistant"
         actions={
           <>
             <Button variant="ghost" size="icon-xs" aria-label="Copy">

@@ -934,10 +934,10 @@ export declare function Markdown(props: MarkdownProps): React.JSX.Element;
 
 /**
  * One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs
- * the full width with no frame, and `actions` (copy, retry) follow it in a quiet row.
+ * the full width with no frame (`sender` names who wrote it), and `actions` (copy, retry) follow it in a quiet row.
  */
 export interface MessageProps extends React.ComponentPropsWithRef<"div"> {
-  from: "user" | "assistant";
+  sender: "user" | "assistant";
   actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
 }
 export declare function Message(props: MessageProps): React.JSX.Element;

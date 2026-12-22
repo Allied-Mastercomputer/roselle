@@ -87,7 +87,7 @@ export function SidebarItem({
         {...props}
       >
         {Icon && <Icon aria-hidden />}
-        <span className="min-w-0 flex-1 truncate">{children}</span>
+        <span className="flex min-w-0 flex-1 items-center gap-row-gap overflow-hidden whitespace-nowrap">{children}</span>
         {trailing !== undefined && <span className="text-label-12 text-text-tertiary">{trailing}</span>}
       </Comp>
     </li>
