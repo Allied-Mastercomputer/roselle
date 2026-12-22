@@ -44,5 +44,25 @@
     "cyan": "#8fbcbb",
     "blue": "#81a1c1",
     "purple": "#b48ead"
+  },
+  "roles": {
+    "dark": {
+      "terminal.black": "#3b4252",
+      "terminal.red": "#bf616a",
+      "terminal.green": "#a3be8c",
+      "terminal.yellow": "#ebcb8b",
+      "terminal.blue": "#81a1c1",
+      "terminal.magenta": "#b48ead",
+      "terminal.cyan": "#88c0d0",
+      "terminal.white": "#e5e9f0",
+      "terminal.bright-black": "#4c566a",
+      "terminal.bright-red": "#bf616a",
+      "terminal.bright-green": "#a3be8c",
+      "terminal.bright-yellow": "#ebcb8b",
+      "terminal.bright-blue": "#81a1c1",
+      "terminal.bright-magenta": "#b48ead",
+      "terminal.bright-cyan": "#8fbcbb",
+      "terminal.bright-white": "#eceff4"
+    }
   }
 }

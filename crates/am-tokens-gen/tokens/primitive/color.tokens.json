@@ -899,6 +899,118 @@
           }
         }
       },
+      "purple": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.0128,
+              300
+            ]
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0256,
+              300
+            ]
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.895,
+              0.048,
+              300
+            ]
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.825,
+              0.088,
+              300
+            ]
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.74,
+              0.1312,
+              300
+            ]
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.665,
+              0.1552,
+              300
+            ]
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.585,
+              0.16,
+              300
+            ]
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.505,
+              0.144,
+              300
+            ]
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.425,
+              0.1216,
+              300
+            ]
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.355,
+              0.096,
+              300
+            ]
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.27,
+              0.0672,
+              300
+            ]
+          }
+        }
+      },
       "gray": {
         "100": {
           "$value": {

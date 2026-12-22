@@ -1314,6 +1314,98 @@
           }
         }
       }
+    },
+    "terminal": {
+      "black": {
+        "$value": "{primitive.color.nord.fg1}"
+      },
+      "bright-black": {
+        "$value": "{primitive.color.nord.fg2}"
+      },
+      "red": {
+        "$value": "{primitive.color.nord.red}"
+      },
+      "bright-red": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.784314,
+            0.466667,
+            0.494118
+          ]
+        }
+      },
+      "green": {
+        "$value": "{primitive.color.nord.green}"
+      },
+      "bright-green": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.682353,
+            0.772549,
+            0.611765
+          ]
+        }
+      },
+      "yellow": {
+        "$value": "{primitive.color.nord.yellow}"
+      },
+      "bright-yellow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.921569,
+            0.819608,
+            0.611765
+          ]
+        }
+      },
+      "blue": {
+        "$value": "{primitive.color.nord.blue}"
+      },
+      "bright-blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.447059,
+            0.568627,
+            0.717647
+          ]
+        }
+      },
+      "magenta": {
+        "$value": "{primitive.color.nord.purple}"
+      },
+      "bright-magenta": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.741176,
+            0.611765,
+            0.717647
+          ]
+        }
+      },
+      "cyan": {
+        "$value": "{primitive.color.nord.cyan}"
+      },
+      "bright-cyan": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.615686,
+            0.768627,
+            0.764706
+          ]
+        }
+      },
+      "white": {
+        "$value": "{primitive.color.nord.fg3}"
+      },
+      "bright-white": {
+        "$value": "{primitive.color.nord.line2}"
+      }
     }
   }
 }

@@ -905,6 +905,56 @@
           }
         }
       }
+    },
+    "terminal": {
+      "black": {
+        "$value": "{primitive.color.neutral.800}"
+      },
+      "red": {
+        "$value": "{primitive.color.red.400}"
+      },
+      "green": {
+        "$value": "{primitive.color.green.400}"
+      },
+      "yellow": {
+        "$value": "{primitive.color.gold.400}"
+      },
+      "blue": {
+        "$value": "{primitive.color.blue.400}"
+      },
+      "magenta": {
+        "$value": "{primitive.color.purple.400}"
+      },
+      "cyan": {
+        "$value": "{primitive.color.teal.400}"
+      },
+      "white": {
+        "$value": "{primitive.color.neutral.300}"
+      },
+      "bright-black": {
+        "$value": "{primitive.color.neutral.600}"
+      },
+      "bright-red": {
+        "$value": "{primitive.color.red.300}"
+      },
+      "bright-green": {
+        "$value": "{primitive.color.green.300}"
+      },
+      "bright-yellow": {
+        "$value": "{primitive.color.gold.300}"
+      },
+      "bright-blue": {
+        "$value": "{primitive.color.blue.300}"
+      },
+      "bright-magenta": {
+        "$value": "{primitive.color.purple.300}"
+      },
+      "bright-cyan": {
+        "$value": "{primitive.color.teal.300}"
+      },
+      "bright-white": {
+        "$value": "{primitive.color.neutral.100}"
+      }
     }
   },
   "elevation": {

@@ -231,6 +231,38 @@ pub struct Roles<C = TermPaint> {
     pub wordmark_to: C,
     /// `color.wordmark.sheen`.
     pub wordmark_sheen: C,
+    /// `color.terminal.black`.
+    pub terminal_black: C,
+    /// `color.terminal.red`.
+    pub terminal_red: C,
+    /// `color.terminal.green`.
+    pub terminal_green: C,
+    /// `color.terminal.yellow`.
+    pub terminal_yellow: C,
+    /// `color.terminal.blue`.
+    pub terminal_blue: C,
+    /// `color.terminal.magenta`.
+    pub terminal_magenta: C,
+    /// `color.terminal.cyan`.
+    pub terminal_cyan: C,
+    /// `color.terminal.white`.
+    pub terminal_white: C,
+    /// `color.terminal.bright-black`.
+    pub terminal_bright_black: C,
+    /// `color.terminal.bright-red`.
+    pub terminal_bright_red: C,
+    /// `color.terminal.bright-green`.
+    pub terminal_bright_green: C,
+    /// `color.terminal.bright-yellow`.
+    pub terminal_bright_yellow: C,
+    /// `color.terminal.bright-blue`.
+    pub terminal_bright_blue: C,
+    /// `color.terminal.bright-magenta`.
+    pub terminal_bright_magenta: C,
+    /// `color.terminal.bright-cyan`.
+    pub terminal_bright_cyan: C,
+    /// `color.terminal.bright-white`.
+    pub terminal_bright_white: C,
 }
 
 impl<C: Copy> Roles<C> {
@@ -349,6 +381,22 @@ impl<C: Copy> Roles<C> {
         "wordmark.from",
         "wordmark.to",
         "wordmark.sheen",
+        "terminal.black",
+        "terminal.red",
+        "terminal.green",
+        "terminal.yellow",
+        "terminal.blue",
+        "terminal.magenta",
+        "terminal.cyan",
+        "terminal.white",
+        "terminal.bright-black",
+        "terminal.bright-red",
+        "terminal.bright-green",
+        "terminal.bright-yellow",
+        "terminal.bright-blue",
+        "terminal.bright-magenta",
+        "terminal.bright-cyan",
+        "terminal.bright-white",
     ];
 
     /// The same roles in another colour type.
@@ -469,6 +517,22 @@ impl<C: Copy> Roles<C> {
             wordmark_from: f(self.wordmark_from),
             wordmark_to: f(self.wordmark_to),
             wordmark_sheen: f(self.wordmark_sheen),
+            terminal_black: f(self.terminal_black),
+            terminal_red: f(self.terminal_red),
+            terminal_green: f(self.terminal_green),
+            terminal_yellow: f(self.terminal_yellow),
+            terminal_blue: f(self.terminal_blue),
+            terminal_magenta: f(self.terminal_magenta),
+            terminal_cyan: f(self.terminal_cyan),
+            terminal_white: f(self.terminal_white),
+            terminal_bright_black: f(self.terminal_bright_black),
+            terminal_bright_red: f(self.terminal_bright_red),
+            terminal_bright_green: f(self.terminal_bright_green),
+            terminal_bright_yellow: f(self.terminal_bright_yellow),
+            terminal_bright_blue: f(self.terminal_bright_blue),
+            terminal_bright_magenta: f(self.terminal_bright_magenta),
+            terminal_bright_cyan: f(self.terminal_bright_cyan),
+            terminal_bright_white: f(self.terminal_bright_white),
         }
     }
 
@@ -589,6 +653,22 @@ impl<C: Copy> Roles<C> {
             ("wordmark.from", self.wordmark_from),
             ("wordmark.to", self.wordmark_to),
             ("wordmark.sheen", self.wordmark_sheen),
+            ("terminal.black", self.terminal_black),
+            ("terminal.red", self.terminal_red),
+            ("terminal.green", self.terminal_green),
+            ("terminal.yellow", self.terminal_yellow),
+            ("terminal.blue", self.terminal_blue),
+            ("terminal.magenta", self.terminal_magenta),
+            ("terminal.cyan", self.terminal_cyan),
+            ("terminal.white", self.terminal_white),
+            ("terminal.bright-black", self.terminal_bright_black),
+            ("terminal.bright-red", self.terminal_bright_red),
+            ("terminal.bright-green", self.terminal_bright_green),
+            ("terminal.bright-yellow", self.terminal_bright_yellow),
+            ("terminal.bright-blue", self.terminal_bright_blue),
+            ("terminal.bright-magenta", self.terminal_bright_magenta),
+            ("terminal.bright-cyan", self.terminal_bright_cyan),
+            ("terminal.bright-white", self.terminal_bright_white),
         ]
         .into_iter()
     }

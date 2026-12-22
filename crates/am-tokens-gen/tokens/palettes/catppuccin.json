@@ -47,7 +47,41 @@
   },
   "roles": {
     "light": {
-      "surface.active": "mix(bg2,bg3,0.35)"
+      "surface.active": "mix(bg2,bg3,0.35)",
+      "terminal.black": "#5c5f77",
+      "terminal.red": "#d20f39",
+      "terminal.green": "#40a02b",
+      "terminal.yellow": "#df8e1d",
+      "terminal.blue": "#1e66f5",
+      "terminal.magenta": "#ea76cb",
+      "terminal.cyan": "#179299",
+      "terminal.white": "#acb0be",
+      "terminal.bright-black": "#6c6f85",
+      "terminal.bright-red": "#de293e",
+      "terminal.bright-green": "#49af3d",
+      "terminal.bright-yellow": "#eea02d",
+      "terminal.bright-blue": "#456eff",
+      "terminal.bright-magenta": "#fe85d8",
+      "terminal.bright-cyan": "#2d9fa8",
+      "terminal.bright-white": "#bcc0cc"
+    },
+    "dark": {
+      "terminal.black": "#45475a",
+      "terminal.red": "#f38ba8",
+      "terminal.green": "#a6e3a1",
+      "terminal.yellow": "#f9e2af",
+      "terminal.blue": "#89b4fa",
+      "terminal.magenta": "#f5c2e7",
+      "terminal.cyan": "#94e2d5",
+      "terminal.white": "#a6adc8",
+      "terminal.bright-black": "#585b70",
+      "terminal.bright-red": "#f37799",
+      "terminal.bright-green": "#89d88b",
+      "terminal.bright-yellow": "#ebd391",
+      "terminal.bright-blue": "#74a8fc",
+      "terminal.bright-magenta": "#f2aede",
+      "terminal.bright-cyan": "#6bd7ca",
+      "terminal.bright-white": "#bac2de"
     }
   }
 }

@@ -117,5 +117,33 @@
   "status.warning.border": "mix(bg0,orange,0.4)",
   "status.info.fg": "cyan",
   "status.info.bg": "mix(bg0,cyan,0.12)",
-  "status.info.border": "mix(bg0,cyan,0.4)"
+  "status.info.border": "mix(bg0,cyan,0.4)",
+  "terminal.black": {
+    "light": "fg1",
+    "dark": "bg3"
+  },
+  "terminal.bright-black": {
+    "light": "fg2",
+    "dark": "fg3"
+  },
+  "terminal.red": "red",
+  "terminal.bright-red": "lighten(red,0.15)",
+  "terminal.green": "green",
+  "terminal.bright-green": "lighten(green,0.15)",
+  "terminal.yellow": "yellow",
+  "terminal.bright-yellow": "lighten(yellow,0.15)",
+  "terminal.blue": "blue",
+  "terminal.bright-blue": "lighten(blue,0.15)",
+  "terminal.magenta": "purple",
+  "terminal.bright-magenta": "lighten(purple,0.15)",
+  "terminal.cyan": "cyan",
+  "terminal.bright-cyan": "lighten(cyan,0.15)",
+  "terminal.white": {
+    "light": "fg3",
+    "dark": "fg2"
+  },
+  "terminal.bright-white": {
+    "light": "line2",
+    "dark": "fg1"
+  }
 }

@@ -60,6 +60,7 @@ export const cards = {
   StatusIcon: { height: 200 },
   Switch: { height: 136 },
   Table: { height: 720 },
+  TerminalOutput: { height: 440 },
   Tabs: { height: 240 },
   Textarea: { height: 272 },
   Toaster: { height: 400 },

@@ -1551,6 +1551,57 @@
           }
         }
       }
+    },
+    "terminal": {
+      "$description": "The sixteen ANSI colours a terminal draws program output in: eight normal, then eight bright. Black and white are the ends of the scale, not the ground and text.",
+      "black": {
+        "$value": "{primitive.color.neutral.900}"
+      },
+      "red": {
+        "$value": "{primitive.color.red.700}"
+      },
+      "green": {
+        "$value": "{primitive.color.green.700}"
+      },
+      "yellow": {
+        "$value": "{primitive.color.gold.700}"
+      },
+      "blue": {
+        "$value": "{primitive.color.blue.700}"
+      },
+      "magenta": {
+        "$value": "{primitive.color.purple.700}"
+      },
+      "cyan": {
+        "$value": "{primitive.color.teal.700}"
+      },
+      "white": {
+        "$value": "{primitive.color.neutral.500}"
+      },
+      "bright-black": {
+        "$value": "{primitive.color.neutral.600}"
+      },
+      "bright-red": {
+        "$value": "{primitive.color.red.600}"
+      },
+      "bright-green": {
+        "$value": "{primitive.color.green.600}"
+      },
+      "bright-yellow": {
+        "$value": "{primitive.color.gold.600}"
+      },
+      "bright-blue": {
+        "$value": "{primitive.color.blue.600}"
+      },
+      "bright-magenta": {
+        "$value": "{primitive.color.purple.600}"
+      },
+      "bright-cyan": {
+        "$value": "{primitive.color.teal.600}"
+      },
+      "bright-white": {
+        "$value": "{primitive.color.neutral.300}"
+      }
     }
   }
 }

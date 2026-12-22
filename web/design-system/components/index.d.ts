@@ -2216,6 +2216,32 @@ export interface TabsContentProps extends React.ComponentPropsWithRef<"div"> {
 }
 export declare function TabsContent(props: TabsContentProps): React.JSX.Element;
 
+// terminal-output
+
+/**
+ * Splits text with SGR escape sequences into styled runs; every other escape sequence is dropped.
+ */
+export declare const parseAnsi: (text: string) => { text: string; style: Style; }[];
+
+/**
+ * What a command printed, in the code face on the sunken ground, with its ANSI colours drawn from the theme's
+ * terminal palette. `label` names the block for assistive technology.
+ */
+export interface TerminalOutputProps {
+  text: string;
+  label: string;
+  className?: string;
+}
+export declare function TerminalOutput(props: TerminalOutputProps): React.JSX.Element;
+
+/**
+ * The sixteen colours of the theme's terminal palette as swatches, named for reference pages.
+ */
+export interface TerminalPaletteProps {
+  className?: string;
+}
+export declare function TerminalPalette(props: TerminalPaletteProps): React.JSX.Element;
+
 // textarea
 
 /**

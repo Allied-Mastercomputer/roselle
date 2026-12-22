@@ -44,5 +44,43 @@
     "cyan": "#9ccfd8",
     "blue": "#31748f",
     "purple": "#c4a7e7"
+  },
+  "roles": {
+    "light": {
+      "terminal.black": "#f2e9e1",
+      "terminal.red": "#b4637a",
+      "terminal.green": "#286983",
+      "terminal.yellow": "#ea9d34",
+      "terminal.blue": "#56949f",
+      "terminal.magenta": "#907aa9",
+      "terminal.cyan": "#d7827e",
+      "terminal.white": "#575279",
+      "terminal.bright-black": "#9893a5",
+      "terminal.bright-red": "#b4637a",
+      "terminal.bright-green": "#286983",
+      "terminal.bright-yellow": "#ea9d34",
+      "terminal.bright-blue": "#56949f",
+      "terminal.bright-magenta": "#907aa9",
+      "terminal.bright-cyan": "#d7827e",
+      "terminal.bright-white": "#575279"
+    },
+    "dark": {
+      "terminal.black": "#26233a",
+      "terminal.red": "#eb6f92",
+      "terminal.green": "#31748f",
+      "terminal.yellow": "#f6c177",
+      "terminal.blue": "#9ccfd8",
+      "terminal.magenta": "#c4a7e7",
+      "terminal.cyan": "#ebbcba",
+      "terminal.white": "#e0def4",
+      "terminal.bright-black": "#6e6a86",
+      "terminal.bright-red": "#eb6f92",
+      "terminal.bright-green": "#31748f",
+      "terminal.bright-yellow": "#f6c177",
+      "terminal.bright-blue": "#9ccfd8",
+      "terminal.bright-magenta": "#c4a7e7",
+      "terminal.bright-cyan": "#ebbcba",
+      "terminal.bright-white": "#e0def4"
+    }
   }
 }

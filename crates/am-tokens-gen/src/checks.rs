@@ -27,9 +27,9 @@ pub const TOP_LEVELS: [&str; 12] = [
 ];
 
 /// The categories of semantic colour (`color.<category>.…`).
-pub const COLOUR_CATEGORIES: [&str; 16] = [
+pub const COLOUR_CATEGORIES: [&str; 17] = [
     "surface", "text", "line", "accent", "status", "diff", "gutter", "harness", "wordmark", "chart", "syntax",
-    "markdown", "tool", "agent", "studio", "shimmer",
+    "markdown", "tool", "agent", "studio", "shimmer", "terminal",
 ];
 
 /// How much contrast a pair needs (WCAG 2 AA).
