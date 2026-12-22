@@ -2,6 +2,7 @@ import { cva } from "class-variance-authority";
 import { ScrollArea as ScrollAreaPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
+import { focusRing } from "./styles";
 
 /** A region with thin, styled scroll bars. */
 export function ScrollArea({
@@ -18,7 +19,7 @@ export function ScrollArea({
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         tabIndex={0}
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+        className={cn("size-full rounded-[inherit]", focusRing, "focus-visible:outline-offset-0")}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -53,7 +54,7 @@ export function ScrollBar({
     >
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-pill bg-border"
+        className="relative flex-1 rounded-pill bg-line-strong hover:bg-text-tertiary"
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   );

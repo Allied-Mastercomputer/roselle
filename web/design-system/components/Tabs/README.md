@@ -1,6 +1,6 @@
 # Tabs
 
-Panels switched by a row of triggers.
+A set of panels, one shown at a time.
 
 ## Props
 
@@ -10,19 +10,24 @@ Panels switched by a row of triggers.
 
 ### TabsList
 
-The row of triggers. `TabsList` takes the props of radix-ui's `Tabs.List`: `loop`, `asChild`.
+The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a sunken track (a view switch in a toolbar). `TabsList` takes the props below and the props of radix-ui's `Tabs.List`: `loop`, `asChild`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"line" \| "segmented"` | `"line"` |  |
 
 ### TabsTrigger
 
-One trigger. `TabsTrigger` takes the props of radix-ui's `Tabs.Trigger`: `value`, `asChild`.
+One tab. `TabsTrigger` takes the props of radix-ui's `Tabs.Trigger`: `value`, `asChild`.
 
 ### TabsContent
 
-One panel. `TabsContent` takes the props of radix-ui's `Tabs.Content`: `value`, `forceMount`, `asChild`.
+The panel of one tab. `TabsContent` takes the props of radix-ui's `Tabs.Content`: `value`, `forceMount`, `asChild`.
 
 ## Preview
 
-- **Three**
+- **Line**: Page sections: an underline along a hairline.
+- **Segmented**: A view switch in a toolbar: the chosen tab raised in a sunken track.
 
 ## In a design
 

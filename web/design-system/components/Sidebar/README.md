@@ -1,0 +1,49 @@
+# Sidebar
+
+The app's navigation column, standing on the frame beside the floating panel.
+
+## Props
+
+`Sidebar` takes the attributes of `<nav>`.
+
+## Parts
+
+### SidebarHeader
+
+The sidebar's top row: the app's mark and name, or a workspace switch. `SidebarHeader` takes the attributes of `<div>`.
+
+### SidebarSection
+
+A titled group of items; `action` sits at the end of the title row. `SidebarSection` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` |  |  |
+| `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `children` (required) | `React.ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+### SidebarItem
+
+One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild` renders its single child (a router link) with the item's look. `SidebarItem` takes the props below and the attributes of `<button>`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | `LucideIcon` |  |  |
+| `active` | `boolean` | `false` |  |
+| `trailing` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `asChild` | `boolean` | `false` |  |
+
+### SidebarFooter
+
+The sidebar's bottom block: the account, settings. `SidebarFooter` takes the attributes of `<div>`.
+
+## Preview
+
+- **Navigation**: Navigation on the frame: places, recent chats, settings at the bottom.
+
+## In a design
+
+```js
+const { Sidebar, SidebarHeader, SidebarSection, SidebarItem, SidebarFooter } = window.Allied;
+```

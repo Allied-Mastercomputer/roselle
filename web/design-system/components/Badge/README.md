@@ -8,12 +8,14 @@ A short label: a count, a kind or a run state.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"default" \| "secondary" \| "destructive" \| "outline" \| "waiting" \| "running" \| "success" \| "danger" \| "warning" \| "info"` | `"default"` |  |
+| `variant` | `"default" \| "secondary" \| "outline" \| "accent" \| "destructive" \| "waiting" \| "running" \| "success" \| "danger" \| "warning" \| "info"` | `"default"` |  |
+| `size` | `"default" \| "sm"` | `"default"` |  |
 | `asChild` | `boolean` | `false` |  |
 
 ## Preview
 
 - **Variants**: Every variant: the plain ones, then the run states.
+- **Small**: The small size, for dense rows.
 
 ## In a design
 

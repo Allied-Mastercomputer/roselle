@@ -4,22 +4,37 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@allied/ui/tabs";
 const meta: Meta = { title: "Components/Tabs", component: Tabs };
 export default meta;
 
-export const Three: StoryObj = {
+/** Page sections: an underline along a hairline. */
+export const Line: StoryObj = {
   render: () => (
-    <Tabs defaultValue="outline" className="max-w-dialog-narrow">
+    <Tabs defaultValue="overview" className="max-w-dialog-width">
       <TabsList>
-        <TabsTrigger value="outline">Outline</TabsTrigger>
-        <TabsTrigger value="review">Review</TabsTrigger>
-        <TabsTrigger value="notes" disabled>
-          Notes
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="files">Files</TabsTrigger>
+        <TabsTrigger value="history">History</TabsTrigger>
+        <TabsTrigger value="settings" disabled>
+          Settings
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="outline" className="pt-inset-wide text-text-secondary">
-        Twelve events, three arcs.
+      <TabsContent value="overview" className="text-text-secondary">
+        Twelve documents, three domains.
       </TabsContent>
-      <TabsContent value="review" className="pt-inset-wide text-text-secondary">
-        Two findings wait.
+      <TabsContent value="files" className="text-text-secondary">
+        Two files changed.
       </TabsContent>
+    </Tabs>
+  ),
+};
+
+/** A view switch in a toolbar: the chosen tab raised in a sunken track. */
+export const Segmented: StoryObj = {
+  render: () => (
+    <Tabs defaultValue="preview">
+      <TabsList variant="segmented">
+        <TabsTrigger value="preview">Preview</TabsTrigger>
+        <TabsTrigger value="source">Source</TabsTrigger>
+        <TabsTrigger value="diff">Diff</TabsTrigger>
+      </TabsList>
     </Tabs>
   ),
 };

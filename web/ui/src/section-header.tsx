@@ -16,7 +16,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="flex min-h-control-sm items-center justify-between gap-row-gap">
-      <h2 id={id} className="flex items-center gap-row-gap text-label text-muted-foreground uppercase">
+      <h2 id={id} className="flex items-center gap-inline-gap text-label-13 text-text-secondary">
         {Icon && <Icon aria-hidden className="size-icon" />}
         {title}
       </h2>

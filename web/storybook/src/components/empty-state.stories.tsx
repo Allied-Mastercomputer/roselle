@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { FileTextIcon } from "lucide-react";
 import { Button } from "@allied/ui/button";
 import { EmptyState } from "@allied/ui/empty-state";
 
@@ -7,8 +8,9 @@ export default meta;
 
 export const WithAction: StoryObj = {
   render: () => (
-    <EmptyState title="No chapters yet" hint="Start from the outline, or write the first chapter by hand.">
-      <Button size="sm">New chapter</Button>
+    <EmptyState icon={FileTextIcon} title="No documents yet" hint="Import a folder, or write the first page by hand.">
+      <Button variant="secondary" size="sm">Import</Button>
+      <Button size="sm">New page</Button>
     </EmptyState>
   ),
 };

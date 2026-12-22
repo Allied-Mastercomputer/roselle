@@ -49,6 +49,22 @@
           "value": 768,
           "unit": "px"
         }
+      },
+      "bubble": {
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        },
+        "$description": "The widest a user's message bubble gets."
+      }
+    },
+    "tree": {
+      "row": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$description": "One row of a file or outline tree."
       }
     },
     "reader": {

@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
+import { fieldFrame } from "./styles";
 
 /** A multi-line text field that grows with its content up to its max height. */
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
@@ -7,9 +8,8 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
     <textarea
       data-slot="textarea"
       className={cn(
-        "flex field-sizing-content min-h-textarea-min-height w-full rounded-control border border-input bg-transparent px-(--spacing-padding-y) py-padding-y text-body transition-[color,box-shadow] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-body dark:bg-input/30",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+        fieldFrame,
+        "flex field-sizing-content min-h-textarea-min-height w-full rounded-control px-inset-wide py-inset text-copy-14",
         className,
       )}
       {...props}

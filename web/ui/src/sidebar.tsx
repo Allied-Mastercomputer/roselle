@@ -1,0 +1,100 @@
+import type { LucideIcon } from "lucide-react";
+import { Slot } from "radix-ui";
+import type { ComponentProps, ReactNode } from "react";
+import { cn } from "./cn";
+import { focusRing } from "./styles";
+
+/** The app's navigation column, standing on the frame beside the floating panel. */
+export function Sidebar({ className, ...props }: ComponentProps<"nav">) {
+  return (
+    <nav
+      data-slot="sidebar"
+      className={cn(
+        "flex h-full w-sidebar-width shrink-0 flex-col gap-section-gap p-inset text-copy-14 text-text-secondary",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** The sidebar's top row: the app's mark and name, or a workspace switch. */
+export function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sidebar-header"
+      className={cn("flex h-control-lg items-center gap-row-gap px-inset text-label-14 text-text-primary", className)}
+      {...props}
+    />
+  );
+}
+
+/** A titled group of items; `action` sits at the end of the title row. */
+export function SidebarSection({
+  title,
+  action,
+  children,
+  className,
+}: {
+  readonly title?: string;
+  readonly action?: ReactNode;
+  readonly children: ReactNode;
+  readonly className?: string;
+}) {
+  return (
+    <div data-slot="sidebar-section" className={cn("flex flex-col", className)}>
+      {title !== undefined && (
+        <div className="flex h-control-sm items-center justify-between px-inset text-label-12 text-text-tertiary">
+          {title}
+          {action}
+        </div>
+      )}
+      <ul className="flex flex-col gap-hairline-width">{children}</ul>
+    </div>
+  );
+}
+
+/**
+ * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
+ * renders its single child (a router link) with the item's look.
+ */
+export function SidebarItem({
+  icon: Icon,
+  active = false,
+  trailing,
+  asChild = false,
+  className,
+  children,
+  ...props
+}: ComponentProps<"button"> & {
+  readonly icon?: LucideIcon;
+  readonly active?: boolean;
+  readonly trailing?: ReactNode;
+  readonly asChild?: boolean;
+}) {
+  const Comp = asChild ? Slot.Root : "button";
+  return (
+    <li>
+      <Comp
+        data-slot="sidebar-item"
+        data-active={active}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          focusRing,
+          "flex h-control-sm w-full items-center gap-row-gap rounded-control px-inset text-left transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary data-[active=true]:bg-surface-selected data-[active=true]:text-text-primary [&_svg]:size-icon [&_svg]:shrink-0",
+          className,
+        )}
+        {...props}
+      >
+        {Icon && <Icon aria-hidden />}
+        <span className="min-w-0 flex-1 truncate">{children}</span>
+        {trailing !== undefined && <span className="text-label-12 text-text-tertiary">{trailing}</span>}
+      </Comp>
+    </li>
+  );
+}
+
+/** The sidebar's bottom block: the account, settings. */
+export function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="sidebar-footer" className={cn("mt-auto flex flex-col", className)} {...props} />;
+}

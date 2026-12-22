@@ -1,7 +1,9 @@
 import { XIcon } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
+import { buttonVariants } from "./button";
 import { cn } from "./cn";
+import { modalFooter, modalFrame, scrim } from "./styles";
 
 /** A modal window. */
 export function Dialog(props: ComponentProps<typeof DialogPrimitive.Root>) {
@@ -32,7 +34,7 @@ export function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-surface-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        scrim,
         className,
       )}
       {...props}
@@ -57,7 +59,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap rounded-overlay border bg-popover p-card-padding text-popover-foreground shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+          modalFrame,
           className,
         )}
         onOpenAutoFocus={(event) => {
@@ -73,7 +75,10 @@ export function DialogContent({
         {children}
         <DialogPrimitive.Close
           data-slot="dialog-close"
-          className="absolute top-panel-padding right-panel-padding rounded-control opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon"
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "icon-sm" }),
+            "absolute top-panel-padding right-panel-padding",
+          )}
         >
           <XIcon />
           <span className="sr-only">{closeLabel}</span>
@@ -88,7 +93,7 @@ export function DialogHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-row-gap text-center sm:text-left", className)}
+      className={cn("flex flex-col gap-inline-gap pr-control-sm", className)}
       {...props}
     />
   );
@@ -99,7 +104,7 @@ export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("flex flex-col-reverse gap-row-gap sm:flex-row sm:justify-end", className)}
+      className={cn(modalFooter, className)}
       {...props}
     />
   );
@@ -110,7 +115,7 @@ export function DialogTitle({ className, ...props }: ComponentProps<typeof Dialo
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-heading", className)}
+      className={cn("text-heading-20", className)}
       {...props}
     />
   );
@@ -124,7 +129,7 @@ export function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-caption text-muted-foreground", className)}
+      className={cn("text-copy-14 text-text-secondary", className)}
       {...props}
     />
   );

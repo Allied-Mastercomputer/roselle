@@ -2,6 +2,7 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { buttonVariants } from "./button";
+import { modalFooter, modalFrame, scrim } from "./styles";
 
 /** A modal question that must be answered before going on. */
 export function AlertDialog(props: ComponentProps<typeof AlertDialogPrimitive.Root>) {
@@ -17,12 +18,12 @@ export function AlertDialogContent({
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay
         data-slot="alert-dialog-overlay"
-        className="fixed inset-0 z-50 bg-surface-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+        className={scrim}
       />
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
-          "fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap rounded-overlay border bg-popover p-card-padding text-popover-foreground shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+          modalFrame,
           className,
         )}
         {...props}
@@ -36,7 +37,7 @@ export function AlertDialogHeader({ className, ...props }: ComponentProps<"div">
   return (
     <div
       data-slot="alert-dialog-header"
-      className={cn("flex flex-col gap-row-gap text-center sm:text-left", className)}
+      className={cn("flex flex-col gap-inline-gap", className)}
       {...props}
     />
   );
@@ -47,7 +48,7 @@ export function AlertDialogFooter({ className, ...props }: ComponentProps<"div">
   return (
     <div
       data-slot="alert-dialog-footer"
-      className={cn("flex flex-col-reverse gap-row-gap sm:flex-row sm:justify-end", className)}
+      className={cn(modalFooter, className)}
       {...props}
     />
   );
@@ -61,7 +62,7 @@ export function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("text-heading", className)}
+      className={cn("text-heading-20", className)}
       {...props}
     />
   );
@@ -75,7 +76,7 @@ export function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
-      className={cn("text-body text-muted-foreground", className)}
+      className={cn("text-copy-14 text-text-secondary", className)}
       {...props}
     />
   );
@@ -107,7 +108,7 @@ export function AlertDialogCancel({
   return (
     <AlertDialogPrimitive.Cancel
       data-slot="alert-dialog-cancel"
-      className={cn(buttonVariants({ variant: "outline" }), className)}
+      className={cn(buttonVariants({ variant: "secondary" }), className)}
       {...props}
     />
   );

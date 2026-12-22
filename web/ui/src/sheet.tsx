@@ -2,7 +2,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { XIcon } from "lucide-react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
+import { buttonVariants } from "./button";
 import { cn } from "./cn";
+import { scrim } from "./styles";
 
 /** A panel that slides in from an edge of the screen. */
 export function Sheet(props: ComponentProps<typeof SheetPrimitive.Root>) {
@@ -24,7 +26,7 @@ function SheetOverlay({ className, ...props }: ComponentProps<typeof SheetPrimit
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-surface-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        scrim,
         className,
       )}
       {...props}
@@ -33,16 +35,16 @@ function SheetOverlay({ className, ...props }: ComponentProps<typeof SheetPrimit
 }
 
 const sheetVariants = cva(
-  "fixed z-50 flex flex-col gap-section-gap bg-background shadow-modal transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500",
+  "fixed z-50 flex flex-col overflow-hidden rounded-overlay bg-surface-overlay text-text-primary shadow-modal transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500",
   {
     variants: {
       side: {
         right:
-          "inset-y-0 right-0 h-full w-full border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-dialog-narrow",
-        left: "inset-y-0 left-0 h-full w-full border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-dialog-narrow",
-        top: "inset-x-0 top-0 h-auto border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
+          "inset-y-shell-inset right-shell-inset left-shell-inset data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:left-auto sm:w-full sm:max-w-dialog-narrow",
+        left: "inset-y-shell-inset right-shell-inset left-shell-inset data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:right-auto sm:w-full sm:max-w-dialog-narrow",
+        top: "inset-x-shell-inset top-shell-inset h-auto data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
         bottom:
-          "inset-x-0 bottom-0 h-auto border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
+          "inset-x-shell-inset bottom-shell-inset h-auto data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
       },
     },
     defaultVariants: { side: "right" },
@@ -67,7 +69,12 @@ export function SheetContent({
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute top-panel-padding right-panel-padding rounded-control opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-secondary">
+        <SheetPrimitive.Close
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "icon-sm" }),
+            "absolute top-inset right-inset",
+          )}
+        >
           <XIcon className="size-icon" />
           <span className="sr-only">{closeLabel}</span>
         </SheetPrimitive.Close>
@@ -81,7 +88,7 @@ export function SheetHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-row-gap p-panel-padding", className)}
+      className={cn("flex min-h-shell-header flex-col justify-center gap-inline-gap border-b border-line-subtle py-inset-wide pr-control-lg pl-panel-padding", className)}
       {...props}
     />
   );
@@ -92,7 +99,7 @@ export function SheetFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-row-gap p-panel-padding", className)}
+      className={cn("mt-auto flex flex-col gap-row-gap border-t border-line-subtle bg-surface-sunken p-panel-padding sm:flex-row sm:justify-end", className)}
       {...props}
     />
   );
@@ -103,7 +110,7 @@ export function SheetTitle({ className, ...props }: ComponentProps<typeof SheetP
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn("text-heading text-foreground", className)}
+      className={cn("text-heading-16 text-text-primary", className)}
       {...props}
     />
   );
@@ -117,7 +124,7 @@ export function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("text-caption text-muted-foreground", className)}
+      className={cn("text-copy-13 text-text-secondary", className)}
       {...props}
     />
   );

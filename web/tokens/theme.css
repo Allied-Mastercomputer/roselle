@@ -349,6 +349,8 @@
   --spacing-composer-min-height: var(--am-component-composer-min-height);
   --spacing-composer-max-height: var(--am-component-composer-max-height);
   --spacing-chat-width: var(--am-component-chat-width);
+  --spacing-chat-bubble: var(--am-component-chat-bubble);
+  --spacing-tree-row: var(--am-component-tree-row);
   --spacing-reader-measure: var(--am-component-reader-measure);
   --spacing-tool-card-padding: var(--am-component-tool-card-padding);
   --spacing-toast-width: var(--am-component-toast-width);

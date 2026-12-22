@@ -419,6 +419,8 @@ export const cssVar = {
   "component.composer.min-height": "--am-component-composer-min-height",
   "component.composer.max-height": "--am-component-composer-max-height",
   "component.chat.width": "--am-component-chat-width",
+  "component.chat.bubble": "--am-component-chat-bubble",
+  "component.tree.row": "--am-component-tree-row",
   "component.reader.measure": "--am-component-reader-measure",
   "component.tool-card.padding": "--am-component-tool-card-padding",
   "component.toast.width": "--am-component-toast-width",

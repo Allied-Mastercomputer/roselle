@@ -2,6 +2,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
+import { fieldFrame, floatingPanel, menuRow } from "./styles";
 
 /** A choice of one value from a list. */
 export function Select(props: ComponentProps<typeof SelectPrimitive.Root>) {
@@ -23,14 +24,15 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "flex h-(--spacing-control-height) w-fit items-center justify-between gap-row-gap rounded-control border border-input bg-transparent px-(--spacing-padding-y) text-body whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground dark:bg-input/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
+        fieldFrame,
+        "flex h-control-height w-fit items-center justify-between gap-row-gap rounded-control px-inset-wide text-copy-14 whitespace-nowrap data-[placeholder]:text-text-tertiary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
         className,
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="opacity-50" />
+        <ChevronDownIcon className="text-text-tertiary" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -49,7 +51,8 @@ export function SelectContent({
         data-slot="select-content"
         position={position}
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) min-w-menu-min overflow-x-hidden overflow-y-auto rounded-overlay border bg-popover text-popover-foreground shadow-popover data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+          floatingPanel,
+          "relative z-50 max-h-(--radix-select-content-available-height) min-w-menu-min overflow-x-hidden overflow-y-auto data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
           className,
@@ -58,7 +61,7 @@ export function SelectContent({
       >
         <SelectPrimitive.Viewport
           className={cn(
-            "p-inset-tight",
+            "p-inset",
             position === "popper" &&
               "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width) scroll-my-1",
           )}
@@ -81,7 +84,8 @@ export function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-row-gap rounded-control py-item-padding-y pr-control-sm pl-item-padding-x text-body outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        menuRow,
+        "w-full py-inset-tight pr-control-sm",
         className,
       )}
       {...props}
@@ -94,7 +98,7 @@ export function SelectItem({
       <span className="flex flex-col">
         <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
         {description !== undefined && (
-          <span className="text-caption text-muted-foreground">{description}</span>
+          <span className="text-copy-13 text-text-secondary">{description}</span>
         )}
       </span>
     </SelectPrimitive.Item>

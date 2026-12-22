@@ -9,8 +9,8 @@ A button that shows only an icon: `label` names it for assistive technology and 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `asChild` | `boolean` |  |  |
-| `variant` | `"link" \| "default" \| "secondary" \| "destructive" \| "outline" \| "ghost"` | `"ghost"` |  |
-| `size` | `"default" \| "sm" \| "lg" \| "icon"` | `"icon"` |  |
+| `variant` | `"link" \| "default" \| "secondary" \| "outline" \| "accent" \| "destructive" \| "warning" \| "ghost"` | `"ghost"` |  |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| "icon-sm" \| "icon-xs"` | `"icon"` |  |
 | `label` (required) | `string` |  |  |
 
 ## Preview

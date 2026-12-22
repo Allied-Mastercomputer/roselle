@@ -29,7 +29,7 @@ export function TooltipTrigger(props: ComponentProps<typeof TooltipPrimitive.Tri
 /** The hint's bubble. */
 export function TooltipContent({
   className,
-  sideOffset = 0,
+  sideOffset = 6,
   children,
   ...props
 }: ComponentProps<typeof TooltipPrimitive.Content>) {
@@ -39,13 +39,12 @@ export function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-control bg-primary px-padding-x py-item-padding-y text-caption text-balance text-primary-foreground fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+          "z-50 w-fit max-w-field-width origin-(--radix-tooltip-content-transform-origin) animate-in rounded-tooltip bg-surface-overlay px-inset py-inset-tight text-copy-13 text-balance text-text-primary shadow-tooltip fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           className,
         )}
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow className="z-50 size-indicator translate-y-[calc(-50%_-_2px)] rotate-45 bg-primary fill-primary" />
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   );

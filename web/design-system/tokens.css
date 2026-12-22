@@ -3166,6 +3166,8 @@
   --am-component-composer-min-height: 56px;
   --am-component-composer-max-height: 320px;
   --am-component-chat-width: 768px;
+  --am-component-chat-bubble: 560px;
+  --am-component-tree-row: 28px;
   --am-component-reader-measure: 684px;
   --am-component-tool-card-padding: 12px;
   --am-component-toast-width: 360px;

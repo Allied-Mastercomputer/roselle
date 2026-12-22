@@ -2,12 +2,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
-const pageVariants = cva("mx-auto flex w-full flex-col gap-card-padding p-(--spacing-padding-x) md:p-card-padding", {
+const pageVariants = cva("mx-auto flex w-full flex-col gap-region-gap p-panel-padding text-text-primary md:p-card-padding", {
   variants: {
     width: {
       full: "",
-      chat: "max-w-(--spacing-chat-width)",
-      reader: "max-w-(--spacing-reader-measure)",
+      chat: "max-w-chat-width",
+      reader: "max-w-reader-measure",
     },
   },
   defaultVariants: { width: "full" },
@@ -34,8 +34,8 @@ export function PageHeader({
 }) {
   return (
     <header data-slot="page-header" className="flex flex-col gap-inline-gap">
-      <h1 className="text-title">{title}</h1>
-      <p className="text-body text-muted-foreground">{description}</p>
+      <h1 className="text-heading-24">{title}</h1>
+      <p className="text-copy-14 text-text-secondary">{description}</p>
       {children}
     </header>
   );

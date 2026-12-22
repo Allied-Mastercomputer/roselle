@@ -12,12 +12,12 @@ export function Progress({
     <ProgressPrimitive.Root
       data-slot="progress"
       value={value}
-      className={cn("relative h-indicator w-full overflow-hidden rounded-pill bg-secondary", className)}
+      className={cn("relative h-bar w-full overflow-hidden rounded-pill bg-surface-active", className)}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className="h-full w-full flex-1 bg-primary transition-all"
+        className="h-full w-full flex-1 rounded-pill bg-accent-default transition-transform ease-expand"
         style={{ transform: `translateX(-${String(100 - (value ?? 0))}%)` }}
       />
     </ProgressPrimitive.Root>

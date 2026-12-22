@@ -1,0 +1,35 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CopyIcon, RotateCcwIcon } from "lucide-react";
+import { Button } from "@allied/ui/button";
+import { InlineCode } from "@allied/ui/code-block";
+import { Conversation, Message } from "@allied/ui/message";
+
+const meta: Meta = { title: "Workspace/Message", component: Message };
+export default meta;
+
+/** A question in a bubble, the answer full width with its quiet actions. */
+export const Exchange: StoryObj = {
+  render: () => (
+    <Conversation>
+      <Message from="user">How does the search rank pages?</Message>
+      <Message
+        from="assistant"
+        actions={
+          <>
+            <Button variant="ghost" size="icon-xs" aria-label="Copy">
+              <CopyIcon className="size-icon-sm" />
+            </Button>
+            <Button variant="ghost" size="icon-xs" aria-label="Retry">
+              <RotateCcwIcon className="size-icon-sm" />
+            </Button>
+          </>
+        }
+      >
+        <p>
+          Each page scores one point per query term it contains, and pages with no match are dropped. The work happens
+          in <InlineCode>rank()</InlineCode>, after the query is split into terms.
+        </p>
+      </Message>
+    </Conversation>
+  ),
+};

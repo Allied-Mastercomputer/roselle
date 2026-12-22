@@ -22,7 +22,7 @@ export function Markdown({
       mode={streaming ? "streaming" : "static"}
       isAnimating={streaming}
       plugins={plugins}
-      className={cn("text-body break-words", className)}
+      className={cn("text-copy-14 break-words text-text-primary", className)}
     >
       {text}
     </Streamdown>

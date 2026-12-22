@@ -8,8 +8,8 @@ A button; `asChild` renders its single child (a link, say) with the button's loo
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"link" \| "default" \| "secondary" \| "destructive" \| "outline" \| "ghost"` | `"default"` |  |
-| `size` | `"default" \| "sm" \| "lg" \| "icon"` | `"default"` |  |
+| `variant` | `"link" \| "default" \| "secondary" \| "outline" \| "accent" \| "destructive" \| "warning" \| "ghost"` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| "icon-sm" \| "icon-xs"` | `"default"` |  |
 | `asChild` | `boolean` | `false` |  |
 
 ## Helpers
@@ -20,6 +20,7 @@ A button; `asChild` renders its single child (a link, say) with the button's loo
 
 - **Default**
 - **Variants**: Every variant side by side.
+- **Sizes**: The three heights (32, 36, 40) and the icon-only squares.
 - **Disabled**
 
 ## In a design

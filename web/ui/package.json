@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     "./cn": "./src/cn.ts",
+    "./styles": "./src/styles.ts",
     "./*": "./src/*.tsx"
   },
   "files": [
