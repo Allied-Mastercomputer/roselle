@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Slot } from "radix-ui";
-import type { ComponentProps, ReactNode } from "react";
+import { cloneElement, isValidElement, type ComponentProps, type ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./styles";
 
@@ -56,7 +56,7 @@ export function SidebarSection({
 
 /**
  * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
- * renders its single child (a router link) with the item's look.
+ * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
  */
 export function SidebarItem({
   icon: Icon,
@@ -72,7 +72,15 @@ export function SidebarItem({
   readonly trailing?: ReactNode;
   readonly asChild?: boolean;
 }) {
-  const Comp = asChild ? Slot.Root : "button";
+  const inner = (label: ReactNode) => (
+    <>
+      {Icon && <Icon aria-hidden />}
+      <span className="flex min-w-0 flex-1 items-center gap-row-gap overflow-hidden whitespace-nowrap">{label}</span>
+      {trailing !== undefined && <span className="text-label-12 text-text-tertiary">{trailing}</span>}
+    </>
+  );
+  const link = asChild && isValidElement<{ children?: ReactNode }>(children) ? children : null;
+  const Comp = link ? Slot.Root : "button";
   return (
     <li>
       <Comp
@@ -86,9 +94,7 @@ export function SidebarItem({
         )}
         {...props}
       >
-        {Icon && <Icon aria-hidden />}
-        <span className="flex min-w-0 flex-1 items-center gap-row-gap overflow-hidden whitespace-nowrap">{children}</span>
-        {trailing !== undefined && <span className="text-label-12 text-text-tertiary">{trailing}</span>}
+        {link ? cloneElement(link, undefined, inner(link.props.children)) : inner(children)}
       </Comp>
     </li>
   );

@@ -25,7 +25,7 @@ A titled group of items; `action` sits at the end of the title row. `SidebarSect
 
 ### SidebarItem
 
-One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild` renders its single child (a router link) with the item's look. `SidebarItem` takes the props below and the attributes of `<button>`.
+One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild` renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it. `SidebarItem` takes the props below and the attributes of `<button>`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

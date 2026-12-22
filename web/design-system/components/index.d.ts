@@ -1400,7 +1400,7 @@ export declare function SidebarSection(props: SidebarSectionProps): React.JSX.El
 
 /**
  * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
- * renders its single child (a router link) with the item's look.
+ * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
  */
 export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> {
   icon?: LucideIcon;
