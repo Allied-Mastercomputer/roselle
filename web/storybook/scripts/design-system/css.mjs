@@ -94,3 +94,52 @@ export function entryCss({ web, designSystem, sources }) {
     "",
   ].join("\n");
 }
+
+/**
+ * The stylesheet with its cascade layers taken off, their rules kept in place and in order. A page that embeds the
+ * components may load its own reset outside any layer (a design canvas does), and an unlayered rule beats every
+ * layered one whatever its specificity, so layered component styles would lose to it.
+ */
+export function unlayered(css) {
+  let out = "";
+  const closes = [];
+  let depth = 0;
+  for (let i = 0; i < css.length; ) {
+    if (css.startsWith("/*", i)) {
+      const end = css.indexOf("*/", i + 2);
+      const stop = end < 0 ? css.length : end + 2;
+      out += css.slice(i, stop);
+      i = stop;
+      continue;
+    }
+    const quote = css[i];
+    if (quote === '"' || quote === "'") {
+      let j = i + 1;
+      while (j < css.length && css[j] !== quote) j += css[j] === "\\" ? 2 : 1;
+      out += css.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    const layer = /^@layer\s*[\w.,\s-]*([{;])/.exec(css.slice(i, i + 200));
+    if (layer) {
+      i += layer[0].length;
+      if (layer[1] === "{") {
+        closes.push(depth);
+        depth += 1;
+      }
+      continue;
+    }
+    if (css[i] === "{") depth += 1;
+    if (css[i] === "}") {
+      depth -= 1;
+      if (closes.length > 0 && closes.at(-1) === depth) {
+        closes.pop();
+        i += 1;
+        continue;
+      }
+    }
+    out += css[i];
+    i += 1;
+  }
+  return out;
+}

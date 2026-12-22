@@ -11,7 +11,7 @@ import { pathToFileURL } from "node:url";
 import { components, libraries, preview, versionOf } from "./bundle.mjs";
 import { cardWidth, cards } from "./cards.mjs";
 import { fontFaceCss, fontFaces } from "./fonts.mjs";
-import { entryCss } from "./css.mjs";
+import { entryCss, unlayered } from "./css.mjs";
 import { bundleHeader, cardReadme, indexTypes } from "./docs.mjs";
 import { readLibrary, readStories } from "./types.mjs";
 
@@ -126,7 +126,7 @@ export async function generate() {
     cssEntry,
   });
   files["components/bundle.js"] = `${bundleHeader(namespace, order)}\n${inlineSafe(bundle.js)}`;
-  files["components/bundle.css"] = bundle.css;
+  files["components/bundle.css"] = unlayered(bundle.css);
   files["components/index.d.ts"] = indexTypes({
     namespace,
     modules,
