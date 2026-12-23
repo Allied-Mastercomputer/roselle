@@ -52,8 +52,8 @@ fn every_theme_multiplies_the_contexts() {
     let themed = resolver(&with_dusk()).unwrap();
     assert_eq!(
         themed.inputs().len(),
-        plain.inputs().len() + 12,
-        "one more theme, twelve contexts of layer, mode and density"
+        plain.inputs().len() + 16,
+        "one more theme, sixteen contexts of layer, mode and density"
     );
 }
 

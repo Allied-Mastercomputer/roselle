@@ -200,7 +200,7 @@
   --am-primitive-size-control-32: 32px;
   --am-primitive-size-control-36: 36px;
   --am-primitive-size-control-40: 40px;
-  --am-primitive-size-touch: 44px;
+  --am-primitive-size-touch: 48px;
   --am-primitive-duration-instant: 0ms;
   --am-primitive-duration-fast: 120ms;
   --am-primitive-duration-normal: 200ms;
@@ -656,6 +656,25 @@
   --am-reading-page-current-accent: var(--am-reading-page-paper-accent);
   --am-reading-highlight-text-mix-light: 0;
   --am-reading-highlight-text-mix-dark: 0.7;
+  --am-phone-window-width-medium: 600px;
+  --am-phone-window-width-expanded: 840px;
+  --am-phone-window-width-large: 1200px;
+  --am-phone-window-height-medium: 480px;
+  --am-phone-touch-target: var(--am-primitive-size-touch);
+  --am-phone-touch-gap: 8px;
+  --am-phone-row-one: 56px;
+  --am-phone-row-two: 72px;
+  --am-phone-row-three: 88px;
+  --am-phone-bar-top: 56px;
+  --am-phone-bar-bottom: 64px;
+  --am-phone-bar-icon: 24px;
+  --am-phone-sheet-handle-width: 32px;
+  --am-phone-sheet-handle-height: 4px;
+  --am-phone-sheet-max-width: 640px;
+  --am-phone-sheet-detent-medium: 0.5;
+  --am-phone-margin-compact: 16px;
+  --am-phone-margin-medium: 24px;
+  --am-phone-text-scale-stack: 1.35;
   --am-component-sidebar-width: 280px;
   --am-component-sidebar-min: 264px;
   --am-component-sidebar-max: 420px;
@@ -858,6 +877,17 @@
   --am-typography-markdown-h3-line-height: 1.4286;
   --am-typography-markdown-h3-letter-spacing: 0px;
   --am-component-composer-min-height: 64px;
+}
+
+[data-layer="phone"] {
+  --am-typography-body-font-size: 16px;
+  --am-typography-body-line-height: 1.5;
+  --am-typography-secondary-font-size: 14px;
+  --am-typography-secondary-line-height: 1.4286;
+  --am-typography-label-font-size: 14px;
+  --am-typography-label-line-height: 1.4286;
+  --am-radius-overlay: var(--am-radius-fullscreen);
+  --am-density-control-height: var(--am-primitive-size-touch);
 }
 
 [data-density="compact"] {

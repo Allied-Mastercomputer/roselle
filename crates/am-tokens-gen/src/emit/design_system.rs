@@ -306,41 +306,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
         .collect::<Result<Vec<_>, Error>>()?;
     let glass = glass_parts(set, &sets)?;
     let (stacks, groups) = typography(set)?;
-    let spacing = set
-        .under("density")
-        .filter_map(|t| {
-            let Value::Dimension(d) = &t.value else { return None };
-            let mut usage = usage(t);
-            if let Some(Value::Dimension(compact)) = base.light_compact.get(&t.path).map(|c| &c.value) {
-                if compact != d {
-                    let _ = write!(usage, " Compact: {}.", dimension(*compact));
-                }
-            }
-            Some(Listed { name: bare(&t.path), value: dimension(*d), usage })
-        })
-        .collect();
-    let (durations, easings) = motion(set);
-    let families = vec![
-        Family {
-            key: "spacing",
-            note: Some("Comfortable density; each usage gives the compact value."),
-            tokens: spacing,
-        },
-        Family { key: "radius", note: None, tokens: single(set, "radius") },
-        Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
-        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
-        Family {
-            key: "duration",
-            note: Some("Every duration is 0ms under prefers-reduced-motion."),
-            tokens: durations,
-        },
-        Family { key: "easing", note: None, tokens: easings },
-        Family {
-            key: "reading",
-            note: Some("What a reader changes while reading; numbers in ems are relative to the text size."),
-            tokens: single(set, "reading"),
-        },
-    ];
+    let families = listed_families(base);
     let layers = base
         .layers
         .iter()
@@ -361,6 +327,55 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
         families,
         fonts: Vec::new(),
     })
+}
+
+/// The single-value families the design system lists: spacing (with its compact value), shape, layout, motion,
+/// reading and phone.
+fn listed_families(base: &Contexts) -> Vec<Family> {
+    let set = &base.light;
+    let spacing = set
+        .under("density")
+        .filter_map(|t| {
+            let Value::Dimension(d) = &t.value else { return None };
+            let mut usage = usage(t);
+            if let Some(Value::Dimension(compact)) = base.light_compact.get(&t.path).map(|c| &c.value) {
+                if compact != d {
+                    let _ = write!(usage, " Compact: {}.", dimension(*compact));
+                }
+            }
+            Some(Listed { name: bare(&t.path), value: dimension(*d), usage })
+        })
+        .collect();
+    let (durations, easings) = motion(set);
+    vec![
+        Family {
+            key: "spacing",
+            note: Some("Comfortable density; each usage gives the compact value."),
+            tokens: spacing,
+        },
+        Family { key: "radius", note: None, tokens: single(set, "radius") },
+        Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
+        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
+        Family {
+            key: "duration",
+            note: Some("Every duration is 0ms under prefers-reduced-motion."),
+            tokens: durations,
+        },
+        Family { key: "easing", note: None, tokens: easings },
+        Family {
+            key: "reading",
+            note: Some("What a reader changes while reading; numbers in ems are relative to the text size."),
+            tokens: single(set, "reading"),
+        },
+        Family {
+            key: "phone",
+            note: Some(
+                "What a phone app adds: window classes, touch, rows, bars, sheets and margins; the phone layer sets the \
+                 touch control height and the larger text.",
+            ),
+            tokens: single(set, "phone"),
+        },
+    ]
 }
 
 /// The motion tokens as durations, delays and easings.

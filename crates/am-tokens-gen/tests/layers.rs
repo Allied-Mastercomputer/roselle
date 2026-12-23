@@ -36,7 +36,7 @@ fn rule<'a>(css: &'a str, selector: &str) -> &'a str {
 fn a_layer_writes_only_what_it_changes() {
     let contexts = contexts(READING, None).unwrap();
     let names: Vec<&str> = contexts.layers.iter().map(|(name, _)| name.as_str()).collect();
-    assert_eq!(names, ["workspace", "reading"]);
+    assert_eq!(names, ["workspace", "reading", "phone"]);
     let css = web::tokens_css(&contexts);
     let reading = rule(&css, "[data-layer=\"reading\"]");
     assert!(reading.contains("--am-radius-card: var(--am-primitive-radius-2xl);"), "{reading}");

@@ -1,0 +1,23 @@
+{
+  "density": {
+    "control-height": {
+      "$value": "{primitive.size.touch}"
+    }
+  },
+  "radius": {
+    "overlay": {
+      "$value": "{radius.fullscreen}"
+    }
+  },
+  "typography": {
+    "body": {
+      "$value": "{typography.copy-16}"
+    },
+    "secondary": {
+      "$value": "{typography.copy-14}"
+    },
+    "label": {
+      "$value": "{typography.label-14}"
+    }
+  }
+}

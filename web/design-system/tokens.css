@@ -3173,6 +3173,25 @@
   --am-reading-highlight-mix-dark: 0.12;
   --am-reading-highlight-text-mix-light: 0;
   --am-reading-highlight-text-mix-dark: 0.7;
+  --am-phone-window-width-medium: 600px;
+  --am-phone-window-width-expanded: 840px;
+  --am-phone-window-width-large: 1200px;
+  --am-phone-window-height-medium: 480px;
+  --am-phone-touch-target: 48px;
+  --am-phone-touch-gap: 8px;
+  --am-phone-row-one: 56px;
+  --am-phone-row-two: 72px;
+  --am-phone-row-three: 88px;
+  --am-phone-bar-top: 56px;
+  --am-phone-bar-bottom: 64px;
+  --am-phone-bar-icon: 24px;
+  --am-phone-sheet-handle-width: 32px;
+  --am-phone-sheet-handle-height: 4px;
+  --am-phone-sheet-max-width: 640px;
+  --am-phone-sheet-detent-medium: 0.5;
+  --am-phone-margin-compact: 16px;
+  --am-phone-margin-medium: 24px;
+  --am-phone-text-scale-stack: 1.35;
   --font-sans: "Geist", "Inter", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --font-mono: "Geist Mono", "JetBrains Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace;
@@ -3442,6 +3461,35 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.4286;
+  letter-spacing: 0px;
+}
+
+[data-layer="phone"] {
+  --am-density-control-height: 48px;
+  --am-radius-overlay: 16px;
+}
+
+[data-layer="phone"] .am-typography-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}
+
+[data-layer="phone"] .am-typography-secondary {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4286;
+  letter-spacing: 0px;
+}
+
+[data-layer="phone"] .am-typography-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.4286;
   letter-spacing: 0px;
 }

@@ -12,7 +12,7 @@ fn source() -> PathBuf {
 fn every_context_of_the_source_reads() {
     let resolver = Resolver::load(&FsLoader, &source()).unwrap();
     let inputs = resolver.inputs();
-    assert_eq!(inputs.len(), 12, "three layers, two modes, two densities");
+    assert_eq!(inputs.len(), 16, "four layers, two modes, two densities");
     for input in &inputs {
         let set = TokenSet::read(&resolver.merged(input).unwrap()).unwrap_or_else(|e| panic!("{input:?}: {e}"));
         assert!(set.len() > 300, "{input:?}: {} tokens", set.len());

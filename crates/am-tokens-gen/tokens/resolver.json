@@ -48,6 +48,9 @@
         },
         {
           "$ref": "semantic/reading.tokens.json"
+        },
+        {
+          "$ref": "semantic/phone.tokens.json"
         }
       ]
     },
@@ -79,6 +82,11 @@
         "reading": [
           {
             "$ref": "layers/reading.tokens.json"
+          }
+        ],
+        "phone": [
+          {
+            "$ref": "layers/phone.tokens.json"
           }
         ]
       },
