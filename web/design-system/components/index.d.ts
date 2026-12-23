@@ -2474,7 +2474,7 @@ export interface SettingsRowProps {
 export declare function SettingsRow(props: SettingsRowProps): React.JSX.Element;
 
 /**
- * The mark above a start screen's question: the app's mascot or logo.
+ * The mark above a start screen's question: the app's mascot or logo, centred, placed first wherever it is written.
  */
 export interface StartScreenMarkProps {
   children: React.ReactNode;
@@ -2487,8 +2487,8 @@ export declare function StartScreenMark(props: StartScreenMarkProps): React.JSX.
 export declare const Suggestion: any;
 
 /**
- * The empty start of a conversation: the mark (`StartScreenMark`), the question, one line, then the rest of
- * `children` (the composer), the suggestions and one status line, centred in the measure of a chat.
+ * The empty start of a conversation: the mark (`StartScreenMark`, shown first), the question, one line, then the
+ * rest of `children` (the composer), the suggestions and one status line, centred in the measure of a chat.
  */
 export interface StartScreenProps {
   title: ReactNode;

@@ -1,5 +1,5 @@
 import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from "lucide-react";
-import { Children, isValidElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { buttonVariants } from "./button";
 import { cn } from "./cn";
 import { Input } from "./input";
@@ -152,17 +152,21 @@ export function SettingsRow({
   );
 }
 
-/** The mark above a start screen's question: the app's mascot or logo. */
+/** The mark above a start screen's question: the app's mascot or logo, centred, placed first wherever it is written. */
 export function StartScreenMark({ children }: { readonly children: ReactNode }) {
-  return <div data-slot="start-screen-mark">{children}</div>;
+  return (
+    <div data-slot="start-screen-mark" className="order-first flex justify-center">
+      {children}
+    </div>
+  );
 }
 
 /** One suggested first message of a start screen: a group word over its text. */
 export type Suggestion = { readonly group?: string; readonly text: string; readonly href?: string };
 
 /**
- * The empty start of a conversation: the mark (`StartScreenMark`), the question, one line, then the rest of
- * `children` (the composer), the suggestions and one status line, centred in the measure of a chat.
+ * The empty start of a conversation: the mark (`StartScreenMark`, shown first), the question, one line, then the
+ * rest of `children` (the composer), the suggestions and one status line, centred in the measure of a chat.
  */
 export function StartScreen({
   title,
@@ -181,23 +185,19 @@ export function StartScreen({
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
-  const parts = Children.toArray(children);
-  const mark = parts.filter((part) => isValidElement(part) && part.type === StartScreenMark);
-  const rest = parts.filter((part) => !(isValidElement(part) && part.type === StartScreenMark));
   return (
     <div
       data-slot="start-screen"
       className={cn("flex min-h-full items-center justify-center px-card-padding py-region-gap", className)}
     >
-      <div className="flex w-full max-w-chat-width flex-col gap-region-gap">
-        <div className="flex flex-col items-center gap-row-gap text-center">
-          {mark}
+      <div className="flex w-full max-w-chat-width flex-col gap-row-gap [&>*:has([data-slot=start-screen-mark])]:order-first">
+        <div className="mb-section-gap flex flex-col items-center gap-row-gap text-center">
           <h1 className="text-heading-24 text-text-primary">{title}</h1>
           {description !== undefined && <p className="text-copy-14 text-text-secondary">{description}</p>}
         </div>
-        {rest}
+        {children}
         {suggestions.length > 0 && (
-          <div className="flex flex-col gap-row-gap">
+          <div className="mt-section-gap flex flex-col gap-row-gap">
             <span className="text-label-12 text-text-secondary">{suggestionsLabel}</span>
             <div className="grid grid-cols-2 gap-row-gap">
               {suggestions.map((one) => (
@@ -217,7 +217,9 @@ export function StartScreen({
           </div>
         )}
         {status !== undefined && (
-          <div className="flex items-center justify-center gap-row-gap text-label-12 text-text-secondary">{status}</div>
+          <div className="mt-section-gap flex items-center justify-center gap-row-gap text-label-12 text-text-secondary">
+            {status}
+          </div>
         )}
       </div>
     </div>

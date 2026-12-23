@@ -63,7 +63,7 @@ One setting: its name and one line on the left, its control (`children`) on the 
 
 ### StartScreenMark
 
-The mark above a start screen's question: the app's mascot or logo. `StartScreenMark` takes the props below.
+The mark above a start screen's question: the app's mascot or logo, centred, placed first wherever it is written. `StartScreenMark` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -71,7 +71,7 @@ The mark above a start screen's question: the app's mascot or logo. `StartScreen
 
 ### StartScreen
 
-The empty start of a conversation: the mark (`StartScreenMark`), the question, one line, then the rest of `children` (the composer), the suggestions and one status line, centred in the measure of a chat. `StartScreen` takes the props below.
+The empty start of a conversation: the mark (`StartScreenMark`, shown first), the question, one line, then the rest of `children` (the composer), the suggestions and one status line, centred in the measure of a chat. `StartScreen` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
