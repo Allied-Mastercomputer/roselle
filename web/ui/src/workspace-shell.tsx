@@ -17,25 +17,31 @@ export function WorkspaceSwitch({
   title,
   detail,
   href,
+  onClick,
   label = "Switch workspace",
   children,
   className,
 }: {
   readonly title: ReactNode;
-  readonly detail?: ReactNode;
-  readonly href?: string;
+  readonly detail?: ReactNode | undefined;
+  /** Where the list of workspaces is; without it the switch is a button that runs `onClick`. */
+  readonly href?: string | undefined;
+  readonly onClick?: (() => void) | undefined;
   readonly label?: string;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
+  const Tag = href === undefined ? "button" : "a";
   return (
-    <a
+    <Tag
       href={href}
+      type={href === undefined ? "button" : undefined}
+      onClick={onClick}
       aria-label={label}
       data-slot="workspace-switch"
       className={cn(
         focusRing,
-        "flex h-shell-header items-center gap-row-gap rounded-control px-inset text-text-primary transition-colors ease-fade hover:bg-surface-hover",
+        "flex h-shell-header w-full items-center gap-row-gap rounded-control px-inset text-left text-text-primary transition-colors ease-fade hover:bg-surface-hover",
         className,
       )}
     >
@@ -45,7 +51,7 @@ export function WorkspaceSwitch({
         {detail !== undefined && <span className="truncate text-label-12 text-text-secondary">{detail}</span>}
       </span>
       <ChevronsUpDownIcon aria-hidden className="size-icon-sm shrink-0 text-text-secondary" />
-    </a>
+    </Tag>
   );
 }
 
@@ -56,20 +62,29 @@ export function WorkspaceSwitch({
 export function SidebarPrimary({
   label,
   href,
+  onClick,
   children,
   className,
 }: {
   readonly label: string;
-  readonly href?: string;
+  /** Where the action leads; without it the action is a button that runs `onClick`. */
+  readonly href?: string | undefined;
+  readonly onClick?: (() => void) | undefined;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
+  const Tag = href === undefined ? "button" : "a";
   return (
     <div data-slot="sidebar-primary" className={cn("flex items-center gap-inline-gap px-inset", className)}>
-      <a href={href} className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "flex-1")}>
+      <Tag
+        href={href}
+        type={href === undefined ? "button" : undefined}
+        onClick={onClick}
+        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "flex-1")}
+      >
         <PlusIcon aria-hidden />
         {label}
-      </a>
+      </Tag>
       {children}
     </div>
   );
@@ -80,23 +95,29 @@ export function SidebarStatus({
   title,
   detail,
   href,
+  onClick,
   children,
   className,
 }: {
   readonly title: ReactNode;
-  readonly detail?: ReactNode;
-  readonly href?: string;
+  readonly detail?: ReactNode | undefined;
+  /** Where the card leads; with `onClick` and no `href` it is a button; with neither, plain text. */
+  readonly href?: string | undefined;
+  readonly onClick?: (() => void) | undefined;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
-  const Tag = href === undefined ? "div" : "a";
+  const Tag = href !== undefined ? "a" : onClick !== undefined ? "button" : "div";
+  const live = Tag !== "div";
   return (
     <Tag
       href={href}
+      type={Tag === "button" ? "button" : undefined}
+      onClick={onClick}
       data-slot="sidebar-status"
       className={cn(
-        "mx-inset mb-inset flex flex-col gap-inset rounded-control-lg bg-surface-ground p-inset-wide shadow-small",
-        href !== undefined && cn(focusRing, "transition-colors ease-fade hover:bg-surface-hover"),
+        "mx-inset mb-inset flex flex-col gap-inset rounded-control-lg bg-surface-ground p-inset-wide text-left shadow-small",
+        live && cn(focusRing, "transition-colors ease-fade hover:bg-surface-hover"),
         className,
       )}
     >
@@ -110,16 +131,30 @@ export function SidebarStatus({
 }
 
 /** "Back to …" at the top of a sidebar that leaves the workspace: settings and the other pages of the app. */
-export function BackLink({ label, href, className }: { readonly label: string; readonly href?: string; readonly className?: string }) {
+export function BackLink({
+  label,
+  href,
+  onClick,
+  className,
+}: {
+  readonly label: string;
+  /** Where back is; without it the link is a button that runs `onClick`. */
+  readonly href?: string | undefined;
+  readonly onClick?: (() => void) | undefined;
+  readonly className?: string;
+}) {
+  const Tag = href === undefined ? "button" : "a";
   return (
-    <a
+    <Tag
       href={href}
+      type={href === undefined ? "button" : undefined}
+      onClick={onClick}
       data-slot="back-link"
       className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-shell-header self-start", className)}
     >
       <ArrowLeftIcon aria-hidden />
       {label}
-    </a>
+    </Tag>
   );
 }
 
@@ -227,7 +262,7 @@ export function StartScreen({
 }
 
 /** One step of a flow; `current` marks the one shown. */
-export type FlowStep = { readonly label: string; readonly href?: string; readonly current?: boolean };
+export type FlowStep = { readonly label: string; readonly href?: string | undefined; readonly current?: boolean };
 
 /**
  * The header of a full-page flow (a new workspace, a first run): the mark (`children`) and title, the steps, and a
@@ -295,7 +330,7 @@ export type WorkspaceEntry = {
   readonly title: string;
   readonly detail?: string;
   readonly meta?: string;
-  readonly href?: string;
+  readonly href?: string | undefined;
   readonly current?: boolean;
 };
 

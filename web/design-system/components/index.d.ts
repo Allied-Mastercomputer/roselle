@@ -2418,7 +2418,11 @@ export declare function TreeItem(props: TreeItemProps): React.JSX.Element;
 export interface WorkspaceSwitchProps {
   title: ReactNode;
   detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Where the list of workspaces is; without it the switch is a button that runs `onClick`.
+   */
   href?: string;
+  onClick?: () => void;
   /**
    * @default "Switch workspace"
    */
@@ -2434,7 +2438,11 @@ export declare function WorkspaceSwitch(props: WorkspaceSwitchProps): React.JSX.
  */
 export interface SidebarPrimaryProps {
   label: string;
+  /**
+   * Where the action leads; without it the action is a button that runs `onClick`.
+   */
   href?: string;
+  onClick?: () => void;
   children?: React.ReactNode;
   className?: string;
 }
@@ -2446,7 +2454,11 @@ export declare function SidebarPrimary(props: SidebarPrimaryProps): React.JSX.El
 export interface SidebarStatusProps {
   title: ReactNode;
   detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Where the card leads; with `onClick` and no `href` it is a button; with neither, plain text.
+   */
   href?: string;
+  onClick?: () => void;
   children?: React.ReactNode;
   className?: string;
 }
@@ -2457,7 +2469,11 @@ export declare function SidebarStatus(props: SidebarStatusProps): React.JSX.Elem
  */
 export interface BackLinkProps {
   label: string;
+  /**
+   * Where back is; without it the link is a button that runs `onClick`.
+   */
   href?: string;
+  onClick?: () => void;
   className?: string;
 }
 export declare function BackLink(props: BackLinkProps): React.JSX.Element;
