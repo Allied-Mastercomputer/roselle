@@ -155,6 +155,21 @@ pub struct Document {
 }
 
 /// The custom property of a path without its leading dashes.
+/// A font family list as CSS: names quoted, generic families bare.
+fn font_stack(names: &[String]) -> String {
+    names
+        .iter()
+        .map(|n| {
+            if ["serif", "sans-serif", "monospace", "system-ui"].contains(&n.as_str()) {
+                n.clone()
+            } else {
+                format!("\"{n}\"")
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
 fn bare(path: &str) -> String {
     var_name(path).trim_start_matches('-').to_owned()
 }
@@ -239,6 +254,7 @@ fn single(set: &TokenSet, group: &str) -> Vec<Listed> {
             let value = match &t.value {
                 Value::Dimension(d) => dimension(*d),
                 Value::Number(n) => number(*n),
+                Value::FontFamily(names) => font_stack(names),
                 _ => return None,
             };
             Some(Listed { name: bare(&t.path), value, usage: usage(t) })
@@ -268,6 +284,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
     let set = &base.light;
     let colours = set
         .under("color")
+        .chain(set.under("reading"))
         .filter(|t| matches!(t.value, Value::Color(_)))
         .map(|t| {
             let values = per_theme(&sets, &t.path, |v| match v {
@@ -318,6 +335,11 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
             tokens: durations,
         },
         Family { key: "easing", note: None, tokens: easings },
+        Family {
+            key: "reading",
+            note: Some("What a reader changes while reading; numbers in ems are relative to the text size."),
+            tokens: single(set, "reading"),
+        },
     ];
     let layers = base
         .layers

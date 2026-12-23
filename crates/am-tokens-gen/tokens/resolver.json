@@ -45,6 +45,9 @@
         },
         {
           "$ref": "semantic/z.tokens.json"
+        },
+        {
+          "$ref": "semantic/reading.tokens.json"
         }
       ]
     },

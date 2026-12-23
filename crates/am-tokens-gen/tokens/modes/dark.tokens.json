@@ -1806,5 +1806,26 @@
         }
       }
     }
+  },
+  "reading": {
+    "page": {
+      "current": {
+        "ground": {
+          "$value": "{reading.page.dusk.ground}"
+        },
+        "text": {
+          "$value": "{reading.page.dusk.text}"
+        },
+        "subtle": {
+          "$value": "{reading.page.dusk.subtle}"
+        },
+        "line": {
+          "$value": "{reading.page.dusk.line}"
+        },
+        "accent": {
+          "$value": "{reading.page.dusk.accent}"
+        }
+      }
+    }
   }
 }

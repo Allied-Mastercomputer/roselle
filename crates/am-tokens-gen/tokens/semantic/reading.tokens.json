@@ -1,0 +1,882 @@
+{
+  "reading": {
+    "$description": "What a reader changes while reading: faces, size, spacing, measure, pages and highlights. Defaults follow reading research (legibility, line length, contrast, W3C Chinese layout); a reader's own setting replaces each.",
+    "font": {
+      "$type": "fontFamily",
+      "zh": {
+        "$value": [
+          "Noto Sans SC",
+          "Source Han Sans SC",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "sans-serif"
+        ],
+        "$description": "Chinese, Hei: the most legible on screen; the default."
+      },
+      "zh-song": {
+        "$value": [
+          "Noto Serif SC",
+          "Source Han Serif SC",
+          "Songti SC",
+          "SimSun",
+          "serif"
+        ],
+        "$description": "Chinese, Song: the printed-book look."
+      },
+      "zh-kai": {
+        "$value": [
+          "LXGW WenKai",
+          "Kaiti SC",
+          "STKaiti",
+          "KaiTi",
+          "serif"
+        ],
+        "$description": "Chinese, Kai: brush-written."
+      },
+      "vi": {
+        "$value": [
+          "Literata",
+          "Noto Serif",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Vietnamese and other Latin text, a serif made for long reading on screens; the default."
+      },
+      "vi-sans": {
+        "$value": [
+          "Be Vietnam Pro",
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Vietnamese and other Latin text, a sans drawn for Vietnamese."
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "default": {
+        "$value": {
+          "value": 19,
+          "unit": "px"
+        },
+        "$description": "Body size of the first language."
+      },
+      "min": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    "size-ratio": {
+      "$type": "number",
+      "second": {
+        "$value": 0.9,
+        "$description": "The second language's size against the first when both show."
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "zh": {
+        "$value": 1.7
+      },
+      "zh-min": {
+        "$value": 1.5,
+        "$description": "Chinese never below: the line gap holds emphasis marks (W3C clreq)."
+      },
+      "vi": {
+        "$value": 1.6
+      },
+      "vi-min": {
+        "$value": 1.3
+      },
+      "max": {
+        "$value": 3
+      }
+    },
+    "spacing": {
+      "$type": "number",
+      "paragraph": {
+        "$value": 0.8,
+        "$description": "Space after a paragraph, in ems."
+      },
+      "paragraph-max": {
+        "$value": 3
+      },
+      "letter": {
+        "$value": 0,
+        "$description": "In ems."
+      },
+      "letter-max": {
+        "$value": 0.12,
+        "$description": "WCAG 1.4.12 value the page must survive."
+      },
+      "word": {
+        "$value": 0,
+        "$description": "In ems."
+      },
+      "word-max": {
+        "$value": 0.16
+      }
+    },
+    "indent": {
+      "$type": "number",
+      "zh": {
+        "$value": 2,
+        "$description": "First-line indent in ems: two characters, as Chinese books set it."
+      },
+      "vi": {
+        "$value": 0
+      }
+    },
+    "measure": {
+      "$type": "number",
+      "zh": {
+        "$value": 36,
+        "$description": "Characters per line for Chinese."
+      },
+      "vi": {
+        "$value": 66,
+        "$description": "Characters per line for Vietnamese."
+      }
+    },
+    "column": {
+      "$type": "dimension",
+      "default": {
+        "$value": {
+          "value": 680,
+          "unit": "px"
+        },
+        "$description": "Width of the text column."
+      }
+    },
+    "margin": {
+      "$type": "dimension",
+      "default": {
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "min": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "yellow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.8275,
+            0.3961
+          ],
+          "hex": "#F6D365"
+        }
+      },
+      "red": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.5451,
+            0.5098
+          ],
+          "hex": "#F28B82"
+        }
+      },
+      "green": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6039,
+            0.8235,
+            0.6039
+          ],
+          "hex": "#9AD29A"
+        }
+      },
+      "blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5412,
+            0.7059,
+            0.9725
+          ],
+          "hex": "#8AB4F8"
+        }
+      }
+    },
+    "highlight-mix": {
+      "$type": "number",
+      "light": {
+        "$value": 0.55,
+        "$description": "How much of a highlight mixes into a light page."
+      },
+      "dark": {
+        "$value": 0.38
+      }
+    },
+    "page": {
+      "$type": "color",
+      "day": {
+        "$description": "A white page, softened.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9843,
+              0.9804,
+              0.9686
+            ],
+            "hex": "#FBFAF7"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1686,
+              0.1647,
+              0.1529
+            ],
+            "hex": "#2B2A27"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.day.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4118,
+              0.4078,
+              0.3961
+            ],
+            "hex": "#696865"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.day.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8706,
+              0.8667,
+              0.8549
+            ],
+            "hex": "#DEDDDA"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5412,
+              0.3529,
+              0.1686
+            ],
+            "hex": "#8A5A2B"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.day.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "paper": {
+        "$description": "A warm paper page; the default on a light ground.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.9333,
+              0.8627
+            ],
+            "hex": "#F5EEDC"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2314,
+              0.1961,
+              0.149
+            ],
+            "hex": "#3B3226"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.paper.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4431,
+              0.4118,
+              0.3569
+            ],
+            "hex": "#71695B"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.paper.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8588,
+              0.8314,
+              0.7647
+            ],
+            "hex": "#DBD4C3"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5412,
+              0.2941,
+              0.1216
+            ],
+            "hex": "#8A4B1F"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.paper.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "green": {
+        "$description": "A pale green page.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.9216,
+              0.8471
+            ],
+            "hex": "#DCEBD8"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1412,
+              0.2,
+              0.1216
+            ],
+            "hex": "#24331F"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.green.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3569,
+              0.4157,
+              0.3412
+            ],
+            "hex": "#5B6A57"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.green.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7608,
+              0.8196,
+              0.7451
+            ],
+            "hex": "#C2D1BE"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2353,
+              0.4196,
+              0.2078
+            ],
+            "hex": "#3C6B35"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.green.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "dim": {
+        "$description": "A neutral dark grey page.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1647,
+              0.1725,
+              0.1882
+            ],
+            "hex": "#2A2C30"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8118,
+              0.7922,
+              0.7529
+            ],
+            "hex": "#CFCAC0"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.dim.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6196,
+              0.6078,
+              0.5843
+            ],
+            "hex": "#9E9B95"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.dim.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2549,
+              0.2588,
+              0.2667
+            ],
+            "hex": "#414244"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7882,
+              0.6431,
+              0.4157
+            ],
+            "hex": "#C9A46A"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.dim.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "night": {
+        "$description": "A warm dark page.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.149,
+              0.1412,
+              0.1255
+            ],
+            "hex": "#262420"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8118,
+              0.7765,
+              0.7059
+            ],
+            "hex": "#CFC6B4"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.night.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6118,
+              0.5843,
+              0.5333
+            ],
+            "hex": "#9C9588"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.night.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2431,
+              0.2314,
+              0.2078
+            ],
+            "hex": "#3E3B35"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8392,
+              0.6314,
+              0.3608
+            ],
+            "hex": "#D6A15C"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.night.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "dusk": {
+        "$description": "A low-contrast dark grey page, the author's own; the default on a dark ground.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.149,
+              0.149,
+              0.1647
+            ],
+            "hex": "#26262A"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5569,
+              0.5529,
+              0.5725
+            ],
+            "hex": "#8E8D92"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.dusk.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5569,
+              0.5529,
+              0.5725
+            ],
+            "hex": "#8E8D92"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.dusk.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2078,
+              0.2039,
+              0.2235
+            ],
+            "hex": "#353439"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6902,
+              0.5843,
+              0.4157
+            ],
+            "hex": "#B0956A"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.dusk.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "black": {
+        "$description": "A near-black page with dimmed text.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0431,
+              0.0431,
+              0.0431
+            ],
+            "hex": "#0B0B0B"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6392,
+              0.6196,
+              0.5843
+            ],
+            "hex": "#A39E95"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.black.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.498,
+              0.4824,
+              0.4549
+            ],
+            "hex": "#7F7B74"
+          },
+          "$description": "The bars' text and side notes; both languages of the story use text.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.black.ground",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1255,
+              0.1255,
+              0.1176
+            ],
+            "hex": "#20201E"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7882,
+              0.5843,
+              0.3098
+            ],
+            "hex": "#C9954F"
+          },
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "reading.page.black.ground",
+                  "level": "ui"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "current": {
+        "$description": "The page the reader shows by default: paper on a light ground, night on a dark one; a reader's pick replaces it.",
+        "ground": {
+          "$value": "{reading.page.paper.ground}"
+        },
+        "text": {
+          "$value": "{reading.page.paper.text}"
+        },
+        "subtle": {
+          "$value": "{reading.page.paper.subtle}"
+        },
+        "line": {
+          "$value": "{reading.page.paper.line}"
+        },
+        "accent": {
+          "$value": "{reading.page.paper.accent}"
+        }
+      }
+    }
+  }
+}
