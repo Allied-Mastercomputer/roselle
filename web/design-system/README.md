@@ -110,6 +110,37 @@ generated from its source (what it is for, its props, its parts).
   `libraries`.
 - A tooltip, `IconButton` among them, needs a `TooltipProvider` above it; toasts need one `Toaster` on the page.
 
+## Workspace shell
+
+Every workspace app shares one shell; each app changes the content, never the arrangement. Draw a screen by composing
+these components (`components/WorkspaceSwitch` shows them all), not by drawing the shell again.
+
+| Part | Component |
+|---|---|
+| The frame: sidebar on the frame, one floating panel | `AppShell`, `ShellPane`, `ShellHeader`, `ShellAside` |
+| The sidebar's top row, which opens the list of workspaces | `WorkspaceSwitch` (its mark as children) |
+| The row under it: the main "new" action, icon actions beside it | `SidebarPrimary` |
+| The places of the workspace | `SidebarSection`, `SidebarItem` |
+| The status card at the foot of the sidebar, then settings | `SidebarFooter`, `SidebarStatus` |
+| The list of workspaces | `WorkspaceMenu` |
+| Search and commands (Ctrl K) | `CommandDialog` |
+| Where a page sits in the workspace | `Breadcrumbs` in the `ShellHeader` |
+| A page outside the workspace (settings, jobs): its own sidebar | `BackLink` in a `SidebarHeader`, then its sections |
+| One setting | `SettingsRow` |
+| The empty start of a conversation | `StartScreen` with `StartScreenMark` |
+| A full-page flow (a new workspace, a first run) | `FlowHeader` |
+
+Every screen passes this list before it is shown:
+
+1. A page inside the workspace shows the sidebar and links its breadcrumbs; a page outside it has `BackLink` or a
+   close button. No screen is a dead end.
+2. The sidebar opens with `WorkspaceSwitch`, then `SidebarPrimary` (the new conversation first, search beside it), and
+   ends with `SidebarStatus` and settings.
+3. Ctrl K opens `CommandDialog` on every screen; the switch opens `WorkspaceMenu`.
+4. Settings has its own sidebar: `BackLink` to the open workspace, the app's sections first, then the workspace's.
+5. A full-page flow has `FlowHeader` with its steps and a close button that keeps the draft.
+6. The app's mark is its own (a mascot or a logo), placed in the slots above: never a stand-in.
+
 ## Not shown
 
 - The shared themes other than `github` and `steel`, and the light variant of `github` (eight themes at most here).

@@ -67,4 +67,5 @@ export const cards = {
   ToolCall: { height: 432 },
   Tooltip: { height: 136 },
   Tree: { height: 420 },
+  WorkspaceSwitch: { height: 1576 },
 };

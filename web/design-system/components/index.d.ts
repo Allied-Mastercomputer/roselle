@@ -2409,6 +2409,144 @@ export interface TreeItemProps {
 }
 export declare function TreeItem(props: TreeItemProps): React.JSX.Element;
 
+// workspace-shell
+
+/**
+ * The sidebar's top row: the open workspace, its mark, name and one line, which opens the list of workspaces.
+ * `children` is the mark.
+ */
+export interface WorkspaceSwitchProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  href?: string;
+  /**
+   * @default "Switch workspace"
+   */
+  label?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function WorkspaceSwitch(props: WorkspaceSwitchProps): React.JSX.Element;
+
+/**
+ * The row under the switch: the workspace's main action ("New chat") across the row, with icon actions beside it
+ * (`children`: search, a quick note).
+ */
+export interface SidebarPrimaryProps {
+  label: string;
+  href?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function SidebarPrimary(props: SidebarPrimaryProps): React.JSX.Element;
+
+/**
+ * The card at the foot of the sidebar: what the workspace is doing now. `children` is the indicator.
+ */
+export interface SidebarStatusProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  href?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function SidebarStatus(props: SidebarStatusProps): React.JSX.Element;
+
+/**
+ * "Back to …" at the top of a sidebar that leaves the workspace: settings and the other pages of the app.
+ */
+export interface BackLinkProps {
+  label: string;
+  href?: string;
+  className?: string;
+}
+export declare function BackLink(props: BackLinkProps): React.JSX.Element;
+
+/**
+ * One setting: its name and one line on the left, its control (`children`) on the right.
+ */
+export interface SettingsRowProps {
+  label: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function SettingsRow(props: SettingsRowProps): React.JSX.Element;
+
+/**
+ * The mark above a start screen's question: the app's mascot or logo.
+ */
+export interface StartScreenMarkProps {
+  children: React.ReactNode;
+}
+export declare function StartScreenMark(props: StartScreenMarkProps): React.JSX.Element;
+
+/**
+ * One suggested first message of a start screen: a group word over its text.
+ */
+export declare const Suggestion: any;
+
+/**
+ * The empty start of a conversation: the mark (`StartScreenMark`), the question, one line, then the rest of
+ * `children` (the composer), the suggestions and one status line, centred in the measure of a chat.
+ */
+export interface StartScreenProps {
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  suggestions?: readonly Suggestion[];
+  /**
+   * @default "Try asking"
+   */
+  suggestionsLabel?: string;
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function StartScreen(props: StartScreenProps): React.JSX.Element;
+
+/**
+ * One step of a flow; `current` marks the one shown.
+ */
+export declare const FlowStep: any;
+
+/**
+ * The header of a full-page flow (a new workspace, a first run): the mark (`children`) and title, the steps, and a
+ * close button that keeps the draft.
+ */
+export interface FlowHeaderProps {
+  title: ReactNode;
+  /**
+   * @default []
+   */
+  steps?: readonly FlowStep[];
+  closeHref?: string;
+  /**
+   * @default "Close and keep the draft"
+   */
+  closeLabel?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function FlowHeader(props: FlowHeaderProps): React.JSX.Element;
+
+/**
+ * One workspace in the list: its name, where it lives, and a note (when it was opened, a warning).
+ */
+export declare const WorkspaceEntry: any;
+
+/**
+ * The list of workspaces the switch opens: groups of rows (pinned, recent), then actions (`children`) at the foot.
+ */
+export interface WorkspaceMenuProps {
+  groups: readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[]; }[];
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.JSX.Element;
+
 /**
  * Shows a toast in the `Toaster`: `toast("Saved")`, `toast.success(…)`, `toast.error(…)`.
  */
