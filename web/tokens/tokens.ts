@@ -522,6 +522,8 @@ export const cssVar = {
   "reading.page.current.subtle": "--am-reading-page-current-subtle",
   "reading.page.current.line": "--am-reading-page-current-line",
   "reading.page.current.accent": "--am-reading-page-current-accent",
+  "reading.highlight-text-mix.light": "--am-reading-highlight-text-mix-light",
+  "reading.highlight-text-mix.dark": "--am-reading-highlight-text-mix-dark",
   "component.sidebar.width": "--am-component-sidebar-width",
   "component.sidebar.min": "--am-component-sidebar-min",
   "component.sidebar.max": "--am-component-sidebar-max",

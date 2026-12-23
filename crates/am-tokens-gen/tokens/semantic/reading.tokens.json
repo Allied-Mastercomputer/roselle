@@ -226,12 +226,13 @@
     },
     "highlight-mix": {
       "$type": "number",
+      "$description": "How much of a highlight mixes into the page behind the text, in sRGB.",
       "light": {
-        "$value": 0.55,
-        "$description": "How much of a highlight mixes into a light page."
+        "$value": 0.55
       },
       "dark": {
-        "$value": 0.38
+        "$value": 0.12,
+        "$description": "Low on a dark page, so the text keeps body contrast."
       }
     },
     "page": {
@@ -876,6 +877,16 @@
         "accent": {
           "$value": "{reading.page.paper.accent}"
         }
+      }
+    },
+    "highlight-text-mix": {
+      "$type": "number",
+      "$description": "How much of a highlight mixes into the highlighted text, in sRGB; on a dark page the text takes the colour so it stays readable (at least 4.6:1 on every page).",
+      "light": {
+        "$value": 0
+      },
+      "dark": {
+        "$value": 0.7
       }
     }
   }

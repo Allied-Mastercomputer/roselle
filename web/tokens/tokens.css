@@ -613,7 +613,7 @@
   --am-reading-highlight-green: oklch(0.8105 0.0969 144.6163);
   --am-reading-highlight-blue: oklch(0.7661 0.1083 259.7891);
   --am-reading-highlight-mix-light: 0.55;
-  --am-reading-highlight-mix-dark: 0.38;
+  --am-reading-highlight-mix-dark: 0.12;
   --am-reading-page-day-ground: oklch(0.985 0.0041 91.5671);
   --am-reading-page-day-text: oklch(0.285 0.0056 91.6935);
   --am-reading-page-day-subtle: oklch(0.5172 0.0048 91.1211);
@@ -654,6 +654,8 @@
   --am-reading-page-current-subtle: var(--am-reading-page-paper-subtle);
   --am-reading-page-current-line: var(--am-reading-page-paper-line);
   --am-reading-page-current-accent: var(--am-reading-page-paper-accent);
+  --am-reading-highlight-text-mix-light: 0;
+  --am-reading-highlight-text-mix-dark: 0.7;
   --am-component-sidebar-width: 280px;
   --am-component-sidebar-min: 264px;
   --am-component-sidebar-max: 420px;

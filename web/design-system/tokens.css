@@ -3170,7 +3170,9 @@
   --am-reading-margin-min: 8px;
   --am-reading-margin-max: 80px;
   --am-reading-highlight-mix-light: 0.55;
-  --am-reading-highlight-mix-dark: 0.38;
+  --am-reading-highlight-mix-dark: 0.12;
+  --am-reading-highlight-text-mix-light: 0;
+  --am-reading-highlight-text-mix-dark: 0.7;
   --font-sans: "Geist", "Inter", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --font-mono: "Geist Mono", "JetBrains Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace;
