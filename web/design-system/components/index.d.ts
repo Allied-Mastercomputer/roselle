@@ -2538,10 +2538,12 @@ export declare function FlowHeader(props: FlowHeaderProps): React.JSX.Element;
 export declare const WorkspaceEntry: any;
 
 /**
- * The list of workspaces the switch opens: groups of rows (pinned, recent), then actions (`children`) at the foot.
+ * The list of workspaces the switch opens: a field to find one (`searchPlaceholder`), groups of rows (pinned, recent),
+ * then actions (`children`) at the foot.
  */
 export interface WorkspaceMenuProps {
   groups: readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[]; }[];
+  searchPlaceholder?: string;
   children?: React.ReactNode;
   className?: string;
 }

@@ -98,11 +98,12 @@ The header of a full-page flow (a new workspace, a first run): the mark (`childr
 
 ### WorkspaceMenu
 
-The list of workspaces the switch opens: groups of rows (pinned, recent), then actions (`children`) at the foot. `WorkspaceMenu` takes the props below.
+The list of workspaces the switch opens: a field to find one (`searchPlaceholder`), groups of rows (pinned, recent), then actions (`children`) at the foot. `WorkspaceMenu` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `groups` (required) | `readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[]; }[]` |  |  |
+| `searchPlaceholder` | `string` |  |  |
 | `children` | `React.ReactNode` |  |  |
 | `className` | `string` |  |  |
 

@@ -2,6 +2,7 @@ import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from "lucide-react
 import { Children, isValidElement, type ReactNode } from "react";
 import { buttonVariants } from "./button";
 import { cn } from "./cn";
+import { Input } from "./input";
 import { focusRing } from "./styles";
 
 // The shell every workspace app shares, as components, so each app composes it instead of drawing it: the
@@ -296,13 +297,18 @@ export type WorkspaceEntry = {
   readonly current?: boolean;
 };
 
-/** The list of workspaces the switch opens: groups of rows (pinned, recent), then actions (`children`) at the foot. */
+/**
+ * The list of workspaces the switch opens: a field to find one (`searchPlaceholder`), groups of rows (pinned, recent),
+ * then actions (`children`) at the foot.
+ */
 export function WorkspaceMenu({
   groups,
+  searchPlaceholder,
   children,
   className,
 }: {
   readonly groups: readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[] }[];
+  readonly searchPlaceholder?: string;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
@@ -314,6 +320,11 @@ export function WorkspaceMenu({
         className,
       )}
     >
+      {searchPlaceholder !== undefined && (
+        <div className="border-b border-line-subtle p-inset">
+          <Input placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
+        </div>
+      )}
       <div className="flex flex-col gap-hairline-width p-inset">
         {groups.map((group) => (
           <div key={group.label} className="flex flex-col">

@@ -129,6 +129,7 @@ export const Workspaces: StoryObj = {
   render: () => (
     <div className="p-card-padding">
       <WorkspaceMenu
+        searchPlaceholder="Find a workspace"
         groups={[
           { label: "Pinned", entries: [{ title: "First workspace", detail: "~/work/first", current: true }] },
           {
