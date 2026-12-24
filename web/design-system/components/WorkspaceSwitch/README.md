@@ -95,7 +95,8 @@ The header of a full-page flow (a new workspace, a first run): the mark (`childr
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  |  |
 | `steps` | `readonly FlowStep[]` | `[]` |  |
-| `closeHref` | `string` |  |  |
+| `closeHref` | `string` |  | Where closing leads; without it the close button runs `onClose`. |
+| `onClose` | `() => void` |  |  |
 | `closeLabel` | `string` | `"Close and keep the draft"` |  |
 | `children` | `React.ReactNode` |  |  |
 | `className` | `string` |  |  |

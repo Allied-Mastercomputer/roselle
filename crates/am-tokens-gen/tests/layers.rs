@@ -69,7 +69,10 @@ fn a_layer_may_not_change_colour_or_add_tokens() {
 #[test]
 fn a_material_is_one_shadow_list_with_both_rings() {
     let css = web::tokens_css(&contexts("{}", None).unwrap());
-    for mode in [":root", ".dark,\n[data-mode=\"dark\"]"] {
+    for mode in [
+        ":root,\n[data-theme=\"neutral\"]",
+        ".dark,\n[data-mode=\"dark\"],\n.dark [data-theme=\"neutral\"],\n[data-mode=\"dark\"] [data-theme=\"neutral\"]",
+    ] {
         let medium = rule(&css, mode).lines().find(|l| l.contains("--am-elevation-medium:")).unwrap();
         assert_eq!(medium.matches("0px 0px 0px 1px").count(), 2, "{mode}: {medium}");
     }

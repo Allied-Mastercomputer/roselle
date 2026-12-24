@@ -1,6 +1,6 @@
 # Breadcrumbs
 
-Where the open page sits: each level a link, split by chevrons, the last one marked as the current page.
+Where the open page sits: each level a link, split by chevrons, the last one marked as the current page; a narrow screen shows that one alone.
 
 ## Props
 

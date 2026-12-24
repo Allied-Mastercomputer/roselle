@@ -55,6 +55,7 @@ export const cards = {
   Reasoning: { height: 240 },
   ScrollArea: { height: 376 },
   SectionHeader: { height: 184 },
+  Segmented: { height: 152 },
   Select: { height: 208, stories: ["Open"] },
   Separator: { height: 120 },
   Sheet: { height: 400, stories: ["Right"] },

@@ -1,0 +1,27 @@
+# Segmented
+
+One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of radio buttons; `Tabs` with `segmented` is for switching panels.
+
+## Props
+
+`Segmented` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` (required) | `string` |  | The group's name for screen readers. |
+| `value` (required) | `Value` |  |  |
+| `options` (required) | `readonly { readonly value: Value; readonly label: ReactNode; }[]` |  |  |
+| `onValueChange` (required) | `(value: Value) => void` |  |  |
+| `disabled` | `boolean` | `false` |  |
+| `className` | `string` |  |  |
+
+## Preview
+
+- **Choice**: One of two views.
+- **Disabled**: A choice that cannot change now.
+
+## In a design
+
+```js
+const { Segmented } = window.Allied;
+```

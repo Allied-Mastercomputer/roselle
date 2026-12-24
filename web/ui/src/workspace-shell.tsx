@@ -197,7 +197,13 @@ export function StartScreenMark({ children }: { readonly children: ReactNode }) 
 }
 
 /** One suggested first message of a start screen: a group word over its text. */
-export type Suggestion = { readonly group?: string; readonly text: string; readonly href?: string };
+export type Suggestion = {
+  readonly group?: string | undefined;
+  readonly text: string;
+  readonly href?: string | undefined;
+  /** Picks it; without an `href` the suggestion is a button that runs this. */
+  readonly onSelect?: (() => void) | undefined;
+};
 
 /**
  * The empty start of a conversation: the mark (`StartScreenMark`, shown first), the question, one line, then the
@@ -236,17 +242,7 @@ export function StartScreen({
             <span className="text-label-12 text-text-secondary">{suggestionsLabel}</span>
             <div className="grid grid-cols-2 gap-row-gap">
               {suggestions.map((one) => (
-                <a
-                  key={one.text}
-                  href={one.href}
-                  className={cn(
-                    focusRing,
-                    "flex min-w-0 flex-col gap-inset rounded-control-lg bg-surface-ground px-panel-padding py-inset-wide shadow-small transition-colors ease-fade hover:bg-surface-hover",
-                  )}
-                >
-                  {one.group !== undefined && <span className="text-label-12 text-text-secondary">{one.group}</span>}
-                  <span className="text-copy-14 text-text-primary">{one.text}</span>
-                </a>
+                <SuggestionTile key={one.text} suggestion={one} />
               ))}
             </div>
           </div>
@@ -261,6 +257,26 @@ export function StartScreen({
   );
 }
 
+/** One suggestion: a link, or a button when it only has `onSelect`. */
+function SuggestionTile({ suggestion }: { readonly suggestion: Suggestion }) {
+  const { group, text, href, onSelect } = suggestion;
+  const Tag = href === undefined && onSelect !== undefined ? "button" : "a";
+  return (
+    <Tag
+      href={href}
+      type={Tag === "button" ? "button" : undefined}
+      onClick={onSelect}
+      className={cn(
+        focusRing,
+        "flex min-w-0 flex-col gap-inset rounded-control-lg bg-surface-ground px-panel-padding py-inset-wide text-left shadow-small transition-colors ease-fade hover:bg-surface-hover",
+      )}
+    >
+      {group !== undefined && <span className="text-label-12 text-text-secondary">{group}</span>}
+      <span className="text-copy-14 text-text-primary">{text}</span>
+    </Tag>
+  );
+}
+
 /** One step of a flow; `current` marks the one shown. */
 export type FlowStep = { readonly label: string; readonly href?: string | undefined; readonly current?: boolean };
 
@@ -272,17 +288,21 @@ export function FlowHeader({
   title,
   steps = [],
   closeHref,
+  onClose,
   closeLabel = "Close and keep the draft",
   children,
   className,
 }: {
   readonly title: ReactNode;
   readonly steps?: readonly FlowStep[];
-  readonly closeHref?: string;
+  /** Where closing leads; without it the close button runs `onClose`. */
+  readonly closeHref?: string | undefined;
+  readonly onClose?: (() => void) | undefined;
   readonly closeLabel?: string;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
+  const Close = closeHref === undefined ? "button" : "a";
   return (
     <header
       data-slot="flow-header"
@@ -314,13 +334,15 @@ export function FlowHeader({
           ))}
         </ol>
       )}
-      <a
+      <Close
         href={closeHref}
+        type={closeHref === undefined ? "button" : undefined}
+        onClick={onClose}
         aria-label={closeLabel}
         className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), steps.length === 0 && "ml-auto")}
       >
         <XIcon aria-hidden />
-      </a>
+      </Close>
     </header>
   );
 }

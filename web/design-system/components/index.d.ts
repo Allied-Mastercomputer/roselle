@@ -163,7 +163,7 @@ export declare function Badge(props: BadgeProps): React.JSX.Element;
 export declare const Crumb: any;
 
 /**
- * Where the open page sits: each level a link, split by chevrons, the last one marked as the current page.
+ * Where the open page sits: each level a link, split by chevrons, the last one marked as the current page; a narrow screen shows that one alone.
  */
 export interface BreadcrumbsProps {
   items: readonly Crumb[];
@@ -1850,6 +1850,28 @@ export interface SectionHeaderProps {
 }
 export declare function SectionHeader(props: SectionHeaderProps): React.JSX.Element;
 
+// segmented
+
+/**
+ * One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of
+ * radio buttons; `Tabs` with `segmented` is for switching panels.
+ */
+export interface SegmentedProps {
+  /**
+   * The group's name for screen readers.
+   */
+  label: string;
+  value: Value;
+  options: readonly { readonly value: Value; readonly label: ReactNode; }[];
+  onValueChange: (value: Value) => void;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function Segmented(props: SegmentedProps): React.JSX.Element;
+
 // select
 
 /**
@@ -2918,7 +2940,11 @@ export interface FlowHeaderProps {
    * @default []
    */
   steps?: readonly FlowStep[];
+  /**
+   * Where closing leads; without it the close button runs `onClose`.
+   */
   closeHref?: string;
+  onClose?: () => void;
   /**
    * @default "Close and keep the draft"
    */

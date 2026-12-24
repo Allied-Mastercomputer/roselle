@@ -3,15 +3,16 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** The custom properties a CSS text defines, by block selector: `{ selector: Map(name → value) }`. */
+/** The custom properties a CSS text defines, by selector, each of a list apart: `{ selector: Map(name → value) }`. */
 function blocks(css) {
   const found = new Map();
   for (const match of css.matchAll(/(^|\n)([^\s@/}][^{]*)\{([^}]*)\}/g)) {
-    const selector = match[2].trim();
-    const values = found.get(selector) ?? new Map();
-    for (const line of match[3].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g))
-      values.set(line[1], line[2].trim());
-    found.set(selector, values);
+    const lines = [...match[3].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)];
+    for (const selector of match[2].split(/,\s*\n/).map((part) => part.trim())) {
+      const values = found.get(selector) ?? new Map();
+      for (const line of lines) values.set(line[1], line[2].trim());
+      found.set(selector, values);
+    }
   }
   return found;
 }

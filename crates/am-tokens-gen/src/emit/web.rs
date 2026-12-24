@@ -192,8 +192,11 @@ pub fn block(out: &mut String, indent: &str, selector: &str, declarations: &[(St
 #[must_use]
 pub fn tokens_css(contexts: &Contexts) -> String {
     let mut out = HEADER.to_owned();
-    block(&mut out, "", ":root", &with_scheme("light", all_declarations(&contexts.light)));
-    block(&mut out, "", ".dark,\n[data-mode=\"dark\"]", &with_scheme("dark", changed(&contexts.light, &contexts.dark)));
+    // named too, so one part of a page can show the base theme inside another
+    block(&mut out, "", ":root,\n[data-theme=\"neutral\"]", &with_scheme("light", all_declarations(&contexts.light)));
+    let dark =
+        ".dark,\n[data-mode=\"dark\"],\n.dark [data-theme=\"neutral\"],\n[data-mode=\"dark\"] [data-theme=\"neutral\"]";
+    block(&mut out, "", dark, &with_scheme("dark", changed(&contexts.light, &contexts.dark)));
     for (name, layer) in &contexts.layers {
         block(&mut out, "", &format!("[data-layer=\"{name}\"]"), &changed(&contexts.light, layer));
     }
