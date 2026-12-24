@@ -13,7 +13,6 @@ import {
   SidebarStatus,
   StartScreen,
   StartScreenMark,
-  WorkspaceMenu,
   WorkspaceSwitch,
 } from "@allied/ui/workspace-shell";
 
@@ -121,30 +120,5 @@ export const Flow: StoryObj = {
     >
       {mark}
     </FlowHeader>
-  ),
-};
-
-/** The list of workspaces the switch opens. */
-export const Workspaces: StoryObj = {
-  render: () => (
-    <div className="p-card-padding">
-      <WorkspaceMenu
-        searchPlaceholder="Find a workspace"
-        groups={[
-          { label: "Pinned", entries: [{ title: "First workspace", detail: "~/work/first", current: true }] },
-          {
-            label: "Recent",
-            entries: [
-              { title: "Second workspace", detail: "~/work/second", meta: "Yesterday" },
-              { title: "Third workspace", detail: "~/lab/third", meta: "Last week" },
-            ],
-          },
-        ]}
-      >
-        <Button variant="ghost" size="sm">
-          All workspaces
-        </Button>
-      </WorkspaceMenu>
-    </div>
   ),
 };

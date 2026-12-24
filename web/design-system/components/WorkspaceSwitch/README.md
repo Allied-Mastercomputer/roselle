@@ -100,22 +100,10 @@ The header of a full-page flow (a new workspace, a first run): the mark (`childr
 | `children` | `React.ReactNode` |  |  |
 | `className` | `string` |  |  |
 
-### WorkspaceMenu
-
-The list of workspaces the switch opens: a field to find one (`searchPlaceholder`), groups of rows (pinned, recent), then actions (`children`) at the foot. `WorkspaceMenu` takes the props below.
-
-| Prop | Type | Default | Notes |
-|---|---|---|---|
-| `groups` (required) | `readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[]; }[]` |  |  |
-| `searchPlaceholder` | `string` |  |  |
-| `children` | `React.ReactNode` |  |  |
-| `className` | `string` |  |  |
-
 ## Helpers
 
 - `Suggestion`: One suggested first message of a start screen: a group word over its text.
 - `FlowStep`: One step of a flow; `current` marks the one shown.
-- `WorkspaceEntry`: One workspace in the list: its name, where it lives, and a note (when it was opened, a warning).
 
 ## Preview
 
@@ -123,10 +111,9 @@ The list of workspaces the switch opens: a field to find one (`searchPlaceholder
 - **Settings Page**: A page outside the workspace: the way back at the top of its sidebar, and settings in rows.
 - **Start**: The empty start of a conversation.
 - **Flow**: The header of a full-page flow, on its second step.
-- **Workspaces**: The list of workspaces the switch opens.
 
 ## In a design
 
 ```js
-const { WorkspaceSwitch, SidebarPrimary, SidebarStatus, BackLink, SettingsRow, StartScreenMark, StartScreen, FlowHeader, WorkspaceMenu } = window.Allied;
+const { WorkspaceSwitch, SidebarPrimary, SidebarStatus, BackLink, SettingsRow, StartScreenMark, StartScreen, FlowHeader } = window.Allied;
 ```

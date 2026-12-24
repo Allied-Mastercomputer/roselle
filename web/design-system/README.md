@@ -129,6 +129,10 @@ these components (`components/WorkspaceSwitch` shows them all), not by drawing t
 | Where a page sits in the workspace | `Breadcrumbs` in the `ShellHeader` |
 | A page outside the workspace (settings, jobs): its own sidebar | `BackLink` in a `SidebarHeader`, then its sections |
 | One setting | `SettingsRow` |
+| The layer a value comes from, and the way back to the one below | `SettingsLayerBadge`, `SettingsLayers` |
+| Runners of model steps and the routes of a profile | `RunnerCard`, `ProfileTable` |
+| A setting that starts a program, read before trusting a project | `TrustRow` |
+| The projects of this machine | `ProjectList`, `ProjectRow` |
 | The empty start of a conversation | `StartScreen` with `StartScreenMark` |
 | A full-page flow (a new workspace, a first run) | `FlowHeader` |
 

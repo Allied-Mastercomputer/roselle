@@ -2,12 +2,12 @@ import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from "lucide-react
 import type { ReactNode } from "react";
 import { buttonVariants } from "./button";
 import { cn } from "./cn";
-import { Input } from "./input";
 import { focusRing } from "./styles";
 
 // The shell every workspace app shares, as components, so each app composes it instead of drawing it: the
 // sidebar's switch, its main action and its status card; the way back from a page outside the workspace; a setting's
-// row; the empty start of a conversation; the header of a full-page flow; and the list of workspaces.
+// row; the empty start of a conversation; and the header of a full-page flow. The list the switch opens is in
+// workspace-menu.
 
 /**
  * The sidebar's top row: the open workspace, its mark, name and one line, which opens the list of workspaces.
@@ -37,7 +37,6 @@ export function WorkspaceSwitch({
       href={href}
       type={href === undefined ? "button" : undefined}
       onClick={onClick}
-      aria-label={label}
       data-slot="workspace-switch"
       className={cn(
         focusRing,
@@ -50,6 +49,7 @@ export function WorkspaceSwitch({
         <span className="truncate text-label-14">{title}</span>
         {detail !== undefined && <span className="truncate text-label-12 text-text-secondary">{detail}</span>}
       </span>
+      <span className="sr-only">{label}</span>
       <ChevronsUpDownIcon aria-hidden className="size-icon-sm shrink-0 text-text-secondary" />
     </Tag>
   );
@@ -322,73 +322,5 @@ export function FlowHeader({
         <XIcon aria-hidden />
       </a>
     </header>
-  );
-}
-
-/** One workspace in the list: its name, where it lives, and a note (when it was opened, a warning). */
-export type WorkspaceEntry = {
-  readonly title: string;
-  readonly detail?: string;
-  readonly meta?: string;
-  readonly href?: string | undefined;
-  readonly current?: boolean;
-};
-
-/**
- * The list of workspaces the switch opens: a field to find one (`searchPlaceholder`), groups of rows (pinned, recent),
- * then actions (`children`) at the foot.
- */
-export function WorkspaceMenu({
-  groups,
-  searchPlaceholder,
-  children,
-  className,
-}: {
-  readonly groups: readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[] }[];
-  readonly searchPlaceholder?: string;
-  readonly children?: ReactNode;
-  readonly className?: string;
-}) {
-  return (
-    <div
-      data-slot="workspace-menu"
-      className={cn(
-        "flex w-popover-width flex-col overflow-hidden rounded-overlay border border-line-subtle bg-surface-overlay shadow-menu",
-        className,
-      )}
-    >
-      {searchPlaceholder !== undefined && (
-        <div className="border-b border-line-subtle p-inset">
-          <Input placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
-        </div>
-      )}
-      <div className="flex flex-col gap-hairline-width p-inset">
-        {groups.map((group) => (
-          <div key={group.label} className="flex flex-col">
-            <span className="px-inset py-inset-tight text-label-12 text-text-tertiary">{group.label}</span>
-            {group.entries.map((entry) => (
-              <a
-                key={entry.title}
-                href={entry.href}
-                aria-current={entry.current ? "page" : undefined}
-                className={cn(
-                  focusRing,
-                  "flex items-center gap-row-gap rounded-control px-inset py-inset-tight transition-colors ease-fade hover:bg-surface-hover aria-[current=page]:bg-surface-selected",
-                )}
-              >
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-label-13 text-text-primary">{entry.title}</span>
-                  {entry.detail !== undefined && (
-                    <span className="truncate text-label-12-mono text-text-secondary">{entry.detail}</span>
-                  )}
-                </span>
-                {entry.meta !== undefined && <span className="text-label-12 text-text-tertiary">{entry.meta}</span>}
-              </a>
-            ))}
-          </div>
-        ))}
-      </div>
-      {children && <div className="flex flex-col border-t border-line-subtle p-inset">{children}</div>}
-    </div>
   );
 }

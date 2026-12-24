@@ -49,6 +49,7 @@ export const cards = {
   Page: { height: 600 },
   Popover: { height: 200 },
   Progress: { height: 136 },
+  ProjectRow: { height: 344 },
   RelativeTime: { height: 240 },
   RadioGroup: { height: 160 },
   Reasoning: { height: 240 },
@@ -59,6 +60,7 @@ export const cards = {
   Sheet: { height: 400, stories: ["Right"] },
   Sidebar: { height: 472 },
   ShowMore: { height: 400 },
+  SettingsLayerBadge: { height: 1360 },
   Skeleton: { height: 128 },
   Slider: { height: 160 },
   Snippet: { height: 280 },
@@ -72,5 +74,6 @@ export const cards = {
   ToolCall: { height: 432 },
   Tooltip: { height: 136 },
   Tree: { height: 420 },
-  WorkspaceSwitch: { height: 1624 },
+  WorkspaceMenu: { height: 552 },
+  WorkspaceSwitch: { height: 1256 },
 };

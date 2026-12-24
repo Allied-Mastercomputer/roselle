@@ -1694,6 +1694,47 @@ export interface ProgressProps extends React.ComponentPropsWithRef<"div"> {
 }
 export declare function Progress(props: ProgressProps): React.JSX.Element;
 
+// project-row
+
+/**
+ * One project in the list of a machine's projects: its mark, name and badges, its folder, the figures its app gives
+ * (`facts`), what state it is in (`status`), when it was opened (`meta`) and what can be done to it (`actions`).
+ * With `onOpen` the name opens it, and the whole row is its target. `dimmed` is a project that cannot be opened.
+ */
+export interface ProjectRowProps {
+  name: string;
+  path: string;
+  mark?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  badges?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  facts?: readonly string[];
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  meta?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onOpen?: () => void;
+  /**
+   * @default false
+   */
+  dimmed?: boolean;
+  className?: string;
+}
+export declare function ProjectRow(props: ProjectRowProps): React.JSX.Element;
+
+/**
+ * Projects one under the other, on one ground, split by hairlines.
+ */
+export interface ProjectListProps {
+  /**
+   * The list's name for screen readers.
+   */
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function ProjectList(props: ProjectListProps): React.JSX.Element;
+
 // radio-group
 
 /**
@@ -1927,6 +1968,109 @@ export interface SeparatorProps extends React.ComponentPropsWithRef<"div"> {
   asChild?: boolean;
 }
 export declare function Separator(props: SeparatorProps): React.JSX.Element;
+
+// settings-parts
+
+/**
+ * The layer that set a value, beside its control. With `onReset` a button hands the value back to the layer below;
+ * `resetLabel` is its text and `resetHint` says to which layer.
+ */
+export interface SettingsLayerBadgeProps {
+  children: React.ReactNode;
+  onReset?: () => void;
+  /**
+   * @default "Reset"
+   */
+  resetLabel?: string;
+  resetHint?: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function SettingsLayerBadge(props: SettingsLayerBadgeProps): React.JSX.Element;
+
+/**
+ * One layer of the settings: its name, where it is kept, what it is for, and something to know about it.
+ */
+export declare const SettingsLayer: any;
+
+/**
+ * The layers settings are read from, lowest first: a later one wins.
+ */
+export interface SettingsLayersProps {
+  layers: readonly SettingsLayer[];
+  className?: string;
+}
+export declare function SettingsLayers(props: SettingsLayersProps): React.JSX.Element;
+
+/**
+ * One setting of a runner: its key, its value, the layer it comes from, and a warning ("needs trust").
+ */
+export declare const RunnerFact: any;
+
+/**
+ * One runner of model steps: its name and kind, the layers that define it, whether it runs (`status`), the model of
+ * each alias, its settings, and what can be done to it (`actions`). `children` is what an action came to.
+ */
+export interface RunnerCardProps {
+  name: string;
+  kind: string;
+  layer?: string;
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  models?: readonly { readonly alias: string; readonly model: string; }[];
+  /**
+   * @default []
+   */
+  facts?: readonly RunnerFact[];
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function RunnerCard(props: RunnerCardProps): React.JSX.Element;
+
+/**
+ * Where one alias of a profile goes.
+ */
+export declare const ProfileRoute: any;
+
+/**
+ * The column titles of a `ProfileTable`; `actions` is read out only.
+ */
+export declare const ProfileColumns: any;
+
+/**
+ * The routes of one profile: each alias with its runner, model, fallbacks and the layer that set it.
+ */
+export interface ProfileTableProps {
+  /**
+   * The table's name for screen readers.
+   */
+  label: string;
+  columns: ProfileColumns;
+  routes: readonly ProfileRoute[];
+  className?: string;
+}
+export declare function ProfileTable(props: ProfileTableProps): React.JSX.Element;
+
+/**
+ * One setting that starts a program, as the files write it: its key, layer, value and file, and what happens while
+ * it is skipped.
+ */
+export interface TrustRowProps {
+  setting: string;
+  layer: string;
+  value: string;
+  file: string;
+  skipped?: string;
+  className?: string;
+}
+export declare function TrustRow(props: TrustRowProps): React.JSX.Element;
 
 // sheet
 
@@ -2617,6 +2761,34 @@ export interface TreeItemProps {
 }
 export declare function TreeItem(props: TreeItemProps): React.JSX.Element;
 
+// workspace-menu
+
+/**
+ * One workspace in the list: its name, where it lives, and a note (when it was opened, a warning).
+ */
+export declare const WorkspaceEntry: any;
+
+/**
+ * A titled part of the list: the pinned ones, the recent ones.
+ */
+export declare const WorkspaceGroup: any;
+
+/**
+ * The list of workspaces the switch opens: a field to find one by name or place (`searchPlaceholder`), groups of rows
+ * (pinned, recent), `emptyLabel` when there is none to show, then actions (`children`) at the foot.
+ */
+export interface WorkspaceMenuProps {
+  groups: readonly WorkspaceGroup[];
+  searchPlaceholder?: string;
+  /**
+   * @default "Nothing found"
+   */
+  emptyLabel?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.JSX.Element;
+
 // workspace-shell
 
 /**
@@ -2755,23 +2927,6 @@ export interface FlowHeaderProps {
   className?: string;
 }
 export declare function FlowHeader(props: FlowHeaderProps): React.JSX.Element;
-
-/**
- * One workspace in the list: its name, where it lives, and a note (when it was opened, a warning).
- */
-export declare const WorkspaceEntry: any;
-
-/**
- * The list of workspaces the switch opens: a field to find one (`searchPlaceholder`), groups of rows (pinned, recent),
- * then actions (`children`) at the foot.
- */
-export interface WorkspaceMenuProps {
-  groups: readonly { readonly label: string; readonly entries: readonly WorkspaceEntry[]; }[];
-  searchPlaceholder?: string;
-  children?: React.ReactNode;
-  className?: string;
-}
-export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.JSX.Element;
 
 /**
  * Shows a toast in the `Toaster`: `toast("Saved")`, `toast.success(…)`, `toast.error(…)`.
