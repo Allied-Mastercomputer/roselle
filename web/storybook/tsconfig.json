@@ -27,6 +27,12 @@
       "shiki/langs/*": [
         "./node_modules/shiki/dist/langs/*"
       ],
+      "@pierre/diffs": [
+        "./node_modules/@pierre/diffs/dist/index.d.ts"
+      ],
+      "@pierre/diffs/react": [
+        "./node_modules/@pierre/diffs/dist/react/index.d.ts"
+      ],
       "*": [
         "./node_modules/*"
       ]

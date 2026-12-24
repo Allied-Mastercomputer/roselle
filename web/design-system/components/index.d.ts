@@ -242,6 +242,26 @@ export declare function CardContent(props: CardContentProps): React.JSX.Element;
 export interface CardFooterProps extends React.ComponentPropsWithRef<"div"> {}
 export declare function CardFooter(props: CardFooterProps): React.JSX.Element;
 
+// change-summary
+
+/**
+ * One file a turn changed, with how many lines it added and removed.
+ */
+export declare const ChangedFile: any;
+
+/**
+ * What a turn of the agent changed, at its end: a title (such as "Edited 2 files, ran 1 command") with the lines added
+ * and removed in all, then one row per file with its own counts. With `onOpen` each row is a button that opens the
+ * file's diff.
+ */
+export interface ChangeSummaryProps {
+  title: string;
+  files: readonly ChangedFile[];
+  onOpen?: (path: string) => void;
+  className?: string;
+}
+export declare function ChangeSummary(props: ChangeSummaryProps): React.JSX.Element;
+
 // checkbox
 
 /**
@@ -400,6 +420,24 @@ export declare function CodeBlock(props: CodeBlockProps): React.JSX.Element;
 export interface InlineCodeProps extends React.ComponentPropsWithRef<"code"> {}
 export declare function InlineCode(props: InlineCodeProps): React.JSX.Element;
 
+// code-view
+
+/**
+ * Registers the syntax theme and the code blocks' languages once, before the first view draws.
+ */
+export declare const registerCodeViews: () => void;
+
+/**
+ * The language a file is highlighted in, from its extension: one of the code blocks' languages, or plain text, so a
+ * view never loads a grammar the code blocks do not have.
+ */
+export declare const languageOfPath: (path: string) => string;
+
+/**
+ * The options every view starts from: the syntax theme, the tokens, no header of the library's own.
+ */
+export declare const viewOptions: { readonly theme: "allied"; readonly unsafeCSS: ":host {\n  --diffs-font-family: var(--am-typography-copy-13-mono-font-family);\n  --diffs-font-size: var(--am-typography-copy-13-mono-font-size);\n  --diffs-line-height: var(--am-typography-copy-13-mono-line-height);\n  --diffs-bg: var(--am-color-surface-ground);\n  --diffs-fg: var(--am-color-syntax-variable);\n  --diffs-bg-context-override: var(--am-color-surface-ground);\n  --diffs-bg-buffer-override: var(--am-color-surface-sunken);\n  --diffs-bg-separator-override: var(--am-color-surface-raised);\n  --diffs-fg-number-override: var(--am-color-diff-line-number);\n  --diffs-bg-addition-override: var(--am-color-diff-add);\n  --diffs-bg-deletion-override: var(--am-color-diff-del);\n  --diffs-bg-addition-emphasis-override: var(--am-color-diff-add-word);\n  --diffs-bg-deletion-emphasis-override: var(--am-color-diff-del-word);\n  --diffs-addition-color-override: var(--am-color-status-success-fg);\n  --diffs-deletion-color-override: var(--am-color-status-danger-fg);\n  --diffs-modified-color-override: var(--am-color-status-info-fg);\n  --diffs-bg-hover-override: var(--am-color-surface-hover);\n  --diffs-bg-selection-override: var(--am-color-surface-selected);\n  --diffs-bg-selection-number-override: var(--am-color-surface-selected);\n  --diffs-selection-number-fg: var(--am-color-text-primary);\n  --diffs-header-font-family: var(--am-typography-label-13-font-family);\n}"; readonly disableFileHeader: true; readonly overflow: "scroll"; };
+
 // collapsible
 
 /**
@@ -485,6 +523,38 @@ export interface MultiSelectProps {
   className?: string;
 }
 export declare function MultiSelect(props: MultiSelectProps): React.JSX.Element;
+
+// command-card
+
+/**
+ * A command the agent ran, as a card: its state, the command after a prompt sign, the exit code when it is not 0, how
+ * long it took, a copy button and, with `onRerun`, a button that runs it again. With `output` the card opens on what
+ * the command printed, ANSI colours kept. `exitLabel` words the exit code, with `{code}` for the number.
+ */
+export interface CommandCardProps {
+  command: string;
+  status: RunStatus;
+  exitCode?: number;
+  duration?: string;
+  output?: string;
+  outputLabel: string;
+  copyLabel: string;
+  onRerun?: () => void;
+  /**
+   * @default "Run again"
+   */
+  rerunLabel?: string;
+  /**
+   * @default "exit {code}"
+   */
+  exitLabel?: string;
+  /**
+   * @default false
+   */
+  defaultOpen?: boolean;
+  className?: string;
+}
+export declare function CommandCard(props: CommandCardProps): React.JSX.Element;
 
 // command-dialog
 
@@ -826,6 +896,42 @@ export interface DialogDescriptionProps extends React.ComponentPropsWithRef<"p">
 }
 export declare function DialogDescription(props: DialogDescriptionProps): React.JSX.Element;
 
+// diff-view
+
+/**
+ * How a diff lays out its two versions: one column with removed lines above added ones, or side by side.
+ */
+export declare const DiffLayout: any;
+
+/**
+ * How many lines a change added and removed, in the success and danger colours: "+12 −3".
+ */
+export interface LineCountsProps {
+  added: number;
+  removed: number;
+  className?: string;
+}
+export declare function LineCounts(props: LineCountsProps): React.JSX.Element;
+
+/**
+ * The change to one file: a header with its path (the old path first when it moved) and the count of added and
+ * removed lines, then the lines, unified or split, with the changed words marked and unchanged stretches folded
+ * into rows that open. Only the lines in sight are drawn; give the view a height. `before` is empty for a new file,
+ * `after` for a deleted one.
+ */
+export interface DiffViewProps {
+  path: string;
+  previousPath?: string;
+  before: string;
+  after: string;
+  /**
+   * @default "unified"
+   */
+  layout?: DiffLayout;
+  className?: string;
+}
+export declare function DiffView(props: DiffViewProps): React.JSX.Element;
+
 // dropdown-menu
 
 /**
@@ -1139,6 +1245,73 @@ export interface FieldsetProps extends React.ComponentPropsWithRef<"fieldset"> {
 }
 export declare function Fieldset(props: FieldsetProps): React.JSX.Element;
 
+// file-tabs
+
+/**
+ * One open file: `id` keys it, `path` names it, `changed` marks a file the agent changed since it was opened.
+ */
+export declare const FileTab: any;
+
+/**
+ * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
+ * and a close button when `onClose` is given. The chosen tab sits on the view's ground; arrow keys, Home and End move
+ * between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ */
+export interface FileTabsProps {
+  tabs: readonly FileTab[];
+  active: string | undefined;
+  onSelect: (id: string) => void;
+  onClose?: (id: string) => void;
+  label: string;
+  /**
+   * @default "Close {name}"
+   */
+  closeLabel?: string;
+  className?: string;
+}
+export declare function FileTabs(props: FileTabsProps): React.JSX.Element;
+
+// file-view
+
+/**
+ * A range of lines, both ends counted from 1 and included.
+ */
+export declare const LineRange: any;
+
+/**
+ * A file's path in the code face: its folders quiet and cut first when space runs out, its name in full.
+ */
+export interface FilePathProps {
+  path: string;
+  className?: string;
+}
+export declare function FilePath(props: FilePathProps): React.JSX.Element;
+
+/**
+ * The header row of a file or diff view: an icon, the path, then whatever the view adds at the end.
+ */
+export interface ViewHeaderProps {
+  path: ReactNode;
+  children?: React.ReactNode;
+}
+export declare function ViewHeader(props: ViewHeaderProps): React.JSX.Element;
+
+/**
+ * A file of the repository to read: a header with its path and a copy button, then its lines, numbered and coloured
+ * by the theme's syntax roles. Only the lines in sight are drawn, so a file of thousands of lines stays light; give
+ * the view a height (the pane it fills). `selected` marks a range of lines, such as the passage a statement cites;
+ * with `onSelect` the reader can pick a range by its line numbers.
+ */
+export interface FileViewProps {
+  path: string;
+  contents: string;
+  selected?: LineRange;
+  onSelect?: (range: LineRange | undefined) => void;
+  copyLabel: string;
+  className?: string;
+}
+export declare function FileView(props: FileViewProps): React.JSX.Element;
+
 // gauge
 
 /**
@@ -1171,6 +1344,16 @@ export declare function Gauge(props: GaugeProps): React.JSX.Element;
  * One coloured run of text in a line.
  */
 export declare const Token: any;
+
+/**
+ * Text-mate scopes on the syntax roles, each role named after the tree-sitter capture it stands for.
+ */
+export declare const theme: ThemeRegistration;
+
+/**
+ * The languages a block can be highlighted in, by their usual names in a code fence.
+ */
+export declare const languages: Record<string, DynamicImportLanguageRegistration>;
 
 /**
  * The language a fence's name stands for, when it is one the blocks highlight.
@@ -1983,7 +2166,7 @@ export declare function Snippet(props: SnippetProps): React.JSX.Element;
 export interface ToasterProps {
   id?: string;
   invert?: boolean;
-  theme?: "light" | "dark" | "system";
+  theme?: "dark" | "light" | "system";
   position?: Position;
   hotkey?: string[];
   richColors?: boolean;

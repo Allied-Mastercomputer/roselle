@@ -8,6 +8,7 @@
     "./cn": "./src/cn.ts",
     "./styles": "./src/styles.ts",
     "./highlight": "./src/highlight.ts",
+    "./code-view": "./src/code-view.ts",
     "./*": "./src/*.tsx"
   },
   "files": [
@@ -46,6 +47,7 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
+    "@pierre/diffs": "1.7.3",
     "shiki": "^3.23.0"
   }
 }

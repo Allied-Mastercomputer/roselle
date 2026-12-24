@@ -1,7 +1,13 @@
 // Syntax highlighting for code blocks: a small Shiki core with a theme whose colours are the design system's syntax
-// roles, so every theme colours code its own way. Languages load on first use.
+// roles, so every theme colours code its own way. Languages load on first use. The file and diff views share the theme
+// and the languages (code-view.ts).
 
-import { createHighlighterCore, type HighlighterCore, type ThemeRegistration } from "shiki/core";
+import {
+  createHighlighterCore,
+  type DynamicImportLanguageRegistration,
+  type HighlighterCore,
+  type ThemeRegistration,
+} from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
 /** One coloured run of text in a line. */
@@ -14,7 +20,7 @@ export interface Token {
 const role = (name: string) => `var(--am-color-syntax-${name})`;
 
 /** Text-mate scopes on the syntax roles, each role named after the tree-sitter capture it stands for. */
-const theme: ThemeRegistration = {
+export const theme: ThemeRegistration = {
   name: "allied",
   type: "dark",
   colors: { "editor.foreground": role("variable"), "editor.background": "transparent" },
@@ -46,7 +52,7 @@ const theme: ThemeRegistration = {
 };
 
 /** The languages a block can be highlighted in, by their usual names in a code fence. */
-const loaders: Record<string, () => Promise<unknown>> = {
+export const languages: Record<string, DynamicImportLanguageRegistration> = {
   typescript: () => import("shiki/langs/typescript.mjs"),
   tsx: () => import("shiki/langs/tsx.mjs"),
   javascript: () => import("shiki/langs/javascript.mjs"),
@@ -79,7 +85,7 @@ export function languageOf(name: string | undefined): string | undefined {
   if (!name) return undefined;
   const key = name.toLowerCase();
   const id = aliases[key] ?? key;
-  return id in loaders ? id : undefined;
+  return id in languages ? id : undefined;
 }
 
 let core: Promise<HighlighterCore> | undefined;
@@ -93,12 +99,12 @@ function highlighter(): Promise<HighlighterCore> {
 /** The coloured lines of `code` in `language`, or `undefined` when the language is not one the blocks highlight. */
 export async function highlight(code: string, language: string | undefined): Promise<Token[][] | undefined> {
   const id = languageOf(language);
-  const load = id ? loaders[id] : undefined;
+  const load = id ? languages[id] : undefined;
   if (!id || !load) return undefined;
   const h = await highlighter();
   let pending = loaded.get(id);
   if (!pending) {
-    pending = load().then((mod) => h.loadLanguage((mod as { default: Parameters<HighlighterCore["loadLanguage"]>[0] }).default));
+    pending = load().then((mod) => h.loadLanguage(mod.default));
     loaded.set(id, pending);
   }
   await pending;

@@ -117,6 +117,28 @@ export async function libraries({ root, scratch }) {
   return { react: react.js, reactDom: reactDom.js };
 }
 
+/**
+ * The view library's catalogues of every language and theme and its other highlighter engines, which the file and diff
+ * views never reach (they register the code blocks' theme and languages and use the JavaScript engine): one script
+ * has no lazy chunks, so these would be inlined whole. Each resolves to an empty module.
+ */
+const unreached = new Set([
+  "shiki/langs",
+  "shiki/wasm",
+  "shiki/engine/oniguruma",
+  "@pierre/highlights",
+  "@pierre/highlights/themes",
+  "@pierre/highlights/themes/loader",
+  "@pierre/theming/themes",
+]);
+
+const emptyUnreached = {
+  name: "empty-unreached",
+  enforce: "pre",
+  resolveId: (id) => (unreached.has(id) ? `\0unreached:${id}` : null),
+  load: (id) => (id.startsWith("\0unreached:") ? "module.exports = {};" : null),
+};
+
 /** The component bundle: every export of `modules` on `window[namespace]`, and the built stylesheet. */
 export async function components({ root, scratch, namespace, modules, extra, cssEntry }) {
   const lines = [
@@ -129,6 +151,7 @@ export async function components({ root, scratch, namespace, modules, extra, css
     entry: await scratch("bundle.js", lines.join("\n") + "\n"),
     name: namespace,
     globals: reactGlobals,
+    plugins: [emptyUnreached],
     css: true,
   });
 }

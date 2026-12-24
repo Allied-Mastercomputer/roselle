@@ -73,7 +73,9 @@ an editor theme, a terminal and a web page can colour the same code the same way
 | variable | `@variable` | escape | `@string.escape`, `@string.regexp` |
 | operator | `@operator` | punctuation | `@punctuation.*` |
 
-`CodeBlock` maps text-mate scopes onto the same roles, so its colours follow the theme.
+`CodeBlock` maps text-mate scopes onto the same roles, so its colours follow the theme; `FileView` and `DiffView` use the
+same theme and languages, and lay their frame (line numbers, added and removed lines and words, folded rows, the
+picked lines) on the `diff-*` and `surface-*` tokens.
 
 ## Density
 

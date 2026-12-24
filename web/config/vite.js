@@ -25,6 +25,7 @@ export const linkedPeers = [
   "@allied/remote",
   "@allied/tokens",
   "@allied/ui",
+  "@pierre/diffs",
   "@streamdown/cjk",
   "@tanstack/react-query",
   "class-variance-authority",
