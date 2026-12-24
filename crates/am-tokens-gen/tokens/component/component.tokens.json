@@ -27,6 +27,13 @@
           "unit": "px"
         },
         "$description": "The collapsed sidebar: icons only."
+      },
+      "header": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "The sidebar's top row: the workspace switch and its actions."
       }
     },
     "composer": {
@@ -192,11 +199,8 @@
     },
     "header": {
       "height": {
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        },
-        "$description": "The app header and the panel tab strip."
+        "$value": "{component.shell.header}",
+        "$description": "The app header and the panel tab strip: the shell header's height."
       }
     },
     "placeholder": {

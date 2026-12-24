@@ -25,7 +25,7 @@ export function Breadcrumbs({ items, label, className }: { readonly items: reado
               )}
               <li className="min-w-0 truncate">
                 {current ? (
-                  <span aria-current="page" className="font-medium text-text-primary">{item.label}</span>
+                  <span aria-current="page" className="text-label-14-strong text-text-primary">{item.label}</span>
                 ) : item.href === undefined ? (
                   item.label
                 ) : (

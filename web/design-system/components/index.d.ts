@@ -458,6 +458,10 @@ export interface ComboboxProps {
    * @default false
    */
   disabled?: boolean;
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
   className?: string;
 }
 export declare function Combobox(props: ComboboxProps): React.JSX.Element;
@@ -1651,6 +1655,10 @@ export declare function SelectValue(props: SelectValueProps): React.JSX.Element;
  */
 export interface SelectTriggerProps extends React.ComponentPropsWithRef<"button"> {
   asChild?: boolean;
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
 }
 export declare function SelectTrigger(props: SelectTriggerProps): React.JSX.Element;
 
@@ -2041,6 +2049,16 @@ export declare const focusRing: "outline-none focus-visible:outline-2 focus-visi
  * The border and focus of a text field: a hairline that turns to the focus colour with a soft halo.
  */
 export declare const fieldFrame: "border border-line-input bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
+
+/**
+ * The height, corner, text inset and text of a one-line field by size: select and combobox triggers.
+ */
+export declare const fieldSizes: { readonly sm: "h-control-sm rounded-control px-control-padding-sm text-copy-13"; readonly default: "h-control-height rounded-control px-control-padding text-copy-14"; readonly lg: "h-control-lg rounded-control-lg px-control-padding-lg text-copy-16"; };
+
+/**
+ * A field's size.
+ */
+export declare const FieldSize: any;
 
 /**
  * A floating panel: menus, popovers, select lists. The shadow carries its ring.

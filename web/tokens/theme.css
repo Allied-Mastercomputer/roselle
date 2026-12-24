@@ -298,6 +298,18 @@
   --text-label-12--line-height: var(--am-typography-label-12-line-height);
   --text-label-12--font-weight: var(--am-typography-label-12-font-weight);
   --text-label-12--letter-spacing: var(--am-typography-label-12-letter-spacing);
+  --text-label-14-strong: var(--am-typography-label-14-strong-font-size);
+  --text-label-14-strong--line-height: var(--am-typography-label-14-strong-line-height);
+  --text-label-14-strong--font-weight: var(--am-typography-label-14-strong-font-weight);
+  --text-label-14-strong--letter-spacing: var(--am-typography-label-14-strong-letter-spacing);
+  --text-label-13-strong: var(--am-typography-label-13-strong-font-size);
+  --text-label-13-strong--line-height: var(--am-typography-label-13-strong-line-height);
+  --text-label-13-strong--font-weight: var(--am-typography-label-13-strong-font-weight);
+  --text-label-13-strong--letter-spacing: var(--am-typography-label-13-strong-letter-spacing);
+  --text-label-12-strong: var(--am-typography-label-12-strong-font-size);
+  --text-label-12-strong--line-height: var(--am-typography-label-12-strong-line-height);
+  --text-label-12-strong--font-weight: var(--am-typography-label-12-strong-font-weight);
+  --text-label-12-strong--letter-spacing: var(--am-typography-label-12-strong-letter-spacing);
   --text-label-13-mono: var(--am-typography-label-13-mono-font-size);
   --text-label-13-mono--line-height: var(--am-typography-label-13-mono-line-height);
   --text-label-13-mono--font-weight: var(--am-typography-label-13-mono-font-weight);
@@ -314,6 +326,10 @@
   --text-button-14--line-height: var(--am-typography-button-14-line-height);
   --text-button-14--font-weight: var(--am-typography-button-14-font-weight);
   --text-button-14--letter-spacing: var(--am-typography-button-14-letter-spacing);
+  --text-button-13: var(--am-typography-button-13-font-size);
+  --text-button-13--line-height: var(--am-typography-button-13-line-height);
+  --text-button-13--font-weight: var(--am-typography-button-13-font-weight);
+  --text-button-13--letter-spacing: var(--am-typography-button-13-letter-spacing);
   --text-button-12: var(--am-typography-button-12-font-size);
   --text-button-12--line-height: var(--am-typography-button-12-line-height);
   --text-button-12--font-weight: var(--am-typography-button-12-font-weight);
@@ -371,6 +387,7 @@
   --spacing-sidebar-min: var(--am-component-sidebar-min);
   --spacing-sidebar-max: var(--am-component-sidebar-max);
   --spacing-sidebar-rail: var(--am-component-sidebar-rail);
+  --spacing-sidebar-header: var(--am-component-sidebar-header);
   --spacing-composer-min-height: var(--am-component-composer-min-height);
   --spacing-composer-max-height: var(--am-component-composer-max-height);
   --spacing-chat-width: var(--am-component-chat-width);

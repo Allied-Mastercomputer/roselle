@@ -240,6 +240,54 @@
         "lineHeight": 1.3333
       }
     },
+    "label-14-strong": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      },
+      "$description": "label-14 at medium weight: titles of rows and cards, badges, table heads."
+    },
+    "label-13-strong": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.2308
+      },
+      "$description": "label-13 at medium weight: titles of rows and cards, badges, table heads."
+    },
+    "label-12-strong": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      },
+      "$description": "label-12 at medium weight: titles of rows and cards, badges, table heads."
+    },
     "label-13-mono": {
       "$value": {
         "fontFamily": "{primitive.font.family.mono}",
@@ -298,6 +346,21 @@
           "unit": "px"
         },
         "lineHeight": 1.4286
+      }
+    },
+    "button-13": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3846
       }
     },
     "button-12": {

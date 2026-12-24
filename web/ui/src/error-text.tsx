@@ -18,7 +18,7 @@ export function ErrorText({
     >
       <CircleAlertIcon aria-hidden className="size-icon shrink-0" />
       <span>
-        {label !== undefined && <span className="mr-inline-gap font-medium">{label}</span>}
+        {label !== undefined && <span className="mr-inline-gap text-label-14-strong">{label}</span>}
         {children}
       </span>
     </p>

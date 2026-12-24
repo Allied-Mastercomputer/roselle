@@ -6,14 +6,14 @@ import { focusRing } from "./styles";
 
 /** The classes of a button by variant and size, for elements that look like one. */
 export const buttonVariants = cva(
-  `inline-flex shrink-0 items-center justify-center gap-inline-gap rounded-control text-button-14 whitespace-nowrap transition-colors ease-fade ${focusRing} disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon`,
+  `inline-flex shrink-0 items-center justify-center gap-inline-gap rounded-control text-button-13 whitespace-nowrap transition-colors ease-fade ${focusRing} disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon`,
   {
     variants: {
       variant: {
         default: "bg-text-primary text-text-inverse hover:bg-text-primary/85",
-        secondary: "bg-surface-ground text-text-primary shadow-small hover:bg-surface-hover",
+        secondary: "border border-line-subtle bg-surface-ground text-text-primary hover:bg-surface-hover",
         outline: "border border-line-subtle bg-transparent text-text-primary hover:bg-surface-hover",
-        ghost: "text-text-secondary hover:bg-surface-hover hover:text-text-primary",
+        ghost: "text-label-13 text-text-secondary hover:bg-surface-hover hover:text-text-primary",
         destructive:
           "border border-status-danger-border bg-status-danger-bg text-status-danger-fg hover:bg-status-danger-bg/70",
         warning:
@@ -24,12 +24,13 @@ export const buttonVariants = cva(
       size: {
         sm: "h-control-sm px-control-padding-sm",
         default: "h-control-height px-control-padding",
-        lg: "h-control-lg px-control-padding-lg text-button-16",
+        lg: "h-control-lg rounded-control-lg px-control-padding-lg text-button-16",
         icon: "size-control-height",
         "icon-sm": "size-control-sm",
         "icon-xs": "size-control-xs rounded-control",
       },
     },
+    compoundVariants: [{ variant: "ghost", size: "lg", className: "text-copy-16" }],
     defaultVariants: { variant: "default", size: "default" },
   },
 );

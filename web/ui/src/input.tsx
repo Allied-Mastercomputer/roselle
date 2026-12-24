@@ -4,9 +4,16 @@ import { cn } from "./cn";
 import { fieldFrame } from "./styles";
 
 const heights = {
-  sm: "h-control-sm text-copy-13",
-  default: "h-control-height text-copy-14",
-  lg: "h-control-lg text-copy-16",
+  sm: "h-control-sm rounded-control text-copy-13",
+  default: "h-control-height rounded-control text-copy-14",
+  lg: "h-control-lg rounded-control-lg text-copy-16",
+};
+
+/** The text inset of a field by size, the same as a button's of that size. */
+const pads = {
+  sm: "px-control-padding-sm",
+  default: "px-control-padding",
+  lg: "px-control-padding-lg",
 };
 
 const groupFrame =
@@ -61,7 +68,8 @@ export function Input({
         className={cn(
           fieldFrame,
           heights[size],
-          "w-full min-w-0 rounded-control px-inset-wide file:inline-flex file:h-control-sm file:border-0 file:bg-transparent file:text-label-13 file:text-text-primary",
+          pads[size],
+          "w-full min-w-0 file:inline-flex file:h-control-sm file:border-0 file:bg-transparent file:text-label-13 file:text-text-primary",
           className,
         )}
         {...props}
@@ -74,7 +82,10 @@ export function Input({
       <input
         type={type}
         data-slot="input"
-        className="h-full min-w-0 flex-1 bg-transparent px-inset-wide outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
+        className={cn(
+          pads[size],
+          "h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden",
+        )}
         {...props}
       />
       {trailing !== undefined && <Addon content={trailing} side="trailing" />}

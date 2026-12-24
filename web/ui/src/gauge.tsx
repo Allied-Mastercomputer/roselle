@@ -78,7 +78,7 @@ export function Gauge({
         )}
       </svg>
       {showValue && size !== "sm" && (
-        <span className={cn("absolute font-medium text-text-primary", size === "lg" ? "text-heading-24" : "text-label-12")}>
+        <span className={cn("absolute text-text-primary", size === "lg" ? "text-heading-24" : "text-label-12-strong")}>
           {Math.round(share)}
         </span>
       )}

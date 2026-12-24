@@ -45,7 +45,7 @@ export function Note({
     >
       <Icon aria-hidden className="size-icon shrink-0" />
       <p className="min-w-0 flex-1">
-        {label !== undefined && <span className="mr-inline-gap font-medium">{label}</span>}
+        {label !== undefined && <span className="mr-inline-gap text-label-14-strong">{label}</span>}
         {children}
       </p>
       {action !== undefined && <span className="shrink-0">{action}</span>}

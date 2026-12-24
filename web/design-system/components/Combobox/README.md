@@ -16,6 +16,7 @@ A field that opens a filtered list and picks one option. The closed field shows 
 | `emptyLabel` (required) | `string` |  |  |
 | `clearLabel` (required) | `string` |  |  |
 | `disabled` | `boolean` | `false` |  |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
 | `className` | `string` |  |  |
 
 ## Parts

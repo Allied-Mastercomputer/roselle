@@ -35,7 +35,7 @@ export function Entity({
         <>
           {leading !== undefined && <div className="flex shrink-0 items-center">{leading}</div>}
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-label-14 font-medium text-text-primary">{title}</span>
+            <span className="truncate text-label-14-strong text-text-primary">{title}</span>
             {description !== undefined && <span className="truncate text-copy-13 text-text-secondary">{description}</span>}
           </div>
           {trailing !== undefined && (

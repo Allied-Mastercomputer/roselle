@@ -8,7 +8,8 @@ const textStyles = [
   "heading-32", "heading-24", "heading-20", "heading-16", "heading-14",
   "copy-16", "copy-14", "copy-13", "copy-13-mono",
   "label-14", "label-13", "label-12", "label-13-mono", "label-12-mono",
-  "button-16", "button-14", "button-12",
+  "label-14-strong", "label-13-strong", "label-12-strong",
+  "button-16", "button-14", "button-13", "button-12",
 ];
 
 /** Class merging that knows the token text styles are font sizes, not colours. */

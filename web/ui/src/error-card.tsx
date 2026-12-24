@@ -27,7 +27,7 @@ export function ErrorCard({
       )}
     >
       <CircleAlertIcon aria-hidden className="size-icon-lg" />
-      <p className="text-label-14 font-medium">{title}</p>
+      <p className="text-label-14-strong">{title}</p>
       {children !== undefined && <p className="max-w-dialog-narrow text-copy-13">{children}</p>}
       {action !== undefined && <div className="mt-inset">{action}</div>}
     </div>

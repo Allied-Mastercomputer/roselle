@@ -2,7 +2,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
-import { fieldFrame, floatingPanel, menuRow } from "./styles";
+import { fieldFrame, fieldSizes, floatingPanel, menuRow, type FieldSize } from "./styles";
 
 /** A choice of one value from a list. */
 export function Select(props: ComponentProps<typeof SelectPrimitive.Root>) {
@@ -18,14 +18,17 @@ export function SelectValue(props: ComponentProps<typeof SelectPrimitive.Value>)
 export function SelectTrigger({
   className,
   children,
+  size = "default",
   ...props
-}: ComponentProps<typeof SelectPrimitive.Trigger>) {
+}: ComponentProps<typeof SelectPrimitive.Trigger> & { readonly size?: FieldSize }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
+      data-size={size}
       className={cn(
         fieldFrame,
-        "flex h-control-height w-fit items-center justify-between gap-row-gap rounded-control px-inset-wide text-copy-14 whitespace-nowrap data-[placeholder]:text-text-tertiary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
+        fieldSizes[size],
+        "flex w-fit items-center justify-between gap-row-gap whitespace-nowrap data-[placeholder]:text-text-tertiary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
         className,
       )}
       {...props}

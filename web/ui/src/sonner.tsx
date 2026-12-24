@@ -32,7 +32,7 @@ export function Toaster(props: ToasterProps) {
       toastOptions={{
         classNames: {
           toast: "shadow-menu! font-sans! text-copy-14! gap-row-gap!",
-          title: "font-medium!",
+          title: "text-label-14-strong!",
           description: "text-copy-13! text-text-secondary!",
           actionButton: `${buttonVariants({ size: "sm" })} h-control-xs! px-control-padding-sm! rounded-control!`,
           cancelButton: `${buttonVariants({ variant: "secondary", size: "sm" })} h-control-xs! rounded-control!`,

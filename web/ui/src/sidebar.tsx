@@ -23,7 +23,7 @@ export function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-header"
-      className={cn("flex h-control-lg items-center gap-row-gap px-inset text-label-14 text-text-primary", className)}
+      className={cn("flex h-sidebar-header items-center gap-row-gap px-inset text-label-14 text-text-primary", className)}
       {...props}
     />
   );
@@ -89,7 +89,7 @@ export function SidebarItem({
         aria-current={active ? "page" : undefined}
         className={cn(
           focusRing,
-          "flex h-control-sm w-full items-center gap-row-gap rounded-control px-inset text-left transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary data-[active=true]:bg-surface-selected data-[active=true]:text-text-primary [&_svg]:size-icon [&_svg]:shrink-0",
+          "flex h-control-height w-full items-center gap-row-gap rounded-control px-inset text-left transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary data-[active=true]:bg-surface-selected data-[active=true]:text-text-primary [&_svg]:size-icon [&_svg]:shrink-0",
           className,
         )}
         {...props}

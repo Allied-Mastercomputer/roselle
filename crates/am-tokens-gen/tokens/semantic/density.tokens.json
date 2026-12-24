@@ -3,7 +3,7 @@
     "$type": "dimension",
     "$description": "Comfortable by default; the compact context tightens it.",
     "control-height": {
-      "$value": "{primitive.size.control.36}"
+      "$value": "{primitive.size.control.32}"
     },
     "row-gap": {
       "$value": "{primitive.space.8}"
@@ -80,19 +80,19 @@
       "$description": "An empty state's or a header's icon."
     },
     "control-xs": {
-      "$value": "{primitive.space.24}",
+      "$value": "{primitive.size.control.24}",
       "$description": "An inline icon button inside a row."
     },
     "control-sm": {
-      "$value": "{primitive.size.control.32}",
+      "$value": "{primitive.size.control.28}",
       "$description": "A small control: an icon button in a toolbar."
     },
     "control-lg": {
-      "$value": "{primitive.size.control.40}",
+      "$value": "{primitive.size.control.36}",
       "$description": "A large control."
     },
     "control-padding-sm": {
-      "$value": "{primitive.space.6}",
+      "$value": "{primitive.space.8}",
       "$description": "Side padding of a small (32px) control."
     },
     "control-padding": {

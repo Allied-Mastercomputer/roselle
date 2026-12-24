@@ -3,7 +3,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { cn } from "./cn";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "./command";
-import { fieldFrame, floatingPanel, focusRing } from "./styles";
+import { fieldFrame, fieldSizes, floatingPanel, focusRing, type FieldSize } from "./styles";
 
 /** One choice of a combobox or a multi-select. */
 export interface ComboboxOption {
@@ -12,10 +12,7 @@ export interface ComboboxOption {
   readonly description?: string;
 }
 
-const trigger = cn(
-  fieldFrame,
-  "flex h-control-height w-full min-w-0 items-center gap-row-gap rounded-control px-inset-wide text-left text-copy-14",
-);
+const trigger = cn(fieldFrame, "flex w-full min-w-0 items-center gap-row-gap text-left");
 
 /** The list both pickers open: a filter field and the options, each with a tick when it is picked. */
 function OptionList({
@@ -73,6 +70,7 @@ export function Combobox({
   emptyLabel,
   clearLabel,
   disabled = false,
+  size = "default",
   className,
 }: {
   readonly options: readonly ComboboxOption[];
@@ -83,6 +81,7 @@ export function Combobox({
   readonly emptyLabel: string;
   readonly clearLabel: string;
   readonly disabled?: boolean;
+  readonly size?: FieldSize;
   readonly className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -90,7 +89,7 @@ export function Combobox({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <div data-slot="combobox" className={cn("relative flex items-center", className)}>
-        <PopoverPrimitive.Trigger disabled={disabled} className={trigger}>
+        <PopoverPrimitive.Trigger disabled={disabled} data-size={size} className={cn(trigger, fieldSizes[size])}>
           <SearchIcon aria-hidden className="size-icon shrink-0 text-text-tertiary" />
           <span className={cn("min-w-0 flex-1 truncate", current === undefined && "text-text-tertiary")}>
             {current?.label ?? placeholder}
@@ -186,6 +185,7 @@ export function MultiSelect({
         data-slot="multi-select"
         className={cn(
           trigger,
+          fieldSizes.default,
           "h-auto min-h-control-height flex-wrap py-inset-tight has-[button:focus-visible]:border-line-focus",
           disabled && "opacity-50",
           className,

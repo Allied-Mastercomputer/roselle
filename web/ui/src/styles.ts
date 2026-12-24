@@ -8,6 +8,16 @@ export const focusRing =
 export const fieldFrame =
   "border border-line-input bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
 
+/** The height, corner, text inset and text of a one-line field by size: select and combobox triggers. */
+export const fieldSizes = {
+  sm: "h-control-sm rounded-control px-control-padding-sm text-copy-13",
+  default: "h-control-height rounded-control px-control-padding text-copy-14",
+  lg: "h-control-lg rounded-control-lg px-control-padding-lg text-copy-16",
+} as const;
+
+/** A field's size. */
+export type FieldSize = keyof typeof fieldSizes;
+
 /** A floating panel: menus, popovers, select lists. The shadow carries its ring. */
 export const floatingPanel = "rounded-overlay bg-surface-overlay text-text-primary shadow-menu";
 

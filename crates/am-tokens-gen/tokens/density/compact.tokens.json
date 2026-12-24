@@ -1,7 +1,7 @@
 {
   "density": {
     "control-height": {
-      "$value": "{primitive.size.control.32}"
+      "$value": "{primitive.size.control.28}"
     },
     "row-gap": {
       "$value": "{primitive.space.4}"
@@ -52,7 +52,7 @@
       "$value": "{primitive.space.4}"
     },
     "icon-sm": {
-      "$value": "{primitive.space.12}"
+      "$value": "{primitive.size.icon.12}"
     },
     "icon": {
       "$value": "{primitive.size.icon.14}"
@@ -64,13 +64,22 @@
       "$value": "{primitive.size.icon.20}"
     },
     "control-xs": {
-      "$value": "{primitive.space.20}"
+      "$value": "{primitive.size.control.20}"
     },
     "control-sm": {
-      "$value": "{primitive.space.24}"
+      "$value": "{primitive.size.control.24}"
     },
     "control-lg": {
-      "$value": "{primitive.size.control.36}"
+      "$value": "{primitive.size.control.32}"
+    },
+    "control-padding-sm": {
+      "$value": "{primitive.space.6}"
+    },
+    "control-padding": {
+      "$value": "{primitive.space.8}"
+    },
+    "control-padding-lg": {
+      "$value": "{primitive.space.12}"
     }
   },
   "tui": {

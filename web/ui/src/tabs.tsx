@@ -52,7 +52,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
       className={cn(
         focusRing,
         "inline-flex items-center justify-center gap-inline-gap text-copy-14 whitespace-nowrap transition-colors ease-fade hover:text-text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-text-primary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
-        "group-data-[variant=line]/tabs-list:-mb-hairline-width group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-transparent group-data-[variant=line]/tabs-list:py-inset-wide group-data-[variant=line]/tabs-list:data-[state=active]:border-text-primary",
+        "group-data-[variant=line]/tabs-list:-mb-hairline-width group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-transparent group-data-[variant=line]/tabs-list:h-control-lg group-data-[variant=line]/tabs-list:data-[state=active]:border-text-primary",
         "group-data-[variant=segmented]/tabs-list:h-control-sm group-data-[variant=segmented]/tabs-list:rounded-control group-data-[variant=segmented]/tabs-list:px-control-padding group-data-[variant=segmented]/tabs-list:data-[state=active]:bg-surface-ground group-data-[variant=segmented]/tabs-list:data-[state=active]:shadow-small",
         className,
       )}

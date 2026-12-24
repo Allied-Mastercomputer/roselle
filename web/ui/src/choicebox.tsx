@@ -12,7 +12,7 @@ const card = cn(
 function Text({ title, description }: { readonly title: ReactNode; readonly description?: ReactNode }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-hairline-width">
-      <span className="text-label-14 font-medium text-text-primary group-data-[state=checked]/choice:text-text-link">{title}</span>
+      <span className="text-label-14-strong text-text-primary group-data-[state=checked]/choice:text-text-link">{title}</span>
       {description !== undefined && (
         <span className="text-copy-13 text-text-secondary group-data-[state=checked]/choice:text-text-link">{description}</span>
       )}

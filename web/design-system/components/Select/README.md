@@ -14,7 +14,11 @@ The chosen value, or the placeholder. `SelectValue` takes the props of radix-ui'
 
 ### SelectTrigger
 
-The button that opens the list. `SelectTrigger` takes the props of radix-ui's `Select.Trigger`: `asChild`.
+The button that opens the list. `SelectTrigger` takes the props below and the props of radix-ui's `Select.Trigger`: `asChild`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
 
 ### SelectContent
 

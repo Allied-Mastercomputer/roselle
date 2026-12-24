@@ -6,6 +6,9 @@ import { CodeBlock, InlineCode } from "./code-block";
 
 const plugins = { cjk };
 
+/** A heading's place in the answer; its size and weight come from the markdown text styles. */
+const heading = "mt-stack-gap mb-inline-gap text-text-primary first:mt-0";
+
 /** Line numbers from a fence's meta, `{1,4-6}`. */
 function lineSet(meta: string): number[] {
   const braces = /\{([\d,\s-]+)\}/.exec(meta)?.[1];
@@ -57,6 +60,15 @@ export function Markdown({
       );
     },
     inlineCode: (props: ComponentProps<"code">) => <InlineCode {...props} />,
+    h1: ({ className: own, node: _node, ...props }: ComponentProps<"h1"> & { node?: unknown }) => (
+      <h1 className={cn(heading, "text-markdown-h1", own)} {...props} />
+    ),
+    h2: ({ className: own, node: _node, ...props }: ComponentProps<"h2"> & { node?: unknown }) => (
+      <h2 className={cn(heading, "text-markdown-h2", own)} {...props} />
+    ),
+    h3: ({ className: own, node: _node, ...props }: ComponentProps<"h3"> & { node?: unknown }) => (
+      <h3 className={cn(heading, "text-markdown-h3", own)} {...props} />
+    ),
   };
   return (
     <Streamdown

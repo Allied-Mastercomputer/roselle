@@ -3060,7 +3060,7 @@
 }
 
 :root {
-  --am-density-control-height: 36px;
+  --am-density-control-height: 32px;
   --am-density-row-gap: 8px;
   --am-density-padding-x: 12px;
   --am-density-padding-y: 8px;
@@ -3082,9 +3082,9 @@
   --am-density-icon-lg: 20px;
   --am-density-icon-xl: 24px;
   --am-density-control-xs: 24px;
-  --am-density-control-sm: 32px;
-  --am-density-control-lg: 40px;
-  --am-density-control-padding-sm: 6px;
+  --am-density-control-sm: 28px;
+  --am-density-control-lg: 36px;
+  --am-density-control-padding-sm: 8px;
   --am-density-control-padding: 10px;
   --am-density-control-padding-lg: 14px;
   --am-radius-check: 4px;
@@ -3101,6 +3101,7 @@
   --am-component-sidebar-min: 264px;
   --am-component-sidebar-max: 420px;
   --am-component-sidebar-rail: 56px;
+  --am-component-sidebar-header: 40px;
   --am-component-composer-min-height: 56px;
   --am-component-composer-max-height: 320px;
   --am-component-chat-width: 768px;
@@ -3122,7 +3123,7 @@
   --am-component-popover-width: 288px;
   --am-component-dialog-width: 512px;
   --am-component-dialog-narrow: 448px;
-  --am-component-header-height: 56px;
+  --am-component-header-height: 48px;
   --am-component-placeholder-height: 96px;
   --am-component-textarea-min-height: 64px;
   --am-component-editor-min-height: 480px;
@@ -3365,6 +3366,30 @@
   letter-spacing: 0px;
 }
 
+.am-typography-label-14-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4286;
+  letter-spacing: 0px;
+}
+
+.am-typography-label-13-strong {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2308;
+  letter-spacing: 0px;
+}
+
+.am-typography-label-12-strong {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3333;
+  letter-spacing: 0px;
+}
+
 .am-typography-button-16 {
   font-family: var(--font-sans);
   font-size: 16px;
@@ -3378,6 +3403,14 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4286;
+  letter-spacing: 0px;
+}
+
+.am-typography-button-13 {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3846;
   letter-spacing: 0px;
 }
 
@@ -3467,6 +3500,8 @@
 
 [data-layer="phone"] {
   --am-density-control-height: 48px;
+  --am-density-control-sm: 44px;
+  --am-density-control-lg: 56px;
   --am-radius-overlay: 16px;
 }
 

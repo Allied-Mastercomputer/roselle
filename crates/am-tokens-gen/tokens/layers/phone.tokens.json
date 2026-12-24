@@ -1,7 +1,13 @@
 {
   "density": {
+    "control-sm": {
+      "$value": "{primitive.size.control.44}"
+    },
     "control-height": {
       "$value": "{primitive.size.touch}"
+    },
+    "control-lg": {
+      "$value": "{primitive.size.control.56}"
     }
   },
   "radius": {

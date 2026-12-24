@@ -23,7 +23,7 @@ function Link({ to, label, side }: { readonly to: Sibling; readonly label: React
       <Chevron aria-hidden className="size-icon shrink-0 text-text-secondary transition-transform group-hover:text-text-primary" />
       <span className="flex min-w-0 flex-col">
         <span className="text-copy-13 text-text-secondary">{label}</span>
-        <span className="truncate text-label-16 font-medium text-text-primary">{to.title}</span>
+        <span className="truncate text-label-14-strong text-text-primary">{to.title}</span>
       </span>
     </a>
   );

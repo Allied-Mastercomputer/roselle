@@ -54,7 +54,7 @@ that float over a page. Colour roles keep their names; only the neutral steps un
   primary text), plus two page grounds; every step flips with the ground.
 - Materials: each elevation is one shadow list: a 1px ring, the shadows, and an outer 1px ring in the frame colour.
   On-page levels (base, small, medium, large) and floating ones (tooltip, menu, modal, fullscreen).
-- Controls: 32, 36 and 40px high with 6, 10 and 14px side padding.
+- Controls: 28, 32 and 36px high with 8, 10 and 14px side padding; fields (input, select, combobox) take the same sizes as buttons, and button text is 13px (16px on a large button). List rows follow the control height: 32 for sidebar, menu and select items, 36 for command items and table rows, 28 for tree rows.
 - The accent is the palette's own, kept for links, focus and a few marks.
 
 ## Syntax roles
