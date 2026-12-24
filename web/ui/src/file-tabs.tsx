@@ -65,7 +65,7 @@ export function FileTabs({
       role="tablist"
       aria-label={label}
       data-slot="file-tabs"
-      className={cn("flex h-control-lg items-stretch overflow-x-auto border-b border-line-subtle bg-surface-sunken", className)}
+      className={cn("flex h-control-lg items-stretch overflow-x-auto overflow-y-hidden border-b border-line-subtle bg-surface-sunken", className)}
     >
       {tabs.map((tab, index) => {
         const chosen = tab.id === active;
