@@ -15,8 +15,9 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 
 /**
  * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
- * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight when
- * the row overflows; arrow keys, Home and End move between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along
+ * the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs.
+ * `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
  */
 export function FileTabs({
   tabs,
@@ -37,7 +38,12 @@ export function FileTabs({
 }) {
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    row.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const strip = row.current;
+    const tab = strip?.querySelector<HTMLElement>("[aria-selected=true]")?.parentElement;
+    if (!strip || !tab) return;
+    const left = tab.offsetLeft - strip.offsetLeft;
+    if (left < strip.scrollLeft) strip.scrollLeft = left;
+    else if (left + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + tab.offsetWidth - strip.clientWidth;
   }, [active]);
   const move = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = tabs.length - 1;
