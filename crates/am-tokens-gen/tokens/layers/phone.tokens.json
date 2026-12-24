@@ -8,6 +8,15 @@
     },
     "control-lg": {
       "$value": "{primitive.size.control.56}"
+    },
+    "control-padding-sm": {
+      "$value": "{primitive.space.12}"
+    },
+    "control-padding": {
+      "$value": "{primitive.space.16}"
+    },
+    "control-padding-lg": {
+      "$value": "{primitive.space.20}"
     }
   },
   "radius": {
@@ -24,6 +33,12 @@
     },
     "label": {
       "$value": "{typography.label-14}"
+    },
+    "button-13": {
+      "$value": "{typography.button-16}"
+    },
+    "button-14": {
+      "$value": "{typography.button-16}"
     }
   }
 }

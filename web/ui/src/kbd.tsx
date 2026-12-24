@@ -7,7 +7,7 @@ export function Kbd({ className, ...props }: ComponentProps<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "inline-flex h-icon-lg min-w-icon-lg items-center justify-center rounded-control bg-surface-ground px-inset-tight font-sans text-label-12 text-text-secondary shadow-small",
+        "inline-flex h-icon-lg min-w-icon-lg items-center justify-center rounded-control bg-surface-ground px-inset-tight font-sans text-label-12 text-text-secondary border border-line-subtle",
         className,
       )}
       {...props}

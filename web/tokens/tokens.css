@@ -700,6 +700,8 @@
   --am-phone-margin-compact: 16px;
   --am-phone-margin-medium: 24px;
   --am-phone-text-scale-stack: 1.35;
+  --am-phone-chip: 32px;
+  --am-phone-avatar: 40px;
   --am-component-sidebar-width: 280px;
   --am-component-sidebar-min: 264px;
   --am-component-sidebar-max: 420px;
@@ -733,6 +735,12 @@
   --am-component-pane-min-height: 192px;
   --am-component-shell-inset: 8px;
   --am-component-shell-header: 48px;
+  --am-component-column-narrow: 80px;
+  --am-component-column-label: 144px;
+  --am-component-column-wide: 208px;
+  --am-component-page-narrow: 760px;
+  --am-component-page-width: 1120px;
+  --am-component-page-wide: 1320px;
 }
 
 .dark,
@@ -912,10 +920,17 @@
   --am-typography-secondary-line-height: 1.4286;
   --am-typography-label-font-size: 14px;
   --am-typography-label-line-height: 1.4286;
+  --am-typography-button-14-font-size: 16px;
+  --am-typography-button-14-line-height: 1.25;
+  --am-typography-button-13-font-size: 16px;
+  --am-typography-button-13-line-height: 1.25;
   --am-radius-overlay: var(--am-radius-fullscreen);
   --am-density-control-height: var(--am-primitive-size-touch);
   --am-density-control-sm: var(--am-primitive-size-control-44);
   --am-density-control-lg: var(--am-primitive-size-control-56);
+  --am-density-control-padding-sm: var(--am-primitive-space-12);
+  --am-density-control-padding: var(--am-primitive-space-16);
+  --am-density-control-padding-lg: var(--am-primitive-space-20);
 }
 
 [data-density="compact"] {

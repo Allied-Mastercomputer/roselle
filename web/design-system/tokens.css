@@ -3130,6 +3130,12 @@
   --am-component-pane-min-height: 192px;
   --am-component-shell-inset: 8px;
   --am-component-shell-header: 48px;
+  --am-component-column-narrow: 80px;
+  --am-component-column-label: 144px;
+  --am-component-column-wide: 208px;
+  --am-component-page-narrow: 760px;
+  --am-component-page-width: 1120px;
+  --am-component-page-wide: 1320px;
   --am-motion-fade-duration: 100ms;
   --am-motion-fade-delay: 0ms;
   --am-motion-slide-duration: 250ms;
@@ -3193,6 +3199,8 @@
   --am-phone-margin-compact: 16px;
   --am-phone-margin-medium: 24px;
   --am-phone-text-scale-stack: 1.35;
+  --am-phone-chip: 32px;
+  --am-phone-avatar: 40px;
   --font-sans: "Geist", "Inter", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --font-mono: "Geist Mono", "JetBrains Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace;
@@ -3502,6 +3510,9 @@
   --am-density-control-height: 48px;
   --am-density-control-sm: 44px;
   --am-density-control-lg: 56px;
+  --am-density-control-padding-sm: 12px;
+  --am-density-control-padding: 16px;
+  --am-density-control-padding-lg: 20px;
   --am-radius-overlay: 16px;
 }
 
@@ -3526,6 +3537,22 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.4286;
+  letter-spacing: 0px;
+}
+
+[data-layer="phone"] .am-typography-button-14 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0px;
+}
+
+[data-layer="phone"] .am-typography-button-13 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
   letter-spacing: 0px;
 }
 

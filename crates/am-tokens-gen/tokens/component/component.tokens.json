@@ -254,6 +254,52 @@
         },
         "$description": "A panel header."
       }
+    },
+    "column": {
+      "narrow": {
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        },
+        "$description": "A table or grid column for a number, a date, a cost or a short state."
+      },
+      "label": {
+        "$value": {
+          "value": 144,
+          "unit": "px"
+        },
+        "$description": "The label column of key and value rows."
+      },
+      "wide": {
+        "$value": {
+          "value": 208,
+          "unit": "px"
+        },
+        "$description": "A grid column for a name or a short title."
+      }
+    },
+    "page": {
+      "narrow": {
+        "$value": {
+          "value": 760,
+          "unit": "px"
+        },
+        "$description": "The widest a reading or form page grows."
+      },
+      "width": {
+        "$value": {
+          "value": 1120,
+          "unit": "px"
+        },
+        "$description": "The widest a working page grows."
+      },
+      "wide": {
+        "$value": {
+          "value": 1320,
+          "unit": "px"
+        },
+        "$description": "The widest a page with a side column grows."
+      }
     }
   }
 }

@@ -147,6 +147,22 @@
         "$value": 1.35,
         "$description": "At this system text scale and above, rows stack their parts vertically, the bottom bar shows icons only (a long press names them), and screens scroll rather than cut text."
       }
+    },
+    "chip": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "A chip, a tag or a small pill on a phone; its touch area is the touch target around it."
+    },
+    "avatar": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "A list row's leading avatar, icon tile or thumbnail."
     }
   }
 }

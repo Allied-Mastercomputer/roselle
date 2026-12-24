@@ -552,6 +552,8 @@ export const cssVar = {
   "phone.margin.compact": "--am-phone-margin-compact",
   "phone.margin.medium": "--am-phone-margin-medium",
   "phone.text-scale.stack": "--am-phone-text-scale-stack",
+  "phone.chip": "--am-phone-chip",
+  "phone.avatar": "--am-phone-avatar",
   "component.sidebar.width": "--am-component-sidebar-width",
   "component.sidebar.min": "--am-component-sidebar-min",
   "component.sidebar.max": "--am-component-sidebar-max",
@@ -585,6 +587,12 @@ export const cssVar = {
   "component.pane.min-height": "--am-component-pane-min-height",
   "component.shell.inset": "--am-component-shell-inset",
   "component.shell.header": "--am-component-shell-header",
+  "component.column.narrow": "--am-component-column-narrow",
+  "component.column.label": "--am-component-column-label",
+  "component.column.wide": "--am-component-column-wide",
+  "component.page.narrow": "--am-component-page-narrow",
+  "component.page.width": "--am-component-page-width",
+  "component.page.wide": "--am-component-page-wide",
 } as const;
 
 /** A token path. */

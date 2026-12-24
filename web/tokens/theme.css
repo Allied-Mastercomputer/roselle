@@ -414,6 +414,12 @@
   --spacing-pane-min-height: var(--am-component-pane-min-height);
   --spacing-shell-inset: var(--am-component-shell-inset);
   --spacing-shell-header: var(--am-component-shell-header);
+  --spacing-column-narrow: var(--am-component-column-narrow);
+  --spacing-column-label: var(--am-component-column-label);
+  --spacing-column-wide: var(--am-component-column-wide);
+  --spacing-page-narrow: var(--am-component-page-narrow);
+  --spacing-page-width: var(--am-component-page-width);
+  --spacing-page-wide: var(--am-component-page-wide);
   --spacing: var(--am-primitive-space-4);
   --spacing-0: var(--am-primitive-space-0);
   --spacing-0\.5: var(--am-primitive-space-2);
