@@ -1,6 +1,6 @@
 # DiffView
 
-The change to one file: a header with its path (the old path first when it moved) and the count of added and removed lines, then the lines, unified or split, with the changed words marked and unchanged stretches folded into rows that open. Only the lines in sight are drawn; give the view a height. `before` is empty for a new file, `after` for a deleted one.
+The change to one file: a header with its path (the old path first when it moved) and the count of added and removed lines, then the lines, unified or split, with the changed words marked and unchanged stretches folded into rows that open, or, with `hunkHeaders`, each hunk under its `@@` line as git prints it. Only the lines in sight are drawn; give the view a height. `before` is empty for a new file, `after` for a deleted one.
 
 ## Props
 
@@ -13,6 +13,7 @@ The change to one file: a header with its path (the old path first when it moved
 | `before` (required) | `string` |  |  |
 | `after` (required) | `string` |  |  |
 | `layout` | `DiffLayout` | `"unified"` |  |
+| `hunkHeaders` | `boolean` | `false` |  |
 | `className` | `string` |  |  |
 
 ## Parts
@@ -35,6 +36,7 @@ How many lines a change added and removed, in the success and danger colours: "+
 
 - **Unified**: One column: removed lines above the added ones, changed words marked, unchanged stretches folded.
 - **Split**: The two versions side by side.
+- **Hunk Headers**: Each hunk under its `@@` line, as git prints it, instead of folded rows.
 - **Moved**: A file that moved shows its old path first.
 - **New File**: A new file: every line added.
 - **Counts**: The counts on their own, as a file row shows them.

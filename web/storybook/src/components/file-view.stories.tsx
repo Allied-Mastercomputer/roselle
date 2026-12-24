@@ -34,6 +34,13 @@ export const LongFile: StoryObj = {
   render: () => <FileView path="src/refunds/generated/batches.ts" contents={long} copyLabel="Copy file" className="h-editor-min-height max-w-page-narrow" />,
 };
 
+/** Opened at a line far down: it shows near the top, marked with the lines around it. */
+export const AtLine: StoryObj = {
+  render: () => (
+    <FileView path="src/refunds/generated/batches.ts" contents={long} line={2000} selected={{ start: 2000, end: 2003 }} copyLabel="Copy file" className="h-editor-min-height max-w-page-narrow" />
+  ),
+};
+
 /** A language the code blocks do not highlight shows as plain text. */
 export const PlainText: StoryObj = {
   render: () => (

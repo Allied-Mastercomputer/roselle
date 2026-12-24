@@ -1,6 +1,6 @@
 # FileView
 
-A file of the repository to read: a header with its path and a copy button, then its lines, numbered and coloured by the theme's syntax roles. Only the lines in sight are drawn, so a file of thousands of lines stays light; give the view a height (the pane it fills). `selected` marks a range of lines, such as the passage a statement cites; with `onSelect` the reader can pick a range by its line numbers.
+A file of the repository to read: a header with its path and a copy button, then its lines, numbered and coloured by the theme's syntax roles. Only the lines in sight are drawn, so a file of thousands of lines stays light; give the view a height (the pane it fills). `line` opens the view at a line (it shows near the top); `selected` marks a range of lines, such as the passage a statement cites; with `onSelect` the reader can pick a range by its line numbers.
 
 ## Props
 
@@ -10,6 +10,7 @@ A file of the repository to read: a header with its path and a copy button, then
 |---|---|---|---|
 | `path` (required) | `string` |  |  |
 | `contents` (required) | `string` |  |  |
+| `line` | `number` |  |  |
 | `selected` | `LineRange` |  |  |
 | `onSelect` | `(range: LineRange \| undefined) => void` |  |  |
 | `copyLabel` (required) | `string` |  |  |
@@ -44,6 +45,7 @@ The header row of a file or diff view: an icon, the path, then whatever the view
 - **Cited**: A file in the pane, with the lines a statement cites marked.
 - **Pick Lines**: The reader picks lines by their numbers; the range shows below.
 - **Long File**: Over five thousand lines: only the lines in sight are drawn.
+- **At Line**: Opened at a line far down: it shows near the top, marked with the lines around it.
 - **Plain Text**: A language the code blocks do not highlight shows as plain text.
 - **Path**: A path on its own: the folders give way first.
 

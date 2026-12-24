@@ -916,8 +916,8 @@ export declare function LineCounts(props: LineCountsProps): React.JSX.Element;
 /**
  * The change to one file: a header with its path (the old path first when it moved) and the count of added and
  * removed lines, then the lines, unified or split, with the changed words marked and unchanged stretches folded
- * into rows that open. Only the lines in sight are drawn; give the view a height. `before` is empty for a new file,
- * `after` for a deleted one.
+ * into rows that open, or, with `hunkHeaders`, each hunk under its `@@` line as git prints it. Only the lines in sight
+ * are drawn; give the view a height. `before` is empty for a new file, `after` for a deleted one.
  */
 export interface DiffViewProps {
   path: string;
@@ -928,6 +928,10 @@ export interface DiffViewProps {
    * @default "unified"
    */
   layout?: DiffLayout;
+  /**
+   * @default false
+   */
+  hunkHeaders?: boolean;
   className?: string;
 }
 export declare function DiffView(props: DiffViewProps): React.JSX.Element;
@@ -1254,8 +1258,8 @@ export declare const FileTab: any;
 
 /**
  * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
- * and a close button when `onClose` is given. The chosen tab sits on the view's ground; arrow keys, Home and End move
- * between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight when
+ * the row overflows; arrow keys, Home and End move between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
  */
 export interface FileTabsProps {
   tabs: readonly FileTab[];
@@ -1299,12 +1303,14 @@ export declare function ViewHeader(props: ViewHeaderProps): React.JSX.Element;
 /**
  * A file of the repository to read: a header with its path and a copy button, then its lines, numbered and coloured
  * by the theme's syntax roles. Only the lines in sight are drawn, so a file of thousands of lines stays light; give
- * the view a height (the pane it fills). `selected` marks a range of lines, such as the passage a statement cites;
- * with `onSelect` the reader can pick a range by its line numbers.
+ * the view a height (the pane it fills). `line` opens the view at a line (it shows near the top); `selected` marks a
+ * range of lines, such as the passage a statement cites; with `onSelect` the reader can pick a range by its line
+ * numbers.
  */
 export interface FileViewProps {
   path: string;
   contents: string;
+  line?: number;
   selected?: LineRange;
   onSelect?: (range: LineRange | undefined) => void;
   copyLabel: string;

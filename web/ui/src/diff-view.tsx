@@ -30,8 +30,8 @@ export function LineCounts({
 /**
  * The change to one file: a header with its path (the old path first when it moved) and the count of added and
  * removed lines, then the lines, unified or split, with the changed words marked and unchanged stretches folded
- * into rows that open. Only the lines in sight are drawn; give the view a height. `before` is empty for a new file,
- * `after` for a deleted one.
+ * into rows that open, or, with `hunkHeaders`, each hunk under its `@@` line as git prints it. Only the lines in sight
+ * are drawn; give the view a height. `before` is empty for a new file, `after` for a deleted one.
  */
 export function DiffView({
   path,
@@ -39,6 +39,7 @@ export function DiffView({
   before,
   after,
   layout = "unified",
+  hunkHeaders = false,
   className,
 }: {
   readonly path: string;
@@ -46,6 +47,7 @@ export function DiffView({
   readonly before: string;
   readonly after: string;
   readonly layout?: DiffLayout;
+  readonly hunkHeaders?: boolean;
   readonly className?: string;
 }) {
   registerCodeViews();
@@ -60,7 +62,10 @@ export function DiffView({
   );
   const added = diff.hunks.reduce((sum, hunk) => sum + hunk.additionLines, 0);
   const removed = diff.hunks.reduce((sum, hunk) => sum + hunk.deletionLines, 0);
-  const options = useMemo(() => ({ ...viewOptions, diffStyle: layout }), [layout]);
+  const options = useMemo(
+    () => ({ ...viewOptions, diffStyle: layout, hunkSeparators: hunkHeaders ? "metadata" : "line-info" }) as const,
+    [layout, hunkHeaders],
+  );
   return (
     <figure
       data-slot="diff-view"

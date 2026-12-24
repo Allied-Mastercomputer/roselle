@@ -1,6 +1,6 @@
-import { File, Virtualizer } from "@pierre/diffs/react";
+import { File, Virtualizer, useVirtualizer } from "@pierre/diffs/react";
 import { FileCodeIcon } from "lucide-react";
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { cn } from "./cn";
 import { languageOfPath, registerCodeViews, viewOptions } from "./code-view";
 import { CopyButton } from "./copy-button";
@@ -33,15 +33,60 @@ export function ViewHeader({ path, children }: { readonly path: ReactNode; reado
   );
 }
 
+/** How many lines show above the line a view opens at. */
+const lead = 3;
+
+/**
+ * Scrolls the view it sits in so `line` shows near the top. Rows out of sight are not drawn and their height is only
+ * estimated, so it steps: from the drawn row nearest the line it scrolls by whole rows, and again once the rows there
+ * are drawn, until the line's own row is placed.
+ */
+function OpenAtLine({ line }: { readonly line: number | undefined }) {
+  const virtualizer = useVirtualizer();
+  useEffect(() => {
+    if (line === undefined || !virtualizer) return;
+    let frame = 0;
+    let tries = 0;
+    const seek = () => {
+      const root = virtualizer.getRoot();
+      const rows =
+        root instanceof HTMLElement
+          ? root.querySelector("diffs-container")?.shadowRoot?.querySelectorAll<HTMLElement>("[data-line]")
+          : undefined;
+      if (!(root instanceof HTMLElement) || !rows || rows.length === 0) {
+        if (++tries < 60) frame = requestAnimationFrame(seek);
+        return;
+      }
+      let anchor = rows[0];
+      for (const row of rows) {
+        if (Math.abs(Number(row.dataset.line) - line) < Math.abs(Number(anchor?.dataset.line) - line)) anchor = row;
+      }
+      if (!anchor) return;
+      const at = Number(anchor.dataset.line);
+      const box = anchor.getBoundingClientRect();
+      const origin = root.getBoundingClientRect().top - root.scrollTop;
+      virtualizer.scrollTo({ top: Math.max(0, box.top - origin + (line - lead - at) * box.height) });
+      if (at !== line && ++tries < 60) frame = requestAnimationFrame(seek);
+    };
+    frame = requestAnimationFrame(seek);
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [virtualizer, line]);
+  return null;
+}
+
 /**
  * A file of the repository to read: a header with its path and a copy button, then its lines, numbered and coloured
  * by the theme's syntax roles. Only the lines in sight are drawn, so a file of thousands of lines stays light; give
- * the view a height (the pane it fills). `selected` marks a range of lines, such as the passage a statement cites;
- * with `onSelect` the reader can pick a range by its line numbers.
+ * the view a height (the pane it fills). `line` opens the view at a line (it shows near the top); `selected` marks a
+ * range of lines, such as the passage a statement cites; with `onSelect` the reader can pick a range by its line
+ * numbers.
  */
 export function FileView({
   path,
   contents,
+  line,
   selected,
   onSelect,
   copyLabel,
@@ -49,6 +94,7 @@ export function FileView({
 }: {
   readonly path: string;
   readonly contents: string;
+  readonly line?: number | undefined;
   readonly selected?: LineRange | undefined;
   readonly onSelect?: (range: LineRange | undefined) => void;
   readonly copyLabel: string;
@@ -77,6 +123,7 @@ export function FileView({
       </ViewHeader>
       <Virtualizer className="min-h-0 flex-1 overflow-auto">
         <File file={file} options={options} selectedLines={selected ?? null} />
+        <OpenAtLine line={line} />
       </Virtualizer>
     </figure>
   );

@@ -17,6 +17,11 @@ export const Split: StoryObj = {
   render: () => <DiffView path="src/refunds/batch.ts" before={before} after={after} layout="split" className="h-editor-min-height max-w-page-width" />,
 };
 
+/** Each hunk under its `@@` line, as git prints it, instead of folded rows. */
+export const HunkHeaders: StoryObj = {
+  render: () => <DiffView path="src/refunds/batch.ts" before={before} after={after} hunkHeaders className="h-editor-min-height max-w-page-narrow" />,
+};
+
 /** A file that moved shows its old path first. */
 export const Moved: StoryObj = {
   render: () => (

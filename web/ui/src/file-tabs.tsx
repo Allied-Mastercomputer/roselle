@@ -1,5 +1,5 @@
 import { FileCodeIcon, XIcon } from "lucide-react";
-import type { KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import { Button } from "./button";
 import { cn } from "./cn";
 import { focusRing } from "./styles";
@@ -15,8 +15,8 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 
 /**
  * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
- * and a close button when `onClose` is given. The chosen tab sits on the view's ground; arrow keys, Home and End move
- * between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight when
+ * the row overflows; arrow keys, Home and End move between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
  */
 export function FileTabs({
   tabs,
@@ -35,6 +35,10 @@ export function FileTabs({
   readonly closeLabel?: string;
   readonly className?: string;
 }) {
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    row.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [active]);
   const move = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = tabs.length - 1;
     const to =
@@ -47,11 +51,11 @@ export function FileTabs({
     if (!tab) return;
     event.preventDefault();
     onSelect(tab.id);
-    const row = event.currentTarget.closest("[role=tablist]");
-    row?.querySelectorAll<HTMLButtonElement>("[role=tab]")[to ?? 0]?.focus();
+    row.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[to ?? 0]?.focus();
   };
   return (
     <div
+      ref={row}
       role="tablist"
       aria-label={label}
       data-slot="file-tabs"
