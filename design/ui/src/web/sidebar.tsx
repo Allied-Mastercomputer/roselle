@@ -14,7 +14,7 @@ const RailContext = createContext(false);
  */
 export function Sidebar({ rail = false, className, ...props }: ComponentProps<"nav"> & { readonly rail?: boolean }) {
   return (
-    <RailContext value={rail}>
+    <RailContext.Provider value={rail}>
       <nav
         data-slot="sidebar"
         data-rail={rail || undefined}
@@ -25,7 +25,7 @@ export function Sidebar({ rail = false, className, ...props }: ComponentProps<"n
         )}
         {...props}
       />
-    </RailContext>
+    </RailContext.Provider>
   );
 }
 

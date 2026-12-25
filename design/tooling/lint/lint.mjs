@@ -52,6 +52,11 @@ export const RULES = [
     pattern: /--am-primitive-|\bprimitive\.[a-z]/,
   },
   {
+    name: "context-element",
+    what: "a context rendered as an element, which only the newest React takes; the design tool runs an older one, use its Provider",
+    pattern: /<\w*Context\s+value=/,
+  },
+  {
     name: "unknown-line",
     what: "a line token that does not exist, so nothing sets its colour; use subtle, strong, input or focus",
     pattern: new RegExp(`\\b(?:${PAINT})(?:-[trblxy])?-line-(?!(?:subtle|strong|input|focus)(?![\\w-]))[a-z][\\w-]*`),
