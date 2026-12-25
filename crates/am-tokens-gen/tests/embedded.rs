@@ -45,7 +45,9 @@ fn an_app_theme_lays_over_both_grounds() {
     assert!(theme
         .css
         .contains("[data-theme=\"dusk\"] {\n  color-scheme: light;\n  --am-color-accent-default: var(--am-primitive-color-teal-700);"));
-    assert!(theme.css.contains("[data-mode=\"dark\"] [data-theme=\"dusk\"]:not([data-mode=\"light\"]) {\n  color-scheme: dark;"));
+    assert!(theme
+        .css
+        .contains("[data-mode=\"dark\"] [data-theme=\"dusk\"]:not([data-mode=\"light\"]) {\n  color-scheme: dark;"));
     assert!(theme.css.contains("--am-color-surface-ground: var(--am-primitive-color-brand-950);"));
     let base = Contexts::read(&allied().unwrap()).unwrap();
     let themed =
