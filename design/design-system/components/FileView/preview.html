@@ -1,0 +1,27 @@
+<!-- @dsCard group="Web" height=2368 width=720 -->
+<div id="root"></div>
+<script>(function(){var e=Object.defineProperty,t=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),n=(t,n)=>{let r=Object.setPrototypeOf({},null);for(var i in t)e(r,i,{get:t[i],enumerable:!0});return n&1||e(r,Symbol.toStringTag,{value:`Module`}),n&2?r:Object.preventExtensions(r)},r=t(((e,t)=>{t.exports=globalThis.React})),i=t(((e,t)=>{t.exports=globalThis.Allied})),a=r(),o=i(),s=globalThis.React;s.Fragment;function c(e,t,n){return s.createElement(e,n===void 0?t:Object.assign({},t,{key:n}))}var l=c,u=n({AtLine:()=>_,Cited:()=>p,LongFile:()=>g,Path:()=>y,PickLines:()=>m,PlainText:()=>v,default:()=>d}),d={title:`Web/FileView`,component:o.FileView},f=`import { settle } from "./ledger";
+import type { Batch, Refund } from "./types";
+
+/** Groups refunds by a key, keeping their order. */
+function groupBy<T, K>(items: readonly T[], key: (item: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const item of items) {
+    const k = key(item);
+    groups.set(k, [...(groups.get(k) ?? []), item]);
+  }
+  return groups;
+}
+
+/** Sends one batch per currency to the bank. */
+export async function runBatch(refunds: Refund[], retries = 3): Promise<Batch[]> {
+  const byCurrency = groupBy(refunds, (r) => r.currency);
+  const batches: Batch[] = [];
+  for (const [currency, items] of byCurrency) {
+    batches.push(await settle({ currency, items, retries }));
+  }
+  return batches; // every batch waits for the bank's answer
+}
+`,p={render:()=>c(o.FileView,{path:`src/refunds/batch.ts`,contents:f,selected:{start:15,end:21},copyLabel:`Copy file`,className:`h-editor-min-height max-w-page-narrow`})},m={render:function(){let[e,t]=(0,a.useState)({start:5,end:12});return l(`div`,{className:`flex max-w-page-narrow flex-col gap-row-gap`,children:[c(o.FileView,{path:`src/refunds/batch.ts`,contents:f,selected:e,onSelect:t,copyLabel:`Copy file`,className:`h-editor-min-height`}),c(`span`,{className:`font-mono text-label-12-mono text-text-secondary`,children:e?`lines ${String(e.start)}–${String(e.end)}`:`no lines picked`})]})}},h=Array.from({length:250},(e,t)=>f.replaceAll(`runBatch`,`runBatch${String(t+1)}`)).join(`
+`),g={render:()=>c(o.FileView,{path:`src/refunds/generated/batches.ts`,contents:h,copyLabel:`Copy file`,className:`h-editor-min-height max-w-page-narrow`})},_={render:()=>c(o.FileView,{path:`src/refunds/generated/batches.ts`,contents:h,line:2e3,selected:{start:2e3,end:2003},copyLabel:`Copy file`,className:`h-editor-min-height max-w-page-narrow`})},v={render:()=>c(o.FileView,{path:`deploy/Procfile`,contents:`web: bin/server --port $PORT
+worker: bin/worker --queue refunds`,copyLabel:`Copy file`,className:`h-placeholder-height max-w-page-narrow`})},y={render:()=>l(`div`,{className:`flex w-column-wide flex-col gap-row-gap`,children:[c(o.FilePath,{path:`src/refunds/batch.ts`}),c(o.FilePath,{path:`services/payments/internal/settlement/providers/bank/transfer_batch.rs`})]})},b=t(((e,t)=>{t.exports=globalThis.ReactDOM}))(),x=e=>e.replace(/([a-z0-9])([A-Z])/g,`$1 $2`);function S({meta:e,story:t}){let n={...e.args,...t.args},r={args:n},i=t.component??e.component,a=()=>t.render?t.render(n,r):c(i,{...n});for(let n of[...t.decorators??[],...e.decorators??[]]){let e=a;a=()=>n(e,r)}return c(a,{})}function C(e,t){let n=e.default;(0,b.createRoot)(document.getElementById(`root`)).render(c(`div`,{className:`flex flex-col gap-section-gap p-card-padding`,children:t.map(r=>l(`section`,{className:`flex flex-col gap-row-gap`,children:[t.length>1&&c(`p`,{className:`text-caption text-muted-foreground`,children:e[r].name??x(r)}),c(`div`,{children:c(S,{meta:n,story:e[r]})})]},r))}))}C(u,[`Cited`,`PickLines`,`LongFile`,`AtLine`,`PlainText`,`Path`])})();</script>

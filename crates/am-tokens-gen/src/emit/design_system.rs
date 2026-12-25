@@ -1,4 +1,4 @@
-//! The design-system outputs in `web/design-system/`: `tokens.json`, the tokens as flat lists (colours and shadows
+//! The design-system outputs in `design/design-system/`: `tokens.json`, the tokens as flat lists (colours and shadows
 //! per theme, type styles, spacing with its compact value, radius, border width, layout sizes, durations and
 //! easings, and the font faces in `fonts/`), and `tokens.css`, the custom properties and font faces that list compiles
 //! to. With the hand-written `README.md` and cover in the same folder they form a browsable design system that tools
@@ -25,7 +25,7 @@ const SHOWN: [(&str, bool); 2] = [("github", false), ("steel", true)];
 const CSS_HEADER: &str = "/* Allied Design System — generated from tokens.json */\n";
 
 /// The font faces the design system ships in `fonts/`, from the repository root; `pnpm design-system` in
-/// `web/storybook` writes the list and the files from the font packages.
+/// `design/storybook` writes the list and the files from the font packages.
 pub const FONTS: &str = "crates/am-tokens-gen/fonts.json";
 
 /// A font face in `fonts/`: one file of a family, with the weights and characters it covers.
@@ -481,7 +481,7 @@ pub fn tokens_json(doc: &Document, version: &str) -> Result<String, Error> {
             "source": "github",
             "repo": "Allied-Mastercomputer/roselle",
             "ref": format!("v{version}"),
-            "package": "web/design-system",
+            "package": "design/design-system",
             "paths": { "tokens": ["crates/am-tokens-gen/tokens"] }
         }),
     );

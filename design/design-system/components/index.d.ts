@@ -1,0 +1,3259 @@
+// The components on `window.Allied`, typed for reading: the bundle is plain JavaScript over the page's React.
+// Generated from @allied/ui; edit the components there.
+import type * as React from "react";
+
+// badge
+
+/**
+ * A short label: a count, a kind or a run state.
+ */
+export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
+  /**
+   * @default "default"
+   */
+  variant?: "default" | "secondary" | "outline" | "accent" | "destructive" | "waiting" | "running" | "success" | "danger" | "warning" | "info";
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm";
+  /**
+   * @default false
+   */
+  asChild?: boolean;
+}
+export declare function Badge(props: BadgeProps): React.JSX.Element;
+
+// button
+
+/**
+ * The classes of a button by variant and size, for elements that look like one.
+ */
+export declare const buttonVariants: (props?: (ConfigVariants<{ variant: { default: string; secondary: string; outline: string; ghost: string; destructive: string; warning: string; accent: string; link: string; }; size: { sm: string; default: string; lg: string; icon: string; "icon-sm": string; "icon-xs": string; }; }> & ClassProp) | undefined) => string;
+
+/**
+ * A button; `asChild` renders its single child (a link, say) with the button's look.
+ */
+export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
+  /**
+   * @default "default"
+   */
+  variant?: "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "warning" | "ghost";
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-xs";
+  /**
+   * @default false
+   */
+  asChild?: boolean;
+}
+export declare function Button(props: ButtonProps): React.JSX.Element;
+
+// card
+
+/**
+ * A raised surface grouping related content.
+ */
+export interface CardProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function Card(props: CardProps): React.JSX.Element;
+
+/**
+ * The card's title row, with room for an action at the end.
+ */
+export interface CardHeaderProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CardHeader(props: CardHeaderProps): React.JSX.Element;
+
+/**
+ * The card's title.
+ */
+export interface CardTitleProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CardTitle(props: CardTitleProps): React.JSX.Element;
+
+/**
+ * A line under the card's title.
+ */
+export interface CardDescriptionProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CardDescription(props: CardDescriptionProps): React.JSX.Element;
+
+/**
+ * An action at the end of the card's header.
+ */
+export interface CardActionProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CardAction(props: CardActionProps): React.JSX.Element;
+
+/**
+ * The card's body.
+ */
+export interface CardContentProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CardContent(props: CardContentProps): React.JSX.Element;
+
+/**
+ * The card's closing row.
+ */
+export interface CardFooterProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CardFooter(props: CardFooterProps): React.JSX.Element;
+
+// checkbox
+
+/**
+ * A box that is checked, unchecked or, with `checked="indeterminate"`, part of a set that is partly checked.
+ */
+export interface CheckboxProps extends React.ComponentPropsWithRef<"button"> {
+  checked?: CheckboxPrimitive.CheckedState;
+  defaultChecked?: CheckboxPrimitive.CheckedState;
+  required?: boolean;
+  onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void;
+  asChild?: boolean;
+}
+export declare function Checkbox(props: CheckboxProps): React.JSX.Element;
+
+// choicebox
+
+/**
+ * A set of large choices of which one is picked; lays its items out in a grid.
+ */
+export interface ChoiceboxProps extends React.ComponentPropsWithRef<"div"> {
+  name?: string;
+  form?: string;
+  required?: boolean;
+  disabled?: boolean;
+  dir?: Direction;
+  orientation?: Orientation;
+  loop?: boolean;
+  defaultValue?: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  asChild?: boolean;
+}
+export declare function Choicebox(props: ChoiceboxProps): React.JSX.Element;
+
+/**
+ * One large choice: a title, a line under it, and the round mark on the right.
+ */
+export interface ChoiceboxItemProps extends React.ComponentPropsWithRef<"button"> {
+  value: string;
+  asChild?: boolean;
+  checked?: boolean;
+  required?: boolean;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ChoiceboxItem(props: ChoiceboxItemProps): React.JSX.Element;
+
+/**
+ * A large choice that is on or off by itself, for a set where several can be picked.
+ */
+export interface ChoiceboxCheckProps extends React.ComponentPropsWithRef<"button"> {
+  defaultChecked?: CheckboxPrimitive.CheckedState;
+  asChild?: boolean;
+  checked?: CheckboxPrimitive.CheckedState;
+  required?: boolean;
+  onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ChoiceboxCheck(props: ChoiceboxCheckProps): React.JSX.Element;
+
+// citation
+
+/**
+ * A numbered mark after a claim in an answer; pressed, it shows the source: its `title`, where it is (`detail`: a
+ * path and line, an address) and an excerpt.
+ */
+export interface CitationProps {
+  index: number;
+  title: string;
+  detail?: string;
+  children?: React.ReactNode;
+}
+export declare function Citation(props: CitationProps): React.JSX.Element;
+
+/**
+ * The sources an answer used, as a titled list.
+ */
+export interface SourceListProps {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function SourceList(props: SourceListProps): React.JSX.Element;
+
+/**
+ * One source in a `SourceList`, with the number its citations carry; `onSelect` opens it.
+ */
+export interface SourceProps {
+  index: number;
+  title: string;
+  detail?: string;
+  onSelect?: () => void;
+}
+export declare function Source(props: SourceProps): React.JSX.Element;
+
+// cn
+
+/**
+ * Joins class names; a later Tailwind class wins over an earlier one of the same group.
+ */
+export declare const cn: (...inputs: ClassValue[]) => string;
+
+// code-block
+
+/**
+ * A block of code, coloured by the theme's syntax roles. A header with the file name, the language and a copy button
+ * shows when there is a `title`; without one the copy button appears over the block. Lines are numbered (from
+ * `startLine`) unless `lineNumbers` is off; `highlight`, `added` and `removed` mark lines by number, and a `diff`
+ * block marks its own + and − lines. A block longer than `collapseAfter` lines opens with a "show more" row.
+ */
+export interface CodeBlockProps {
+  code: string;
+  language?: string;
+  title?: string;
+  copyLabel: string;
+  /**
+   * @default true
+   */
+  lineNumbers?: boolean;
+  /**
+   * @default 1
+   */
+  startLine?: number;
+  /**
+   * @default []
+   */
+  highlight?: readonly number[];
+  /**
+   * @default []
+   */
+  added?: readonly number[];
+  /**
+   * @default []
+   */
+  removed?: readonly number[];
+  /**
+   * @default 20
+   */
+  collapseAfter?: number;
+  /**
+   * @default "Show {count} more lines"
+   */
+  moreLabel?: string;
+  /**
+   * @default "Show fewer lines"
+   */
+  lessLabel?: string;
+  className?: string;
+}
+export declare function CodeBlock(props: CodeBlockProps): React.JSX.Element;
+
+/**
+ * Code inside a sentence: a name, a path, a command.
+ */
+export interface InlineCodeProps extends React.ComponentPropsWithRef<"code"> {}
+export declare function InlineCode(props: InlineCodeProps): React.JSX.Element;
+
+// collapsible
+
+/**
+ * A block that shows or hides its content.
+ */
+export interface CollapsibleProps extends React.ComponentPropsWithRef<"div"> {
+  defaultOpen?: boolean;
+  open?: boolean;
+  disabled?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  asChild?: boolean;
+}
+export declare function Collapsible(props: CollapsibleProps): React.JSX.Element;
+
+/**
+ * What opens and closes the block.
+ */
+export interface CollapsibleTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function CollapsibleTrigger(props: CollapsibleTriggerProps): React.JSX.Element;
+
+/**
+ * The content shown while the block is open.
+ */
+export interface CollapsibleContentProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  asChild?: boolean;
+}
+export declare function CollapsibleContent(props: CollapsibleContentProps): React.JSX.Element;
+
+// command-card
+
+/**
+ * A command the agent ran, as a card: its state, the command after a prompt sign, the exit code when it is not 0, how
+ * long it took, a copy button and, with `onRerun`, a button that runs it again. With `output` the card opens on what
+ * the command printed, ANSI colours kept. `exitLabel` words the exit code, with `{code}` for the number.
+ */
+export interface CommandCardProps {
+  command: string;
+  status: RunStatus;
+  exitCode?: number;
+  duration?: string;
+  output?: string;
+  outputLabel: string;
+  copyLabel: string;
+  onRerun?: () => void;
+  /**
+   * @default "Run again"
+   */
+  rerunLabel?: string;
+  /**
+   * @default "exit {code}"
+   */
+  exitLabel?: string;
+  /**
+   * @default false
+   */
+  defaultOpen?: boolean;
+  className?: string;
+}
+export declare function CommandCard(props: CommandCardProps): React.JSX.Element;
+
+// composer
+
+/**
+ * One completion of what is being written: its text and a line about it.
+ */
+export declare const ComposerOption: any;
+
+/**
+ * The completions offered while something is written (commands, mentions).
+ */
+export declare const ComposerOptions: any;
+
+/**
+ * Where a message is written: a raised field that grows with its text, tools on the left of its bottom row and the
+ * send button on the right. Enter sends, Shift+Enter breaks the line. While `busy` with nothing written, the send
+ * button stops the answer instead. `options` opens a list over the field, moved with the arrow keys; `attachments`
+ * are the chips of what goes along, and `ready` lets them be sent without text.
+ */
+export interface ComposerProps {
+  value: string;
+  /**
+   * Takes the new text and where the caret stands in it.
+   */
+  onValueChange: (value: string, caret: number) => void;
+  onSubmit: (value: string) => void;
+  onStop?: () => void;
+  onPaste?: (event: ClipboardEvent<HTMLTextAreaElement>) => void;
+  /**
+   * @default false
+   */
+  busy?: boolean;
+  /**
+   * @default false
+   */
+  ready?: boolean;
+  placeholder: string;
+  sendLabel: string;
+  stopLabel: string;
+  options?: ComposerOptions;
+  attachments?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  tools?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  className?: string;
+}
+export declare function Composer(props: ComposerProps): React.JSX.Element;
+
+// copy-button
+
+/**
+ * A small button that copies `text` and shows a tick for a moment; `label` names it for assistive technology and
+ * `copiedLabel` is read out once the text is copied.
+ */
+export interface CopyButtonProps {
+  text: string;
+  label: string;
+  /**
+   * @default label
+   */
+  copiedLabel?: string;
+  className?: string;
+}
+export declare function CopyButton(props: CopyButtonProps): React.JSX.Element;
+
+// empty-state
+
+/**
+ * What a place holds when it holds nothing yet: what is missing and what to do next, with the action to do it.
+ * `icon` sits in a raised tile above the title.
+ */
+export interface EmptyStateProps {
+  title: string;
+  hint: string;
+  icon?: LucideIcon;
+  children?: React.ReactNode;
+}
+export declare function EmptyState(props: EmptyStateProps): React.JSX.Element;
+
+// entity
+
+/**
+ * One thing in a list (a project, a source, a person): `leading` (an avatar or icon), a `title` and a line under it on
+ * the left, and `trailing` (a time, a status, actions) on the right. `loading` shows its shape before the data comes.
+ */
+export interface EntityProps {
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  title?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  loading?: boolean;
+  className?: string;
+}
+export declare function Entity(props: EntityProps): React.JSX.Element;
+
+/**
+ * Entities one under the other, split by hairlines.
+ */
+export interface EntityListProps {
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function EntityList(props: EntityListProps): React.JSX.Element;
+
+// error-card
+
+/**
+ * A failure that stops a whole area (an answer that could not be made, a scan that broke): the icon, the `title`, a
+ * line of what to do, and an `action` to try again.
+ */
+export interface ErrorCardProps {
+  title: ReactNode;
+  children?: React.ReactNode;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  className?: string;
+}
+export declare function ErrorCard(props: ErrorCardProps): React.JSX.Element;
+
+// error-text
+
+/**
+ * What went wrong, said in one red line under or beside what it concerns; `label` names the place in bold first.
+ */
+export interface ErrorTextProps extends React.ComponentPropsWithRef<"p"> {
+  label?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ErrorText(props: ErrorTextProps): React.JSX.Element;
+
+// field
+
+/**
+ * One control with its label above, a description under it and, when `error` is set, the error in its place. The
+ * single child (an input, a select trigger, a textarea) gets the id, `aria-describedby` and `aria-invalid`.
+ */
+export interface FieldProps {
+  label: ReactNode;
+  description?: string | number | bigint | boolean | ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  error?: string | number | bigint | boolean | ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function Field(props: FieldProps): React.JSX.Element;
+
+// fieldset
+
+/**
+ * Related controls in one framed group: the legend and a line under it, the controls, and a sunken footer for a hint
+ * and the actions. `disabled` turns every control inside off at once.
+ */
+export interface FieldsetProps extends React.ComponentPropsWithRef<"fieldset"> {
+  legend: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  footer?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Fieldset(props: FieldsetProps): React.JSX.Element;
+
+// form-step
+
+/**
+ * One numbered part of a page that is filled in from top to bottom.
+ */
+export interface FormStepProps {
+  step: number;
+  title: string;
+  children: React.ReactNode;
+}
+export declare function FormStep(props: FormStepProps): React.JSX.Element;
+
+// gauge
+
+/**
+ * A share from 0 to 100 as a ring with a gap at the top. `tone` colours it; `auto` goes from danger through warning
+ * to success as the share grows. `showValue` prints the number inside (not at the small size); `label` names the
+ * share for assistive technology.
+ */
+export interface GaugeProps {
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
+  value: number;
+  label: string;
+  /**
+   * @default "auto"
+   */
+  tone?: "accent" | "success" | "danger" | "warning" | "auto";
+  /**
+   * @default false
+   */
+  showValue?: boolean;
+  className?: string;
+}
+export declare function Gauge(props: GaugeProps): React.JSX.Element;
+
+// highlight
+
+/**
+ * One coloured run of text in a line.
+ */
+export declare const Token: any;
+
+/**
+ * Text-mate scopes on the syntax roles, each role named after the tree-sitter capture it stands for.
+ */
+export declare const theme: ThemeRegistration;
+
+/**
+ * The languages a block can be highlighted in, by their usual names in a code fence.
+ */
+export declare const languages: Record<string, DynamicImportLanguageRegistration>;
+
+/**
+ * The language a fence's name stands for, when it is one the blocks highlight.
+ */
+export declare const languageOf: (name: string | undefined) => string | undefined;
+
+/**
+ * The coloured lines of `code` in `language`, or `undefined` when the language is not one the blocks highlight.
+ */
+export declare const highlight: (code: string, language: string | undefined) => Promise<Token[][] | undefined>;
+
+// icon-button
+
+/**
+ * A button that shows only an icon: `label` names it for assistive technology and in its tooltip, which needs a
+ * `TooltipProvider` above it.
+ */
+export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
+  /**
+   * @default "ghost"
+   */
+  variant?: "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "warning" | "ghost";
+  /**
+   * @default "icon"
+   */
+  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-xs";
+  asChild?: boolean;
+  label: string;
+}
+export declare function IconButton(props: IconButtonProps): React.JSX.Element;
+
+// input
+
+/**
+ * A single-line text field in three heights. `leading` and `trailing` sit inside its frame: text ("https://", ".md")
+ * shows in a sunken box split off by a hairline, anything else (an icon, a button, a key) sits on the field itself.
+ */
+export interface InputProps extends React.ComponentPropsWithRef<"input"> {
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Input(props: InputProps): React.JSX.Element;
+
+/**
+ * A search field: the magnifier in front, a clear button (`clearLabel`) once something is typed, and `shortcut` (a
+ * `Kbd` pair) while it is empty.
+ */
+export interface SearchInputProps extends React.ComponentPropsWithRef<"input"> {
+  size?: "default" | "sm" | "lg";
+  value: string;
+  onValueChange: (value: string) => void;
+  clearLabel: string;
+  shortcut?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function SearchInput(props: SearchInputProps): React.JSX.Element;
+
+// json-view
+
+/**
+ * A JSON value as a tree that opens and closes, in the syntax colours: levels above `openDepth` start open (1 opens
+ * only the top level). Text stays selectable.
+ */
+export interface JsonViewProps {
+  value: Json;
+  /**
+   * @default 1
+   */
+  openDepth?: number;
+  label: string;
+  className?: string;
+}
+export declare function JsonView(props: JsonViewProps): React.JSX.Element;
+
+// label
+
+/**
+ * The name of a control, read out with it; a field's label sits above its control.
+ */
+export interface LabelProps extends React.ComponentPropsWithRef<"label"> {
+  asChild?: boolean;
+}
+export declare function Label(props: LabelProps): React.JSX.Element;
+
+// loading-dots
+
+/**
+ * Three dots that pulse in turn while something is on its way; `label` is read out in their place.
+ */
+export interface LoadingDotsProps {
+  label: string;
+  className?: string;
+}
+export declare function LoadingDots(props: LoadingDotsProps): React.JSX.Element;
+
+// margin-row
+
+/**
+ * Lines of a text with a margin beside each, split by hairlines: what a line says, and what it rests on.
+ */
+export interface MarginRowsProps {
+  children: React.ReactNode;
+}
+export declare function MarginRows(props: MarginRowsProps): React.JSX.Element;
+
+/**
+ * One line and its `margin`; `marked` puts the waiting colour on the line between them.
+ */
+export interface MarginRowProps {
+  id?: string;
+  margin?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  marked?: boolean;
+  children: React.ReactNode;
+}
+export declare function MarginRow(props: MarginRowProps): React.JSX.Element;
+
+// markdown
+
+/**
+ * Markdown from the model, CJK aware. Fenced code is drawn by `CodeBlock` (a fence's meta may give
+ * `title="file.ts"` and `{2,5-7}` for marked lines) and inline code by `InlineCode`, so an answer's code looks like
+ * every other code block. `streaming` renders unfinished blocks (an open code fence, half a table) as they will end
+ * up, so text does not jump while it arrives; `copyLabel` names the copy button of each block.
+ */
+export interface MarkdownProps {
+  text: string;
+  /**
+   * @default false
+   */
+  streaming?: boolean;
+  /**
+   * @default "Copy code"
+   */
+  copyLabel?: string;
+  className?: string;
+}
+export declare function Markdown(props: MarkdownProps): React.JSX.Element;
+
+// message
+
+/**
+ * One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs
+ * the full width with no frame (`sender` names who wrote it). `actions` (copy, edit, retry) follow in a quiet row,
+ * under the person's words only while they are pointed at.
+ */
+export interface MessageProps extends React.ComponentPropsWithRef<"div"> {
+  sender: "user" | "assistant";
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Message(props: MessageProps): React.JSX.Element;
+
+/**
+ * A column of messages at the chat measure, centred in its pane.
+ */
+export interface ConversationProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function Conversation(props: ConversationProps): React.JSX.Element;
+
+// middle-truncate
+
+/**
+ * Text that is cut in the middle when it does not fit, so both ends stay readable: branch names, paths, ids. `keep`
+ * is how many characters of the end always show; the full text is in the title.
+ */
+export interface MiddleTruncateProps {
+  text: string;
+  keep?: number;
+  /**
+   * @default false
+   */
+  mono?: boolean;
+  className?: string;
+}
+export declare function MiddleTruncate(props: MiddleTruncateProps): React.JSX.Element;
+
+// note
+
+/**
+ * A line that asks for attention or adds a fact: an icon, an optional bold `label` ("Note:"), the text, and an
+ * `action` (a small button) on the right. `variant` colours it by the status it reports.
+ */
+export interface NoteProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * @default "default"
+   */
+  variant?: "default" | "success" | "danger" | "warning" | "info";
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm";
+  label?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Note(props: NoteProps): React.JSX.Element;
+
+// progress
+
+/**
+ * A bar that fills to `value` percent.
+ */
+export interface ProgressProps extends React.ComponentPropsWithRef<"div"> {
+  value?: number;
+  max?: number;
+  getValueLabel?: (value: number, max: number) => string;
+  asChild?: boolean;
+}
+export declare function Progress(props: ProgressProps): React.JSX.Element;
+
+// radio-group
+
+/**
+ * A set of choices of which one is picked.
+ */
+export interface RadioGroupProps extends React.ComponentPropsWithRef<"div"> {
+  name?: string;
+  form?: string;
+  required?: boolean;
+  disabled?: boolean;
+  dir?: Direction;
+  orientation?: Orientation;
+  loop?: boolean;
+  defaultValue?: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  asChild?: boolean;
+}
+export declare function RadioGroup(props: RadioGroupProps): React.JSX.Element;
+
+/**
+ * One choice: a round mark with a dot when picked.
+ */
+export interface RadioGroupItemProps extends React.ComponentPropsWithRef<"button"> {
+  value: string;
+  asChild?: boolean;
+  checked?: boolean;
+  required?: boolean;
+}
+export declare function RadioGroupItem(props: RadioGroupItemProps): React.JSX.Element;
+
+// reasoning
+
+/**
+ * The assistant's thinking, folded under one quiet line: `label` reads "Thinking" while `streaming` (and pulses),
+ * then how long it took. Opened, the text runs along a guide line.
+ */
+export interface ReasoningProps {
+  label: string;
+  /**
+   * @default false
+   */
+  streaming?: boolean;
+  /**
+   * @default false
+   */
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function Reasoning(props: ReasoningProps): React.JSX.Element;
+
+// region-map
+
+/**
+ * A map of what a workspace holds, each part a region; the parts come largest first.
+ */
+export interface RegionMapProps {
+  children: React.ReactNode;
+}
+export declare function RegionMap(props: RegionMapProps): React.JSX.Element;
+
+/**
+ * One region: its `title`, a line under it, a mark at the end of the row, what lies in it (`children`) and at its foot
+ * how much of it is covered (`share` from 0 to 1, worded by `shareLabel`). `index` is its place in the map; `empty`
+ * draws a part nothing has been written about.
+ */
+export interface RegionProps {
+  index: number;
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  mark?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  share?: number;
+  shareLabel?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  empty?: boolean;
+  children?: React.ReactNode;
+}
+export declare function Region(props: RegionProps): React.JSX.Element;
+
+/**
+ * The mark of a region where it is named outside the map, in the colour `index` gives it there.
+ */
+export interface RegionDotProps {
+  index: number;
+}
+export declare function RegionDot(props: RegionDotProps): React.JSX.Element;
+
+/**
+ * One thing in a region: its name, and a count at the end.
+ */
+export interface RegionItemProps {
+  children: React.ReactNode;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function RegionItem(props: RegionItemProps): React.JSX.Element;
+
+// relative-time
+
+/**
+ * `date` against `now` in the largest unit that fits ("5 minutes ago", "yesterday", "in 2 days").
+ */
+export declare const relativeTime: (date: number, now: number, locale?: string) => string;
+
+/**
+ * A time told as how long ago it was; hovering or focusing shows the exact local time and the UTC time under
+ * `localLabel` and `utcLabel`. `now` fixes the reference time (tests, stories); it defaults to the clock.
+ */
+export interface RelativeTimeProps {
+  date: number | Date;
+  now?: number;
+  locale?: string;
+  localLabel: string;
+  utcLabel: string;
+  className?: string;
+}
+export declare function RelativeTime(props: RelativeTimeProps): React.JSX.Element;
+
+// request-card
+
+/**
+ * What the agent waits for, in the composer's place: a permission or a question. The `title`, what it is about
+ * (`children`) and the answers (`actions`); `onClose` puts it off without answering.
+ */
+export interface RequestCardProps {
+  title: string;
+  actions: ReactNode;
+  closeLabel: string;
+  onClose: () => void;
+  children?: React.ReactNode;
+}
+export declare function RequestCard(props: RequestCardProps): React.JSX.Element;
+
+// section-header
+
+/**
+ * A section's heading in the label style, with an optional icon and an action or link at its end.
+ */
+export interface SectionHeaderProps {
+  title: string;
+  icon?: LucideIcon;
+  /**
+   * The heading's id, for the section's `aria-labelledby`.
+   */
+  id?: string;
+  children?: React.ReactNode;
+}
+export declare function SectionHeader(props: SectionHeaderProps): React.JSX.Element;
+
+/**
+ * The heading of a page's main part: its title, a line of facts beside it and a link (`children`) at the end.
+ */
+export interface SectionTitleProps {
+  title: string;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+}
+export declare function SectionTitle(props: SectionTitleProps): React.JSX.Element;
+
+// segmented
+
+/**
+ * One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of
+ * radio buttons; `Tabs` with `segmented` is for switching panels.
+ */
+export interface SegmentedProps {
+  /**
+   * The group's name for screen readers.
+   */
+  label: string;
+  value: Value;
+  options: readonly { readonly value: Value; readonly label: ReactNode; }[];
+  onValueChange: (value: Value) => void;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function Segmented(props: SegmentedProps): React.JSX.Element;
+
+// select
+
+/**
+ * A choice of one value from a list.
+ */
+export interface SelectProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  dir?: Direction;
+  name?: string;
+  autoComplete?: string;
+  disabled?: boolean;
+  required?: boolean;
+  form?: string;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+}
+export declare function Select(props: SelectProps): React.JSX.Element;
+
+/**
+ * The chosen value, or the placeholder.
+ */
+export interface SelectValueProps extends React.ComponentPropsWithRef<"span"> {
+  placeholder?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  asChild?: boolean;
+}
+export declare function SelectValue(props: SelectValueProps): React.JSX.Element;
+
+/**
+ * The button that opens the list.
+ */
+export interface SelectTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
+  /**
+   * `ghost` has no frame: a choice inside a toolbar or a composer.
+   * @default "field"
+   */
+  variant?: "ghost" | "field";
+}
+export declare function SelectTrigger(props: SelectTriggerProps): React.JSX.Element;
+
+/**
+ * Choices that belong together, under a `SelectLabel`.
+ */
+export interface SelectGroupProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+}
+export declare function SelectGroup(props: SelectGroupProps): React.JSX.Element;
+
+/**
+ * The title of a `SelectGroup`.
+ */
+export interface SelectLabelProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+}
+export declare function SelectLabel(props: SelectLabelProps): React.JSX.Element;
+
+/**
+ * The list of choices.
+ */
+export interface SelectContentProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  /**
+   * Event handler called when auto-focusing on close.
+   * Can be prevented.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+  /**
+   * Event handler called when the escape key is down.
+   * Can be prevented.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /**
+   * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  /**
+   * @default "popper"
+   */
+  position?: Position;
+  asChild?: boolean;
+  side?: "top" | "right" | "bottom" | "left";
+  sideOffset?: number;
+  align?: "center" | "end" | "start";
+  alignOffset?: number;
+  arrowPadding?: number;
+  avoidCollisions?: boolean;
+  collisionBoundary?: Element | Boundary[];
+  collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>;
+  sticky?: Sticky;
+  hideWhenDetached?: boolean;
+  updatePositionStrategy?: UpdatePositionStrategy;
+}
+export declare function SelectContent(props: SelectContentProps): React.JSX.Element;
+
+/**
+ * One choice; `description` shows under it in the list but not in the trigger.
+ */
+export interface SelectItemProps extends React.ComponentPropsWithRef<"div"> {
+  value: string;
+  disabled?: boolean;
+  textValue?: string;
+  asChild?: boolean;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function SelectItem(props: SelectItemProps): React.JSX.Element;
+
+// separator
+
+/**
+ * A line between groups of content.
+ */
+export interface SeparatorProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Either `vertical` or `horizontal`. Defaults to `horizontal`.
+   * @default "horizontal"
+   */
+  orientation?: Orientation;
+  /**
+   * Whether or not the component is purely decorative. When true, accessibility-related attributes
+   * are updated so that the rendered element is removed from the accessibility tree.
+   * @default true
+   */
+  decorative?: boolean;
+  asChild?: boolean;
+}
+export declare function Separator(props: SeparatorProps): React.JSX.Element;
+
+// show-more
+
+/**
+ * The control under a cut list or text: a pill on a hairline that says `moreLabel` or `lessLabel`. It does not
+ * hide anything itself; the caller shows more when `expanded` turns true.
+ */
+export interface ShowMoreProps {
+  expanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
+  moreLabel: string;
+  lessLabel: string;
+  /**
+   * @default true
+   */
+  line?: boolean;
+  className?: string;
+}
+export declare function ShowMore(props: ShowMoreProps): React.JSX.Element;
+
+// skeleton
+
+/**
+ * A pulsing block standing in for content that is loading.
+ */
+export interface SkeletonProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function Skeleton(props: SkeletonProps): React.JSX.Element;
+
+// slider
+
+/**
+ * `aria-label` names each thumb, which is the control assistive technology reaches.
+ */
+export interface SliderProps extends React.ComponentPropsWithRef<"span"> {
+  name?: string;
+  disabled?: boolean;
+  orientation?: Orientation;
+  dir?: Direction;
+  min?: number;
+  max?: number;
+  step?: number;
+  minStepsBetweenThumbs?: number;
+  /**
+   * When `true`, thumbs keep their relative order and won't cross over one
+   * another while dragging. Each thumb is constrained to the values of its
+   * neighbors instead of swapping positions when dragged past them.
+   */
+  preserveThumbOrder?: boolean;
+  value?: number[];
+  defaultValue?: number[];
+  onValueChange?: (value: number[]) => void;
+  onValueCommit?: (value: number[]) => void;
+  inverted?: boolean;
+  form?: string;
+  asChild?: boolean;
+}
+export declare function Slider(props: SliderProps): React.JSX.Element;
+
+// snippet
+
+/**
+ * A command to copy and run: one line or a few, each after a prompt sign unless `prompt` is off, with a copy button
+ * that copies the commands without their prompts.
+ */
+export interface SnippetProps {
+  text: string | readonly string[];
+  /**
+   * @default true
+   */
+  prompt?: boolean;
+  copyLabel: string;
+  className?: string;
+}
+export declare function Snippet(props: SnippetProps): React.JSX.Element;
+
+// status-card
+
+/**
+ * What a workspace is doing or waits for, at the top of its page: a `title` behind the state's dot, a fact at the
+ * end of the row (`trailing`: a cost, a time), a text and the `actions` that move it on. The left edge takes the
+ * state's colour.
+ */
+export interface StatusCardProps {
+  status: RunStatus;
+  title: ReactNode;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+}
+export declare function StatusCard(props: StatusCardProps): React.JSX.Element;
+
+// status
+
+/**
+ * The states a step of work goes through.
+ */
+export declare const RunStatus: any;
+
+/**
+ * A spinning ring for work under way; `label` names it for assistive technology.
+ */
+export interface SpinnerProps {
+  label: string;
+  className?: string;
+}
+export declare function Spinner(props: SpinnerProps): React.JSX.Element;
+
+/**
+ * A small round dot for a state beside a name: a session, a deployment, a server.
+ */
+export interface StatusDotProps extends React.ComponentPropsWithRef<"span"> {
+  status: RunStatus;
+}
+export declare function StatusDot(props: StatusDotProps): React.JSX.Element;
+
+/**
+ * The icon of a state at the head of a row: a dashed ring, a spinner, a tick or a cross.
+ */
+export interface StatusIconProps {
+  status: RunStatus;
+  className?: string;
+}
+export declare function StatusIcon(props: StatusIconProps): React.JSX.Element;
+
+// styles
+
+/**
+ * The keyboard focus ring of a control.
+ */
+export declare const focusRing: "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
+
+/**
+ * The border and focus of a text field: a hairline that turns to the focus colour with a soft halo.
+ */
+export declare const fieldFrame: "border border-line-input bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
+
+/**
+ * The height, corner, text inset and text of a one-line field by size: select and combobox triggers.
+ */
+export declare const fieldSizes: { readonly sm: "h-control-sm rounded-control px-control-padding-sm text-copy-13"; readonly default: "h-control-height rounded-control px-control-padding text-copy-14"; readonly lg: "h-control-lg rounded-control-lg px-control-padding-lg text-copy-16"; };
+
+/**
+ * A field's size.
+ */
+export declare const FieldSize: any;
+
+/**
+ * A floating panel: menus, popovers, select lists. The shadow carries its ring.
+ */
+export declare const floatingPanel: "rounded-overlay bg-surface-overlay text-text-primary shadow-menu";
+
+/**
+ * Open and close motion of a floating panel.
+ */
+export declare const floatingMotion: "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
+
+/**
+ * One row of a menu or list, without a disabled look: for rows that mark their own disabled state.
+ */
+export declare const menuRowBase: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary";
+
+/**
+ * One row of a menu or list; a row with the `data-disabled` attribute is dimmed and takes no pointer.
+ */
+export declare const menuRow: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+
+/**
+ * The scrim behind a modal window.
+ */
+export declare const scrim: "fixed inset-0 z-50 bg-surface-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0";
+
+/**
+ * A modal window's frame.
+ */
+export declare const modalFrame: "fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap overflow-hidden rounded-overlay bg-surface-overlay p-card-padding text-text-primary shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
+
+/**
+ * A modal window's action bar: a sunken strip along its bottom edge.
+ */
+export declare const modalFooter: "-mx-card-padding -mb-card-padding flex flex-col-reverse gap-row-gap border-t border-line-subtle bg-surface-sunken px-card-padding py-panel-padding sm:flex-row sm:justify-end";
+
+// switch
+
+/**
+ * An on and off toggle.
+ */
+export interface SwitchProps extends React.ComponentPropsWithRef<"button"> {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  required?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  asChild?: boolean;
+}
+export declare function Switch(props: SwitchProps): React.JSX.Element;
+
+// tabs
+
+/**
+ * A set of panels, one shown at a time.
+ */
+export interface TabsProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * The value for the selected tab, if controlled
+   */
+  value?: string;
+  /**
+   * The value of the tab to select by default, if uncontrolled
+   */
+  defaultValue?: string;
+  /**
+   * A function called when a new tab is selected
+   */
+  onValueChange?: (value: string) => void;
+  /**
+   * The orientation the tabs are layed out.
+   * Mainly so arrow navigation is done accordingly (left & right vs. up & down)
+   */
+  orientation?: Orientation;
+  /**
+   * The direction of navigation between toolbar items.
+   */
+  dir?: Direction;
+  /**
+   * Whether a tab is activated automatically or manually.
+   */
+  activationMode?: ActivationMode;
+  asChild?: boolean;
+}
+export declare function Tabs(props: TabsProps): React.JSX.Element;
+
+/**
+ * The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a
+ * sunken track (a view switch in a toolbar).
+ */
+export interface TabsListProps extends React.ComponentPropsWithRef<"div"> {
+  loop?: boolean;
+  asChild?: boolean;
+  /**
+   * @default "line"
+   */
+  variant?: "line" | "segmented";
+}
+export declare function TabsList(props: TabsListProps): React.JSX.Element;
+
+/**
+ * One tab.
+ */
+export interface TabsTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  value: string;
+  asChild?: boolean;
+}
+export declare function TabsTrigger(props: TabsTriggerProps): React.JSX.Element;
+
+/**
+ * The panel of one tab.
+ */
+export interface TabsContentProps extends React.ComponentPropsWithRef<"div"> {
+  value: string;
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  asChild?: boolean;
+}
+export declare function TabsContent(props: TabsContentProps): React.JSX.Element;
+
+// terminal-output
+
+/**
+ * Splits text with SGR escape sequences into styled runs; every other escape sequence is dropped.
+ */
+export declare const parseAnsi: (text: string) => { text: string; style: Style; }[];
+
+/**
+ * What a command printed, in the code face on the sunken ground, with its ANSI colours drawn from the theme's
+ * terminal palette. `label` names the block for assistive technology.
+ */
+export interface TerminalOutputProps {
+  text: string;
+  label: string;
+  className?: string;
+}
+export declare function TerminalOutput(props: TerminalOutputProps): React.JSX.Element;
+
+/**
+ * The sixteen colours of the theme's terminal palette as swatches, named for reference pages.
+ */
+export interface TerminalPaletteProps {
+  className?: string;
+}
+export declare function TerminalPalette(props: TerminalPaletteProps): React.JSX.Element;
+
+// textarea
+
+/**
+ * A multi-line text field that grows with its content up to its max height.
+ */
+export interface TextareaProps extends React.ComponentPropsWithRef<"textarea"> {}
+export declare function Textarea(props: TextareaProps): React.JSX.Element;
+
+// tool-call
+
+/**
+ * One tool the assistant used, as a row that opens: the state, the tool's name in the code face, a one-line summary
+ * (the path, the query) and how long it took. Opened, it shows its `ToolSection`s.
+ */
+export interface ToolCallProps {
+  name: string;
+  status: RunStatus;
+  summary?: string;
+  duration?: string;
+  /**
+   * @default false
+   */
+  defaultOpen?: boolean;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function ToolCall(props: ToolCallProps): React.JSX.Element;
+
+/**
+ * A labelled part of an opened tool call: what went in, what came out.
+ */
+export interface ToolSectionProps {
+  label: string;
+  children: React.ReactNode;
+}
+export declare function ToolSection(props: ToolSectionProps): React.JSX.Element;
+
+// tooltip
+
+/**
+ * Shares the open delay among the tooltips below it.
+ */
+export interface TooltipProviderProps {
+  children: React.ReactNode;
+  /**
+   * The duration from when the pointer enters the trigger until the tooltip gets opened.
+   * @default 0
+   */
+  delayDuration?: number;
+  /**
+   * How much time a user has to enter another trigger without incurring a delay again.
+   */
+  skipDelayDuration?: number;
+  /**
+   * When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger.
+   */
+  disableHoverableContent?: boolean;
+}
+export declare function TooltipProvider(props: TooltipProviderProps): React.JSX.Element;
+
+/**
+ * A hint shown on hover or focus.
+ */
+export interface TooltipProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * The duration from when the pointer enters the trigger until the tooltip gets opened. This will
+   * override the prop with the same name passed to Provider.
+   */
+  delayDuration?: number;
+  /**
+   * When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger.
+   */
+  disableHoverableContent?: boolean;
+}
+export declare function Tooltip(props: TooltipProps): React.JSX.Element;
+
+/**
+ * The element the hint describes.
+ */
+export interface TooltipTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function TooltipTrigger(props: TooltipTriggerProps): React.JSX.Element;
+
+/**
+ * The hint's bubble.
+ */
+export interface TooltipContentProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  /**
+   * A more descriptive label for accessibility purpose
+   */
+  aria-label?: string;
+  /**
+   * Event handler called when the escape key is down.
+   * Can be prevented.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /**
+   * Event handler called when the a `pointerdown` event happens outside of the `Tooltip`.
+   * Can be prevented.
+   */
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  asChild?: boolean;
+  side?: "top" | "right" | "bottom" | "left";
+  /**
+   * @default 6
+   */
+  sideOffset?: number;
+  align?: "center" | "end" | "start";
+  alignOffset?: number;
+  arrowPadding?: number;
+  avoidCollisions?: boolean;
+  collisionBoundary?: Element | Boundary[];
+  collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>;
+  sticky?: Sticky;
+  hideWhenDetached?: boolean;
+  updatePositionStrategy?: UpdatePositionStrategy;
+}
+export declare function TooltipContent(props: TooltipContentProps): React.JSX.Element;
+
+// unit-map
+
+/**
+ * How far one unit of a work (a chapter, a page) has come.
+ */
+export declare const UnitState: any;
+
+/**
+ * One unit on the map; `flagged` puts a warning dot on it.
+ */
+export declare const MapUnit: any;
+
+/**
+ * One stretch of a work: its name and a line about it, a square for each unit, and how far it is at the end.
+ */
+export interface UnitMapRowProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  units: readonly MapUnit[];
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function UnitMapRow(props: UnitMapRowProps): React.JSX.Element;
+
+/**
+ * What the squares of a map mean, in one line.
+ */
+export interface UnitMapLegendProps {
+  items: readonly { readonly state: UnitState; readonly label: string; }[];
+}
+export declare function UnitMapLegend(props: UnitMapLegendProps): React.JSX.Element;
+
+// work-cover
+
+/**
+ * The cover of a work, drawn from its title until it has a picture of its own. Decorative: the title stands beside it.
+ */
+export interface WorkCoverProps {
+  title: string;
+}
+export declare function WorkCover(props: WorkCoverProps): React.JSX.Element;
+
+// alert-dialog
+
+/**
+ * A modal question that must be answered before going on.
+ */
+export interface AlertDialogProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+export declare function AlertDialog(props: AlertDialogProps): React.JSX.Element;
+
+/**
+ * The question's window, over a scrim.
+ */
+export interface AlertDialogContentProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+  /**
+   * When `true`, a `'pointerdown'` event outside of the layered element will
+   * wait for the interaction's click event before dispatching, allowing
+   * third-party code to stop propagation of later events and cancel dismissal.
+   */
+  deferPointerDownOutside?: boolean;
+  /**
+   * Event handler called when the escape key is down.
+   * Can be prevented.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /**
+   * Event handler called when the focus moves outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onFocusOutside?: (event: FocusOutsideEvent) => void;
+  /**
+   * Event handler called when auto-focusing on open.
+   * Can be prevented.
+   */
+  onOpenAutoFocus?: (event: Event) => void;
+  /**
+   * Event handler called when auto-focusing on close.
+   * Can be prevented.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+}
+export declare function AlertDialogContent(props: AlertDialogContentProps): React.JSX.Element;
+
+/**
+ * The question's title block.
+ */
+export interface AlertDialogHeaderProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function AlertDialogHeader(props: AlertDialogHeaderProps): React.JSX.Element;
+
+/**
+ * The question's answers.
+ */
+export interface AlertDialogFooterProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function AlertDialogFooter(props: AlertDialogFooterProps): React.JSX.Element;
+
+/**
+ * The question.
+ */
+export interface AlertDialogTitleProps extends React.ComponentPropsWithRef<"h2"> {
+  asChild?: boolean;
+}
+export declare function AlertDialogTitle(props: AlertDialogTitleProps): React.JSX.Element;
+
+/**
+ * What answering yes does.
+ */
+export interface AlertDialogDescriptionProps extends React.ComponentPropsWithRef<"p"> {
+  asChild?: boolean;
+}
+export declare function AlertDialogDescription(props: AlertDialogDescriptionProps): React.JSX.Element;
+
+/**
+ * The yes answer; `destructive` marks one that loses work.
+ */
+export interface AlertDialogActionProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+  /**
+   * @default false
+   */
+  destructive?: boolean;
+}
+export declare function AlertDialogAction(props: AlertDialogActionProps): React.JSX.Element;
+
+/**
+ * The no answer.
+ */
+export interface AlertDialogCancelProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function AlertDialogCancel(props: AlertDialogCancelProps): React.JSX.Element;
+
+// app-shell
+
+/**
+ * An app's frame: the sidebar stands on the frame itself, and everything else sits in one floating panel inset from
+ * the frame's edges. Regions inside the panel are split by hairlines (`ShellHeader`, `ShellAside`), never by
+ * nested panels.
+ */
+export interface AppShellProps {
+  sidebar?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function AppShell(props: AppShellProps): React.JSX.Element;
+
+/**
+ * A page that stands outside a workspace: no sidebar, a header on the frame itself (`header`: a `TopBar`, or a
+ * `FlowHeader`) and one floating surface under it.
+ */
+export interface TopShellProps {
+  header: ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function TopShell(props: TopShellProps): React.JSX.Element;
+
+/**
+ * The header of a `TopShell`: the app's brand at the start, what the app is doing and its settings at the end.
+ */
+export interface TopBarProps {
+  brand: ReactNode;
+  children?: React.ReactNode;
+}
+export declare function TopBar(props: TopBarProps): React.JSX.Element;
+
+/**
+ * A column of the panel: a header on top and content under it.
+ */
+export interface ShellPaneProps extends React.ComponentPropsWithRef<"section"> {}
+export declare function ShellPane(props: ShellPaneProps): React.JSX.Element;
+
+/**
+ * The panel's header row: a title, then actions on the right.
+ */
+export interface ShellHeaderProps extends React.ComponentPropsWithRef<"header"> {}
+export declare function ShellHeader(props: ShellHeaderProps): React.JSX.Element;
+
+/**
+ * A side column inside the panel (sources, details), split from the main column by a hairline.
+ */
+export interface ShellAsideProps extends React.ComponentPropsWithRef<"aside"> {}
+export declare function ShellAside(props: ShellAsideProps): React.JSX.Element;
+
+// breadcrumbs
+
+/**
+ * One step of the path: a link, or plain text when it has no `href`; the last one is where you are.
+ */
+export declare const Crumb: any;
+
+/**
+ * Where the open page sits: each level a link, split by chevrons, the last one marked as the current page; a narrow screen shows that one alone.
+ */
+export interface BreadcrumbsProps {
+  items: readonly Crumb[];
+  label: string;
+  className?: string;
+}
+export declare function Breadcrumbs(props: BreadcrumbsProps): React.JSX.Element;
+
+// change-summary
+
+/**
+ * One file a turn changed, with how many lines it added and removed.
+ */
+export declare const ChangedFile: any;
+
+/**
+ * What a turn of the agent changed, at its end: a title (such as "Edited 2 files, ran 1 command") with the lines added
+ * and removed in all, then one row per file with its own counts. With `onOpen` each row is a button that opens the
+ * file's diff.
+ */
+export interface ChangeSummaryProps {
+  title: string;
+  files: readonly ChangedFile[];
+  onOpen?: (path: string) => void;
+  className?: string;
+}
+export declare function ChangeSummary(props: ChangeSummaryProps): React.JSX.Element;
+
+// code-view
+
+/**
+ * Registers the syntax theme and the code blocks' languages once, before the first view draws.
+ */
+export declare const registerCodeViews: () => void;
+
+/**
+ * The language a file is highlighted in, from its extension: one of the code blocks' languages, or plain text, so a
+ * view never loads a grammar the code blocks do not have.
+ */
+export declare const languageOfPath: (path: string) => string;
+
+/**
+ * The options every view starts from: the syntax theme, the tokens, no header of the library's own.
+ */
+export declare const viewOptions: { readonly theme: "allied"; readonly unsafeCSS: ":host {\n  --diffs-font-family: var(--am-typography-copy-13-mono-font-family);\n  --diffs-font-size: var(--am-typography-copy-13-mono-font-size);\n  --diffs-line-height: var(--am-typography-copy-13-mono-line-height);\n  --diffs-bg: var(--am-color-surface-ground);\n  --diffs-fg: var(--am-color-syntax-variable);\n  --diffs-bg-context-override: var(--am-color-surface-ground);\n  --diffs-bg-buffer-override: var(--am-color-surface-sunken);\n  --diffs-bg-separator-override: var(--am-color-surface-raised);\n  --diffs-fg-number-override: var(--am-color-diff-line-number);\n  --diffs-bg-addition-override: var(--am-color-diff-add);\n  --diffs-bg-deletion-override: var(--am-color-diff-del);\n  --diffs-bg-addition-emphasis-override: var(--am-color-diff-add-word);\n  --diffs-bg-deletion-emphasis-override: var(--am-color-diff-del-word);\n  --diffs-addition-color-override: var(--am-color-status-success-fg);\n  --diffs-deletion-color-override: var(--am-color-status-danger-fg);\n  --diffs-modified-color-override: var(--am-color-status-info-fg);\n  --diffs-bg-hover-override: var(--am-color-surface-hover);\n  --diffs-bg-selection-override: var(--am-color-surface-selected);\n  --diffs-bg-selection-number-override: var(--am-color-surface-selected);\n  --diffs-selection-number-fg: var(--am-color-text-primary);\n  --diffs-header-font-family: var(--am-typography-label-13-font-family);\n}"; readonly disableFileHeader: true; readonly overflow: "scroll"; };
+
+// combobox
+
+/**
+ * One choice of a combobox or a multi-select.
+ */
+export declare const ComboboxOption: any;
+
+/**
+ * A field that opens a filtered list and picks one option. The closed field shows the picked option, or
+ * `placeholder`; a clear button (`clearLabel`) empties it.
+ */
+export interface ComboboxProps {
+  options: readonly ComboboxOption[];
+  value: string | undefined;
+  onValueChange: (value: string | undefined) => void;
+  placeholder: string;
+  searchPlaceholder: string;
+  emptyLabel: string;
+  clearLabel: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * @default "default"
+   */
+  size?: "default" | "sm" | "lg";
+  className?: string;
+}
+export declare function Combobox(props: ComboboxProps): React.JSX.Element;
+
+/**
+ * A field that picks several options: each picked one shows as a chip with a remove button (`removeLabel` names it,
+ * `{label}` standing for the option), and the list stays open while you pick.
+ */
+export interface MultiSelectProps {
+  options: readonly ComboboxOption[];
+  value: readonly string[];
+  onValueChange: (value: string[]) => void;
+  placeholder: string;
+  searchPlaceholder: string;
+  emptyLabel: string;
+  removeLabel: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function MultiSelect(props: MultiSelectProps): React.JSX.Element;
+
+// command-dialog
+
+/**
+ * A command list in a modal window, as the command palette uses it.
+ */
+export interface CommandDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  closeLabel: string;
+  children: React.ReactNode;
+}
+export declare function CommandDialog(props: CommandDialogProps): React.JSX.Element;
+
+// command
+
+/**
+ * A filterable list of actions driven by the keyboard.
+ */
+export interface CommandProps extends React.ComponentPropsWithRef<"div"> {
+  children?: React.ReactNode;
+  /**
+   * Optional default item value when it is initially rendered.
+   */
+  defaultValue?: string | (readonly string[] & string);
+  asChild?: boolean;
+  /**
+   * Accessible label for this command menu. Not shown visibly.
+   */
+  label?: string;
+  /**
+   * Optionally set to `false` to turn off the automatic filtering and sorting.
+   * If `false`, you must conditionally render valid items based on the search query yourself.
+   */
+  shouldFilter?: boolean;
+  /**
+   * Custom filter function for whether each command menu item should matches the given search query.
+   * It should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely.
+   * By default, uses the `command-score` library.
+   */
+  filter?: CommandFilter;
+  /**
+   * Optional controlled state of the selected command menu item.
+   */
+  value?: string;
+  /**
+   * Event handler called when the selected item of the menu changes.
+   */
+  onValueChange?: (value: string) => void;
+  /**
+   * Optionally set to `true` to turn on looping around when using the arrow keys.
+   */
+  loop?: boolean;
+  /**
+   * Optionally set to `true` to disable selection via pointer events.
+   */
+  disablePointerSelection?: boolean;
+  /**
+   * Set to `false` to disable ctrl+n/j/p/k shortcuts. Defaults to `true`.
+   */
+  vimBindings?: boolean;
+}
+export declare function Command(props: CommandProps): React.JSX.Element;
+
+/**
+ * The filter field.
+ */
+export interface CommandInputProps extends React.ComponentPropsWithRef<"input"> {
+  asChild?: boolean;
+  /**
+   * Optional controlled state for the value of the search input.
+   */
+  value?: string;
+  /**
+   * Event handler called when the search value changes.
+   */
+  onValueChange?: (search: string) => void;
+}
+export declare function CommandInput(props: CommandInputProps): React.JSX.Element;
+
+/**
+ * The scrolling list under the field.
+ */
+export interface CommandListProps extends React.ComponentPropsWithRef<"div"> {
+  children?: React.ReactNode;
+  asChild?: boolean;
+  /**
+   * Accessible label for this List of suggestions. Not shown visibly.
+   */
+  label?: string;
+}
+export declare function CommandList(props: CommandListProps): React.JSX.Element;
+
+/**
+ * What the list shows when nothing matches.
+ */
+export interface CommandEmptyProps extends React.ComponentPropsWithRef<"div"> {
+  children?: React.ReactNode;
+  asChild?: boolean;
+}
+export declare function CommandEmpty(props: CommandEmptyProps): React.JSX.Element;
+
+/**
+ * A titled group of actions.
+ */
+export interface CommandGroupProps extends React.ComponentPropsWithRef<"div"> {
+  children?: React.ReactNode;
+  asChild?: boolean;
+  /**
+   * Optional heading to render for this group.
+   */
+  heading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * If no heading is provided, you must provide a value that is unique for this group.
+   */
+  value?: string;
+  /**
+   * Whether this group is forcibly rendered regardless of filtering.
+   */
+  forceMount?: boolean;
+}
+export declare function CommandGroup(props: CommandGroupProps): React.JSX.Element;
+
+/**
+ * One action.
+ */
+export interface CommandItemProps extends React.ComponentPropsWithRef<"div"> {
+  children?: React.ReactNode;
+  asChild?: boolean;
+  /**
+   * Whether this item is currently disabled.
+   */
+  disabled?: boolean;
+  /**
+   * Event handler for when this item is selected, either via click or keyboard selection.
+   */
+  onSelect?: (value: string) => void;
+  /**
+   * A unique value for this item.
+   * If no value is provided, it will be inferred from `children` or the rendered `textContent`. If your `textContent` changes between renders, you _must_ provide a stable, unique `value`.
+   */
+  value?: string;
+  /**
+   * Optional keywords to match against when filtering.
+   */
+  keywords?: string[];
+  /**
+   * Whether this item is forcibly rendered regardless of filtering.
+   */
+  forceMount?: boolean;
+}
+export declare function CommandItem(props: CommandItemProps): React.JSX.Element;
+
+/**
+ * A key hint at the end of an action.
+ */
+export interface CommandShortcutProps extends React.ComponentPropsWithRef<"span"> {}
+export declare function CommandShortcut(props: CommandShortcutProps): React.JSX.Element;
+
+// dialog
+
+/**
+ * A modal window.
+ */
+export interface DialogProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  modal?: boolean;
+}
+export declare function Dialog(props: DialogProps): React.JSX.Element;
+
+/**
+ * What opens the dialog.
+ */
+export interface DialogTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function DialogTrigger(props: DialogTriggerProps): React.JSX.Element;
+
+/**
+ * Renders the dialog at the end of the document.
+ */
+export interface DialogPortalProps {
+  children?: React.ReactNode;
+  /**
+   * Specify a container element to portal the content into.
+   */
+  container?: Element | DocumentFragment;
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+}
+export declare function DialogPortal(props: DialogPortalProps): React.JSX.Element;
+
+/**
+ * What closes the dialog.
+ */
+export interface DialogCloseProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function DialogClose(props: DialogCloseProps): React.JSX.Element;
+
+/**
+ * The scrim behind the dialog.
+ */
+export interface DialogOverlayProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  asChild?: boolean;
+}
+export declare function DialogOverlay(props: DialogOverlayProps): React.JSX.Element;
+
+/**
+ * The dialog's window; `closeLabel` names its close button for assistive technology. On touch screens it takes the
+ * focus itself instead of its first field.
+ */
+export interface DialogContentProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  asChild?: boolean;
+  /**
+   * When `true`, a `'pointerdown'` event outside of the layered element will
+   * wait for the interaction's click event before dispatching, allowing
+   * third-party code to stop propagation of later events and cancel dismissal.
+   */
+  deferPointerDownOutside?: boolean;
+  /**
+   * Event handler called when the escape key is down.
+   * Can be prevented.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /**
+   * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  /**
+   * Event handler called when the focus moves outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onFocusOutside?: (event: FocusOutsideEvent) => void;
+  /**
+   * Event handler called when an interaction happens outside the `DismissableLayer`.
+   * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+   * Can be prevented.
+   */
+  onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) => void;
+  /**
+   * Event handler called when auto-focusing on open.
+   * Can be prevented.
+   */
+  onOpenAutoFocus?: (event: Event) => void;
+  /**
+   * Event handler called when auto-focusing on close.
+   * Can be prevented.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+  closeLabel: string;
+}
+export declare function DialogContent(props: DialogContentProps): React.JSX.Element;
+
+/**
+ * The dialog's title block.
+ */
+export interface DialogHeaderProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function DialogHeader(props: DialogHeaderProps): React.JSX.Element;
+
+/**
+ * The dialog's action row.
+ */
+export interface DialogFooterProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function DialogFooter(props: DialogFooterProps): React.JSX.Element;
+
+/**
+ * The dialog's title.
+ */
+export interface DialogTitleProps extends React.ComponentPropsWithRef<"h2"> {
+  asChild?: boolean;
+}
+export declare function DialogTitle(props: DialogTitleProps): React.JSX.Element;
+
+/**
+ * A line under the dialog's title.
+ */
+export interface DialogDescriptionProps extends React.ComponentPropsWithRef<"p"> {
+  asChild?: boolean;
+}
+export declare function DialogDescription(props: DialogDescriptionProps): React.JSX.Element;
+
+// diff-view
+
+/**
+ * How a diff lays out its two versions: one column with removed lines above added ones, or side by side.
+ */
+export declare const DiffLayout: any;
+
+/**
+ * How many lines a change added and removed, in the success and danger colours: "+12 −3".
+ */
+export interface LineCountsProps {
+  added: number;
+  removed: number;
+  className?: string;
+}
+export declare function LineCounts(props: LineCountsProps): React.JSX.Element;
+
+/**
+ * The change to one file: a header with its path (the old path first when it moved) and the count of added and
+ * removed lines, then the lines, unified or split, with the changed words marked and unchanged stretches folded
+ * into rows that open, or, with `hunkHeaders`, each hunk under its `@@` line as git prints it. Only the lines in sight
+ * are drawn; give the view a height. `before` is empty for a new file, `after` for a deleted one.
+ */
+export interface DiffViewProps {
+  path: string;
+  previousPath?: string;
+  before: string;
+  after: string;
+  /**
+   * @default "unified"
+   */
+  layout?: DiffLayout;
+  /**
+   * @default false
+   */
+  hunkHeaders?: boolean;
+  className?: string;
+}
+export declare function DiffView(props: DiffViewProps): React.JSX.Element;
+
+// dropdown-menu
+
+/**
+ * A menu opened from a trigger.
+ */
+export interface DropdownMenuProps {
+  children?: React.ReactNode;
+  dir?: Direction;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  modal?: boolean;
+}
+export declare function DropdownMenu(props: DropdownMenuProps): React.JSX.Element;
+
+/**
+ * Renders the menu at the end of the document.
+ */
+export interface DropdownMenuPortalProps {
+  children?: React.ReactNode;
+  /**
+   * Specify a container element to portal the content into.
+   */
+  container?: Element | DocumentFragment;
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+}
+export declare function DropdownMenuPortal(props: DropdownMenuPortalProps): React.JSX.Element;
+
+/**
+ * What opens the menu.
+ */
+export interface DropdownMenuTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function DropdownMenuTrigger(props: DropdownMenuTriggerProps): React.JSX.Element;
+
+/**
+ * The menu's panel.
+ */
+export interface DropdownMenuContentProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+  /**
+   * Whether keyboard navigation should loop around
+   */
+  loop?: boolean;
+  side?: "top" | "right" | "bottom" | "left";
+  /**
+   * @default 4
+   */
+  sideOffset?: number;
+  align?: "center" | "end" | "start";
+  alignOffset?: number;
+  arrowPadding?: number;
+  avoidCollisions?: boolean;
+  collisionBoundary?: Element | Boundary[];
+  collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>;
+  sticky?: Sticky;
+  hideWhenDetached?: boolean;
+  updatePositionStrategy?: UpdatePositionStrategy;
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  onFocusOutside?: (event: FocusOutsideEvent) => void;
+  onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) => void;
+  /**
+   * Event handler called when auto-focusing on close.
+   * Can be prevented.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+}
+export declare function DropdownMenuContent(props: DropdownMenuContentProps): React.JSX.Element;
+
+/**
+ * A group of related items.
+ */
+export interface DropdownMenuGroupProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+}
+export declare function DropdownMenuGroup(props: DropdownMenuGroupProps): React.JSX.Element;
+
+/**
+ * One item; `inset` lines it up with items that carry an indicator.
+ */
+export interface DropdownMenuItemProps extends React.ComponentPropsWithRef<"div"> {
+  disabled?: boolean;
+  onSelect?: (event: Event) => void;
+  asChild?: boolean;
+  textValue?: string;
+  inset?: boolean;
+  /**
+   * @default "default"
+   */
+  variant?: "default" | "destructive";
+}
+export declare function DropdownMenuItem(props: DropdownMenuItemProps): React.JSX.Element;
+
+/**
+ * An item that toggles on and off.
+ */
+export interface DropdownMenuCheckboxItemProps extends React.ComponentPropsWithRef<"div"> {
+  disabled?: boolean;
+  onSelect?: (event: Event) => void;
+  asChild?: boolean;
+  checked?: CheckedState;
+  onCheckedChange?: (checked: boolean) => void;
+  textValue?: string;
+}
+export declare function DropdownMenuCheckboxItem(props: DropdownMenuCheckboxItemProps): React.JSX.Element;
+
+/**
+ * A set of items of which one is chosen.
+ */
+export interface DropdownMenuRadioGroupProps extends React.ComponentPropsWithRef<"div"> {
+  value?: string;
+  asChild?: boolean;
+  onValueChange?: (value: string) => void;
+}
+export declare function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): React.JSX.Element;
+
+/**
+ * One choice of a radio group.
+ */
+export interface DropdownMenuRadioItemProps extends React.ComponentPropsWithRef<"div"> {
+  disabled?: boolean;
+  value: string;
+  onSelect?: (event: Event) => void;
+  asChild?: boolean;
+  textValue?: string;
+}
+export declare function DropdownMenuRadioItem(props: DropdownMenuRadioItemProps): React.JSX.Element;
+
+/**
+ * A heading inside the menu.
+ */
+export interface DropdownMenuLabelProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+  inset?: boolean;
+}
+export declare function DropdownMenuLabel(props: DropdownMenuLabelProps): React.JSX.Element;
+
+/**
+ * A line between groups.
+ */
+export interface DropdownMenuSeparatorProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+}
+export declare function DropdownMenuSeparator(props: DropdownMenuSeparatorProps): React.JSX.Element;
+
+/**
+ * The key shortcut shown at the end of an item.
+ */
+export interface DropdownMenuShortcutProps extends React.ComponentPropsWithRef<"span"> {}
+export declare function DropdownMenuShortcut(props: DropdownMenuShortcutProps): React.JSX.Element;
+
+/**
+ * A nested menu.
+ */
+export interface DropdownMenuSubProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+export declare function DropdownMenuSub(props: DropdownMenuSubProps): React.JSX.Element;
+
+/**
+ * The item that opens a nested menu.
+ */
+export interface DropdownMenuSubTriggerProps extends React.ComponentPropsWithRef<"div"> {
+  disabled?: boolean;
+  asChild?: boolean;
+  textValue?: string;
+  inset?: boolean;
+}
+export declare function DropdownMenuSubTrigger(props: DropdownMenuSubTriggerProps): React.JSX.Element;
+
+/**
+ * The panel of a nested menu.
+ */
+export interface DropdownMenuSubContentProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+  /**
+   * Whether keyboard navigation should loop around
+   */
+  loop?: boolean;
+  sideOffset?: number;
+  /**
+   * Controls the direction the subcontent appears from its anchor menu item
+   * Default: start
+   */
+  align?: AlignSubContent;
+  alignOffset?: number;
+  arrowPadding?: number;
+  avoidCollisions?: boolean;
+  collisionBoundary?: Element | Boundary[];
+  collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>;
+  sticky?: Sticky;
+  hideWhenDetached?: boolean;
+  updatePositionStrategy?: UpdatePositionStrategy;
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  onFocusOutside?: (event: FocusOutsideEvent) => void;
+  onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) => void;
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+}
+export declare function DropdownMenuSubContent(props: DropdownMenuSubContentProps): React.JSX.Element;
+
+// file-tabs
+
+/**
+ * One open file: `id` keys it, `path` names it, `changed` marks a file the agent changed since it was opened.
+ */
+export declare const FileTab: any;
+
+/**
+ * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
+ * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along
+ * the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs.
+ * `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ */
+export interface FileTabsProps {
+  tabs: readonly FileTab[];
+  active: string | undefined;
+  onSelect: (id: string) => void;
+  onClose?: (id: string) => void;
+  label: string;
+  /**
+   * @default "Close {name}"
+   */
+  closeLabel?: string;
+  className?: string;
+}
+export declare function FileTabs(props: FileTabsProps): React.JSX.Element;
+
+// file-view
+
+/**
+ * A range of lines, both ends counted from 1 and included.
+ */
+export declare const LineRange: any;
+
+/**
+ * A file's path in the code face: its folders quiet and cut first when space runs out, its name in full.
+ */
+export interface FilePathProps {
+  path: string;
+  className?: string;
+}
+export declare function FilePath(props: FilePathProps): React.JSX.Element;
+
+/**
+ * The header row of a file or diff view: an icon, the path, then whatever the view adds at the end.
+ */
+export interface ViewHeaderProps {
+  path: ReactNode;
+  children?: React.ReactNode;
+}
+export declare function ViewHeader(props: ViewHeaderProps): React.JSX.Element;
+
+/**
+ * A file of the repository to read: a header with its path and a copy button, then its lines, numbered and coloured
+ * by the theme's syntax roles. Only the lines in sight are drawn, so a file of thousands of lines stays light; give
+ * the view a height (the pane it fills). `line` opens the view at a line (it shows near the top); `selected` marks a
+ * range of lines, such as the passage a statement cites; with `onSelect` the reader can pick a range by its line
+ * numbers.
+ */
+export interface FileViewProps {
+  path: string;
+  contents: string;
+  line?: number;
+  selected?: LineRange;
+  onSelect?: (range: LineRange | undefined) => void;
+  copyLabel: string;
+  className?: string;
+}
+export declare function FileView(props: FileViewProps): React.JSX.Element;
+
+// kbd
+
+/**
+ * A key or a key combination, as the keyboard shows it: one `Kbd` per key.
+ */
+export interface KbdProps extends React.ComponentPropsWithRef<"kbd"> {}
+export declare function Kbd(props: KbdProps): React.JSX.Element;
+
+// page-layout
+
+/**
+ * A page inside the shell's panel: its content, a list to pick from on the left (`list`) and what stands beside the
+ * content on the right (`aside`), split by hairlines. Each column scrolls alone; when the panel is narrow the columns
+ * stack in that order and the page scrolls as one.
+ */
+export interface PageLayoutProps {
+  list?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The list's name for assistive technology.
+   */
+  listLabel?: string;
+  aside?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The side column's name for assistive technology.
+   */
+  asideLabel?: string;
+  /**
+   * @default "narrow"
+   */
+  width?: "page" | "full" | "narrow" | "wide" | "chat" | "reader";
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function PageLayout(props: PageLayoutProps): React.JSX.Element;
+
+/**
+ * One thing to pick in a page's list column: the one shown is raised. Its single child is the link.
+ */
+export interface PickItemProps {
+  active: boolean;
+  children: React.ReactNode;
+}
+export declare function PickItem(props: PickItemProps): React.JSX.Element;
+
+/**
+ * The title over a part of a page's list column.
+ */
+export interface PickTitleProps {
+  children: React.ReactNode;
+}
+export declare function PickTitle(props: PickTitleProps): React.JSX.Element;
+
+/**
+ * One block of a side column: a small capital title, with an action at its end, and what it holds.
+ */
+export interface AsideSectionProps {
+  title: string;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+}
+export declare function AsideSection(props: AsideSectionProps): React.JSX.Element;
+
+/**
+ * One fact of a side column: its name on the left, its value on the right.
+ */
+export interface AsideFactProps {
+  label: ReactNode;
+  children: React.ReactNode;
+}
+export declare function AsideFact(props: AsideFactProps): React.JSX.Element;
+
+// page
+
+/**
+ * A route's content column, centred. `width` is a measure of the tokens: `narrow` for one subject beside a side column,
+ * `page` for lists and tables, `wide` for maps, `chat` and `reader` for text.
+ */
+export interface PageProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * @default "full"
+   */
+  width?: "page" | "full" | "narrow" | "wide" | "chat" | "reader";
+}
+export declare function Page(props: PageProps): React.JSX.Element;
+
+/**
+ * A page's title and the line under it, with the page's actions (`children`) at the end of the row.
+ */
+export interface PageHeaderProps {
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The larger title of a page that opens a whole area (a map, a list of everything).
+   * @default false
+   */
+  large?: boolean;
+  children?: React.ReactNode;
+}
+export declare function PageHeader(props: PageHeaderProps): React.JSX.Element;
+
+// pagination
+
+/**
+ * Links to the page before and the page after in a sequence (pages of a domain, steps of a guide). Leave a side out at
+ * either end rather than showing it disabled.
+ */
+export interface PaginationProps {
+  previous?: Sibling;
+  next?: Sibling;
+  previousLabel: string;
+  nextLabel: string;
+  label: string;
+  className?: string;
+}
+export declare function Pagination(props: PaginationProps): React.JSX.Element;
+
+// popover
+
+/**
+ * A panel that floats next to what opened it.
+ */
+export interface PopoverProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  modal?: boolean;
+}
+export declare function Popover(props: PopoverProps): React.JSX.Element;
+
+/**
+ * What opens the popover.
+ */
+export interface PopoverTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function PopoverTrigger(props: PopoverTriggerProps): React.JSX.Element;
+
+/**
+ * What the popover is placed against, when that is not its trigger.
+ */
+export interface PopoverAnchorProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+  virtualRef?: React.RefObject<Measurable | null>;
+}
+export declare function PopoverAnchor(props: PopoverAnchorProps): React.JSX.Element;
+
+/**
+ * The floating panel.
+ */
+export interface PopoverContentProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  asChild?: boolean;
+  side?: "top" | "right" | "bottom" | "left";
+  /**
+   * @default 4
+   */
+  sideOffset?: number;
+  /**
+   * @default "center"
+   */
+  align?: "center" | "end" | "start";
+  alignOffset?: number;
+  arrowPadding?: number;
+  avoidCollisions?: boolean;
+  collisionBoundary?: Element | Boundary[];
+  collisionPadding?: number | Partial<Record<"top" | "right" | "bottom" | "left", number>>;
+  sticky?: Sticky;
+  hideWhenDetached?: boolean;
+  updatePositionStrategy?: UpdatePositionStrategy;
+  /**
+   * When `true`, a `'pointerdown'` event outside of the layered element will
+   * wait for the interaction's click event before dispatching, allowing
+   * third-party code to stop propagation of later events and cancel dismissal.
+   */
+  deferPointerDownOutside?: boolean;
+  /**
+   * Event handler called when the escape key is down.
+   * Can be prevented.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /**
+   * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  /**
+   * Event handler called when the focus moves outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onFocusOutside?: (event: FocusOutsideEvent) => void;
+  /**
+   * Event handler called when an interaction happens outside the `DismissableLayer`.
+   * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+   * Can be prevented.
+   */
+  onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) => void;
+  /**
+   * Event handler called when auto-focusing on open.
+   * Can be prevented.
+   */
+  onOpenAutoFocus?: (event: Event) => void;
+  /**
+   * Event handler called when auto-focusing on close.
+   * Can be prevented.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+}
+export declare function PopoverContent(props: PopoverContentProps): React.JSX.Element;
+
+// project-row
+
+/**
+ * One project in the list of a machine's projects: its mark, name and badges, its folder, the figures its app gives
+ * (`facts`), what state it is in (`status`), when it was opened (`meta`) and what can be done to it (`actions`).
+ * With `onOpen` the name opens it, and the whole row is its target. `dimmed` is a project that cannot be opened.
+ */
+export interface ProjectRowProps {
+  name: string;
+  path: string;
+  mark?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  badges?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  facts?: readonly string[];
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  meta?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onOpen?: () => void;
+  /**
+   * @default false
+   */
+  dimmed?: boolean;
+  className?: string;
+}
+export declare function ProjectRow(props: ProjectRowProps): React.JSX.Element;
+
+/**
+ * Projects one under the other, on one ground, split by hairlines.
+ */
+export interface ProjectListProps {
+  /**
+   * The list's name for screen readers.
+   */
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function ProjectList(props: ProjectListProps): React.JSX.Element;
+
+// scroll-area
+
+/**
+ * A region with thin, styled scroll bars.
+ */
+export interface ScrollAreaProps extends React.ComponentPropsWithRef<"div"> {
+  type?: ScrollAreaType;
+  dir?: Direction;
+  scrollHideDelay?: number;
+  asChild?: boolean;
+}
+export declare function ScrollArea(props: ScrollAreaProps): React.JSX.Element;
+
+/**
+ * One scroll bar of a `ScrollArea`.
+ */
+export interface ScrollBarProps extends React.ComponentPropsWithRef<"div"> {
+  forceMount?: true;
+  /**
+   * @default "vertical"
+   */
+  orientation?: Orientation;
+  asChild?: boolean;
+}
+export declare function ScrollBar(props: ScrollBarProps): React.JSX.Element;
+
+// settings-parts
+
+/**
+ * The layer that set a value, beside its control. With `onReset` a button hands the value back to the layer below;
+ * `resetLabel` is its text and `resetHint` says to which layer.
+ */
+export interface SettingsLayerBadgeProps {
+  children: React.ReactNode;
+  onReset?: () => void;
+  /**
+   * @default "Reset"
+   */
+  resetLabel?: string;
+  resetHint?: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function SettingsLayerBadge(props: SettingsLayerBadgeProps): React.JSX.Element;
+
+/**
+ * One layer of the settings: its name, where it is kept, what it is for, and something to know about it.
+ */
+export declare const SettingsLayer: any;
+
+/**
+ * The layers settings are read from, lowest first: a later one wins.
+ */
+export interface SettingsLayersProps {
+  layers: readonly SettingsLayer[];
+  className?: string;
+}
+export declare function SettingsLayers(props: SettingsLayersProps): React.JSX.Element;
+
+/**
+ * One setting of a runner: its key, its value, the layer it comes from, and a warning ("needs trust").
+ */
+export declare const RunnerFact: any;
+
+/**
+ * One runner of model steps: its name and kind, the layers that define it, whether it runs (`status`), the model of
+ * each alias, its settings, and what can be done to it (`actions`). `children` is what an action came to.
+ */
+export interface RunnerCardProps {
+  name: string;
+  kind: string;
+  layer?: string;
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  models?: readonly { readonly alias: string; readonly model: string; readonly layer?: string | undefined; }[];
+  /**
+   * @default []
+   */
+  facts?: readonly RunnerFact[];
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function RunnerCard(props: RunnerCardProps): React.JSX.Element;
+
+/**
+ * Where one alias of a profile goes.
+ */
+export declare const ProfileRoute: any;
+
+/**
+ * The column titles of a `ProfileTable`; `layer` is read out only.
+ */
+export declare const ProfileColumns: any;
+
+/**
+ * The routes of one profile: each alias with its runner, model, fallbacks and the layer that set it.
+ */
+export interface ProfileTableProps {
+  /**
+   * The table's name for screen readers.
+   */
+  label: string;
+  columns: ProfileColumns;
+  routes: readonly ProfileRoute[];
+  className?: string;
+}
+export declare function ProfileTable(props: ProfileTableProps): React.JSX.Element;
+
+/**
+ * One setting that starts a program, as the files write it: its key, layer, value and file, and what happens while
+ * it is skipped.
+ */
+export interface TrustRowProps {
+  setting: string;
+  layer: string;
+  value: string;
+  file: string;
+  skipped?: string;
+  className?: string;
+}
+export declare function TrustRow(props: TrustRowProps): React.JSX.Element;
+
+// sheet
+
+/**
+ * A panel that slides in from an edge of the screen.
+ */
+export interface SheetProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  modal?: boolean;
+}
+export declare function Sheet(props: SheetProps): React.JSX.Element;
+
+/**
+ * What opens the sheet.
+ */
+export interface SheetTriggerProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function SheetTrigger(props: SheetTriggerProps): React.JSX.Element;
+
+/**
+ * What closes the sheet.
+ */
+export interface SheetCloseProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+}
+export declare function SheetClose(props: SheetCloseProps): React.JSX.Element;
+
+/**
+ * The sheet's panel; `closeLabel` names its close button for assistive technology.
+ */
+export interface SheetContentProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * Used to force mounting when more control is needed. Useful when
+   * controlling animation with React animation libraries.
+   */
+  forceMount?: true;
+  asChild?: boolean;
+  /**
+   * When `true`, a `'pointerdown'` event outside of the layered element will
+   * wait for the interaction's click event before dispatching, allowing
+   * third-party code to stop propagation of later events and cancel dismissal.
+   */
+  deferPointerDownOutside?: boolean;
+  /**
+   * Event handler called when the escape key is down.
+   * Can be prevented.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /**
+   * Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
+  /**
+   * Event handler called when the focus moves outside of the `DismissableLayer`.
+   * Can be prevented.
+   */
+  onFocusOutside?: (event: FocusOutsideEvent) => void;
+  /**
+   * Event handler called when an interaction happens outside the `DismissableLayer`.
+   * Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
+   * Can be prevented.
+   */
+  onInteractOutside?: (event: PointerDownOutsideEvent | FocusOutsideEvent) => void;
+  /**
+   * Event handler called when auto-focusing on open.
+   * Can be prevented.
+   */
+  onOpenAutoFocus?: (event: Event) => void;
+  /**
+   * Event handler called when auto-focusing on close.
+   * Can be prevented.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+  /**
+   * @default "right"
+   */
+  side?: "top" | "right" | "bottom" | "left";
+  closeLabel: string;
+}
+export declare function SheetContent(props: SheetContentProps): React.JSX.Element;
+
+/**
+ * The sheet's title block.
+ */
+export interface SheetHeaderProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function SheetHeader(props: SheetHeaderProps): React.JSX.Element;
+
+/**
+ * The sheet's action row.
+ */
+export interface SheetFooterProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function SheetFooter(props: SheetFooterProps): React.JSX.Element;
+
+/**
+ * The sheet's title.
+ */
+export interface SheetTitleProps extends React.ComponentPropsWithRef<"h2"> {
+  asChild?: boolean;
+}
+export declare function SheetTitle(props: SheetTitleProps): React.JSX.Element;
+
+/**
+ * A line under the sheet's title.
+ */
+export interface SheetDescriptionProps extends React.ComponentPropsWithRef<"p"> {
+  asChild?: boolean;
+}
+export declare function SheetDescription(props: SheetDescriptionProps): React.JSX.Element;
+
+// sidebar
+
+/**
+ * The app's navigation column, standing on the frame beside the floating panel.
+ */
+export interface SidebarProps extends React.ComponentPropsWithRef<"nav"> {}
+export declare function Sidebar(props: SidebarProps): React.JSX.Element;
+
+/**
+ * The sidebar's top row: the app's mark and name, or a workspace switch.
+ */
+export interface SidebarHeaderProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function SidebarHeader(props: SidebarHeaderProps): React.JSX.Element;
+
+/**
+ * A titled group of items; `action` sits at the end of the title row.
+ */
+export interface SidebarSectionProps {
+  title?: string;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function SidebarSection(props: SidebarSectionProps): React.JSX.Element;
+
+/**
+ * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
+ * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
+ * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus.
+ */
+export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> {
+  icon?: LucideIcon;
+  /**
+   * @default false
+   */
+  active?: boolean;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  asChild?: boolean;
+}
+export declare function SidebarItem(props: SidebarItemProps): React.JSX.Element;
+
+/**
+ * The bottom of the sidebar; its items go in a `SidebarSection`, so each row sits in a list.
+ */
+export interface SidebarFooterProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function SidebarFooter(props: SidebarFooterProps): React.JSX.Element;
+
+// sonner
+
+/**
+ * Where toasts appear, on the menu material: `toast.success`, `toast.error`, `toast.warning` and `toast.info` show
+ * their state's icon, and an `action` shows as a small button; `theme` is the app's colour mode.
+ */
+export interface ToasterProps {
+  id?: string;
+  invert?: boolean;
+  theme?: "dark" | "light" | "system";
+  position?: Position;
+  hotkey?: string[];
+  richColors?: boolean;
+  expand?: boolean;
+  duration?: number;
+  gap?: number;
+  visibleToasts?: number;
+  closeButton?: boolean;
+  toastOptions?: ToastOptions;
+  className?: string;
+  style?: CSSProperties;
+  offset?: Offset;
+  mobileOffset?: Offset;
+  dir?: "auto" | "ltr" | "rtl";
+  swipeDirections?: SwipeDirection[];
+  icons?: ToastIcons;
+  customAriaLabel?: string;
+  containerAriaLabel?: string;
+}
+export declare function Toaster(props: ToasterProps): React.JSX.Element;
+
+// table
+
+/**
+ * A data table that scrolls sideways on narrow screens.
+ */
+export interface TableProps extends React.ComponentPropsWithRef<"table"> {
+  containerClassName?: string;
+}
+export declare function Table(props: TableProps): React.JSX.Element;
+
+/**
+ * The table's header rows. `sticky` keeps them in view while the rows scroll; give the table a `containerClassName`
+ * with a height and `overflow-auto` so the container is what scrolls.
+ */
+export interface TableHeaderProps extends React.ComponentPropsWithRef<"thead"> {
+  /**
+   * @default false
+   */
+  sticky?: boolean;
+}
+export declare function TableHeader(props: TableHeaderProps): React.JSX.Element;
+
+/**
+ * The table's body rows.
+ */
+export interface TableBodyProps extends React.ComponentPropsWithRef<"tbody"> {}
+export declare function TableBody(props: TableBodyProps): React.JSX.Element;
+
+/**
+ * A row.
+ */
+export interface TableRowProps extends React.ComponentPropsWithRef<"tr"> {}
+export declare function TableRow(props: TableRowProps): React.JSX.Element;
+
+/**
+ * A header cell.
+ */
+export interface TableHeadProps extends React.ComponentPropsWithRef<"th"> {}
+export declare function TableHead(props: TableHeadProps): React.JSX.Element;
+
+/**
+ * A cell.
+ */
+export interface TableCellProps extends React.ComponentPropsWithRef<"td"> {}
+export declare function TableCell(props: TableCellProps): React.JSX.Element;
+
+/**
+ * A header cell that sorts its column: `direction` is the current order of this column (undefined when another
+ * column sorts), and `onSort` asks for the next one.
+ */
+export interface TableSortHeadProps {
+  direction: "ascending" | "descending" | undefined;
+  onSort: () => void;
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function TableSortHead(props: TableSortHeadProps): React.JSX.Element;
+
+// tree
+
+/**
+ * A tree of files or outline headings; each level is indented along a guide line.
+ */
+export interface TreeProps extends React.ComponentPropsWithRef<"ul"> {}
+export declare function Tree(props: TreeProps): React.JSX.Element;
+
+/**
+ * One node: with `children` it is a folder that opens and closes, without it a leaf. `mono` sets file names in the
+ * code face; `active` marks the one open in the editor; `trailing` holds a count or a change mark.
+ */
+export interface TreeItemProps {
+  label: string;
+  icon?: LucideIcon;
+  /**
+   * @default false
+   */
+  active?: boolean;
+  /**
+   * @default false
+   */
+  mono?: boolean;
+  /**
+   * @default false
+   */
+  defaultOpen?: boolean;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onSelect?: () => void;
+  children?: React.ReactNode;
+}
+export declare function TreeItem(props: TreeItemProps): React.JSX.Element;
+
+// workspace-menu
+
+/**
+ * One workspace in the list: its name, where it lives, and a note (when it was opened, a warning).
+ */
+export declare const WorkspaceEntry: any;
+
+/**
+ * A titled part of the list: the pinned ones, the recent ones.
+ */
+export declare const WorkspaceGroup: any;
+
+/**
+ * The list of workspaces the switch opens: a field to find one by name or place (`searchPlaceholder`), groups of rows
+ * (pinned, recent), `emptyLabel` when there is none to show, then actions (`children`) at the foot.
+ */
+export interface WorkspaceMenuProps {
+  groups: readonly WorkspaceGroup[];
+  searchPlaceholder?: string;
+  /**
+   * @default "Nothing found"
+   */
+  emptyLabel?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.JSX.Element;
+
+// workspace-shell
+
+/**
+ * The sidebar's top row: the open workspace, its mark, name and one line, which opens the list of workspaces.
+ * `children` is the mark.
+ */
+export interface WorkspaceSwitchProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Where the list of workspaces is; without it the switch is a button that runs `onClick`.
+   */
+  href?: string;
+  onClick?: () => void;
+  /**
+   * @default "Switch workspace"
+   */
+  label?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function WorkspaceSwitch(props: WorkspaceSwitchProps): React.JSX.Element;
+
+/**
+ * The row under the switch: the workspace's main action ("New chat") across the row, with icon actions beside it
+ * (`children`: search, a quick note).
+ */
+export interface SidebarPrimaryProps {
+  label: string;
+  /**
+   * Where the action leads; without it the action is a button that runs `onClick`.
+   */
+  href?: string;
+  onClick?: () => void;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function SidebarPrimary(props: SidebarPrimaryProps): React.JSX.Element;
+
+/**
+ * The card at the foot of the sidebar: what the workspace is doing now. `children` is the indicator.
+ */
+export interface SidebarStatusProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Where the card leads; with `onClick` and no `href` it is a button; with neither, plain text.
+   */
+  href?: string;
+  onClick?: () => void;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function SidebarStatus(props: SidebarStatusProps): React.JSX.Element;
+
+/**
+ * "Back to …" at the top of a sidebar that leaves the workspace: settings and the other pages of the app.
+ */
+export interface BackLinkProps {
+  label: string;
+  /**
+   * Where back is; without it the link is a button that runs `onClick`.
+   */
+  href?: string;
+  onClick?: () => void;
+  className?: string;
+}
+export declare function BackLink(props: BackLinkProps): React.JSX.Element;
+
+/**
+ * One setting: its name and one line on the left, its control (`children`) on the right.
+ */
+export interface SettingsRowProps {
+  label: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function SettingsRow(props: SettingsRowProps): React.JSX.Element;
+
+/**
+ * The mark above a start screen's question: the app's mascot or logo, centred, placed first wherever it is written.
+ */
+export interface StartScreenMarkProps {
+  children: React.ReactNode;
+}
+export declare function StartScreenMark(props: StartScreenMarkProps): React.JSX.Element;
+
+/**
+ * One suggested first message of a start screen: a group word over its text.
+ */
+export declare const Suggestion: any;
+
+/**
+ * The empty start of a conversation: the mark (`StartScreenMark`, shown first), the question, one line, then the
+ * rest of `children` (the composer), the suggestions and one status line, centred in the measure of a chat.
+ */
+export interface StartScreenProps {
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  suggestions?: readonly Suggestion[];
+  /**
+   * @default "Try asking"
+   */
+  suggestionsLabel?: string;
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function StartScreen(props: StartScreenProps): React.JSX.Element;
+
+/**
+ * One step of a flow; `current` marks the one shown.
+ */
+export declare const FlowStep: any;
+
+/**
+ * The header of a full-page flow (a new workspace, a first run): the mark (`children`) and title, the steps, and a
+ * close button that keeps the draft.
+ */
+export interface FlowHeaderProps {
+  title: ReactNode;
+  /**
+   * @default []
+   */
+  steps?: readonly FlowStep[];
+  /**
+   * Where closing leads; without it the close button runs `onClose`.
+   */
+  closeHref?: string;
+  onClose?: () => void;
+  /**
+   * @default "Close and keep the draft"
+   */
+  closeLabel?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function FlowHeader(props: FlowHeaderProps): React.JSX.Element;
+
+/**
+ * Shows a toast in the `Toaster`: `toast("Saved")`, `toast.success(…)`, `toast.error(…)`.
+ */
+export declare const toast: typeof import("sonner").toast;

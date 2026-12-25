@@ -106,7 +106,7 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
     let contexts = Contexts::read(&resolver)?;
     let shared = shared_themes(&resolver)?;
     let generated = Path::new("crates/am-tokens/src/generated");
-    let web_dir = Path::new("web/tokens");
+    let web_dir = Path::new("design/tokens");
     let names: Vec<rust::SharedNames> = shared.iter().map(|(names, _)| names.clone()).collect();
     let web_themes: Vec<(String, Contexts)> =
         shared.iter().map(|(names, themed)| (names.name.clone(), themed.clone())).collect();
@@ -116,7 +116,7 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
     design.fonts = design_system::faces(
         &std::fs::read_to_string(&fonts).map_err(|source| Error::Read { file: fonts.display().to_string(), source })?,
     )?;
-    let design_dir = Path::new("web/design-system");
+    let design_dir = Path::new("design/design-system");
     let mut outputs = vec![
         Output { path: generated.join("mod.rs"), contents: rust::module(&names) },
         Output { path: generated.join("kinds.rs"), contents: rust::kinds(&contexts)? },

@@ -1,5 +1,5 @@
 {
-  "note": "The font faces of web/design-system/fonts, written by pnpm design-system in web/storybook from the font packages; am-tokens-gen lists them in the design system's tokens.json and tokens.css.",
+  "note": "The font faces of design/design-system/fonts, written by pnpm design-system in design/storybook from the font packages; am-tokens-gen lists them in the design system's tokens.json and tokens.css.",
   "faces": [
     {
       "family": "Geist",

@@ -19,9 +19,9 @@ let
       ../taplo.toml
       ../rust-toolchain.toml
       ../crates
-      ../web/tokens
-      ../web/design-system/tokens.json
-      ../web/design-system/tokens.css
+      ../design/tokens
+      ../design/design-system/tokens.json
+      ../design/design-system/tokens.css
       ../docs/tokens.html
     ];
   };
@@ -75,14 +75,14 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web/tokens} ${../web/ui/src} ${../web/ui/package.json} ${../web/lint} ${../web/storybook/src} ${../web/storybook/.storybook} ${../web/workshop}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../design/tokens} ${../design/ui/src} ${../design/ui/package.json} ${../design/tooling/lint} ${../design/storybook/src} ${../design/storybook/.storybook} ${../design/tooling/workshop}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
     touch $out
   '';
 
-  # the web UI primitives (web/ui): their type check against the peer versions in the package's lockfile. The pnpm
+  # the web UI primitives (design/ui): their type check against the peer versions in the package's lockfile. The pnpm
   # store is a fixed-output derivation over the lockfile alone; after a dependency change, set its hash to "" and
   # take the one the failed build prints.
   web-ui = pkgs.stdenv.mkDerivation (finalAttrs: {
@@ -90,14 +90,14 @@ in
     version = "0";
     src = lib.fileset.toSource {
       inherit root;
-      fileset = lib.fileset.unions [ ../web/ui/package.json ../web/ui/pnpm-lock.yaml ../web/ui/tsconfig.json ../web/ui/src ];
+      fileset = lib.fileset.unions [ ../design/ui/package.json ../design/ui/pnpm-lock.yaml ../design/ui/tsconfig.json ../design/ui/src ];
     };
-    pnpmRoot = "web/ui";
+    pnpmRoot = "design/ui";
     pnpmDeps = pkgs.fetchPnpmDeps {
       inherit (finalAttrs) pname version;
       src = lib.fileset.toSource {
-        root = ../web/ui;
-        fileset = lib.fileset.unions [ ../web/ui/package.json ../web/ui/pnpm-lock.yaml ];
+        root = ../design/ui;
+        fileset = lib.fileset.unions [ ../design/ui/package.json ../design/ui/pnpm-lock.yaml ];
       };
       fetcherVersion = 5;
       hash = "sha256-FvbtPMB5qNUT9+bwTU45YDsMlomBx5uwSYc4b5frjo4=";
@@ -105,79 +105,79 @@ in
     nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
     buildPhase = ''
       runHook preBuild
-      pnpm --dir web/ui run typecheck
+      pnpm --dir design/ui run typecheck
       runHook postBuild
     '';
     installPhase = "touch $out";
   });
 
-  # the design workshop (web/storybook): its check (type check, the shared-setup check and the static build over the
-  # linked web/ui and web/tokens), a story for every component and the design system's components built afresh
+  # the design workshop (design/storybook): its check (type check, the shared-setup check and the static build over the
+  # linked design/ui and design/tokens), a story for every component and the design system's components built afresh
   web-storybook = web.check {
     inherit pkgs;
     pname = "${name}-check-web-storybook";
     src = lib.fileset.toSource {
       inherit root;
       fileset = lib.fileset.unions [
-        ../web/storybook/package.json
-        ../web/storybook/pnpm-lock.yaml
-        ../web/storybook/pnpm-workspace.yaml
-        ../web/storybook/tsconfig.json
-        ../web/storybook/vite.config.ts
-        ../web/storybook/.storybook
-        ../web/storybook/src
-        ../web/storybook/scripts
-        ../web/storybook/a11y-allowed.json
-        ../web/config
-        ../web/workshop
-        ../web/ui/package.json
-        ../web/ui/src
-        ../web/tokens
-        ../web/design-system
+        ../design/storybook/package.json
+        ../design/storybook/pnpm-lock.yaml
+        ../design/storybook/pnpm-workspace.yaml
+        ../design/storybook/tsconfig.json
+        ../design/storybook/vite.config.ts
+        ../design/storybook/.storybook
+        ../design/storybook/src
+        ../design/storybook/scripts
+        ../design/storybook/a11y-allowed.json
+        ../design/tooling/config
+        ../design/tooling/workshop
+        ../design/ui/package.json
+        ../design/ui/src
+        ../design/tokens
+        ../design/design-system
         ../crates/am-tokens-gen/fonts.json
       ];
     };
-    pnpmRoot = "web/storybook";
+    pnpmRoot = "design/storybook";
     pnpmDeps = web.pnpmDeps {
       inherit pkgs;
       pname = "${name}-web-storybook";
-      root = ../web;
+      root = ../design;
       workspace = "storybook";
-      files = [ ../web/config/package.json ];
+      files = [ ../design/tooling/config/package.json ];
       hash = "sha256-Woza7seEdDfhTtoICOtIrD7b5GSrMCUq5eFt80Q93Cg=";
     };
   };
 
-  # the shared web setup (web/config): its tests (the setup rules, the colour rule, the app config)
+  # the shared web setup (design/tooling/config): its tests (the setup rules, the colour rule, the app config)
   web-config = web.check {
     inherit pkgs;
     pname = "${name}-check-web-config";
-    src = lib.fileset.toSource { inherit root; fileset = ../web/config; };
-    pnpmRoot = "web/config";
+    src = lib.fileset.toSource { inherit root; fileset = ../design/tooling/config; };
+    pnpmRoot = "design/tooling/config";
     pnpmDeps = web.pnpmDeps {
       inherit pkgs;
       pname = "${name}-web-config";
-      root = ../web/config;
+      root = ../design/tooling/config;
       hash = "sha256-Ijz8poGZ/tzg7dI77MEY3u3xr88MJwer/MkUWcSjqx4=";
     };
   };
 
-  # the web lint (web/lint): its own tests, then its rules over the sources of the web packages; the token pages of
+  # the web lint (design/tooling/lint): its own tests, then its rules over the sources of the web packages; the token pages of
   # the workshop show primitives on purpose and stay out of it
   web-lint = pkgs.runCommand "${name}-check-web-lint" { nativeBuildInputs = [ pkgs.nodejs ]; } ''
     cd ${lib.fileset.toSource {
       inherit root;
       fileset = lib.fileset.unions [
-        ../web/lint
-        ../web/ui/src
-        ../web/sample/src
-        ../web/storybook/.storybook
-        ../web/storybook/src/components
-        ../web/workshop/src
+        ../design/tooling/lint
+        ../design/ui/src
+        ../design/tooling/sample/src
+        ../design/storybook/.storybook
+        ../design/storybook/src/components
+        ../design/tooling/workshop/src
       ];
     }}
-    node --test web/lint/lint.test.mjs
-    node web/lint/lint.mjs web/ui/src web/sample/src web/storybook/.storybook web/storybook/src/components web/workshop/src
+    node --test design/tooling/lint/lint.test.mjs
+    node design/tooling/lint/lint.mjs design/ui/src design/tooling/sample/src design/storybook/.storybook design/storybook/src/components design/tooling/workshop/src
     touch $out
   '';
 

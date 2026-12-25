@@ -1,0 +1,43 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@allied/ui/tabs";
+
+const meta: Meta = { title: "Shared/Tabs", component: Tabs };
+export default meta;
+
+/** Page sections: an underline along a hairline. */
+export const Line: StoryObj = {
+  render: () => (
+    <Tabs defaultValue="overview" className="max-w-dialog-width">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="files">Files</TabsTrigger>
+        <TabsTrigger value="history">History</TabsTrigger>
+        <TabsTrigger value="settings" disabled>
+          Settings
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview" className="text-text-secondary">
+        Twelve documents, three domains.
+      </TabsContent>
+      <TabsContent value="files" className="text-text-secondary">
+        Two files changed.
+      </TabsContent>
+    </Tabs>
+  ),
+};
+
+/** A view switch in a toolbar: the chosen tab raised in a sunken track. */
+export const Segmented: StoryObj = {
+  render: () => (
+    <Tabs defaultValue="preview">
+      <TabsList variant="segmented">
+        <TabsTrigger value="preview">Preview</TabsTrigger>
+        <TabsTrigger value="source">Source</TabsTrigger>
+        <TabsTrigger value="diff">Diff</TabsTrigger>
+      </TabsList>
+      <TabsContent value="preview" className="text-text-secondary">The page as a reader sees it.</TabsContent>
+      <TabsContent value="source" className="text-text-secondary">The Markdown behind it.</TabsContent>
+      <TabsContent value="diff" className="text-text-secondary">What the last build changed.</TabsContent>
+    </Tabs>
+  ),
+};

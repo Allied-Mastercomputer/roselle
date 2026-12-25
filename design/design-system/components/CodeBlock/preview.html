@@ -1,0 +1,20 @@
+<!-- @dsCard group="Shared" height=760 width=720 -->
+<div id="root"></div>
+<script>(function(){var e=Object.defineProperty,t=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),n=(t,n)=>{let r=Object.setPrototypeOf({},null);for(var i in t)e(r,i,{get:t[i],enumerable:!0});return n&1||e(r,Symbol.toStringTag,{value:`Module`}),n&2?r:Object.preventExtensions(r)},r=t(((e,t)=>{t.exports=globalThis.Allied}))(),i=globalThis.React;i.Fragment;function a(e,t,n){return i.createElement(e,n===void 0?t:Object.assign({},t,{key:n}))}var o=a,s=n({Diff:()=>f,Inline:()=>p,NoTitle:()=>d,WithTitle:()=>u,default:()=>c}),c={title:`Shared/CodeBlock`,component:r.CodeBlock},l=`import { settle } from "./ledger";
+
+/** Sends one batch per currency to the bank. */
+export async function runBatch(refunds: Refund[], retries = 3): Promise<Batch[]> {
+  const byCurrency = groupBy(refunds, (r) => r.currency);
+  const batches: Batch[] = [];
+  for (const [currency, items] of byCurrency) {
+    batches.push(await settle({ currency, items, retries }));
+  }
+  return batches; // every batch waits for the bank's answer
+}`,u={render:()=>a(r.CodeBlock,{title:`src/refunds/batch.ts`,language:`ts`,code:l,highlight:[6,7],copyLabel:`Copy code`,className:`max-w-chat-width`})},d={render:()=>a(r.CodeBlock,{language:`yaml`,code:`refund_settlement:
+  attempts: 3
+  backoff: [5m, 30m, 2h]
+  on_exhausted: needs_review`,copyLabel:`Copy code`,className:`max-w-chat-width`})},f={render:()=>a(r.CodeBlock,{title:`config/retry.yaml`,language:`diff`,code:` refund_settlement:
+-  attempts: 2
++  attempts: 3
+   backoff: [5m, 30m, 2h]
++  on_exhausted: needs_review`,lineNumbers:!1,copyLabel:`Copy code`,className:`max-w-chat-width`})},p={render:()=>o(`p`,{className:`max-w-chat-width text-copy-14`,children:[`The batch runs in `,a(r.InlineCode,{children:`runBatch()`}),` and reads `,a(r.InlineCode,{children:`config/retry.yaml`}),`.`]})},m=t(((e,t)=>{t.exports=globalThis.ReactDOM}))(),h=e=>e.replace(/([a-z0-9])([A-Z])/g,`$1 $2`);function g({meta:e,story:t}){let n={...e.args,...t.args},r={args:n},i=t.component??e.component,o=()=>t.render?t.render(n,r):a(i,{...n});for(let n of[...t.decorators??[],...e.decorators??[]]){let e=o;o=()=>n(e,r)}return a(o,{})}function _(e,t){let n=e.default;(0,m.createRoot)(document.getElementById(`root`)).render(a(`div`,{className:`flex flex-col gap-section-gap p-card-padding`,children:t.map(r=>o(`section`,{className:`flex flex-col gap-row-gap`,children:[t.length>1&&a(`p`,{className:`text-caption text-muted-foreground`,children:e[r].name??h(r)}),a(`div`,{children:a(g,{meta:n,story:e[r]})})]},r))}))}_(s,[`WithTitle`,`NoTitle`,`Diff`,`Inline`])})();</script>
