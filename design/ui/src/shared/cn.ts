@@ -22,7 +22,7 @@ export const themeScales = {
     "sidebar-rail", "sidebar-header", "composer-min-height", "composer-max-height", "chat-width", "chat-bubble",
     "tree-row", "reader-measure", "tool-card-padding", "toast-width", "panel-min", "centre-min", "hairline-width",
     "menu-width", "menu-min", "menu-max-height", "field-width", "field-narrow", "popover-width", "dialog-width",
-    "dialog-narrow", "header-height", "placeholder-height", "textarea-min-height", "editor-min-height",
+    "dialog-narrow", "command-width", "header-height", "placeholder-height", "textarea-min-height", "editor-min-height",
     "pane-min-height", "shell-inset", "shell-header", "column-narrow", "column-label", "column-wide", "page-narrow",
     "page-width", "page-wide",
   ],

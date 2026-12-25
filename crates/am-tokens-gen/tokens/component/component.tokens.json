@@ -300,6 +300,20 @@
         },
         "$description": "The widest a page with a side column grows."
       }
+    },
+    "command": {
+      "width": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$description": "The command palette's window; a narrower one keeps the page's side padding."
+      },
+      "top-share": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "How far from the top the command palette stands, as a share of the window's height."
+      }
     }
   }
 }

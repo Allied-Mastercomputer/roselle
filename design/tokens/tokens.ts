@@ -606,6 +606,8 @@ export const cssVar = {
   "component.page.narrow": "--am-component-page-narrow",
   "component.page.width": "--am-component-page-width",
   "component.page.wide": "--am-component-page-wide",
+  "component.command.width": "--am-component-command-width",
+  "component.command.top-share": "--am-component-command-top-share",
 } as const;
 
 /** A token path. */

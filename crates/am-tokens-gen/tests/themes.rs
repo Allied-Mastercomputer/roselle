@@ -87,7 +87,7 @@ fn a_theme_reaches_the_rust_and_web_outputs() {
     let base = Contexts::read(&resolver).unwrap();
     let web_themes = vec![("dusk".to_owned(), dusk.1.clone())];
     let css = web::themes_css(&base, &web_themes);
-    assert!(css.contains("[data-theme=\"dusk\"] {\n  color-scheme: light;\n  --am-color-accent-default: var(--am-primitive-color-teal-700);"));
+    assert!(css.contains("[data-theme=\"dusk\"] {\n  color-scheme: only light;\n  --am-color-accent-default: var(--am-primitive-color-teal-700);"));
     assert!(css.contains("--am-color-surface-ground: var(--am-primitive-color-brand-950);"));
     assert!(
         web::tokens_ts(&base, &["dusk".to_owned()]).contains("export const themes = [\"neutral\", \"dusk\"] as const;")

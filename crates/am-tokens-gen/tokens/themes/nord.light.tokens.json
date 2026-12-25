@@ -3,7 +3,7 @@
     "color": {
       "nord": {
         "$type": "color",
-        "$description": "Nord Snow Storm light (built here), Polar Night dark (light). Colours as published by nordtheme/nord, MIT, Copyright (c) 2016-present Sven Greb; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.link accent lightness 0.594 to 0.489; text.section accent lightness 0.594 to 0.489; status.waiting.fg yellow lightness 0.855 to 0.520; status.running.fg blue lightness 0.594 to 0.499; status.success.fg green lightness 0.768 to 0.508; status.danger.fg red lightness 0.606 to 0.516; status.warning.fg orange lightness 0.693 to 0.518; status.info.fg cyan lightness 0.763 to 0.508; diff.hunk accent lightness 0.594 to 0.529; gutter.warn orange lightness 0.693 to 0.638; harness.approval yellow lightness 0.855 to 0.530; chart.2 orange lightness 0.693 to 0.638; chart.3 cyan lightness 0.763 to 0.623; chart.5 green lightness 0.768 to 0.618; syntax.keyword purple lightness 0.692 to 0.522; syntax.string green lightness 0.768 to 0.508; syntax.number orange lightness 0.693 to 0.528; syntax.function blue lightness 0.594 to 0.514; syntax.type cyan lightness 0.763 to 0.508; syntax.constant orange lightness 0.693 to 0.528; syntax.builtin purple lightness 0.692 to 0.522; syntax.attribute cyan lightness 0.763 to 0.508; syntax.tag red lightness 0.606 to 0.531; syntax.parameter yellow lightness 0.855 to 0.520; syntax.escape cyan lightness 0.763 to 0.508; markdown.heading computed lightness 0.527 to 0.517; markdown.code red lightness 0.606 to 0.531; markdown.list-marker accent lightness 0.594 to 0.514; tool.exec orange lightness 0.693 to 0.528; tool.read blue lightness 0.594 to 0.514; tool.write green lightness 0.768 to 0.508; tool.web cyan lightness 0.763 to 0.508; tool.task accent lightness 0.594 to 0.514; agent.subagent cyan lightness 0.763 to 0.508; agent.plan-mode purple lightness 0.692 to 0.522; studio.finding-block red lightness 0.606 to 0.531; studio.finding-warn orange lightness 0.693 to 0.528; studio.finding-note blue lightness 0.594 to 0.514; studio.chapter-review yellow lightness 0.855 to 0.520; studio.chapter-done green lightness 0.768 to 0.508; accent.default accent lightness 0.594 to 0.529; status.danger.fg computed lightness 0.516 to 0.511.",
+        "$description": "Nord Snow Storm light (built here), Polar Night dark (light). Colours as published by nordtheme/nord, MIT, Copyright (c) 2016-present Sven Greb; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.link accent lightness 0.594 to 0.454; text.section accent lightness 0.594 to 0.454; status.waiting.fg yellow lightness 0.855 to 0.520; status.running.fg blue lightness 0.594 to 0.499; status.success.fg green lightness 0.768 to 0.508; status.danger.fg red lightness 0.606 to 0.516; status.warning.fg orange lightness 0.693 to 0.518; status.info.fg cyan lightness 0.763 to 0.508; diff.hunk accent lightness 0.594 to 0.529; gutter.warn orange lightness 0.693 to 0.638; harness.approval yellow lightness 0.855 to 0.530; chart.2 orange lightness 0.693 to 0.638; chart.3 cyan lightness 0.763 to 0.623; chart.5 green lightness 0.768 to 0.618; syntax.keyword purple lightness 0.692 to 0.522; syntax.string green lightness 0.768 to 0.508; syntax.number orange lightness 0.693 to 0.528; syntax.function blue lightness 0.594 to 0.514; syntax.type cyan lightness 0.763 to 0.508; syntax.constant orange lightness 0.693 to 0.528; syntax.builtin purple lightness 0.692 to 0.522; syntax.attribute cyan lightness 0.763 to 0.508; syntax.tag red lightness 0.606 to 0.531; syntax.parameter yellow lightness 0.855 to 0.520; syntax.escape cyan lightness 0.763 to 0.508; markdown.heading computed lightness 0.527 to 0.517; markdown.code red lightness 0.606 to 0.531; markdown.list-marker accent lightness 0.594 to 0.514; tool.exec orange lightness 0.693 to 0.528; tool.read blue lightness 0.594 to 0.514; tool.write green lightness 0.768 to 0.508; tool.web cyan lightness 0.763 to 0.508; tool.task accent lightness 0.594 to 0.514; agent.subagent cyan lightness 0.763 to 0.508; agent.plan-mode purple lightness 0.692 to 0.522; studio.finding-block red lightness 0.606 to 0.531; studio.finding-warn orange lightness 0.693 to 0.528; studio.finding-note blue lightness 0.594 to 0.514; studio.chapter-review yellow lightness 0.855 to 0.520; studio.chapter-done green lightness 0.768 to 0.508; accent.default accent lightness 0.594 to 0.529; status.danger.fg computed lightness 0.516 to 0.511.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -237,12 +237,19 @@
         "$value": "{primitive.color.nord.bgs}"
       },
       "selected": {
-        "$value": "{primitive.color.nord.bg2}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.780392,
+            0.803922,
+            0.847059
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 254,
-              "true": "#D8DEE9"
+              "256": 252,
+              "true": "#C7CDD8"
             }
           }
         }
@@ -332,9 +339,9 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.25098,
-            0.384314,
-            0.545098
+            0.215686,
+            0.345098,
+            0.505882
           ]
         }
       },
@@ -345,16 +352,16 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.25098,
-            0.384314,
-            0.545098
+            0.215686,
+            0.345098,
+            0.505882
           ]
         },
         "$extensions": {
           "allied": {
             "term": {
               "256": 60,
-              "true": "#40628B"
+              "true": "#375881"
             }
           }
         }

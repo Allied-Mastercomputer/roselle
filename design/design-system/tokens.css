@@ -2035,7 +2035,7 @@
 }
 
 :root, [data-theme="light"] {
-  color-scheme: light;
+  color-scheme: only light;
   --am-color-surface-ground: oklch(1 0 89.8756);
   --am-color-surface-raised: oklch(0.9619 0 89.8756);
   --am-color-surface-overlay: oklch(1 0 89.8756);
@@ -2650,7 +2650,7 @@
 }
 
 [data-theme="steel-light"] {
-  color-scheme: light;
+  color-scheme: only light;
   --am-color-surface-ground: oklch(0.9853 0.0069 88.642);
   --am-color-surface-raised: oklch(0.9585 0.0098 87.4711);
   --am-color-surface-overlay: oklch(0.9853 0.0069 88.642);
@@ -3136,6 +3136,8 @@
   --am-component-page-narrow: 760px;
   --am-component-page-width: 1120px;
   --am-component-page-wide: 1320px;
+  --am-component-command-width: 640px;
+  --am-component-command-top-share: 0.12;
   --am-motion-fade-duration: 100ms;
   --am-motion-fade-delay: 0ms;
   --am-motion-slide-duration: 250ms;

@@ -26,11 +26,12 @@ The scrim behind the dialog. `DialogOverlay` takes the props of radix-ui's `Dial
 
 ### DialogContent
 
-The dialog's window; `closeLabel` names its close button for assistive technology. On touch screens it takes the focus itself instead of its first field. `DialogContent` takes the props below and the props of radix-ui's `Dialog.Content`: `forceMount`, `asChild`, `deferPointerDownOutside`, `onEscapeKeyDown`, `onPointerDownOutside`, `onFocusOutside`, `onInteractOutside`, `onOpenAutoFocus`, `onCloseAutoFocus`.
+The dialog's window; `closeLabel` names its close button for assistive technology, and `closeHidden` keeps that button from sight where a key or the scrim closes it. On touch screens it takes the focus itself instead of its first field. `DialogContent` takes the props below and the props of radix-ui's `Dialog.Content`: `forceMount`, `asChild`, `deferPointerDownOutside`, `onEscapeKeyDown`, `onPointerDownOutside`, `onFocusOutside`, `onInteractOutside`, `onOpenAutoFocus`, `onCloseAutoFocus`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `closeLabel` (required) | `string` |  |  |
+| `closeHidden` | `boolean` | `false` |  |
 
 ### DialogHeader
 

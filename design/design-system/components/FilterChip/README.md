@@ -4,14 +4,14 @@ Narrows a list: on or off, several at once, with a check while on. It is drawn l
 
 ## Props
 
-`FilterChip` takes the props below.
+`FilterChip` takes the props below and the attributes of `<button>` (except `type`, `onClick`, `className`).
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `children` (required) | `React.ReactNode` |  |  |
 | `selected` (required) | `boolean` |  |  |
 | `count` | `number` |  | How many rows it leaves. |
 | `onSelectedChange` (required) | `(selected: boolean) => void` |  |  |
-| `children` (required) | `React.ReactNode` |  |  |
 
 ## Parts
 

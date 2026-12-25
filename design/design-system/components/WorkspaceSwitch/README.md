@@ -8,10 +8,10 @@ The sidebar's top row: the open workspace, its mark, name and one line, which op
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `onClick` | `MouseEventHandler<HTMLElement>` |  |  |
 | `title` (required) | `ReactNode` |  |  |
 | `detail` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `href` | `string` |  | Where the list of workspaces is; without it the switch is a button that runs `onClick`. |
-| `onClick` | `() => void` |  |  |
 | `label` | `string` | `"Switch workspace"` |  |
 | `children` | `React.ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -24,9 +24,9 @@ The row under the switch: the workspace's main action ("New chat") across the ro
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `onClick` | `MouseEventHandler<HTMLElement>` |  |  |
 | `label` (required) | `string` |  |  |
 | `href` | `string` |  | Where the action leads; without it the action is a button that runs `onClick`. |
-| `onClick` | `() => void` |  |  |
 | `children` | `React.ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -36,10 +36,10 @@ The card at the foot of the sidebar: what the workspace is doing now. `children`
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `onClick` | `MouseEventHandler<HTMLElement>` |  |  |
 | `title` (required) | `ReactNode` |  |  |
 | `detail` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `href` | `string` |  | Where the card leads; with `onClick` and no `href` it is a button; with neither, plain text. |
-| `onClick` | `() => void` |  |  |
 | `children` | `React.ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -49,9 +49,9 @@ The card at the foot of the sidebar: what the workspace is doing now. `children`
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `onClick` | `MouseEventHandler<HTMLElement>` |  |  |
 | `label` (required) | `string` |  |  |
 | `href` | `string` |  | Where back is; without it the link is a button that runs `onClick`. |
-| `onClick` | `() => void` |  |  |
 | `className` | `string` |  |  |
 
 ### SettingsRow

@@ -63,6 +63,9 @@
       "terminal.bright-magenta": "#b48ead",
       "terminal.bright-cyan": "#8fbcbb",
       "terminal.bright-white": "#eceff4"
+    },
+    "light": {
+      "surface.selected": "mix(bgs,fg1,0.09)"
     }
   }
 }

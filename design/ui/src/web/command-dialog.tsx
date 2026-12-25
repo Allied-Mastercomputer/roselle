@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import { Command } from "./command";
 import { DialogContent, Dialog } from "./dialog";
 
-/** A command list in a modal window, as the command palette uses it. */
+/**
+ * A command list in a modal window near the top, as the command palette uses it. Escape or the scrim closes it, which
+ * its `CommandFooter` says; `closeLabel` names the close button only assistive technology finds.
+ */
 export function CommandDialog({
   open,
   onOpenChange,
@@ -21,7 +24,9 @@ export function CommandDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         closeLabel={closeLabel}
-        className="top-region-gap bottom-auto gap-0 overflow-hidden p-0 [&_[data-slot=command-input-wrapper]]:pr-control-lg"
+        closeHidden
+        style={{ top: "calc(var(--am-component-command-top-share) * 100dvh)" }}
+        className="bottom-auto mt-0 max-w-command-width gap-0 overflow-hidden p-0"
       >
         <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>
         <Command>{children}</Command>

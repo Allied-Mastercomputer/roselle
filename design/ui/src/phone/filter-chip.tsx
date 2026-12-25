@@ -1,17 +1,18 @@
 import { CheckIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { focusRing } from "../shared/styles";
 
 /**
- * Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers a touch over the whole
- * target height. For one choice of a few use `Segmented`.
+ * Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers
+ * a touch over the whole target height. For one choice of a few use `Segmented`.
  */
 export function FilterChip({
   selected,
   count,
   onSelectedChange,
   children,
-}: {
+  ...props
+}: Omit<ComponentProps<"button">, "type" | "onClick" | "className"> & {
   readonly selected: boolean;
   /** How many rows it leaves. */
   readonly count?: number;
@@ -20,6 +21,7 @@ export function FilterChip({
 }) {
   return (
     <button
+      {...props}
       type="button"
       data-slot="filter-chip"
       aria-pressed={selected}

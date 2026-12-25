@@ -3,7 +3,7 @@
     "color": {
       "gruvbox": {
         "$type": "color",
-        "$description": "Gruvbox light and dark, medium contrast (light). Colours as published by morhetz/gruvbox, MIT/X11 (as stated in its README), Pavel Pertsev; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.550 to 0.490; text.gloss fg3 lightness 0.550 to 0.490; status.waiting.fg yellow lightness 0.618 to 0.508; status.success.fg green lightness 0.546 to 0.496; status.info.fg cyan lightness 0.534 to 0.489; diff.line-number fg3 lightness 0.550 to 0.530; harness.approval yellow lightness 0.618 to 0.538; harness.thinking fg3 lightness 0.550 to 0.530; syntax.string green lightness 0.546 to 0.506; syntax.comment fg3 lightness 0.550 to 0.510; syntax.type cyan lightness 0.534 to 0.499; syntax.punctuation fg3 lightness 0.550 to 0.510; syntax.attribute cyan lightness 0.534 to 0.499; syntax.parameter yellow lightness 0.618 to 0.513; syntax.escape cyan lightness 0.534 to 0.499; tool.write green lightness 0.546 to 0.506; tool.web cyan lightness 0.534 to 0.499; agent.subagent cyan lightness 0.534 to 0.499; studio.chapter-draft fg3 lightness 0.550 to 0.510; studio.chapter-review yellow lightness 0.618 to 0.513; studio.chapter-done green lightness 0.546 to 0.506.",
+        "$description": "Gruvbox light and dark, medium contrast (light). Colours as published by morhetz/gruvbox, MIT/X11 (as stated in its README), Pavel Pertsev; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.550 to 0.450; text.link accent lightness 0.471 to 0.441; text.section accent lightness 0.471 to 0.441; text.gloss fg3 lightness 0.550 to 0.450; status.waiting.fg yellow lightness 0.618 to 0.508; status.success.fg green lightness 0.546 to 0.496; status.info.fg cyan lightness 0.534 to 0.489; diff.line-number fg3 lightness 0.550 to 0.530; harness.approval yellow lightness 0.618 to 0.538; harness.thinking fg3 lightness 0.550 to 0.530; syntax.string green lightness 0.546 to 0.506; syntax.comment fg3 lightness 0.550 to 0.510; syntax.type cyan lightness 0.534 to 0.499; syntax.punctuation fg3 lightness 0.550 to 0.510; syntax.attribute cyan lightness 0.534 to 0.499; syntax.parameter yellow lightness 0.618 to 0.513; syntax.escape cyan lightness 0.534 to 0.499; tool.write green lightness 0.546 to 0.506; tool.web cyan lightness 0.534 to 0.499; agent.subagent cyan lightness 0.534 to 0.499; studio.chapter-draft fg3 lightness 0.550 to 0.510; studio.chapter-review yellow lightness 0.618 to 0.513; studio.chapter-done green lightness 0.546 to 0.506.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -237,12 +237,19 @@
         "$value": "{primitive.color.gruvbox.bgs}"
       },
       "selected": {
-        "$value": "{primitive.color.gruvbox.bg2}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.854902,
+            0.796078,
+            0.65098
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
               "256": 187,
-              "true": "#EBDBB2"
+              "true": "#DACBA6"
             }
           }
         }
@@ -318,16 +325,16 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.419608,
-            0.368627,
-            0.32549
+            0.372549,
+            0.32549,
+            0.282353
           ]
         },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 59,
-              "true": "#6B5E53"
+              "256": 240,
+              "true": "#5F5348"
             }
           }
         }
@@ -336,18 +343,32 @@
         "$value": "{primitive.color.gruvbox.bg0}"
       },
       "link": {
-        "$value": "{primitive.color.gruvbox.accent}"
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.364706,
+            0.435294
+          ]
+        }
       },
       "on-accent": {
         "$value": "{primitive.color.gruvbox.bg0}"
       },
       "section": {
-        "$value": "{primitive.color.gruvbox.accent}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.364706,
+            0.435294
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 24,
-              "true": "#076678"
+              "256": 23,
+              "true": "#005D6F"
             }
           }
         }
@@ -356,16 +377,16 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.419608,
-            0.368627,
-            0.32549
+            0.372549,
+            0.32549,
+            0.282353
           ]
         },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 59,
-              "true": "#6B5E53"
+              "256": 240,
+              "true": "#5F5348"
             }
           }
         }

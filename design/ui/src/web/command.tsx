@@ -1,8 +1,9 @@
 import { Command as CommandPrimitive } from "cmdk";
 import { SearchIcon } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { menuRowBase } from "../shared/styles";
+import { Kbd } from "./kbd";
 
 /** A filterable list of actions driven by the keyboard. */
 export function Command({ className, ...props }: ComponentProps<typeof CommandPrimitive>) {
@@ -103,5 +104,36 @@ export function CommandShortcut({ className, ...props }: ComponentProps<"span">)
       className={cn("ml-auto text-label-12 text-text-tertiary", className)}
       {...props}
     />
+  );
+}
+
+/** The strip under the list that says which keys do what: a `CommandHint` for each. */
+export function CommandFooter({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="command-footer"
+      className={cn(
+        "flex items-center gap-section-gap border-t border-line-subtle bg-surface-sunken px-panel-padding py-inset text-label-12 text-text-secondary",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** One hint of a `CommandFooter`: its keys, then what they do. */
+export function CommandHint({
+  keys,
+  className,
+  children,
+  ...props
+}: ComponentProps<"span"> & { readonly keys: readonly ReactNode[] }) {
+  return (
+    <span data-slot="command-hint" className={cn("inline-flex items-center gap-inline-gap", className)} {...props}>
+      {keys.map((key, index) => (
+        <Kbd key={index}>{key}</Kbd>
+      ))}
+      {children}
+    </span>
   );
 }

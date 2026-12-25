@@ -421,6 +421,7 @@
   --spacing-page-narrow: var(--am-component-page-narrow);
   --spacing-page-width: var(--am-component-page-width);
   --spacing-page-wide: var(--am-component-page-wide);
+  --spacing-command-width: var(--am-component-command-width);
   --spacing: var(--am-primitive-space-4);
   --spacing-0: var(--am-primitive-space-0);
   --spacing-0\.5: var(--am-primitive-space-2);

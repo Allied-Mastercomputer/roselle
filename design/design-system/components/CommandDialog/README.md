@@ -1,6 +1,6 @@
 # CommandDialog
 
-A command list in a modal window, as the command palette uses it.
+A command list in a modal window near the top, as the command palette uses it. Escape or the scrim closes it, which its `CommandFooter` says; `closeLabel` names the close button only assistive technology finds.
 
 ## Props
 

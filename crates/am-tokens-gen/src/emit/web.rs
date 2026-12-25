@@ -169,7 +169,7 @@ pub fn changed(base: &TokenSet, over: &TokenSet) -> Vec<(String, String)> {
 }
 
 /// Declarations led by the `color-scheme` their colours are drawn for, so the browser's own controls and any dark mode
-/// it forces on pages know the ground is already light or dark.
+/// it forces on pages know the ground is already light or dark; `only light` keeps a forced dark mode off it.
 fn with_scheme(scheme: &str, mut declarations: Vec<(String, String)>) -> Vec<(String, String)> {
     declarations.insert(0, ("color-scheme".to_owned(), scheme.to_owned()));
     declarations
@@ -193,7 +193,8 @@ pub fn block(out: &mut String, indent: &str, selector: &str, declarations: &[(St
 pub fn tokens_css(contexts: &Contexts) -> String {
     let mut out = HEADER.to_owned();
     // named too, so one part of a page can show the base theme inside another
-    block(&mut out, "", ":root,\n[data-theme=\"neutral\"]", &with_scheme("light", all_declarations(&contexts.light)));
+    let light = with_scheme("only light", all_declarations(&contexts.light));
+    block(&mut out, "", ":root,\n[data-theme=\"neutral\"]", &light);
     let dark =
         ".dark,\n[data-mode=\"dark\"],\n.dark [data-theme=\"neutral\"]:not([data-mode=\"light\"]),\n[data-mode=\"dark\"] [data-theme=\"neutral\"]:not([data-mode=\"light\"])";
     block(&mut out, "", dark, &with_scheme("dark", changed(&contexts.light, &contexts.dark)));
@@ -330,7 +331,7 @@ pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> String {
 
 fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts) {
     let light = format!("[data-theme=\"{name}\"]");
-    block(out, "", &light, &with_scheme("light", changed(&base.light, &theme.light)));
+    block(out, "", &light, &with_scheme("only light", changed(&base.light, &theme.light)));
     // a part that names light itself stays light on a dark page, as a preview of the theme does
     let inside = format!("{light}:not([data-mode=\"light\"])");
     let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {inside},\n[data-mode=\"dark\"] {inside}");

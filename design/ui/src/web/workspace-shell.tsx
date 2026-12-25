@@ -1,5 +1,5 @@
 import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { HTMLAttributes, MouseEventHandler, ReactNode, Ref } from "react";
 import { buttonVariants } from "../shared/button";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";
@@ -8,6 +8,12 @@ import { focusRing } from "../shared/styles";
 // sidebar's switch, its main action and its status card; the way back from a page outside the workspace; a setting's
 // row; the empty start of a conversation; and the header of a full-page flow. The list the switch opens is in
 // workspace-menu.
+
+/** What a part passes on to its link or button, so it can open a menu or a popover: the ref, ARIA and data attributes. */
+type TriggerProps = Omit<HTMLAttributes<HTMLElement>, "title" | "onClick" | "className" | "children"> & {
+  readonly ref?: Ref<HTMLElement>;
+  readonly onClick?: MouseEventHandler<HTMLElement> | undefined;
+};
 
 /**
  * The sidebar's top row: the open workspace, its mark, name and one line, which opens the list of workspaces.
@@ -21,12 +27,13 @@ export function WorkspaceSwitch({
   label = "Switch workspace",
   children,
   className,
-}: {
+  ref,
+  ...props
+}: TriggerProps & {
   readonly title: ReactNode;
   readonly detail?: ReactNode | undefined;
   /** Where the list of workspaces is; without it the switch is a button that runs `onClick`. */
   readonly href?: string | undefined;
-  readonly onClick?: (() => void) | undefined;
   readonly label?: string;
   readonly children?: ReactNode;
   readonly className?: string;
@@ -34,6 +41,8 @@ export function WorkspaceSwitch({
   const Tag = href === undefined ? "button" : "a";
   return (
     <Tag
+      {...props}
+      ref={ref as Ref<never>}
       href={href}
       type={href === undefined ? "button" : undefined}
       onClick={onClick}
@@ -65,11 +74,12 @@ export function SidebarPrimary({
   onClick,
   children,
   className,
-}: {
+  ref,
+  ...props
+}: TriggerProps & {
   readonly label: string;
   /** Where the action leads; without it the action is a button that runs `onClick`. */
   readonly href?: string | undefined;
-  readonly onClick?: (() => void) | undefined;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
@@ -77,6 +87,8 @@ export function SidebarPrimary({
   return (
     <div data-slot="sidebar-primary" className={cn("flex items-center gap-inline-gap px-inset", className)}>
       <Tag
+        {...props}
+        ref={ref as Ref<never>}
         href={href}
         type={href === undefined ? "button" : undefined}
         onClick={onClick}
@@ -98,12 +110,13 @@ export function SidebarStatus({
   onClick,
   children,
   className,
-}: {
+  ref,
+  ...props
+}: TriggerProps & {
   readonly title: ReactNode;
   readonly detail?: ReactNode | undefined;
   /** Where the card leads; with `onClick` and no `href` it is a button; with neither, plain text. */
   readonly href?: string | undefined;
-  readonly onClick?: (() => void) | undefined;
   readonly children?: ReactNode;
   readonly className?: string;
 }) {
@@ -111,6 +124,8 @@ export function SidebarStatus({
   const live = Tag !== "div";
   return (
     <Tag
+      {...props}
+      ref={ref as Ref<never>}
       href={href}
       type={Tag === "button" ? "button" : undefined}
       onClick={onClick}
@@ -136,16 +151,19 @@ export function BackLink({
   href,
   onClick,
   className,
-}: {
+  ref,
+  ...props
+}: TriggerProps & {
   readonly label: string;
   /** Where back is; without it the link is a button that runs `onClick`. */
   readonly href?: string | undefined;
-  readonly onClick?: (() => void) | undefined;
   readonly className?: string;
 }) {
   const Tag = href === undefined ? "button" : "a";
   return (
     <Tag
+      {...props}
+      ref={ref as Ref<never>}
       href={href}
       type={href === undefined ? "button" : undefined}
       onClick={onClick}

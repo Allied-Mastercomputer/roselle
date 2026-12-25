@@ -32,6 +32,18 @@ One action. `CommandItem` takes the props of cmdk's `Command.Item`: `children`, 
 
 A key hint at the end of an action. `CommandShortcut` takes the attributes of `<span>`.
 
+### CommandFooter
+
+The strip under the list that says which keys do what: a `CommandHint` for each. `CommandFooter` takes the attributes of `<div>`.
+
+### CommandHint
+
+One hint of a `CommandFooter`: its keys, then what they do. `CommandHint` takes the props below and the attributes of `<span>`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `keys` (required) | `readonly ReactNode[]` |  |  |
+
 ## Preview
 
 - **Palette**
@@ -39,5 +51,5 @@ A key hint at the end of an action. `CommandShortcut` takes the attributes of `<
 ## In a design
 
 ```js
-const { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut } = window.Allied;
+const { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandFooter, CommandHint } = window.Allied;
 ```

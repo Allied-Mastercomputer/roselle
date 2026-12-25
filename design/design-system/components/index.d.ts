@@ -220,17 +220,17 @@ export declare function DeviceFrame(props: DeviceFrameProps): React.JSX.Element;
 // filter-chip
 
 /**
- * Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers a touch over the whole
- * target height. For one choice of a few use `Segmented`.
+ * Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers
+ * a touch over the whole target height. For one choice of a few use `Segmented`.
  */
-export interface FilterChipProps {
+export interface FilterChipProps extends React.ComponentPropsWithRef<"button"> {
+  children: React.ReactNode;
   selected: boolean;
   /**
    * How many rows it leaves.
    */
   count?: number;
   onSelectedChange: (selected: boolean) => void;
-  children: React.ReactNode;
 }
 export declare function FilterChip(props: FilterChipProps): React.JSX.Element;
 
@@ -2296,7 +2296,8 @@ export declare function MultiSelect(props: MultiSelectProps): React.JSX.Element;
 // command-dialog
 
 /**
- * A command list in a modal window, as the command palette uses it.
+ * A command list in a modal window near the top, as the command palette uses it. Escape or the scrim closes it, which
+ * its `CommandFooter` says; `closeLabel` names the close button only assistive technology finds.
  */
 export interface CommandDialogProps {
   open: boolean;
@@ -2404,7 +2405,7 @@ export interface CommandGroupProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * Optional heading to render for this group.
    */
-  heading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  heading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
    * If no heading is provided, you must provide a value that is unique for this group.
    */
@@ -2451,6 +2452,20 @@ export declare function CommandItem(props: CommandItemProps): React.JSX.Element;
  */
 export interface CommandShortcutProps extends React.ComponentPropsWithRef<"span"> {}
 export declare function CommandShortcut(props: CommandShortcutProps): React.JSX.Element;
+
+/**
+ * The strip under the list that says which keys do what: a `CommandHint` for each.
+ */
+export interface CommandFooterProps extends React.ComponentPropsWithRef<"div"> {}
+export declare function CommandFooter(props: CommandFooterProps): React.JSX.Element;
+
+/**
+ * One hint of a `CommandFooter`: its keys, then what they do.
+ */
+export interface CommandHintProps extends React.ComponentPropsWithRef<"span"> {
+  keys: readonly ReactNode[];
+}
+export declare function CommandHint(props: CommandHintProps): React.JSX.Element;
 
 // dialog
 
@@ -2513,8 +2528,9 @@ export interface DialogOverlayProps extends React.ComponentPropsWithRef<"div"> {
 export declare function DialogOverlay(props: DialogOverlayProps): React.JSX.Element;
 
 /**
- * The dialog's window; `closeLabel` names its close button for assistive technology. On touch screens it takes the
- * focus itself instead of its first field.
+ * The dialog's window; `closeLabel` names its close button for assistive technology, and `closeHidden` keeps that
+ * button from sight where a key or the scrim closes it. On touch screens it takes the focus itself instead of its first
+ * field.
  */
 export interface DialogContentProps extends React.ComponentPropsWithRef<"div"> {
   /**
@@ -2561,6 +2577,10 @@ export interface DialogContentProps extends React.ComponentPropsWithRef<"div"> {
    */
   onCloseAutoFocus?: (event: Event) => void;
   closeLabel: string;
+  /**
+   * @default false
+   */
+  closeHidden?: boolean;
 }
 export declare function DialogContent(props: DialogContentProps): React.JSX.Element;
 
@@ -3634,14 +3654,14 @@ export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.JSX.Elem
  * The sidebar's top row: the open workspace, its mark, name and one line, which opens the list of workspaces.
  * `children` is the mark.
  */
-export interface WorkspaceSwitchProps {
+export interface WorkspaceSwitchProps extends React.ComponentPropsWithRef<"element"> {
+  onClick?: MouseEventHandler<HTMLElement>;
   title: ReactNode;
   detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
    * Where the list of workspaces is; without it the switch is a button that runs `onClick`.
    */
   href?: string;
-  onClick?: () => void;
   /**
    * @default "Switch workspace"
    */
@@ -3655,13 +3675,13 @@ export declare function WorkspaceSwitch(props: WorkspaceSwitchProps): React.JSX.
  * The row under the switch: the workspace's main action ("New chat") across the row, with icon actions beside it
  * (`children`: search, a quick note).
  */
-export interface SidebarPrimaryProps {
+export interface SidebarPrimaryProps extends React.ComponentPropsWithRef<"element"> {
+  onClick?: MouseEventHandler<HTMLElement>;
   label: string;
   /**
    * Where the action leads; without it the action is a button that runs `onClick`.
    */
   href?: string;
-  onClick?: () => void;
   children?: React.ReactNode;
   className?: string;
 }
@@ -3670,14 +3690,14 @@ export declare function SidebarPrimary(props: SidebarPrimaryProps): React.JSX.El
 /**
  * The card at the foot of the sidebar: what the workspace is doing now. `children` is the indicator.
  */
-export interface SidebarStatusProps {
+export interface SidebarStatusProps extends React.ComponentPropsWithRef<"element"> {
+  onClick?: MouseEventHandler<HTMLElement>;
   title: ReactNode;
   detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
    * Where the card leads; with `onClick` and no `href` it is a button; with neither, plain text.
    */
   href?: string;
-  onClick?: () => void;
   children?: React.ReactNode;
   className?: string;
 }
@@ -3686,13 +3706,13 @@ export declare function SidebarStatus(props: SidebarStatusProps): React.JSX.Elem
 /**
  * "Back to …" at the top of a sidebar that leaves the workspace: settings and the other pages of the app.
  */
-export interface BackLinkProps {
+export interface BackLinkProps extends React.ComponentPropsWithRef<"element"> {
+  onClick?: MouseEventHandler<HTMLElement>;
   label: string;
   /**
    * Where back is; without it the link is a button that runs `onClick`.
    */
   href?: string;
-  onClick?: () => void;
   className?: string;
 }
 export declare function BackLink(props: BackLinkProps): React.JSX.Element;

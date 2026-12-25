@@ -3,7 +3,7 @@
     "color": {
       "github": {
         "$type": "color",
-        "$description": "GitHub Light (default) and Dark Dimmed (light). Colours as published by primer/primitives (MIT, Copyright (c) 2018 GitHub Inc.) and primer/github-vscode-theme (MIT, Copyright (c) 2020 Primer); see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.633 to 0.518; text.link accent lightness 0.540 to 0.525; text.section accent lightness 0.540 to 0.525; text.gloss fg3 lightness 0.633 to 0.518; status.waiting.fg yellow lightness 0.554 to 0.529; status.running.fg blue lightness 0.540 to 0.530; status.success.fg green lightness 0.524 to 0.509; status.danger.fg red lightness 0.557 to 0.552; status.warning.fg orange lightness 0.557 to 0.542; status.info.fg cyan lightness 0.534 to 0.514; diff.line-number fg3 lightness 0.633 to 0.563; harness.thinking fg3 lightness 0.633 to 0.563; syntax.comment fg3 lightness 0.633 to 0.548; syntax.punctuation fg3 lightness 0.633 to 0.548; studio.chapter-draft fg3 lightness 0.633 to 0.548.",
+        "$description": "GitHub Light (default) and Dark Dimmed (light). Colours as published by primer/primitives (MIT, Copyright (c) 2018 GitHub Inc.) and primer/github-vscode-theme (MIT, Copyright (c) 2020 Primer); see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.633 to 0.498; text.link accent lightness 0.540 to 0.510; text.section accent lightness 0.540 to 0.510; text.gloss fg3 lightness 0.633 to 0.498; status.waiting.fg yellow lightness 0.554 to 0.529; status.running.fg blue lightness 0.540 to 0.530; status.success.fg green lightness 0.524 to 0.509; status.danger.fg red lightness 0.557 to 0.552; status.warning.fg orange lightness 0.557 to 0.542; status.info.fg cyan lightness 0.534 to 0.514; diff.line-number fg3 lightness 0.633 to 0.563; harness.thinking fg3 lightness 0.633 to 0.563; syntax.comment fg3 lightness 0.633 to 0.548; syntax.punctuation fg3 lightness 0.633 to 0.548; studio.chapter-draft fg3 lightness 0.633 to 0.548.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -237,12 +237,19 @@
         "$value": "{primitive.color.github.bgs}"
       },
       "selected": {
-        "$value": "{primitive.color.github.bg2}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.87451,
+            0.886275,
+            0.898039
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 255,
-              "true": "#E6EAEF"
+              "256": 254,
+              "true": "#DFE2E5"
             }
           }
         }
@@ -251,12 +258,19 @@
         "$value": "{primitive.color.github.bg1}"
       },
       "active": {
-        "$value": "{primitive.color.github.bg3}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.827451,
+            0.839216,
+            0.854902
+          ]
+        },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 254,
-              "true": "#DAE0E7"
+              "256": 188,
+              "true": "#D3D6DA"
             }
           }
         }
@@ -318,16 +332,16 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.376471,
-            0.411765,
-            0.462745
+            0.352941,
+            0.392157,
+            0.439216
           ]
         },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 242,
-              "true": "#606976"
+              "256": 241,
+              "true": "#5A6470"
             }
           }
         }
@@ -340,8 +354,8 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.392157,
-            0.835294
+            0.372549,
+            0.815686
           ]
         }
       },
@@ -353,15 +367,15 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.392157,
-            0.835294
+            0.372549,
+            0.815686
           ]
         },
         "$extensions": {
           "allied": {
             "term": {
               "256": 26,
-              "true": "#0064D5"
+              "true": "#005FD0"
             }
           }
         }
@@ -370,16 +384,16 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.376471,
-            0.411765,
-            0.462745
+            0.352941,
+            0.392157,
+            0.439216
           ]
         },
         "$extensions": {
           "allied": {
             "term": {
-              "256": 242,
-              "true": "#606976"
+              "256": 241,
+              "true": "#5A6470"
             }
           }
         }

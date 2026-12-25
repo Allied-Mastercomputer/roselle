@@ -43,16 +43,18 @@ export function DialogOverlay({
 }
 
 /**
- * The dialog's window; `closeLabel` names its close button for assistive technology. On touch screens it takes the
- * focus itself instead of its first field.
+ * The dialog's window; `closeLabel` names its close button for assistive technology, and `closeHidden` keeps that
+ * button from sight where a key or the scrim closes it. On touch screens it takes the focus itself instead of its first
+ * field.
  */
 export function DialogContent({
   className,
   children,
   closeLabel,
+  closeHidden = false,
   onOpenAutoFocus,
   ...props
-}: ComponentProps<typeof DialogPrimitive.Content> & { closeLabel: string }) {
+}: ComponentProps<typeof DialogPrimitive.Content> & { closeLabel: string; closeHidden?: boolean }) {
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -75,10 +77,7 @@ export function DialogContent({
         {children}
         <DialogPrimitive.Close
           data-slot="dialog-close"
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "icon-sm" }),
-            "absolute top-panel-padding right-panel-padding",
-          )}
+          className={closeHidden ? "sr-only" : cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "absolute top-panel-padding right-panel-padding")}
         >
           <XIcon />
           <span className="sr-only">{closeLabel}</span>

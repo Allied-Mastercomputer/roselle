@@ -22,6 +22,7 @@ The list of workspaces the switch opens: a field to find one by name or place (`
 ## Preview
 
 - **Workspaces**: Workspaces to find by name or place, opened by a link or by the app's router.
+- **From The Switch**: Opened from the sidebar's switch, which passes what the popover needs on to its button.
 - **Empty**: No workspace yet: the actions are what is left.
 
 ## In a design

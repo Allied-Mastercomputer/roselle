@@ -47,6 +47,7 @@
   },
   "roles": {
     "light": {
+      "surface.selected": "mix(bgs,fg1,0.09)",
       "terminal.black": "#fbf1c7",
       "terminal.red": "#cc241d",
       "terminal.green": "#98971a",

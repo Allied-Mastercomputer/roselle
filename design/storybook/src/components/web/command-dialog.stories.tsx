@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CommandDialog } from "@allied/ui/web/command-dialog";
 import {
   CommandEmpty,
+  CommandFooter,
   CommandGroup,
+  CommandHint,
   CommandInput,
   CommandItem,
   CommandList,
@@ -32,6 +34,13 @@ export const Open: StoryObj = {
           <CommandItem>Clear context</CommandItem>
         </CommandGroup>
       </CommandList>
+      <CommandFooter>
+        <CommandHint keys={["↵"]}>open</CommandHint>
+        <CommandHint keys={["↑", "↓"]}>move</CommandHint>
+        <CommandHint keys={["Esc"]} className="ml-auto">
+          close
+        </CommandHint>
+      </CommandFooter>
     </CommandDialog>
   ),
 };

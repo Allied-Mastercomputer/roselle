@@ -2,7 +2,7 @@
 
 :root,
 [data-theme="neutral"] {
-  color-scheme: light;
+  color-scheme: only light;
   --am-primitive-color-neutral-50: oklch(0.985 0.002 250);
   --am-primitive-color-neutral-100: oklch(0.965 0.003 250);
   --am-primitive-color-neutral-200: oklch(0.925 0.004 250);
@@ -755,6 +755,8 @@
   --am-component-page-narrow: 760px;
   --am-component-page-width: 1120px;
   --am-component-page-wide: 1320px;
+  --am-component-command-width: 640px;
+  --am-component-command-top-share: 0.12;
 }
 
 .dark,
