@@ -195,7 +195,7 @@ pub fn tokens_css(contexts: &Contexts) -> String {
     // named too, so one part of a page can show the base theme inside another
     block(&mut out, "", ":root,\n[data-theme=\"neutral\"]", &with_scheme("light", all_declarations(&contexts.light)));
     let dark =
-        ".dark,\n[data-mode=\"dark\"],\n.dark [data-theme=\"neutral\"],\n[data-mode=\"dark\"] [data-theme=\"neutral\"]";
+        ".dark,\n[data-mode=\"dark\"],\n.dark [data-theme=\"neutral\"]:not([data-mode=\"light\"]),\n[data-mode=\"dark\"] [data-theme=\"neutral\"]:not([data-mode=\"light\"])";
     block(&mut out, "", dark, &with_scheme("dark", changed(&contexts.light, &contexts.dark)));
     for (name, layer) in &contexts.layers {
         block(&mut out, "", &format!("[data-layer=\"{name}\"]"), &changed(&contexts.light, layer));
@@ -331,7 +331,9 @@ pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> String {
 fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts) {
     let light = format!("[data-theme=\"{name}\"]");
     block(out, "", &light, &with_scheme("light", changed(&base.light, &theme.light)));
-    let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {light},\n[data-mode=\"dark\"] {light}");
+    // a part that names light itself stays light on a dark page, as a preview of the theme does
+    let inside = format!("{light}:not([data-mode=\"light\"])");
+    let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {inside},\n[data-mode=\"dark\"] {inside}");
     block(out, "", &dark, &with_scheme("dark", changed(&base.light, &theme.dark)));
 }
 

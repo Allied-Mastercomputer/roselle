@@ -746,8 +746,8 @@
 
 .dark,
 [data-mode="dark"],
-.dark [data-theme="neutral"],
-[data-mode="dark"] [data-theme="neutral"] {
+.dark [data-theme="neutral"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="neutral"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);

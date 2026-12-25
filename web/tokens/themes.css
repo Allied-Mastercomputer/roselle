@@ -162,8 +162,8 @@
 
 [data-theme="catppuccin"].dark,
 [data-theme="catppuccin"][data-mode="dark"],
-.dark [data-theme="catppuccin"],
-[data-mode="dark"] [data-theme="catppuccin"] {
+.dark [data-theme="catppuccin"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="catppuccin"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
@@ -516,8 +516,8 @@
 
 [data-theme="github"].dark,
 [data-theme="github"][data-mode="dark"],
-.dark [data-theme="github"],
-[data-mode="dark"] [data-theme="github"] {
+.dark [data-theme="github"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="github"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
@@ -870,8 +870,8 @@
 
 [data-theme="gruvbox"].dark,
 [data-theme="gruvbox"][data-mode="dark"],
-.dark [data-theme="gruvbox"],
-[data-mode="dark"] [data-theme="gruvbox"] {
+.dark [data-theme="gruvbox"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="gruvbox"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
@@ -1224,8 +1224,8 @@
 
 [data-theme="nord"].dark,
 [data-theme="nord"][data-mode="dark"],
-.dark [data-theme="nord"],
-[data-mode="dark"] [data-theme="nord"] {
+.dark [data-theme="nord"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="nord"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
@@ -1578,8 +1578,8 @@
 
 [data-theme="rose-pine"].dark,
 [data-theme="rose-pine"][data-mode="dark"],
-.dark [data-theme="rose-pine"],
-[data-mode="dark"] [data-theme="rose-pine"] {
+.dark [data-theme="rose-pine"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="rose-pine"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
@@ -1932,8 +1932,8 @@
 
 [data-theme="steel"].dark,
 [data-theme="steel"][data-mode="dark"],
-.dark [data-theme="steel"],
-[data-mode="dark"] [data-theme="steel"] {
+.dark [data-theme="steel"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="steel"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
@@ -2286,8 +2286,8 @@
 
 [data-theme="tokyo-night"].dark,
 [data-theme="tokyo-night"][data-mode="dark"],
-.dark [data-theme="tokyo-night"],
-[data-mode="dark"] [data-theme="tokyo-night"] {
+.dark [data-theme="tokyo-night"]:not([data-mode="light"]),
+[data-mode="dark"] [data-theme="tokyo-night"]:not([data-mode="light"]) {
   color-scheme: dark;
   --am-primitive-color-gray-100: oklch(0.2156 0 89.8756);
   --am-primitive-color-gray-200: oklch(0.2376 0 89.8756);
