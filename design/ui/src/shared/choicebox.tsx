@@ -2,7 +2,7 @@ import { CheckIcon } from "lucide-react";
 import { Checkbox as CheckboxPrimitive, RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
-import { focusRing } from "./styles";
+import { focusRing, secondaryText } from "./styles";
 
 const card = cn(
   focusRing,
@@ -12,9 +12,9 @@ const card = cn(
 function Text({ title, description }: { readonly title: ReactNode; readonly description?: ReactNode }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-hairline-width">
-      <span className="text-label-14-strong text-text-primary group-data-[state=checked]/choice:text-text-link">{title}</span>
+      <span className="text-body font-medium text-text-primary group-data-[state=checked]/choice:text-text-link">{title}</span>
       {description !== undefined && (
-        <span className="text-copy-13 text-text-secondary group-data-[state=checked]/choice:text-text-link">{description}</span>
+        <span className={`${secondaryText} text-text-secondary group-data-[state=checked]/choice:text-text-link`}>{description}</span>
       )}
     </span>
   );

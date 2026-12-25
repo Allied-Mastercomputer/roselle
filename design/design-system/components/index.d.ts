@@ -1514,6 +1514,11 @@ export declare const fieldSizes: { readonly sm: "h-control-sm rounded-control px
 export declare const FieldSize: any;
 
 /**
+ * The text of a second line: 13px, and 14px inside the phone layer.
+ */
+export declare const secondaryText: "text-[length:var(--am-typography-secondary-font-size)] leading-(--am-typography-secondary-line-height)";
+
+/**
  * A floating panel: menus, popovers, select lists. The shadow carries its ring.
  */
 export declare const floatingPanel: "rounded-overlay bg-surface-overlay text-text-primary shadow-menu";

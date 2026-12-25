@@ -158,7 +158,7 @@ export function Composer({
         }}
         onKeyDown={keyDown}
         onPaste={onPaste}
-        className="field-sizing-content max-h-composer-max-height min-h-composer-min-height w-full resize-none bg-transparent px-panel-padding pt-inset-wide text-copy-14 text-text-primary outline-none placeholder:text-text-tertiary"
+        className="field-sizing-content max-h-composer-max-height min-h-composer-min-height w-full resize-none bg-transparent px-panel-padding pt-inset-wide text-body text-text-primary outline-none placeholder:text-text-tertiary"
       />
       <div className="flex items-center justify-between gap-row-gap px-inset pb-inset">
         <div className="flex min-w-0 flex-wrap items-center gap-inline-gap">{tools}</div>

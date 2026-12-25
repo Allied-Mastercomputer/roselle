@@ -18,6 +18,10 @@ export const fieldSizes = {
 /** A field's size. */
 export type FieldSize = keyof typeof fieldSizes;
 
+/** The text of a second line: 13px, and 14px inside the phone layer. */
+export const secondaryText =
+  "text-[length:var(--am-typography-secondary-font-size)] leading-(--am-typography-secondary-line-height)";
+
 /** A floating panel: menus, popovers, select lists. The shadow carries its ring. */
 export const floatingPanel = "rounded-overlay bg-surface-overlay text-text-primary shadow-menu";
 

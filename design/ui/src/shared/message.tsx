@@ -21,7 +21,7 @@ export function Message({
         className={cn("group/message flex flex-col items-end gap-inline-gap", className)}
         {...props}
       >
-        <div className="max-w-chat-bubble rounded-card bg-surface-raised px-control-padding-lg py-control-padding text-copy-14 whitespace-pre-wrap text-text-primary">
+        <div className="max-w-chat-bubble rounded-card bg-surface-raised px-control-padding-lg py-control-padding text-body whitespace-pre-wrap text-text-primary">
           {children}
         </div>
         {actions !== undefined && (
@@ -36,7 +36,7 @@ export function Message({
     <div
       data-slot="message"
       data-sender="assistant"
-      className={cn("flex flex-col gap-row-gap text-copy-14 text-text-primary", className)}
+      className={cn("flex flex-col gap-row-gap text-body text-text-primary", className)}
       {...props}
     >
       {children}
