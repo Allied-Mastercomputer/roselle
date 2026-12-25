@@ -106,29 +106,25 @@ export const Profile: StoryObj = {
   render: () => (
     <ProfileTable
       label="Routes of the profile default"
-      columns={{ alias: "Alias", runner: "Runner", model: "Model", fallbacks: "Then", layer: "Set in", actions: "Actions" }}
+      columns={{ alias: "Alias", runner: "Runner", runsOn: "Runs on", model: "Model", fallbacks: "Then", layer: "Set in" }}
       routes={[
         {
           alias: "strong",
-          about: "Planning and long answers",
           runner: "local",
           runsOn: "command line",
           model: "model-l",
           modelFrom: "built-in table",
           fallbacks: [],
           layer: "defaults",
-          actions: edit("strong"),
         },
         {
           alias: "cheap",
-          about: "Sorting and short checks",
           runner: "gateway",
           runsOn: "api",
           model: "model-s",
           modelFrom: "runners.gateway",
           fallbacks: ["local"],
           layer: "project",
-          actions: edit("cheap"),
         },
       ]}
     />

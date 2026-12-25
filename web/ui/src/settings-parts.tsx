@@ -105,7 +105,7 @@ export function RunnerCard({
   readonly layer?: string | undefined;
   readonly status?: ReactNode;
   readonly description?: ReactNode;
-  readonly models?: readonly { readonly alias: string; readonly model: string }[];
+  readonly models?: readonly { readonly alias: string; readonly model: string; readonly layer?: string | undefined }[];
   readonly facts?: readonly RunnerFact[];
   readonly actions?: ReactNode;
   readonly children?: ReactNode;
@@ -131,7 +131,7 @@ export function RunnerCard({
       {description !== undefined && <p className="text-copy-13 text-text-secondary">{description}</p>}
       {models.length > 0 && (
         <ul className="flex flex-wrap gap-row-gap">
-          {models.map(({ alias, model }) => (
+          {models.map(({ alias, model, layer: from }) => (
             <li
               key={alias}
               className="flex items-center gap-inline-gap rounded-pill bg-surface-raised px-inset text-label-12 text-text-secondary"
@@ -139,6 +139,7 @@ export function RunnerCard({
               {alias}
               <span aria-hidden>→</span>
               <span className="font-mono text-label-12-mono text-text-primary">{model}</span>
+              {from !== undefined && <span className="font-mono text-label-12-mono">{from}</span>}
             </li>
           ))}
         </ul>
@@ -171,8 +172,6 @@ export function RunnerCard({
 /** Where one alias of a profile goes. */
 export interface ProfileRoute {
   readonly alias: string;
-  /** What work goes to the alias. */
-  readonly about?: string | undefined;
   readonly runner: string;
   /** The runner's kind. */
   readonly runsOn?: string | undefined;
@@ -182,17 +181,16 @@ export interface ProfileRoute {
   /** The runners tried after the first, in order. */
   readonly fallbacks: readonly string[];
   readonly layer?: string | undefined;
-  readonly actions?: ReactNode;
 }
 
-/** The column titles of a `ProfileTable`; `actions` is read out only. */
+/** The column titles of a `ProfileTable`; `layer` is read out only. */
 export interface ProfileColumns {
   readonly alias: string;
   readonly runner: string;
+  readonly runsOn: string;
   readonly model: string;
   readonly fallbacks: string;
   readonly layer: string;
-  readonly actions: string;
 }
 
 /** The routes of one profile: each alias with its runner, model, fallbacks and the layer that set it. */
@@ -214,38 +212,28 @@ export function ProfileTable({
         <TableRow>
           <TableHead>{columns.alias}</TableHead>
           <TableHead>{columns.runner}</TableHead>
+          <TableHead>{columns.runsOn}</TableHead>
           <TableHead>{columns.model}</TableHead>
           <TableHead>{columns.fallbacks}</TableHead>
-          <TableHead>{columns.layer}</TableHead>
           <TableHead>
-            <span className="sr-only">{columns.actions}</span>
+            <span className="sr-only">{columns.layer}</span>
           </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {routes.map((route) => (
-          <TableRow key={route.alias} className="*:py-inset">
+          <TableRow key={route.alias} className="*:align-top">
+            <TableCell className="font-mono text-label-12-mono">{route.alias}</TableCell>
+            <TableCell className="font-mono text-label-12-mono">{route.runner}</TableCell>
+            <TableCell>{route.runsOn}</TableCell>
             <TableCell>
-              <span className="font-mono text-label-13-mono">{route.alias}</span>
-              {route.about !== undefined && <div className="text-copy-13 text-text-secondary">{route.about}</div>}
-            </TableCell>
-            <TableCell>
-              <span className="font-mono text-label-13-mono">{route.runner}</span>
-              {route.runsOn !== undefined && <div className="text-copy-13 text-text-secondary">{route.runsOn}</div>}
-            </TableCell>
-            <TableCell>
-              <span className="font-mono text-label-13-mono">{route.model}</span>
+              <span className="font-mono text-label-12-mono">{route.model}</span>
               {route.modelFrom !== undefined && <div className="text-copy-13 text-text-secondary">{route.modelFrom}</div>}
             </TableCell>
-            <TableCell>
-              <span className="font-mono text-label-13-mono text-text-secondary">
-                {route.fallbacks.length === 0 ? "—" : route.fallbacks.join(", ")}
-              </span>
+            <TableCell className="font-mono text-label-12-mono">
+              {route.fallbacks.length === 0 ? "—" : route.fallbacks.join(", ")}
             </TableCell>
             <TableCell>{route.layer !== undefined && <SettingsLayerBadge>{route.layer}</SettingsLayerBadge>}</TableCell>
-            <TableCell>
-              <div className="flex justify-end gap-inline-gap">{route.actions}</div>
-            </TableCell>
           </TableRow>
         ))}
       </TableBody>
