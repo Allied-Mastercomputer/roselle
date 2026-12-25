@@ -57,9 +57,11 @@ test("a line token that does not exist is refused", () => {
   assert.deepEqual(rules('<div className="border-line-subtle hover:border-line-strong focus-visible:ring-line-focus/25" />'), []);
 });
 
-test("a context is rendered through its Provider", () => {
-  assert.deepEqual(rules("<RailContext value={rail}>"), ["context-element"]);
-  assert.deepEqual(rules("<RailContext.Provider value={rail}>"), []);
+test("a component of the library renders a context through its Provider, an app as it likes", () => {
+  const found = (text, file) => [...lintText(text, file), ...lintGroups(text, file)].map((f) => f.rule);
+  assert.deepEqual(found("<RailContext value={rail}>", "design/ui/src/web/x.tsx"), ["context-element"]);
+  assert.deepEqual(found("<RailContext.Provider value={rail}>", "design/ui/src/web/x.tsx"), []);
+  assert.deepEqual(found("<RailContext value={rail}>", "app/src/page.tsx"), []);
 });
 
 test("a finding names its line", () => {

@@ -52,11 +52,6 @@ export const RULES = [
     pattern: /--am-primitive-|\bprimitive\.[a-z]/,
   },
   {
-    name: "context-element",
-    what: "a context rendered as an element, which only the newest React takes; the design tool runs an older one, use its Provider",
-    pattern: /<\w*Context\s+value=/,
-  },
-  {
     name: "unknown-line",
     what: "a line token that does not exist, so nothing sets its colour; use subtle, strong, input or focus",
     pattern: new RegExp(`\\b(?:${PAINT})(?:-[trblxy])?-line-(?!(?:subtle|strong|input|focus)(?![\\w-]))[a-z][\\w-]*`),
@@ -66,12 +61,23 @@ export const RULES = [
 /** The groups of a component library whose folders are `shared`, `web` and `phone`, and the groups each may not take from. */
 const APART = { shared: ["web", "phone"], web: ["phone"], phone: ["web"] };
 
-/** The findings of the groups in one source text: a web part in a phone component, or either in a shared one. */
+/** A context rendered as an element: only the newest React takes it, and the design tool loads the library in an older one. */
+const CONTEXT_ELEMENT = /<\w*Context\s+value=/;
+
+/**
+ * The findings of a component library alone: a web part in a phone component, or either in a shared one, and a context
+ * rendered without its Provider.
+ */
 export function lintGroups(text, file) {
   const group = /\/ui\/src\/(shared|web|phone)\//.exec(file.replaceAll("\\", "/"))?.[1];
   if (!group) return [];
   const other = new RegExp(`from\\s+"(?:\\.\\./|@allied/ui/)(${APART[group].join("|")})/[^"]+"`);
   return text.split("\n").flatMap((line, index) => {
+    const context = CONTEXT_ELEMENT.exec(line);
+    if (context) {
+      const what = "a context rendered as an element, which the design tool's older React does not take; use its Provider";
+      return [{ file, line: index + 1, rule: "context-element", what, text: context[0] }];
+    }
     const match = other.exec(line);
     if (!match) return [];
     const what = `a ${match[1]} part in a ${group} component; ${group === "shared" ? "shared components stand alone" : "move what both need to shared"}`;
