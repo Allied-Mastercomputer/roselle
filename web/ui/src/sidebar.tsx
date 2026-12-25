@@ -57,11 +57,13 @@ export function SidebarSection({
 /**
  * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
  * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
+ * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus.
  */
 export function SidebarItem({
   icon: Icon,
   active = false,
   trailing,
+  action,
   asChild = false,
   className,
   children,
@@ -70,19 +72,30 @@ export function SidebarItem({
   readonly icon?: LucideIcon;
   readonly active?: boolean;
   readonly trailing?: ReactNode;
+  readonly action?: ReactNode;
   readonly asChild?: boolean;
 }) {
   const inner = (label: ReactNode) => (
     <>
       {Icon && <Icon aria-hidden />}
       <span className="flex min-w-0 flex-1 items-center gap-row-gap overflow-hidden whitespace-nowrap">{label}</span>
-      {trailing !== undefined && <span className="text-label-12 text-text-tertiary">{trailing}</span>}
+      {trailing !== undefined && (
+        <span
+          className={cn(
+            "flex items-center text-label-12 text-text-tertiary",
+            action !== undefined &&
+              "[@media(hover:hover)]:group-focus-within/item:invisible [@media(hover:hover)]:group-hover/item:invisible [@media(hover:none)]:mr-control-sm",
+          )}
+        >
+          {trailing}
+        </span>
+      )}
     </>
   );
   const link = asChild && isValidElement<{ children?: ReactNode }>(children) ? children : null;
   const Comp = link ? Slot.Root : "button";
   return (
-    <li>
+    <li className="group/item relative">
       <Comp
         data-slot="sidebar-item"
         data-active={active}
@@ -96,11 +109,15 @@ export function SidebarItem({
       >
         {link ? cloneElement(link, undefined, inner(link.props.children)) : inner(children)}
       </Comp>
+      {action !== undefined && (
+        <div className="absolute inset-y-0 right-inset-tight flex items-center has-data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/item:opacity-100 [@media(hover:hover)]:group-hover/item:opacity-100">
+          {action}
+        </div>
+      )}
     </li>
   );
 }
 
-/** The sidebar's bottom block: the account, settings. */
 /** The bottom of the sidebar; its items go in a `SidebarSection`, so each row sits in a list. */
 export function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="sidebar-footer" className={cn("mt-auto flex flex-col", className)} {...props} />;

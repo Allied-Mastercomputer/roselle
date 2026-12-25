@@ -15,7 +15,10 @@ export const sourcePackages = [
 ];
 
 /** The markdown pipeline the shared packages load lazily; its tokenizer pulls in a CommonJS module, so it is pre-bundled. */
-const lazyDependencies = ["streamdown", "@streamdown/cjk"];
+const lazyDependencies = ["streamdown", "@streamdown/cjk",
+  // the diff view's highlighter cache is CommonJS: the browser needs it bundled
+  "@allied/ui > @pierre/diffs > lru_map",
+];
 
 /**
  * Packages a linked (`link:`) shared package imports: resolved once, from the package being built, since a linked

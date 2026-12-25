@@ -2,7 +2,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
-import { fieldFrame, fieldSizes, floatingPanel, menuRow, type FieldSize } from "./styles";
+import { fieldFrame, fieldSizes, floatingPanel, focusRing, menuRow, type FieldSize } from "./styles";
 
 /** A choice of one value from a list. */
 export function Select(props: ComponentProps<typeof SelectPrimitive.Root>) {
@@ -19,14 +19,21 @@ export function SelectTrigger({
   className,
   children,
   size = "default",
+  variant = "field",
   ...props
-}: ComponentProps<typeof SelectPrimitive.Trigger> & { readonly size?: FieldSize }) {
+}: ComponentProps<typeof SelectPrimitive.Trigger> & {
+  readonly size?: FieldSize;
+  /** `ghost` has no frame: a choice inside a toolbar or a composer. */
+  readonly variant?: "field" | "ghost";
+}) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        fieldFrame,
+        variant === "field"
+          ? fieldFrame
+          : cn(focusRing, "rounded-control text-text-secondary transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary"),
         fieldSizes[size],
         "flex w-fit items-center justify-between gap-row-gap whitespace-nowrap data-[placeholder]:text-text-tertiary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
         className,
@@ -38,6 +45,22 @@ export function SelectTrigger({
         <ChevronDownIcon className="text-text-tertiary" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
+  );
+}
+
+/** Choices that belong together, under a `SelectLabel`. */
+export function SelectGroup(props: ComponentProps<typeof SelectPrimitive.Group>) {
+  return <SelectPrimitive.Group data-slot="select-group" {...props} />;
+}
+
+/** The title of a `SelectGroup`. */
+export function SelectLabel({ className, ...props }: ComponentProps<typeof SelectPrimitive.Label>) {
+  return (
+    <SelectPrimitive.Label
+      data-slot="select-label"
+      className={cn("px-item-padding-x py-item-padding-y text-label-12 text-text-tertiary", className)}
+      {...props}
+    />
   );
 }
 

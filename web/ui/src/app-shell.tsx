@@ -34,6 +34,46 @@ export function AppShell({
   );
 }
 
+/**
+ * A page that stands outside a workspace: no sidebar, a header on the frame itself (`header`: a `TopBar`, or a
+ * `FlowHeader`) and one floating surface under it.
+ */
+export function TopShell({
+  header,
+  children,
+  className,
+}: {
+  readonly header: ReactNode;
+  readonly children: ReactNode;
+  readonly className?: string;
+}) {
+  return (
+    <div
+      data-slot="top-shell"
+      className={cn("flex h-full min-h-0 w-full flex-col bg-surface-sunken text-text-primary", className)}
+    >
+      {header}
+      <main
+        data-slot="top-shell-surface"
+        data-scroller=""
+        className="mx-shell-inset mb-shell-inset flex min-h-0 flex-1 flex-col overflow-y-auto rounded-card border border-line-subtle bg-surface-ground"
+      >
+        {children}
+      </main>
+    </div>
+  );
+}
+
+/** The header of a `TopShell`: the app's brand at the start, what the app is doing and its settings at the end. */
+export function TopBar({ brand, children }: { readonly brand: ReactNode; readonly children?: ReactNode }) {
+  return (
+    <header data-slot="top-bar" className="flex h-shell-header shrink-0 items-center justify-between gap-row-gap px-panel-padding">
+      <div className="flex min-w-0 items-center">{brand}</div>
+      <div className="flex shrink-0 items-center gap-inline-gap">{children}</div>
+    </header>
+  );
+}
+
 /** A column of the panel: a header on top and content under it. */
 export function ShellPane({ className, ...props }: ComponentProps<"section">) {
   return (
