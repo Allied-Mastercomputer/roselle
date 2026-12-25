@@ -30,22 +30,22 @@ export function PageLayout({
 }) {
   return (
     <div data-slot="page-layout" className={cn("@container flex min-h-0 flex-1 flex-col", className)}>
-      <div data-scroller="" className="flex min-h-0 flex-1 flex-col overflow-y-auto @4xl:flex-row @4xl:overflow-hidden">
+      <div data-scroller="" className="relative flex min-h-0 flex-1 flex-col overflow-y-auto @4xl:flex-row @4xl:overflow-hidden">
         {list !== undefined && (
           <nav
             aria-label={listLabel}
-            className="flex shrink-0 flex-col gap-inline-gap border-b border-line-subtle px-inset py-section-gap @4xl:w-panel-min @4xl:overflow-y-auto @4xl:border-r @4xl:border-b-0"
+            className="relative flex shrink-0 flex-col gap-inline-gap border-b border-line-subtle px-inset py-section-gap @4xl:w-panel-min @4xl:overflow-y-auto @4xl:border-r @4xl:border-b-0"
           >
             {list}
           </nav>
         )}
-        <div data-scroller="" className="min-w-0 @4xl:flex-1 @4xl:overflow-y-auto">
+        <div data-scroller="" className="relative min-w-0 @4xl:flex-1 @4xl:overflow-y-auto">
           <Page width={width}>{children}</Page>
         </div>
         {aside !== undefined && (
           <aside
             aria-label={asideLabel}
-            className="flex shrink-0 flex-col gap-section-gap border-t border-line-subtle px-panel-padding py-section-gap @4xl:w-panel-min @4xl:overflow-y-auto @4xl:border-t-0 @4xl:border-l"
+            className="relative flex shrink-0 flex-col gap-section-gap border-t border-line-subtle px-panel-padding py-section-gap @4xl:w-panel-min @4xl:overflow-y-auto @4xl:border-t-0 @4xl:border-l"
           >
             {aside}
           </aside>

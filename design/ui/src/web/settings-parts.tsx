@@ -115,7 +115,7 @@ export function RunnerCard({
     <article
       data-slot="runner-card"
       aria-label={name}
-      className={cn("flex flex-col gap-row-gap rounded-control-lg border border-line-subtle p-inset-wide", className)}
+      className={cn("@container flex flex-col gap-row-gap rounded-control-lg border border-line-subtle p-inset-wide", className)}
     >
       <header className="flex flex-wrap items-center gap-row-gap">
         <span className="font-mono text-label-13-mono text-text-primary">{name}</span>
@@ -145,13 +145,13 @@ export function RunnerCard({
         </ul>
       )}
       {facts.length > 0 && (
-        <dl className="flex flex-col gap-inline-gap">
+        <dl className="flex flex-col gap-row-gap @md:gap-inline-gap">
           {facts.map((fact) => (
-            <div key={fact.name} className="flex items-center gap-row-gap">
-              <dt className="w-column-label shrink-0 truncate font-mono text-label-12-mono text-text-secondary" title={fact.name}>
+            <div key={fact.name} className="flex flex-col gap-hairline-width @md:flex-row @md:items-center @md:gap-row-gap">
+              <dt className="truncate font-mono text-label-12-mono text-text-secondary @md:w-column-label @md:shrink-0" title={fact.name}>
                 {fact.name}
               </dt>
-              <dd className="flex min-w-0 flex-1 items-center gap-row-gap">
+              <dd className="flex min-w-0 flex-wrap items-center gap-row-gap @md:flex-1">
                 <span className="min-w-0 font-mono text-label-12-mono break-all text-text-primary">{fact.value}</span>
                 {fact.warning !== undefined && (
                   <Badge variant="warning" size="sm">

@@ -56,7 +56,7 @@ export function TopShell({
       <main
         data-slot="top-shell-surface"
         data-scroller=""
-        className="mx-shell-inset mb-shell-inset flex min-h-0 flex-1 flex-col overflow-y-auto rounded-card border border-line-subtle bg-surface-ground"
+        className="relative mx-shell-inset mb-shell-inset flex min-h-0 flex-1 flex-col overflow-y-auto rounded-card border border-line-subtle bg-surface-ground"
       >
         {children}
       </main>

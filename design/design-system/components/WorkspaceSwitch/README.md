@@ -89,7 +89,7 @@ The empty start of a conversation: the mark (`StartScreenMark`, shown first), th
 
 ### FlowHeader
 
-The header of a full-page flow (a new workspace, a first run): the mark (`children`) and title, the steps, and a close button that keeps the draft. `FlowHeader` takes the props below.
+The header of a full-page flow (a new workspace, a first run): the mark (`children`) and title, the steps, and a close button that keeps the draft. When it is narrow only the current step shows, with its place among them. `FlowHeader` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

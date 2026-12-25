@@ -282,7 +282,7 @@ export type FlowStep = { readonly label: string; readonly href?: string | undefi
 
 /**
  * The header of a full-page flow (a new workspace, a first run): the mark (`children`) and title, the steps, and a
- * close button that keeps the draft.
+ * close button that keeps the draft. When it is narrow only the current step shows, with its place among them.
  */
 export function FlowHeader({
   title,
@@ -306,30 +306,37 @@ export function FlowHeader({
   return (
     <header
       data-slot="flow-header"
-      className={cn("flex h-shell-header items-center gap-section-gap px-panel-padding text-text-primary", className)}
+      className={cn("@container flex h-shell-header items-center gap-section-gap px-panel-padding text-text-primary", className)}
     >
-      <span className="flex items-center gap-row-gap">
+      <span className="flex min-w-0 items-center gap-row-gap">
         {children}
-        <span className="text-label-14">{title}</span>
+        <span className="truncate text-label-14">{title}</span>
       </span>
       {steps.length > 0 && (
-        <ol aria-label="Steps" className="mx-auto flex items-center gap-row-gap">
+        <ol aria-label="Steps" className="mx-auto flex min-w-0 items-center gap-row-gap">
           {steps.map((step, index) => (
-            <li key={step.label} aria-current={step.current ? "step" : undefined} className="flex items-center gap-row-gap">
-              <a href={step.href} className={cn(focusRing, "flex items-center gap-inline-gap rounded-control")}>
+            <li
+              key={step.label}
+              aria-current={step.current ? "step" : undefined}
+              className={cn("min-w-0 items-center gap-row-gap @4xl:flex", step.current ? "flex" : "hidden")}
+            >
+              <a href={step.href} className={cn(focusRing, "flex min-w-0 items-center gap-inline-gap rounded-control")}>
+                <span className="shrink-0 text-label-13 text-text-secondary tabular-nums @4xl:hidden">
+                  {index + 1}/{steps.length}
+                </span>
                 <span
                   className={cn(
-                    "flex size-control-xs items-center justify-center rounded-pill text-label-12",
+                    "hidden size-control-xs shrink-0 items-center justify-center rounded-pill text-label-12 @4xl:flex",
                     step.current ? "bg-accent-default text-text-on-accent" : "border border-line-strong text-text-secondary",
                   )}
                 >
                   {index + 1}
                 </span>
-                <span className={cn("text-label-13", step.current ? "text-text-primary" : "text-text-secondary")}>
+                <span className={cn("truncate text-label-13", step.current ? "text-text-primary" : "text-text-secondary")}>
                   {step.label}
                 </span>
               </a>
-              {index < steps.length - 1 && <span aria-hidden className="h-hairline-width w-control-height bg-line-subtle" />}
+              {index < steps.length - 1 && <span aria-hidden className="hidden h-hairline-width w-control-height bg-line-subtle @4xl:block" />}
             </li>
           ))}
         </ol>
@@ -339,7 +346,7 @@ export function FlowHeader({
         type={closeHref === undefined ? "button" : undefined}
         onClick={onClose}
         aria-label={closeLabel}
-        className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), steps.length === 0 && "ml-auto")}
+        className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "shrink-0", steps.length === 0 && "ml-auto")}
       >
         <XIcon aria-hidden />
       </Close>
