@@ -1,0 +1,12 @@
+// Class strings shared by the rows and groups of a phone.
+
+/** A group of rows set in from the screen's edges on one rounded surface, set apart from a sheet too. */
+export const rowGroup = "flex flex-col overflow-hidden rounded-overlay bg-surface-raised in-data-[slot=bottom-sheet]:bg-surface-sunken";
+
+/** The holder of one row: a hairline over every row but the first, starting where the row's text starts. */
+export const rowHolder =
+  "relative [--rule-start:var(--am-phone-margin-compact)] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-phone-margin-compact)+var(--am-phone-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-phone-margin-compact)+var(--am-phone-avatar)+var(--am-density-stack-gap))]";
+
+/** What a row that answers a tap adds: the pressed colour and the focus ring inside its edges. */
+export const rowPress =
+  "cursor-pointer outline-none transition-colors ease-fade active:bg-surface-active focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-50 has-disabled:pointer-events-none";

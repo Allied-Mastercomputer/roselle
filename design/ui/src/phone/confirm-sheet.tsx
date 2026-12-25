@@ -4,7 +4,8 @@ import { BottomSheet } from "./bottom-sheet";
 
 /**
  * Asks before something that spends or cannot be undone: what will happen, then the two answers. The button names the
- * act, never "OK"; `destructive` marks one that removes.
+ * act, never "OK"; `destructive` marks one that removes. A step that can be undone does not ask: it
+ * happens, and a `PhoneToast` offers the way back.
  */
 export function ConfirmSheet({
   open,
@@ -33,6 +34,7 @@ export function ConfirmSheet({
       open={open}
       title={title}
       description={description}
+      handle={false}
       closeLabel={cancelLabel}
       onClose={onCancel}
       actions={

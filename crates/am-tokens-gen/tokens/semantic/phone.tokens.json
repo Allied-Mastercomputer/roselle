@@ -68,6 +68,13 @@
           "unit": "px"
         },
         "$description": "A list row of three lines."
+      },
+      "icon": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "An icon at the head of a list row."
       }
     },
     "bar": {
@@ -92,6 +99,20 @@
           "unit": "px"
         },
         "$description": "An icon in the top or bottom bar."
+      },
+      "indicator-width": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The pill behind the icon of the place shown in the bottom bar."
+      },
+      "indicator-height": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "The height of that pill."
       }
     },
     "sheet": {
@@ -163,6 +184,79 @@
         "unit": "px"
       },
       "$description": "A list row's leading avatar, icon tile or thumbnail."
+    },
+    "switch": {
+      "$type": "dimension",
+      "width": {
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$description": "A switch's track."
+      },
+      "height": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "A switch's track; its touch area is the touch target around it."
+      },
+      "handle-off": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "The handle of a switch that is off."
+      },
+      "handle-on": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "The handle of a switch that is on."
+      },
+      "handle-pressed": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$description": "The handle under the finger."
+      }
+    },
+    "slider": {
+      "$type": "dimension",
+      "track": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "A slider's track."
+      },
+      "handle-width": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "A slider's handle, a bar across the track."
+      },
+      "handle-height": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "A slider's handle, tall enough to hold."
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "time": {
+        "$value": 5000,
+        "$description": "How long a toast without an action stays, in milliseconds. A reading time, so reduced motion leaves it alone."
+      },
+      "time-action": {
+        "$value": 10000,
+        "$description": "How long a toast with an action stays, in milliseconds, so there is time to reach it."
+      }
     }
   }
 }

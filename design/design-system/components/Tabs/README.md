@@ -10,7 +10,7 @@ A set of panels, one shown at a time.
 
 ### TabsList
 
-The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a sunken track (a view switch in a toolbar). `TabsList` takes the props below and the props of radix-ui's `Tabs.List`: `loop`, `asChild`.
+The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a sunken track (a view switch in a toolbar). On a phone the tabs share the width, and a line of more than fit scrolls sideways. `TabsList` takes the props below and the props of radix-ui's `Tabs.List`: `loop`, `asChild`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

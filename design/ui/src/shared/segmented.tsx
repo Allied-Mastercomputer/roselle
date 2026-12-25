@@ -3,7 +3,8 @@ import { cn } from "./cn";
 
 /**
  * One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of
- * radio buttons; `Tabs` with `segmented` is for switching panels.
+ * radio buttons; `Tabs` with `segmented` is for switching panels. On a phone it
+ * fills the width in equal parts.
  */
 export function Segmented<Value extends string>({
   label,
@@ -27,12 +28,12 @@ export function Segmented<Value extends string>({
       role="radiogroup"
       aria-label={label}
       data-slot="segmented"
-      className={cn("flex w-fit items-center gap-hairline-width rounded-control-lg bg-surface-sunken p-inset-tight shadow-base", className)}
+      className={cn("flex w-fit items-center gap-hairline-width rounded-control-lg bg-surface-sunken p-inset-tight shadow-base phone:w-full", className)}
     >
       {options.map((option) => (
         <label
           key={option.value}
-          className="inline-flex h-control-sm cursor-pointer items-center justify-center gap-inline-gap rounded-control px-control-padding text-copy-14 whitespace-nowrap text-text-secondary transition-colors ease-fade hover:text-text-primary has-checked:bg-surface-ground has-checked:text-text-primary has-checked:shadow-small has-focus-visible:outline-2 has-focus-visible:outline-line-focus has-disabled:pointer-events-none has-disabled:opacity-50"
+          className="inline-flex h-control-sm cursor-pointer items-center justify-center gap-inline-gap rounded-control px-control-padding text-copy-14 whitespace-nowrap text-text-secondary transition-colors ease-fade hover:text-text-primary has-checked:bg-surface-ground has-checked:text-text-primary has-checked:shadow-small has-focus-visible:outline-2 has-focus-visible:outline-line-focus has-disabled:pointer-events-none has-disabled:opacity-50 phone:min-w-0 phone:flex-1 phone:px-inset"
         >
           <input
             type="radio"

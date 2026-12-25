@@ -57,7 +57,7 @@ export declare function Banner(props: BannerProps): React.JSX.Element;
 export declare const BottomNavItem: any;
 
 /**
- * The app's three to five main places, in reach of the thumb; the one shown is marked by its text and its icon.
+ * The app's three to five main places, in reach of the thumb; the one shown has a pill behind its icon.
  */
 export interface BottomNavProps {
   /**
@@ -73,9 +73,16 @@ export declare function BottomNav(props: BottomNavProps): React.JSX.Element;
 // bottom-sheet
 
 /**
+ * A height a sheet rests at: about half of the screen, or all of it below the status bar.
+ */
+export declare const SheetDetent: any;
+
+/**
  * A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A
- * tap beside it, Escape or its own action closes it. With `modal={false}` the screen behind stays undimmed and in use,
- * for a note about what it shows. It lives in the `overlay` of its `Screen`; `Sheet` is the web's side panel.
+ * drag down, a tap beside it, Escape or its own action closes it. It is as tall as its content; with two `detents` it
+ * rests at either, and a drag or a tap on the handle moves between them. With `modal={false}` the screen behind stays
+ * undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`, one at a time;
+ * `Sheet` is the web's side panel.
  */
 export interface BottomSheetProps {
   open: boolean;
@@ -83,6 +90,19 @@ export interface BottomSheetProps {
    * @default true
    */
   modal?: boolean;
+  /**
+   * The bar at the top that says the sheet can be dragged; without it the sheet stays put until answered.
+   * @default true
+   */
+  handle?: boolean;
+  /**
+   * The heights it rests at, the first one when it opens.
+   */
+  detents?: readonly SheetDetent[];
+  /**
+   * The name of the handle of a sheet with two detents, for assistive technology.
+   */
+  resizeLabel?: string;
   title: ReactNode;
   description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
@@ -98,11 +118,74 @@ export interface BottomSheetProps {
 }
 export declare function BottomSheet(props: BottomSheetProps): React.JSX.Element;
 
+// check-row
+
+/**
+ * One of a list where several can be picked: the whole row turns the box at its end.
+ */
+export interface CheckRowProps {
+  title: React.ReactNode;
+  /**
+   * A short line over the title: where it is from, whose it is.
+   */
+  overline?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * An icon, an `Avatar` or a number before the text.
+   */
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  defaultChecked?: CheckedState;
+  checked?: CheckedState;
+  onCheckedChange?: (checked: CheckedState) => void;
+}
+export declare function CheckRow(props: CheckRowProps): React.JSX.Element;
+
+// choice-list
+
+/**
+ * One choice of a few or of many, each a `ChoiceRow`, with a check on the picked one. It stands in a `BottomSheet` or
+ * on a screen of its own; the web shows a `Choicebox` or a `Select`.
+ */
+export interface ChoiceListProps {
+  /**
+   * What is being chosen, for assistive technology.
+   */
+  label: string;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  children: React.ReactNode;
+}
+export declare function ChoiceList(props: ChoiceListProps): React.JSX.Element;
+
+/**
+ * One choice of a `ChoiceList`; a tap picks it.
+ */
+export interface ChoiceRowProps {
+  title: ReactNode;
+  /**
+   * A short line over the title: where it is from, whose it is.
+   */
+  overline?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * An icon, an `Avatar` or a number before the text.
+   */
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  value: string;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+}
+export declare function ChoiceRow(props: ChoiceRowProps): React.JSX.Element;
+
 // confirm-sheet
 
 /**
  * Asks before something that spends or cannot be undone: what will happen, then the two answers. The button names the
- * act, never "OK"; `destructive` marks one that removes.
+ * act, never "OK"; `destructive` marks one that removes. A step that can be undone does not ask: it
+ * happens, and a `PhoneToast` offers the way back.
  */
 export interface ConfirmSheetProps {
   open: boolean;
@@ -137,7 +220,7 @@ export declare function DeviceFrame(props: DeviceFrameProps): React.JSX.Element;
 // filter-chip
 
 /**
- * Narrows a list: on or off, several at once. It is drawn lower than a button and still answers a touch over the whole
+ * Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers a touch over the whole
  * target height. For one choice of a few use `Segmented`.
  */
 export interface FilterChipProps {
@@ -163,9 +246,37 @@ export declare function FilterChips(props: FilterChipsProps): React.JSX.Element;
 // list-row
 
 /**
+ * What every row of a list can say.
+ */
+export declare const RowText: any;
+
+/**
+ * The classes of a row's frame, as tall as its lines.
+ */
+export declare const rowFrame: ({ overline, detail }: Pick<RowText, "overline" | "detail">) => string;
+
+/**
+ * The leading mark and the lines of text of a row.
+ */
+export interface RowBodyProps {
+  title: ReactNode;
+  /**
+   * A short line over the title: where it is from, whose it is.
+   */
+  overline?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * An icon, an `Avatar` or a number before the text.
+   */
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function RowBody(props: RowBodyProps): React.JSX.Element;
+
+/**
  * One row of a list, as tall as its lines: the title alone, with a detail under it, or with a line over it too. Text
- * wraps and the row grows. With `onSelect` the whole row is the button and a chevron says it opens something;
- * `selected` marks the current one.
+ * wraps and the row grows. With `onSelect` the whole row is the button; a chevron says it opens another screen, and
+ * `opens={false}` drops it for a row that acts at once. `current` marks the place being shown; one choice of
+ * several is a `ChoiceRow`.
  */
 export interface ListRowProps {
   title: ReactNode;
@@ -179,13 +290,17 @@ export interface ListRowProps {
    */
   leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
-   * A value, a state or a control after the text; it takes the chevron's place.
+   * A value or a state after the text, before the chevron; a control when the row itself is no button.
    */
   trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
    * @default false
    */
-  selected?: boolean;
+  current?: boolean;
+  /**
+   * @default true
+   */
+  opens?: boolean;
   onSelect?: () => void;
 }
 export declare function ListRow(props: ListRowProps): React.JSX.Element;
@@ -193,12 +308,21 @@ export declare function ListRow(props: ListRowProps): React.JSX.Element;
 // list-section
 
 /**
- * A titled group of rows with hairlines between them; `action` sits beside the title, `note` under the rows.
+ * A titled group of rows with hairlines between them; `action` sits beside the title, `note` under the rows. The rows
+ * stand on one rounded surface; `plain` runs them from edge to edge, for a long list that is the whole screen.
  */
 export interface ListSectionProps {
-  title: ReactNode;
+  title?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The group's name for assistive technology when no title is shown, as in a sheet that is titled itself.
+   */
+  label?: string;
   action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   note?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  plain?: boolean;
   children: React.ReactNode;
 }
 export declare function ListSection(props: ListSectionProps): React.JSX.Element;
@@ -206,7 +330,8 @@ export declare function ListSection(props: ListSectionProps): React.JSX.Element;
 // phone-toast
 
 /**
- * A short word that something is done, over the bottom of the screen; `action` undoes it or opens it.
+ * A short word that something is done, over the bottom of the screen, one at a time; `action` undoes it or opens it.
+ * It leaves by itself: with `onDone` it says when, later when there is an action to reach.
  */
 export interface PhoneToastProps {
   /**
@@ -214,15 +339,37 @@ export interface PhoneToastProps {
    */
   status?: RunStatus;
   children: React.ReactNode;
+  /**
+   * At most one, never a "Dismiss".
+   */
   action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onDone?: () => void;
 }
 export declare function PhoneToast(props: PhoneToastProps): React.JSX.Element;
+
+// row-actions
+
+/**
+ * One action behind a row.
+ */
+export declare const RowAction: any;
+
+/**
+ * A row with up to three actions behind its end, shown by swiping it aside. A swipe is a shortcut that nothing on the
+ * screen announces, so each action also stands on the screen the row opens.
+ */
+export interface RowActionsProps {
+  actions: readonly RowAction[];
+  children: React.ReactNode;
+}
+export declare function RowActions(props: RowActionsProps): React.JSX.Element;
 
 // screen-header
 
 /**
  * The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A
- * screen opened over another closes (`leave="close"`); one further in goes back.
+ * screen opened over another closes (`leave="close"`); one further in goes back. `large` sets the title big at the left,
+ * for the first screen of a tab; it shrinks into the bar once the body scrolls.
  */
 export interface ScreenHeaderProps {
   title: ReactNode;
@@ -240,6 +387,10 @@ export interface ScreenHeaderProps {
    */
   onLeave?: () => void;
   actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  large?: boolean;
 }
 export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Element;
 
@@ -248,7 +399,8 @@ export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Elemen
 /**
  * One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`).
  * It sets the phone layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in
- * `overlay`. The bars keep clear of the system's own areas at the top and the bottom.
+ * `overlay`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar
+ * draws its edge once the body scrolls under it.
  */
 export interface ScreenProps {
   /**
@@ -305,6 +457,45 @@ export interface StepperProps {
   onValueChange: (value: number) => void;
 }
 export declare function Stepper(props: StepperProps): React.JSX.Element;
+
+// styles
+
+/**
+ * A group of rows set in from the screen's edges on one rounded surface, set apart from a sheet too.
+ */
+export declare const rowGroup: "flex flex-col overflow-hidden rounded-overlay bg-surface-raised in-data-[slot=bottom-sheet]:bg-surface-sunken";
+
+/**
+ * The holder of one row: a hairline over every row but the first, starting where the row's text starts.
+ */
+export declare const rowHolder: "relative [--rule-start:var(--am-phone-margin-compact)] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-phone-margin-compact)+var(--am-phone-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-phone-margin-compact)+var(--am-phone-avatar)+var(--am-density-stack-gap))]";
+
+/**
+ * What a row that answers a tap adds: the pressed colour and the focus ring inside its edges.
+ */
+export declare const rowPress: "cursor-pointer outline-none transition-colors ease-fade active:bg-surface-active focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-50 has-disabled:pointer-events-none";
+
+// switch-row
+
+/**
+ * A setting that is on or off, effective at once: the whole row turns the switch at its end.
+ */
+export interface SwitchRowProps {
+  title: React.ReactNode;
+  /**
+   * A short line over the title: where it is from, whose it is.
+   */
+  overline?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * An icon, an `Avatar` or a number before the text.
+   */
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  defaultChecked?: boolean;
+  checked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+}
+export declare function SwitchRow(props: SwitchRowProps): React.JSX.Element;
 
 // badge
 
@@ -410,53 +601,6 @@ export interface CheckboxProps extends React.ComponentPropsWithRef<"button"> {
   asChild?: boolean;
 }
 export declare function Checkbox(props: CheckboxProps): React.JSX.Element;
-
-// choicebox
-
-/**
- * A set of large choices of which one is picked; lays its items out in a grid.
- */
-export interface ChoiceboxProps extends React.ComponentPropsWithRef<"div"> {
-  name?: string;
-  form?: string;
-  required?: boolean;
-  disabled?: boolean;
-  dir?: Direction;
-  orientation?: Orientation;
-  loop?: boolean;
-  defaultValue?: string;
-  value?: string;
-  onValueChange?: (value: string) => void;
-  asChild?: boolean;
-}
-export declare function Choicebox(props: ChoiceboxProps): React.JSX.Element;
-
-/**
- * One large choice: a title, a line under it, and the round mark on the right.
- */
-export interface ChoiceboxItemProps extends React.ComponentPropsWithRef<"button"> {
-  value: string;
-  asChild?: boolean;
-  checked?: boolean;
-  required?: boolean;
-  title: ReactNode;
-  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
-}
-export declare function ChoiceboxItem(props: ChoiceboxItemProps): React.JSX.Element;
-
-/**
- * A large choice that is on or off by itself, for a set where several can be picked.
- */
-export interface ChoiceboxCheckProps extends React.ComponentPropsWithRef<"button"> {
-  defaultChecked?: CheckboxPrimitive.CheckedState;
-  asChild?: boolean;
-  checked?: CheckboxPrimitive.CheckedState;
-  required?: boolean;
-  onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void;
-  title: ReactNode;
-  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
-}
-export declare function ChoiceboxCheck(props: ChoiceboxCheckProps): React.JSX.Element;
 
 // citation
 
@@ -807,7 +951,7 @@ export interface GaugeProps {
   /**
    * @default "auto"
    */
-  tone?: "warning" | "danger" | "success" | "accent" | "auto";
+  tone?: "warning" | "danger" | "auto" | "success" | "accent";
   /**
    * @default false
    */
@@ -850,6 +994,7 @@ export declare const highlight: (code: string, language: string | undefined) => 
  * `TooltipProvider` above it.
  */
 export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
   /**
    * @default "ghost"
    */
@@ -858,7 +1003,6 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
    * @default "icon"
    */
   size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-xs";
-  asChild?: boolean;
   label: string;
 }
 export declare function IconButton(props: IconButtonProps): React.JSX.Element;
@@ -1210,7 +1354,8 @@ export declare function SectionTitle(props: SectionTitleProps): React.JSX.Elemen
 
 /**
  * One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of
- * radio buttons; `Tabs` with `segmented` is for switching panels.
+ * radio buttons; `Tabs` with `segmented` is for switching panels. On a phone it
+ * fills the width in equal parts.
  */
 export interface SegmentedProps {
   /**
@@ -1556,7 +1701,8 @@ export declare const modalFooter: "-mx-card-padding -mb-card-padding flex flex-c
 // switch
 
 /**
- * An on and off toggle.
+ * An on and off toggle. On a phone it is larger, its handle grows when on and under the finger, and it sits at the end
+ * of a row that turns with it (`SwitchRow`).
  */
 export interface SwitchProps extends React.ComponentPropsWithRef<"button"> {
   checked?: boolean;
@@ -1604,7 +1750,8 @@ export declare function Tabs(props: TabsProps): React.JSX.Element;
 
 /**
  * The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a
- * sunken track (a view switch in a toolbar).
+ * sunken track (a view switch in a toolbar). On a phone the tabs share the width, and a line of more than fit
+ * scrolls sideways.
  */
 export interface TabsListProps extends React.ComponentPropsWithRef<"div"> {
   loop?: boolean;
@@ -2023,6 +2170,53 @@ export interface ChangeSummaryProps {
   className?: string;
 }
 export declare function ChangeSummary(props: ChangeSummaryProps): React.JSX.Element;
+
+// choicebox
+
+/**
+ * A set of large choices of which one is picked; lays its items out in a grid. A phone lists them in a `ChoiceList`.
+ */
+export interface ChoiceboxProps extends React.ComponentPropsWithRef<"div"> {
+  name?: string;
+  form?: string;
+  required?: boolean;
+  disabled?: boolean;
+  dir?: Direction;
+  orientation?: Orientation;
+  loop?: boolean;
+  defaultValue?: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  asChild?: boolean;
+}
+export declare function Choicebox(props: ChoiceboxProps): React.JSX.Element;
+
+/**
+ * One large choice: a title, a line under it, and the round mark on the right.
+ */
+export interface ChoiceboxItemProps extends React.ComponentPropsWithRef<"button"> {
+  value: string;
+  asChild?: boolean;
+  checked?: boolean;
+  required?: boolean;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ChoiceboxItem(props: ChoiceboxItemProps): React.JSX.Element;
+
+/**
+ * A large choice that is on or off by itself, for a set where several can be picked.
+ */
+export interface ChoiceboxCheckProps extends React.ComponentPropsWithRef<"button"> {
+  defaultChecked?: CheckboxPrimitive.CheckedState;
+  asChild?: boolean;
+  checked?: CheckboxPrimitive.CheckedState;
+  onCheckedChange?: (checked: CheckboxPrimitive.CheckedState) => void;
+  required?: boolean;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ChoiceboxCheck(props: ChoiceboxCheckProps): React.JSX.Element;
 
 // code-view
 

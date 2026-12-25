@@ -1,8 +1,8 @@
 import { CheckIcon } from "lucide-react";
 import { Checkbox as CheckboxPrimitive, RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "./cn";
-import { focusRing, secondaryText } from "./styles";
+import { cn } from "../shared/cn";
+import { focusRing, secondaryText } from "../shared/styles";
 
 const card = cn(
   focusRing,
@@ -20,7 +20,7 @@ function Text({ title, description }: { readonly title: ReactNode; readonly desc
   );
 }
 
-/** A set of large choices of which one is picked; lays its items out in a grid. */
+/** A set of large choices of which one is picked; lays its items out in a grid. A phone lists them in a `ChoiceList`. */
 export function Choicebox({ className, ...props }: ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return (
     <RadioGroupPrimitive.Root

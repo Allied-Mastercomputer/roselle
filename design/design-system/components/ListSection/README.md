@@ -1,6 +1,6 @@
 # ListSection
 
-A titled group of rows with hairlines between them; `action` sits beside the title, `note` under the rows.
+A titled group of rows with hairlines between them; `action` sits beside the title, `note` under the rows. The rows stand on one rounded surface; `plain` runs them from edge to edge, for a long list that is the whole screen.
 
 ## Props
 
@@ -8,9 +8,11 @@ A titled group of rows with hairlines between them; `action` sits beside the tit
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  |  |
+| `title` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `label` | `string` |  | The group's name for assistive technology when no title is shown, as in a sheet that is titled itself. |
 | `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `note` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `plain` | `boolean` | `false` |  |
 | `children` (required) | `React.ReactNode` |  |  |
 
 ## Preview

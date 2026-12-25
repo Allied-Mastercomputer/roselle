@@ -1,6 +1,6 @@
 # BottomSheet
 
-A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A tap beside it, Escape or its own action closes it. With `modal={false}` the screen behind stays undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`; `Sheet` is the web's side panel.
+A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A drag down, a tap beside it, Escape or its own action closes it. It is as tall as its content; with two `detents` it rests at either, and a drag or a tap on the handle moves between them. With `modal={false}` the screen behind stays undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`, one at a time; `Sheet` is the web's side panel.
 
 ## Props
 
@@ -10,6 +10,9 @@ A panel that rises from the bottom over the screen, for a choice or a short task
 |---|---|---|---|
 | `open` (required) | `boolean` |  |  |
 | `modal` | `boolean` | `true` |  |
+| `handle` | `boolean` | `true` | The bar at the top that says the sheet can be dragged; without it the sheet stays put until answered. |
+| `detents` | `readonly SheetDetent[]` |  | The heights it rests at, the first one when it opens. |
+| `resizeLabel` | `string` |  | The name of the handle of a sheet with two detents, for assistive technology. |
 | `title` (required) | `ReactNode` |  |  |
 | `description` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `closeLabel` (required) | `string` |  | The name of the area beside the sheet, which closes it, for assistive technology. |
@@ -17,9 +20,14 @@ A panel that rises from the bottom over the screen, for a choice or a short task
 | `children` | `React.ReactNode` |  |  |
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  | The sheet's buttons, stacked, the main one first. |
 
+## Helpers
+
+- `SheetDetent`: A height a sheet rests at: about half of the screen, or all of it below the status bar.
+
 ## Preview
 
 - **Open**: A choice over the screen it belongs to.
+- **Two Heights**: A long list opens at half of the screen; drag or tap its handle for all of it.
 
 ## In a design
 

@@ -1,6 +1,6 @@
 # Segmented
 
-One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of radio buttons; `Tabs` with `segmented` is for switching panels.
+One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of radio buttons; `Tabs` with `segmented` is for switching panels. On a phone it fills the width in equal parts.
 
 ## Props
 

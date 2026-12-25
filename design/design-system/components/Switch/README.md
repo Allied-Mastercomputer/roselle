@@ -1,6 +1,6 @@
 # Switch
 
-An on and off toggle.
+An on and off toggle. On a phone it is larger, its handle grows when on and under the finger, and it sits at the end of a row that turns with it (`SwitchRow`).
 
 ## Props
 

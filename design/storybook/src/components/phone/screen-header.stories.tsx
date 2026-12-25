@@ -30,6 +30,7 @@ export const First: StoryObj = {
     <div data-layer="phone" className="w-full max-w-dialog-narrow bg-surface-ground text-text-primary">
       <ScreenHeader
         title="Orders"
+        large
         actions={
           <Button variant="ghost" size="icon" aria-label="Search">
             <SearchIcon aria-hidden />

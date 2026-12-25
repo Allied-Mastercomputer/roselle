@@ -16,6 +16,7 @@ export function RadioGroupItem({ className, ...props }: ComponentProps<typeof Ra
       className={cn(
         focusRing,
         "peer inline-flex size-icon shrink-0 items-center justify-center rounded-pill border border-line-input bg-surface-ground transition-colors ease-fade disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-text-primary",
+        "phone:relative phone:size-icon-lg phone:after:absolute phone:after:-inset-panel-padding",
         className,
       )}
       {...props}

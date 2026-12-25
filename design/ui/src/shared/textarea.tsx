@@ -9,7 +9,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
       data-slot="textarea"
       className={cn(
         fieldFrame,
-        "flex field-sizing-content min-h-textarea-min-height w-full rounded-control px-inset-wide py-inset text-body",
+        "flex field-sizing-content min-h-textarea-min-height w-full rounded-control px-inset-wide py-inset text-body phone:resize-none phone:px-control-padding phone:py-inset-wide",
         className,
       )}
       {...props}

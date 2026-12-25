@@ -1,6 +1,6 @@
 # FilterChip
 
-Narrows a list: on or off, several at once. It is drawn lower than a button and still answers a touch over the whole target height. For one choice of a few use `Segmented`.
+Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers a touch over the whole target height. For one choice of a few use `Segmented`.
 
 ## Props
 

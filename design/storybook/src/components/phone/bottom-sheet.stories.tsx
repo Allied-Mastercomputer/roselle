@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BottomSheet } from "@allied/ui/phone/bottom-sheet";
 import { Button } from "@allied/ui/button";
+import { ChoiceList, ChoiceRow } from "@allied/ui/phone/choice-list";
 import { DeviceFrame } from "@allied/ui/phone/device-frame";
 import { ListRow } from "@allied/ui/phone/list-row";
 import { Screen } from "@allied/ui/phone/screen";
@@ -18,15 +19,36 @@ export const Open: StoryObj = {
         top={<ScreenHeader title="Settings" />}
         overlay={
           <BottomSheet open title="Remind me" description="Once for each open order." closeLabel="Close" onClose={() => undefined} actions={<Button>Save</Button>}>
-            <div className="-mx-(--am-phone-margin-compact) flex flex-col">
-              <ListRow title="In an hour" onSelect={() => undefined} trailing=" " />
-              <ListRow title="Tomorrow morning" selected onSelect={() => undefined} trailing="Chosen" />
-            </div>
+            <ChoiceList label="Remind me" defaultValue="tomorrow">
+              <ChoiceRow value="hour" title="In an hour" />
+              <ChoiceRow value="tomorrow" title="Tomorrow morning" />
+            </ChoiceList>
           </BottomSheet>
         }
       >
         <ListRow title="Reminders" detail="Tomorrow morning" />
       </Screen>
+    </DeviceFrame>
+  ),
+};
+
+/** A long list opens at half of the screen; drag or tap its handle for all of it. */
+export const TwoHeights: StoryObj = {
+  render: () => (
+    <DeviceFrame>
+      <Screen
+        label="Orders"
+        top={<ScreenHeader title="Orders" large />}
+        overlay={
+          <BottomSheet open detents={["medium", "large"]} resizeLabel="Resize" title="Move to" closeLabel="Close" onClose={() => undefined}>
+            <ChoiceList label="Move to" defaultValue="Shelf 2">
+              {Array.from({ length: 12 }, (_, i) => `Shelf ${String(i + 1)}`).map((shelf) => (
+                <ChoiceRow key={shelf} value={shelf} title={shelf} />
+              ))}
+            </ChoiceList>
+          </BottomSheet>
+        }
+      />
     </DeviceFrame>
   ),
 };

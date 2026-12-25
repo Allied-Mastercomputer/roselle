@@ -1,8 +1,9 @@
+import { CheckIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { focusRing } from "../shared/styles";
 
 /**
- * Narrows a list: on or off, several at once. It is drawn lower than a button and still answers a touch over the whole
+ * Narrows a list: on or off, several at once, with a check while on. It is drawn lower than a button and still answers a touch over the whole
  * target height. For one choice of a few use `Segmented`.
  */
 export function FilterChip({
@@ -25,8 +26,9 @@ export function FilterChip({
       onClick={() => {
         onSelectedChange(!selected);
       }}
-      className={`relative inline-flex h-(--am-phone-chip) shrink-0 items-center gap-inline-gap rounded-pill border border-line-strong px-inset-wide text-label-14 whitespace-nowrap text-text-secondary transition-colors ease-fade after:absolute after:inset-x-0 after:-inset-y-inset aria-pressed:border-transparent aria-pressed:bg-text-primary aria-pressed:text-text-inverse ${focusRing}`}
+      className={`relative inline-flex h-(--am-phone-chip) shrink-0 items-center gap-inline-gap rounded-pill border border-line-strong px-inset-wide text-label-14 whitespace-nowrap text-text-secondary transition-colors ease-fade after:absolute after:inset-x-0 after:-inset-y-inset active:bg-surface-active aria-pressed:border-transparent aria-pressed:bg-text-primary aria-pressed:text-text-inverse aria-pressed:active:bg-text-primary/70 ${focusRing}`}
     >
+      {selected && <CheckIcon aria-hidden className="-ml-inset-tight size-icon" />}
       {children}
       {count !== undefined && <span className="tabular-nums">{count}</span>}
     </button>

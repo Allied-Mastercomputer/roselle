@@ -10,16 +10,16 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-text-primary text-text-inverse hover:bg-text-primary/85",
-        secondary: "border border-line-subtle bg-surface-ground text-text-primary hover:bg-surface-hover",
-        outline: "border border-line-subtle bg-transparent text-text-primary hover:bg-surface-hover",
-        ghost: "font-normal text-text-secondary hover:bg-surface-hover hover:text-text-primary",
+        default: "bg-text-primary text-text-inverse hover:bg-text-primary/85 active:bg-text-primary/70",
+        secondary: "border border-line-subtle bg-surface-ground text-text-primary hover:bg-surface-hover active:bg-surface-active",
+        outline: "border border-line-subtle bg-transparent text-text-primary hover:bg-surface-hover active:bg-surface-active",
+        ghost: "font-normal text-text-secondary hover:bg-surface-hover hover:text-text-primary active:bg-surface-active active:text-text-primary",
         destructive:
-          "border border-status-danger-border bg-status-danger-bg text-status-danger-fg hover:bg-status-danger-bg/70",
+          "border border-status-danger-border bg-status-danger-bg text-status-danger-fg hover:bg-status-danger-bg/70 active:bg-status-danger-border",
         warning:
-          "border border-status-warning-border bg-status-warning-bg text-status-warning-fg hover:bg-status-warning-bg/70",
-        accent: "bg-accent-default text-text-on-accent hover:bg-accent-strong",
-        link: "h-auto px-0 text-text-link underline-offset-4 hover:underline",
+          "border border-status-warning-border bg-status-warning-bg text-status-warning-fg hover:bg-status-warning-bg/70 active:bg-status-warning-border",
+        accent: "bg-accent-default text-text-on-accent hover:bg-accent-strong active:bg-accent-strong active:opacity-85",
+        link: "h-auto px-0 text-text-link underline-offset-4 hover:underline active:underline",
       },
       size: {
         sm: "h-control-sm px-control-padding-sm",

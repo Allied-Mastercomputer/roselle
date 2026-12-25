@@ -18,8 +18,8 @@ export function Tabs({ className, ...props }: ComponentProps<typeof TabsPrimitiv
 const tabsListVariants = cva("group/tabs-list flex items-center text-text-secondary", {
   variants: {
     variant: {
-      line: "w-full gap-card-padding border-b border-line-subtle",
-      segmented: "w-fit gap-hairline-width rounded-control-lg bg-surface-sunken p-inset-tight shadow-base",
+      line: "w-full gap-card-padding border-b border-line-subtle phone:gap-0 phone:overflow-x-auto phone:overflow-y-hidden",
+      segmented: "w-fit gap-hairline-width rounded-control-lg bg-surface-sunken p-inset-tight shadow-base phone:w-full",
     },
   },
   defaultVariants: { variant: "line" },
@@ -27,7 +27,8 @@ const tabsListVariants = cva("group/tabs-list flex items-center text-text-second
 
 /**
  * The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a
- * sunken track (a view switch in a toolbar).
+ * sunken track (a view switch in a toolbar). On a phone the tabs share the width, and a line of more than fit
+ * scrolls sideways.
  */
 export function TabsList({
   className,
@@ -53,6 +54,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
         focusRing,
         "inline-flex items-center justify-center gap-inline-gap text-copy-14 whitespace-nowrap transition-colors ease-fade hover:text-text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-text-primary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon",
         "group-data-[variant=line]/tabs-list:-mb-hairline-width group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-transparent group-data-[variant=line]/tabs-list:h-control-lg group-data-[variant=line]/tabs-list:data-[state=active]:border-text-primary",
+        "phone:flex-auto phone:active:text-text-primary phone:group-data-[variant=line]/tabs-list:mb-0 phone:group-data-[variant=line]/tabs-list:h-(--am-phone-touch-target) phone:group-data-[variant=line]/tabs-list:px-inset-wide phone:group-data-[variant=segmented]/tabs-list:min-w-0 phone:group-data-[variant=segmented]/tabs-list:flex-1 phone:group-data-[variant=segmented]/tabs-list:px-inset",
         "group-data-[variant=segmented]/tabs-list:h-control-sm group-data-[variant=segmented]/tabs-list:rounded-control group-data-[variant=segmented]/tabs-list:px-control-padding group-data-[variant=segmented]/tabs-list:data-[state=active]:bg-surface-ground group-data-[variant=segmented]/tabs-list:data-[state=active]:shadow-small",
         className,
       )}

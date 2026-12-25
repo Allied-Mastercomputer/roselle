@@ -10,7 +10,7 @@ export interface BottomNavItem {
   readonly count?: number;
 }
 
-/** The app's three to five main places, in reach of the thumb; the one shown is marked by its text and its icon. */
+/** The app's three to five main places, in reach of the thumb; the one shown has a pill behind its icon. */
 export function BottomNav({
   label,
   items,
@@ -37,12 +37,12 @@ export function BottomNav({
           onClick={() => {
             onValueChange(item.value);
           }}
-          className={`flex h-(--am-phone-bar-bottom) min-w-0 flex-1 flex-col items-center justify-center gap-inset-tight text-label-12 text-text-secondary transition-colors ease-fade aria-[current=page]:text-label-12-strong aria-[current=page]:text-text-primary [&_svg]:size-(--am-phone-bar-icon) ${focusRing} focus-visible:-outline-offset-2`}
+          className={`group/place flex h-(--am-phone-bar-bottom) min-w-0 flex-1 flex-col items-center justify-center gap-hairline-width text-label-12 text-text-secondary transition-colors ease-fade aria-[current=page]:text-label-12-strong aria-[current=page]:text-text-primary active:text-text-primary [&_svg]:size-(--am-phone-bar-icon) ${focusRing} focus-visible:-outline-offset-2`}
         >
-          <span className="relative">
+          <span className="relative flex h-(--am-phone-bar-indicator-height) w-(--am-phone-bar-indicator-width) items-center justify-center rounded-pill transition-colors ease-fade group-active/place:bg-surface-active group-aria-[current=page]/place:bg-surface-active">
             {item.icon}
             {item.count !== undefined && item.count > 0 && (
-              <span className="absolute -top-inset-tight left-full -translate-x-1/2 rounded-pill bg-status-warning-fg px-inset-tight text-label-12-strong text-text-inverse">
+              <span className="absolute top-0 right-inset rounded-pill bg-status-warning-fg px-inset-tight text-label-12-strong text-text-inverse">
                 {item.count}
               </span>
             )}

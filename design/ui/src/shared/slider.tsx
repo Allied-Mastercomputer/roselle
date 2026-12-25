@@ -19,12 +19,12 @@ export function Slider({
       {...(value === undefined ? {} : { value })}
       {...(defaultValue === undefined ? {} : { defaultValue })}
       className={cn(
-        "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50",
+        "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 phone:h-(--am-phone-touch-target)",
         className,
       )}
       {...props}
     >
-      <SliderPrimitive.Track className="relative h-bar w-full grow overflow-hidden rounded-pill bg-surface-active">
+      <SliderPrimitive.Track className="relative h-bar w-full grow overflow-hidden rounded-pill bg-surface-active phone:h-(--am-phone-slider-track)">
         <SliderPrimitive.Range className="absolute h-full bg-accent-default" />
       </SliderPrimitive.Track>
       {Array.from({ length: thumbs }, (_, i) => (
@@ -34,6 +34,7 @@ export function Slider({
           className={cn(
             focusRing,
             "block h-icon w-inset rounded-check bg-surface-ground shadow-small transition-colors disabled:pointer-events-none dark:bg-text-primary",
+            "phone:h-(--am-phone-slider-handle-height) phone:w-(--am-phone-slider-handle-width) phone:rounded-pill phone:bg-accent-default phone:shadow-none phone:ring-4 phone:ring-surface-ground",
           )}
         />
       ))}

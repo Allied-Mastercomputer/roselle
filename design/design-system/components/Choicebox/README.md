@@ -1,6 +1,6 @@
 # Choicebox
 
-A set of large choices of which one is picked; lays its items out in a grid.
+A set of large choices of which one is picked; lays its items out in a grid. A phone lists them in a `ChoiceList`.
 
 ## Props
 
@@ -19,7 +19,7 @@ One large choice: a title, a line under it, and the round mark on the right. `Ch
 
 ### ChoiceboxCheck
 
-A large choice that is on or off by itself, for a set where several can be picked. `ChoiceboxCheck` takes the props below and the props of radix-ui's `Checkbox.Root` (except `title`): `defaultChecked`, `asChild`, `checked`, `required`, `onCheckedChange`.
+A large choice that is on or off by itself, for a set where several can be picked. `ChoiceboxCheck` takes the props below and the props of radix-ui's `Checkbox.Root` (except `title`): `defaultChecked`, `asChild`, `checked`, `onCheckedChange`, `required`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # ScreenHeader
 
-The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A screen opened over another closes (`leave="close"`); one further in goes back.
+The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A screen opened over another closes (`leave="close"`); one further in goes back. `large` sets the title big at the left, for the first screen of a tab; it shrinks into the bar once the body scrolls.
 
 ## Props
 
@@ -14,6 +14,7 @@ The bar at the top of a screen: the way back, the title in the middle with a lin
 | `leaveLabel` | `string` |  | The name of the back or close button for assistive technology. |
 | `onLeave` | `() => void` |  | Goes back or closes; without it the bar has no such button, as on a tab's first screen. |
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `large` | `boolean` | `false` |  |
 
 ## Preview
 

@@ -1,6 +1,6 @@
 # BottomNav
 
-The app's three to five main places, in reach of the thumb; the one shown is marked by its text and its icon.
+The app's three to five main places, in reach of the thumb; the one shown has a pill behind its icon.
 
 ## Props
 

@@ -24,6 +24,27 @@ The components come in three groups, the first word of each card:
 
 A phone board uses Shared and Phone components, a web board Shared and Web ones; neither draws a control by hand.
 
+## Phone screens
+
+A phone screen follows the habits of Android and iOS, never a web page made narrow. One look serves both; sizes come from
+the `phone.*` tokens.
+
+- **Touch**: every control answers a finger over at least 48px, with 8px between two of them, and shows it while pressed.
+  Nothing depends on a pointer resting over it: no hover text, no hover-only action.
+- **Reach**: the main action stands at the bottom, in an `ActionBar` or a sheet; the top holds the title and the way back.
+- **Places**: three to five in the `BottomNav`, always there, the current one with a pill behind its icon. The first
+  screen of a place has a `large` title that shrinks into the bar as the body scrolls.
+- **Lists**: rows stand in rounded groups with the hairline starting at the text. A chevron only on a row that opens
+  another screen. Swiping a row (`RowActions`) is a shortcut to something the opened screen offers too.
+- **Choices**: on or off is a `SwitchRow`, one of several a `ChoiceList` with a check, several a `CheckRow`, a setting
+  with many values a `SelectRow` that opens a sheet. The whole row answers. `Choicebox`, `Select` and menus are for the web.
+- **Sheets**: one at a time; a drag down, a tap beside it or its button closes it. A long one rests at half and at full
+  height. A sheet that asks (`ConfirmSheet`) has no handle; its act is named, first, and cancel is last.
+- **Messages**: a `PhoneToast` over the bottom leaves by itself (5s, 10s with an action); what can be undone is done at
+  once with "Undo" there, what cannot asks first; a state that lasts is a `Banner`.
+- **The system's own**: content stays clear of the status bar, the home mark and the keyboard. The side edges belong to
+  the back gesture, so nothing is dragged from them. Text follows the system's text size; reduced motion is honoured.
+
 ## Rules
 
 - Use semantic tokens only (`--am-color-surface-raised`, `--am-density-padding-x`, `.am-typography-body`). Never

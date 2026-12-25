@@ -18,6 +18,7 @@ export function SelectRow({
     <ListRow
       title={label}
       detail={detail}
+      opens={false}
       onSelect={onOpen}
       trailing={
         <span className="flex items-center gap-inline-gap text-body">

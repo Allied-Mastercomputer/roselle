@@ -1,7 +1,17 @@
 import { ChevronRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../shared/cn";
-import { focusRing } from "../shared/styles";
+import { rowPress } from "./styles";
+
+/** What every row of a list can say. */
+export interface RowText {
+  readonly title: ReactNode;
+  /** A short line over the title: where it is from, whose it is. */
+  readonly overline?: ReactNode;
+  readonly detail?: ReactNode;
+  /** An icon, an `Avatar` or a number before the text. */
+  readonly leading?: ReactNode;
+}
 
 const heights = {
   one: "min-h-(--am-phone-row-one)",
@@ -9,10 +19,38 @@ const heights = {
   three: "min-h-(--am-phone-row-three)",
 };
 
+/** The classes of a row's frame, as tall as its lines. */
+export function rowFrame({ overline, detail }: Pick<RowText, "overline" | "detail">) {
+  const lines = overline && detail ? "three" : overline || detail ? "two" : "one";
+  return `flex w-full items-center gap-stack-gap px-(--am-phone-margin-compact) py-inset text-left ${heights[lines]}`;
+}
+
+/** The leading mark and the lines of text of a row. */
+export function RowBody({ title, overline, detail, leading }: RowText) {
+  return (
+    <>
+      {leading && (
+        <span
+          data-slot="row-leading"
+          className="flex min-w-(--am-phone-row-icon) shrink-0 items-center justify-center text-text-secondary [&>svg]:size-(--am-phone-row-icon)"
+        >
+          {leading}
+        </span>
+      )}
+      <span className="flex min-w-0 flex-1 flex-col">
+        {overline && <span className="text-copy-14 text-text-secondary">{overline}</span>}
+        <span className="text-body text-text-primary">{title}</span>
+        {detail && <span className="text-copy-14 text-text-secondary">{detail}</span>}
+      </span>
+    </>
+  );
+}
+
 /**
  * One row of a list, as tall as its lines: the title alone, with a detail under it, or with a line over it too. Text
- * wraps and the row grows. With `onSelect` the whole row is the button and a chevron says it opens something;
- * `selected` marks the current one.
+ * wraps and the row grows. With `onSelect` the whole row is the button; a chevron says it opens another screen, and
+ * `opens={false}` drops it for a row that acts at once. `current` marks the place being shown; one choice of
+ * several is a `ChoiceRow`.
  */
 export function ListRow({
   title,
@@ -20,40 +58,23 @@ export function ListRow({
   detail,
   leading,
   trailing,
-  selected = false,
+  current = false,
+  opens = true,
   onSelect,
-}: {
-  readonly title: ReactNode;
-  /** A short line over the title: where it is from, whose it is. */
-  readonly overline?: ReactNode;
-  readonly detail?: ReactNode;
-  /** An icon, an `Avatar` or a number before the text. */
-  readonly leading?: ReactNode;
-  /** A value, a state or a control after the text; it takes the chevron's place. */
+}: RowText & {
+  /** A value or a state after the text, before the chevron; a control when the row itself is no button. */
   readonly trailing?: ReactNode;
-  readonly selected?: boolean;
+  readonly current?: boolean;
+  readonly opens?: boolean;
   readonly onSelect?: () => void;
 }) {
-  const lines = overline && detail ? "three" : overline || detail ? "two" : "one";
-  const frame = cn(
-    "flex w-full items-center gap-stack-gap px-(--am-phone-margin-compact) py-inset text-left",
-    heights[lines],
-    selected && "bg-surface-selected",
-  );
+  const frame = cn(rowFrame({ overline, detail }), current && "bg-surface-selected");
   const content = (
     <>
-      {leading && (
-        <span className="flex shrink-0 items-center text-text-secondary [&_svg:not([class*='size-'])]:size-icon-lg">{leading}</span>
-      )}
-      <span className="flex min-w-0 flex-1 flex-col">
-        {overline && <span className="text-copy-14 text-text-secondary">{overline}</span>}
-        <span className="text-body text-text-primary">{title}</span>
-        {detail && <span className="text-copy-14 text-text-secondary">{detail}</span>}
-      </span>
-      {trailing ? (
-        <span className="flex shrink-0 items-center text-copy-14 text-text-secondary">{trailing}</span>
-      ) : (
-        onSelect && <ChevronRightIcon aria-hidden className="size-icon-lg shrink-0 text-text-tertiary" />
+      <RowBody title={title} overline={overline} detail={detail} leading={leading} />
+      {trailing && <span className="flex shrink-0 items-center text-copy-14 text-text-secondary">{trailing}</span>}
+      {onSelect && opens && (
+        <ChevronRightIcon aria-hidden className="-mr-inset-tight size-icon-lg shrink-0 text-text-tertiary" />
       )}
     </>
   );
@@ -67,9 +88,9 @@ export function ListRow({
     <button
       type="button"
       data-slot="list-row"
-      aria-current={selected ? "true" : undefined}
+      aria-current={current ? "true" : undefined}
       onClick={onSelect}
-      className={cn(frame, "transition-colors ease-fade active:bg-surface-active", focusRing, "focus-visible:-outline-offset-2")}
+      className={cn(frame, rowPress)}
     >
       {content}
     </button>

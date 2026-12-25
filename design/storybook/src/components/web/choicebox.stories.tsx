@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Choicebox, ChoiceboxCheck, ChoiceboxItem } from "@allied/ui/choicebox";
+import { Choicebox, ChoiceboxCheck, ChoiceboxItem } from "@allied/ui/web/choicebox";
 
-const meta: Meta = { title: "Shared/Choicebox", component: Choicebox };
+const meta: Meta = { title: "Web/Choicebox", component: Choicebox };
 export default meta;
 
 /** One of several. */

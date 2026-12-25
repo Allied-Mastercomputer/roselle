@@ -7,7 +7,7 @@ export function Avatar({ name, children }: { /** Whose it is, for assistive tech
       role="img"
       aria-label={name}
       data-slot="avatar"
-      className="inline-flex size-(--am-phone-avatar) shrink-0 items-center justify-center overflow-hidden rounded-pill bg-surface-raised text-label-14-strong text-text-primary [&_svg]:size-icon-lg"
+      className="inline-flex size-(--am-phone-avatar) shrink-0 items-center justify-center overflow-hidden rounded-pill bg-surface-active text-label-14-strong text-text-primary [&_svg]:size-icon-lg"
     >
       {children}
     </span>

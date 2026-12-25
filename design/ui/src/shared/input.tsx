@@ -102,6 +102,7 @@ export function SearchInput({
   onValueChange,
   clearLabel,
   shortcut,
+  className,
   ...props
 }: Omit<ComponentProps<typeof Input>, "value" | "onChange" | "leading" | "trailing" | "type"> & {
   readonly value: string;
@@ -119,14 +120,15 @@ export function SearchInput({
         onClick={() => {
           onValueChange("");
         }}
-        className="flex size-control-xs items-center justify-center rounded-control text-text-tertiary hover:bg-surface-hover hover:text-text-primary"
+        className="flex size-control-xs items-center justify-center rounded-control text-text-tertiary hover:bg-surface-hover hover:text-text-primary phone:size-control-sm phone:active:bg-surface-active"
       >
-        <XIcon className="size-icon-sm" />
+        <XIcon className="size-icon-sm phone:size-icon-lg" />
       </button>
     );
   return (
     <Input
       type="search"
+      className={cn("phone:rounded-pill", className)}
       value={value}
       onChange={(event) => {
         onValueChange(event.target.value);

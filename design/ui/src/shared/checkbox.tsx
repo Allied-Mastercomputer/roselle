@@ -12,6 +12,7 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof Checkbox
       className={cn(
         focusRing,
         "peer group/check inline-flex size-icon shrink-0 items-center justify-center rounded-check border border-line-input bg-surface-ground text-text-inverse transition-colors ease-fade disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border data-[state=checked]:border-text-primary data-[state=checked]:bg-text-primary data-[state=indeterminate]:border-text-primary data-[state=indeterminate]:bg-text-primary",
+        "phone:relative phone:size-icon-lg phone:after:absolute phone:after:-inset-panel-padding",
         className,
       )}
       {...props}
