@@ -1,11 +1,13 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./styles";
 
 interface Sibling {
   readonly title: string;
   readonly href: string;
+  /** Runs on a press, for an app that moves without loading the page. */
+  readonly onClick?: ((event: MouseEvent) => void) | undefined;
 }
 
 function Link({ to, label, side }: { readonly to: Sibling; readonly label: ReactNode; readonly side: "previous" | "next" }) {
@@ -13,6 +15,7 @@ function Link({ to, label, side }: { readonly to: Sibling; readonly label: React
   return (
     <a
       href={to.href}
+      onClick={to.onClick}
       rel={side === "previous" ? "prev" : "next"}
       className={cn(
         focusRing,
@@ -41,8 +44,8 @@ export function Pagination({
   label,
   className,
 }: {
-  readonly previous?: Sibling;
-  readonly next?: Sibling;
+  readonly previous?: Sibling | undefined;
+  readonly next?: Sibling | undefined;
   readonly previousLabel: string;
   readonly nextLabel: string;
   readonly label: string;

@@ -78,7 +78,7 @@ export function TableHead({ className, ...props }: ComponentProps<"th">) {
 
 /** A cell. */
 export function TableCell({ className, ...props }: ComponentProps<"td">) {
-  return <td data-slot="table-cell" className={cn("h-control-lg px-inset align-middle text-text-primary", className)} {...props} />;
+  return <td data-slot="table-cell" className={cn("h-control-lg px-inset py-inset align-middle text-text-primary", className)} {...props} />;
 }
 
 /**

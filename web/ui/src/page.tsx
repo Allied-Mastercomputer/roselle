@@ -32,17 +32,20 @@ export function Page({
 export function PageHeader({
   title,
   description,
+  large = false,
   children,
 }: {
   readonly title: ReactNode;
   readonly description?: ReactNode;
+  /** The larger title of a page that opens a whole area (a map, a list of everything). */
+  readonly large?: boolean;
   readonly children?: ReactNode;
 }) {
   return (
     <header data-slot="page-header" className="flex flex-wrap items-end justify-between gap-row-gap">
       <div className="flex min-w-0 flex-col gap-inline-gap">
-        <h1 className="text-heading-24">{title}</h1>
-        {description !== undefined && <p className="text-copy-14 text-text-secondary">{description}</p>}
+        <h1 className={large ? "text-heading-32" : "text-heading-24"}>{title}</h1>
+        {description !== undefined && <p className="max-w-page-narrow text-copy-14 text-text-secondary">{description}</p>}
       </div>
       {children !== undefined && <div className="flex flex-wrap items-center gap-inline-gap">{children}</div>}
     </header>

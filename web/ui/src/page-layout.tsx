@@ -1,6 +1,8 @@
+import { Slot } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { Page } from "./page";
+import { focusRing } from "./styles";
 
 /**
  * A page inside the shell's panel: its content, a list to pick from on the left (`list`) and what stands beside the
@@ -51,6 +53,28 @@ export function PageLayout({
       </div>
     </div>
   );
+}
+
+/** One thing to pick in a page's list column: the one shown is raised. Its single child is the link. */
+export function PickItem({ active, children }: { readonly active: boolean; readonly children: ReactNode }) {
+  return (
+    <Slot.Root
+      data-slot="pick-item"
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        focusRing,
+        "flex flex-col gap-inline-gap rounded-control-lg p-inset-wide text-copy-13 text-text-secondary transition-colors ease-fade hover:bg-surface-hover",
+        active && "bg-surface-selected",
+      )}
+    >
+      {children}
+    </Slot.Root>
+  );
+}
+
+/** The title over a part of a page's list column. */
+export function PickTitle({ children }: { readonly children: ReactNode }) {
+  return <h2 className="px-inset-wide pb-inline-gap text-label-12 text-text-secondary uppercase not-first:pt-section-gap">{children}</h2>;
 }
 
 /** One block of a side column: a small capital title, with an action at its end, and what it holds. */

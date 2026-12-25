@@ -75,15 +75,32 @@ const testProjects = [
   },
 ];
 
+/** The host fences Host and Origin: the proxy names the host's own address and drops the page's origin. */
+function hostProxy(target) {
+  const options = {
+    target,
+    changeOrigin: true,
+    configure: (proxy) => {
+      for (const event of ["proxyReq", "proxyReqWs"]) {
+        proxy.on(event, (request) => {
+          request.removeHeader("origin");
+        });
+      }
+    },
+  };
+  return { "/api": { ...options, ws: true }, "/connect": options };
+}
+
 /**
  * The Vite (and Vitest) config of a harness web package at `root` (its `vite.config.ts` passes
  * `import.meta.dirname`): React, Tailwind, the `@` alias for `src`, the shared packages served as source, the
- * production chunks and the test projects. `plugins` and `server` are the package's own.
+ * production chunks and the test projects. `plugins` are the package's own; `host` is the
+ * address of a running host the dev server passes `/api` and `/connect` to.
  */
-export function harnessVite({ root, plugins = [], server = {} }) {
+export function harnessVite({ root, plugins = [], host }) {
   return {
     plugins: [react(), tailwindcss(), ...plugins],
-    server,
+    server: host === undefined ? {} : { proxy: hostProxy(host) },
     resolve: { alias: { "@": join(root, "src") }, dedupe: linkedPeers },
     optimizeDeps: { exclude: sourcePackages, include: lazyDependencies },
     build: {

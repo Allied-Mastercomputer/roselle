@@ -24,3 +24,22 @@ export function SectionHeader({
     </div>
   );
 }
+
+/** The heading of a page's main part: its title, a line of facts beside it and a link (`children`) at the end. */
+export function SectionTitle({
+  title,
+  detail,
+  children,
+}: {
+  readonly title: string;
+  readonly detail?: ReactNode;
+  readonly children?: ReactNode;
+}) {
+  return (
+    <div data-slot="section-title" className="flex flex-wrap items-baseline gap-row-gap">
+      <h2 className="text-heading-20 text-text-primary">{title}</h2>
+      {detail !== undefined && <span className="text-copy-13 text-text-secondary">{detail}</span>}
+      {children !== undefined && <span className="ml-auto text-label-13 text-text-link">{children}</span>}
+    </div>
+  );
+}
