@@ -37,7 +37,7 @@ One runner of model steps: its name and kind, the layers that define it, whether
 | `layer` | `string` |  |  |
 | `status` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `description` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
-| `models` | `readonly { readonly alias: string; readonly model: string; }[]` | `[]` |  |
+| `models` | `readonly { readonly alias: string; readonly model: string; readonly layer?: string \| undefined; }[]` | `[]` |  |
 | `facts` | `readonly RunnerFact[]` | `[]` |  |
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `children` | `React.ReactNode` |  |  |
@@ -72,7 +72,7 @@ One setting that starts a program, as the files write it: its key, layer, value 
 - `SettingsLayer`: One layer of the settings: its name, where it is kept, what it is for, and something to know about it.
 - `RunnerFact`: One setting of a runner: its key, its value, the layer it comes from, and a warning ("needs trust").
 - `ProfileRoute`: Where one alias of a profile goes.
-- `ProfileColumns`: The column titles of a `ProfileTable`; `actions` is read out only.
+- `ProfileColumns`: The column titles of a `ProfileTable`; `layer` is read out only.
 
 ## Preview
 

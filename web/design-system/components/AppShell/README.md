@@ -14,6 +14,25 @@ An app's frame: the sidebar stands on the frame itself, and everything else sits
 
 ## Parts
 
+### TopShell
+
+A page that stands outside a workspace: no sidebar, a header on the frame itself (`header`: a `TopBar`, or a `FlowHeader`) and one floating surface under it. `TopShell` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `header` (required) | `ReactNode` |  |  |
+| `children` (required) | `React.ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+### TopBar
+
+The header of a `TopShell`: the app's brand at the start, what the app is doing and its settings at the end. `TopBar` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `brand` (required) | `ReactNode` |  |  |
+| `children` | `React.ReactNode` |  |  |
+
 ### ShellPane
 
 A column of the panel: a header on top and content under it. `ShellPane` takes the attributes of `<section>`.
@@ -33,5 +52,5 @@ A side column inside the panel (sources, details), split from the main column by
 ## In a design
 
 ```js
-const { AppShell, ShellPane, ShellHeader, ShellAside } = window.Allied;
+const { AppShell, TopShell, TopBar, ShellPane, ShellHeader, ShellAside } = window.Allied;
 ```

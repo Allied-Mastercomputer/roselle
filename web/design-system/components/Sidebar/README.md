@@ -25,13 +25,14 @@ A titled group of items; `action` sits at the end of the title row. `SidebarSect
 
 ### SidebarItem
 
-One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild` renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it. `SidebarItem` takes the props below and the attributes of `<button>`.
+One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild` renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it. `action` (a menu) takes the end of the row while the item is pointed at or holds the focus. `SidebarItem` takes the props below and the attributes of `<button>`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `icon` | `LucideIcon` |  |  |
 | `active` | `boolean` | `false` |  |
 | `trailing` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `asChild` | `boolean` | `false` |  |
 
 ### SidebarFooter

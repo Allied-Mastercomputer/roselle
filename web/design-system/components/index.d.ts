@@ -117,6 +117,26 @@ export interface AppShellProps {
 export declare function AppShell(props: AppShellProps): React.JSX.Element;
 
 /**
+ * A page that stands outside a workspace: no sidebar, a header on the frame itself (`header`: a `TopBar`, or a
+ * `FlowHeader`) and one floating surface under it.
+ */
+export interface TopShellProps {
+  header: ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function TopShell(props: TopShellProps): React.JSX.Element;
+
+/**
+ * The header of a `TopShell`: the app's brand at the start, what the app is doing and its settings at the end.
+ */
+export interface TopBarProps {
+  brand: ReactNode;
+  children?: React.ReactNode;
+}
+export declare function TopBar(props: TopBarProps): React.JSX.Element;
+
+/**
  * A column of the panel: a header on top and content under it.
  */
 export interface ShellPaneProps extends React.ComponentPropsWithRef<"section"> {}
@@ -718,22 +738,43 @@ export declare function CommandShortcut(props: CommandShortcutProps): React.JSX.
 // composer
 
 /**
+ * One completion of what is being written: its text and a line about it.
+ */
+export declare const ComposerOption: any;
+
+/**
+ * The completions offered while something is written (commands, mentions).
+ */
+export declare const ComposerOptions: any;
+
+/**
  * Where a message is written: a raised field that grows with its text, tools on the left of its bottom row and the
- * send button on the right. Enter sends, Shift+Enter breaks the line. While `busy`, the send button stops the
- * answer instead.
+ * send button on the right. Enter sends, Shift+Enter breaks the line. While `busy` with nothing written, the send
+ * button stops the answer instead. `options` opens a list over the field, moved with the arrow keys; `attachments`
+ * are the chips of what goes along, and `ready` lets them be sent without text.
  */
 export interface ComposerProps {
   value: string;
-  onValueChange: (value: string) => void;
+  /**
+   * Takes the new text and where the caret stands in it.
+   */
+  onValueChange: (value: string, caret: number) => void;
   onSubmit: (value: string) => void;
   onStop?: () => void;
+  onPaste?: (event: ClipboardEvent<HTMLTextAreaElement>) => void;
   /**
    * @default false
    */
   busy?: boolean;
+  /**
+   * @default false
+   */
+  ready?: boolean;
   placeholder: string;
   sendLabel: string;
   stopLabel: string;
+  options?: ComposerOptions;
+  attachments?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   tools?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   className?: string;
 }
@@ -1319,6 +1360,18 @@ export interface FileViewProps {
 }
 export declare function FileView(props: FileViewProps): React.JSX.Element;
 
+// form-step
+
+/**
+ * One numbered part of a page that is filled in from top to bottom.
+ */
+export interface FormStepProps {
+  step: number;
+  title: string;
+  children: React.ReactNode;
+}
+export declare function FormStep(props: FormStepProps): React.JSX.Element;
+
 // gauge
 
 /**
@@ -1467,6 +1520,30 @@ export interface LoadingDotsProps {
 }
 export declare function LoadingDots(props: LoadingDotsProps): React.JSX.Element;
 
+// margin-row
+
+/**
+ * Lines of a text with a margin beside each, split by hairlines: what a line says, and what it rests on.
+ */
+export interface MarginRowsProps {
+  children: React.ReactNode;
+}
+export declare function MarginRows(props: MarginRowsProps): React.JSX.Element;
+
+/**
+ * One line and its `margin`; `marked` puts the waiting colour on the line between them.
+ */
+export interface MarginRowProps {
+  id?: string;
+  margin?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  marked?: boolean;
+  children: React.ReactNode;
+}
+export declare function MarginRow(props: MarginRowProps): React.JSX.Element;
+
 // markdown
 
 /**
@@ -1493,7 +1570,8 @@ export declare function Markdown(props: MarkdownProps): React.JSX.Element;
 
 /**
  * One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs
- * the full width with no frame (`sender` names who wrote it), and `actions` (copy, retry) follow it in a quiet row.
+ * the full width with no frame (`sender` names who wrote it). `actions` (copy, edit, retry) follow in a quiet row,
+ * under the person's words only while they are pointed at.
  */
 export interface MessageProps extends React.ComponentPropsWithRef<"div"> {
   sender: "user" | "assistant";
@@ -1544,25 +1622,94 @@ export interface NoteProps extends React.ComponentPropsWithRef<"div"> {
 }
 export declare function Note(props: NoteProps): React.JSX.Element;
 
+// page-layout
+
+/**
+ * A page inside the shell's panel: its content, a list to pick from on the left (`list`) and what stands beside the
+ * content on the right (`aside`), split by hairlines. Each column scrolls alone; when the panel is narrow the columns
+ * stack in that order and the page scrolls as one.
+ */
+export interface PageLayoutProps {
+  list?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The list's name for assistive technology.
+   */
+  listLabel?: string;
+  aside?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The side column's name for assistive technology.
+   */
+  asideLabel?: string;
+  /**
+   * @default "narrow"
+   */
+  width?: "page" | "full" | "narrow" | "wide" | "chat" | "reader";
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function PageLayout(props: PageLayoutProps): React.JSX.Element;
+
+/**
+ * One thing to pick in a page's list column: the one shown is raised. Its single child is the link.
+ */
+export interface PickItemProps {
+  active: boolean;
+  children: React.ReactNode;
+}
+export declare function PickItem(props: PickItemProps): React.JSX.Element;
+
+/**
+ * The title over a part of a page's list column.
+ */
+export interface PickTitleProps {
+  children: React.ReactNode;
+}
+export declare function PickTitle(props: PickTitleProps): React.JSX.Element;
+
+/**
+ * One block of a side column: a small capital title, with an action at its end, and what it holds.
+ */
+export interface AsideSectionProps {
+  title: string;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+}
+export declare function AsideSection(props: AsideSectionProps): React.JSX.Element;
+
+/**
+ * One fact of a side column: its name on the left, its value on the right.
+ */
+export interface AsideFactProps {
+  label: ReactNode;
+  children: React.ReactNode;
+}
+export declare function AsideFact(props: AsideFactProps): React.JSX.Element;
+
 // page
 
 /**
- * A route's content column; `width` takes the chat or reader measure from the tokens.
+ * A route's content column, centred. `width` is a measure of the tokens: `narrow` for one subject beside a side column,
+ * `page` for lists and tables, `wide` for maps, `chat` and `reader` for text.
  */
 export interface PageProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "full"
    */
-  width?: "full" | "chat" | "reader";
+  width?: "page" | "full" | "narrow" | "wide" | "chat" | "reader";
 }
 export declare function Page(props: PageProps): React.JSX.Element;
 
 /**
- * A page's title and the line under it.
+ * A page's title and the line under it, with the page's actions (`children`) at the end of the row.
  */
 export interface PageHeaderProps {
-  title: string;
-  description: string;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The larger title of a page that opens a whole area (a map, a list of everything).
+   * @default false
+   */
+  large?: boolean;
   children?: React.ReactNode;
 }
 export declare function PageHeader(props: PageHeaderProps): React.JSX.Element;
@@ -1787,6 +1934,53 @@ export interface ReasoningProps {
 }
 export declare function Reasoning(props: ReasoningProps): React.JSX.Element;
 
+// region-map
+
+/**
+ * A map of what a workspace holds, each part a region; the parts come largest first.
+ */
+export interface RegionMapProps {
+  children: React.ReactNode;
+}
+export declare function RegionMap(props: RegionMapProps): React.JSX.Element;
+
+/**
+ * One region: its `title`, a line under it, a mark at the end of the row, what lies in it (`children`) and at its foot
+ * how much of it is covered (`share` from 0 to 1, worded by `shareLabel`). `index` is its place in the map; `empty`
+ * draws a part nothing has been written about.
+ */
+export interface RegionProps {
+  index: number;
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  mark?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  share?: number;
+  shareLabel?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  empty?: boolean;
+  children?: React.ReactNode;
+}
+export declare function Region(props: RegionProps): React.JSX.Element;
+
+/**
+ * The mark of a region where it is named outside the map, in the colour `index` gives it there.
+ */
+export interface RegionDotProps {
+  index: number;
+}
+export declare function RegionDot(props: RegionDotProps): React.JSX.Element;
+
+/**
+ * One thing in a region: its name, and a count at the end.
+ */
+export interface RegionItemProps {
+  children: React.ReactNode;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function RegionItem(props: RegionItemProps): React.JSX.Element;
+
 // relative-time
 
 /**
@@ -1807,6 +2001,21 @@ export interface RelativeTimeProps {
   className?: string;
 }
 export declare function RelativeTime(props: RelativeTimeProps): React.JSX.Element;
+
+// request-card
+
+/**
+ * What the agent waits for, in the composer's place: a permission or a question. The `title`, what it is about
+ * (`children`) and the answers (`actions`); `onClose` puts it off without answering.
+ */
+export interface RequestCardProps {
+  title: string;
+  actions: ReactNode;
+  closeLabel: string;
+  onClose: () => void;
+  children?: React.ReactNode;
+}
+export declare function RequestCard(props: RequestCardProps): React.JSX.Element;
 
 // scroll-area
 
@@ -1849,6 +2058,16 @@ export interface SectionHeaderProps {
   children?: React.ReactNode;
 }
 export declare function SectionHeader(props: SectionHeaderProps): React.JSX.Element;
+
+/**
+ * The heading of a page's main part: its title, a line of facts beside it and a link (`children`) at the end.
+ */
+export interface SectionTitleProps {
+  title: string;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+}
+export declare function SectionTitle(props: SectionTitleProps): React.JSX.Element;
 
 // segmented
 
@@ -1912,8 +2131,29 @@ export interface SelectTriggerProps extends React.ComponentPropsWithRef<"button"
    * @default "default"
    */
   size?: "default" | "sm" | "lg";
+  /**
+   * `ghost` has no frame: a choice inside a toolbar or a composer.
+   * @default "field"
+   */
+  variant?: "ghost" | "field";
 }
 export declare function SelectTrigger(props: SelectTriggerProps): React.JSX.Element;
+
+/**
+ * Choices that belong together, under a `SelectLabel`.
+ */
+export interface SelectGroupProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+}
+export declare function SelectGroup(props: SelectGroupProps): React.JSX.Element;
+
+/**
+ * The title of a `SelectGroup`.
+ */
+export interface SelectLabelProps extends React.ComponentPropsWithRef<"div"> {
+  asChild?: boolean;
+}
+export declare function SelectLabel(props: SelectLabelProps): React.JSX.Element;
 
 /**
  * The list of choices.
@@ -2045,7 +2285,7 @@ export interface RunnerCardProps {
   /**
    * @default []
    */
-  models?: readonly { readonly alias: string; readonly model: string; }[];
+  models?: readonly { readonly alias: string; readonly model: string; readonly layer?: string | undefined; }[];
   /**
    * @default []
    */
@@ -2062,7 +2302,7 @@ export declare function RunnerCard(props: RunnerCardProps): React.JSX.Element;
 export declare const ProfileRoute: any;
 
 /**
- * The column titles of a `ProfileTable`; `actions` is read out only.
+ * The column titles of a `ProfileTable`; `layer` is read out only.
  */
 export declare const ProfileColumns: any;
 
@@ -2254,6 +2494,7 @@ export declare function SidebarSection(props: SidebarSectionProps): React.JSX.El
 /**
  * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
  * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
+ * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus.
  */
 export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> {
   icon?: LucideIcon;
@@ -2262,6 +2503,7 @@ export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> 
    */
   active?: boolean;
   trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
    * @default false
    */
@@ -2360,6 +2602,22 @@ export interface ToasterProps {
   containerAriaLabel?: string;
 }
 export declare function Toaster(props: ToasterProps): React.JSX.Element;
+
+// status-card
+
+/**
+ * What a workspace is doing or waits for, at the top of its page: a `title` behind the state's dot, a fact at the
+ * end of the row (`trailing`: a cost, a time), a text and the `actions` that move it on. The left edge takes the
+ * state's colour.
+ */
+export interface StatusCardProps {
+  status: RunStatus;
+  title: ReactNode;
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+}
+export declare function StatusCard(props: StatusCardProps): React.JSX.Element;
 
 // status
 
@@ -2782,6 +3040,47 @@ export interface TreeItemProps {
   children?: React.ReactNode;
 }
 export declare function TreeItem(props: TreeItemProps): React.JSX.Element;
+
+// unit-map
+
+/**
+ * How far one unit of a work (a chapter, a page) has come.
+ */
+export declare const UnitState: any;
+
+/**
+ * One unit on the map; `flagged` puts a warning dot on it.
+ */
+export declare const MapUnit: any;
+
+/**
+ * One stretch of a work: its name and a line about it, a square for each unit, and how far it is at the end.
+ */
+export interface UnitMapRowProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  units: readonly MapUnit[];
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function UnitMapRow(props: UnitMapRowProps): React.JSX.Element;
+
+/**
+ * What the squares of a map mean, in one line.
+ */
+export interface UnitMapLegendProps {
+  items: readonly { readonly state: UnitState; readonly label: string; }[];
+}
+export declare function UnitMapLegend(props: UnitMapLegendProps): React.JSX.Element;
+
+// work-cover
+
+/**
+ * The cover of a work, drawn from its title until it has a picture of its own. Decorative: the title stands beside it.
+ */
+export interface WorkCoverProps {
+  title: string;
+}
+export declare function WorkCover(props: WorkCoverProps): React.JSX.Element;
 
 // workspace-menu
 

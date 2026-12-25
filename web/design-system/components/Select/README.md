@@ -19,6 +19,15 @@ The button that opens the list. `SelectTrigger` takes the props below and the pr
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
+| `variant` | `"ghost" \| "field"` | `"field"` | `ghost` has no frame: a choice inside a toolbar or a composer. |
+
+### SelectGroup
+
+Choices that belong together, under a `SelectLabel`. `SelectGroup` takes the props of radix-ui's `Select.Group`: `asChild`.
+
+### SelectLabel
+
+The title of a `SelectGroup`. `SelectLabel` takes the props of radix-ui's `Select.Label`: `asChild`.
 
 ### SelectContent
 
@@ -38,5 +47,5 @@ One choice; `description` shows under it in the list but not in the trigger. `Se
 ## In a design
 
 ```js
-const { Select, SelectValue, SelectTrigger, SelectContent, SelectItem } = window.Allied;
+const { Select, SelectValue, SelectTrigger, SelectGroup, SelectLabel, SelectContent, SelectItem } = window.Allied;
 ```

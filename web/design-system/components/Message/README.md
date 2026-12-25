@@ -1,6 +1,6 @@
 # Message
 
-One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs the full width with no frame (`sender` names who wrote it), and `actions` (copy, retry) follow it in a quiet row.
+One turn of a conversation. The person's words sit in a raised bubble on the right; the assistant's answer runs the full width with no frame (`sender` names who wrote it). `actions` (copy, edit, retry) follow in a quiet row, under the person's words only while they are pointed at.
 
 ## Props
 
