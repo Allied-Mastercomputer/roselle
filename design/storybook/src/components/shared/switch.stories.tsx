@@ -20,3 +20,15 @@ export const States: StoryObj = {
     </div>
   ),
 };
+
+/** The same on a phone: a touch target high, with the phone's text. */
+export const OnPhone: StoryObj = {
+  render: () => (
+    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+      <label className="flex min-h-control-height items-center gap-row-gap text-body">
+        <Switch defaultChecked />
+        On
+      </label>
+    </div>
+  ),
+};

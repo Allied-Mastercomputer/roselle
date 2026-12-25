@@ -9,6 +9,7 @@ A multi-line text field that grows with its content up to its max height.
 ## Preview
 
 - **States**
+- **On Phone**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

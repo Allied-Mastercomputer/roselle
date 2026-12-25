@@ -2,6 +2,306 @@
 // Generated from @allied/ui; edit the components there.
 import type * as React from "react";
 
+// action-bar
+
+/**
+ * The actions of a screen, held at the bottom in reach of the thumb: the main one on the right, up to two others or a
+ * short note on the left. `stacked` gives the main action the full width with the others under it.
+ */
+export interface ActionBarProps {
+  /**
+   * The main action.
+   */
+  children: React.ReactNode;
+  others?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  note?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  stacked?: boolean;
+}
+export declare function ActionBar(props: ActionBarProps): React.JSX.Element;
+
+// avatar
+
+/**
+ * A round mark for a person, a work or a machine at the head of a row: a picture, an icon or up to two letters.
+ */
+export interface AvatarProps {
+  name: string;
+  children: React.ReactNode;
+}
+export declare function Avatar(props: AvatarProps): React.JSX.Element;
+
+// banner
+
+/**
+ * A state of the whole app under the top bar while it lasts: the connection is lost, an update waits.
+ */
+export interface BannerProps {
+  /**
+   * @default "info"
+   */
+  tone?: "info" | "warning" | "danger";
+  icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Banner(props: BannerProps): React.JSX.Element;
+
+// bottom-nav
+
+/**
+ * One place of the bottom navigation.
+ */
+export declare const BottomNavItem: any;
+
+/**
+ * The app's three to five main places, in reach of the thumb; the one shown is marked by its text and its icon.
+ */
+export interface BottomNavProps {
+  /**
+   * The navigation's name for assistive technology.
+   */
+  label: string;
+  items: readonly BottomNavItem[];
+  value: string;
+  onValueChange: (value: string) => void;
+}
+export declare function BottomNav(props: BottomNavProps): React.JSX.Element;
+
+// bottom-sheet
+
+/**
+ * A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A
+ * tap beside it, Escape or its own action closes it. It lives in the `overlay` of its `Screen`; `Sheet` is the web's
+ * side panel.
+ */
+export interface BottomSheetProps {
+  open: boolean;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The name of the area beside the sheet, which closes it, for assistive technology.
+   */
+  closeLabel: string;
+  onClose: () => void;
+  children?: React.ReactNode;
+  /**
+   * The sheet's buttons, stacked, the main one first.
+   */
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function BottomSheet(props: BottomSheetProps): React.JSX.Element;
+
+// confirm-sheet
+
+/**
+ * Asks before something that spends or cannot be undone: what will happen, then the two answers. The button names the
+ * act, never "OK"; `destructive` marks one that removes.
+ */
+export interface ConfirmSheetProps {
+  open: boolean;
+  title: ReactNode;
+  description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  confirmLabel: string;
+  cancelLabel: string;
+  /**
+   * @default false
+   */
+  destructive?: boolean;
+  onConfirm: () => void;
+  onCancel: () => void;
+  /**
+   * What else to know: the cost, the time, what stays.
+   */
+  children?: React.ReactNode;
+}
+export declare function ConfirmSheet(props: ConfirmSheetProps): React.JSX.Element;
+
+// device-frame
+
+/**
+ * A drawn phone around a `Screen`, for boards and stories only: it is no part of an app and no part of the
+ * specification. It shows the time and the home mark where the system draws them.
+ */
+export interface DeviceFrameProps {
+  children: React.ReactNode;
+}
+export declare function DeviceFrame(props: DeviceFrameProps): React.JSX.Element;
+
+// filter-chip
+
+/**
+ * Narrows a list: on or off, several at once. It is drawn lower than a button and still answers a touch over the whole
+ * target height. For one choice of a few use `Segmented`.
+ */
+export interface FilterChipProps {
+  selected: boolean;
+  /**
+   * How many rows it leaves.
+   */
+  count?: number;
+  onSelectedChange: (selected: boolean) => void;
+  children: React.ReactNode;
+}
+export declare function FilterChip(props: FilterChipProps): React.JSX.Element;
+
+/**
+ * A line of chips that scrolls sideways when they do not fit; `label` names it for assistive technology.
+ */
+export interface FilterChipsProps {
+  label: string;
+  children: React.ReactNode;
+}
+export declare function FilterChips(props: FilterChipsProps): React.JSX.Element;
+
+// list-row
+
+/**
+ * One row of a list, as tall as its lines: the title alone, with a detail under it, or with a line over it too. Text
+ * wraps and the row grows. With `onSelect` the whole row is the button and a chevron says it opens something;
+ * `selected` marks the current one.
+ */
+export interface ListRowProps {
+  title: ReactNode;
+  /**
+   * A short line over the title: where it is from, whose it is.
+   */
+  overline?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * An icon, an `Avatar` or a number before the text.
+   */
+  leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * A value, a state or a control after the text; it takes the chevron's place.
+   */
+  trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  selected?: boolean;
+  onSelect?: () => void;
+}
+export declare function ListRow(props: ListRowProps): React.JSX.Element;
+
+// list-section
+
+/**
+ * A titled group of rows with hairlines between them; `action` sits beside the title, `note` under the rows.
+ */
+export interface ListSectionProps {
+  title: ReactNode;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  note?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+}
+export declare function ListSection(props: ListSectionProps): React.JSX.Element;
+
+// phone-toast
+
+/**
+ * A short word that something is done, over the bottom of the screen; `action` undoes it or opens it.
+ */
+export interface PhoneToastProps {
+  /**
+   * @default "success"
+   */
+  status?: RunStatus;
+  children: React.ReactNode;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function PhoneToast(props: PhoneToastProps): React.JSX.Element;
+
+// screen-header
+
+/**
+ * The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A
+ * screen opened over another closes (`leave="close"`); one further in goes back.
+ */
+export interface ScreenHeaderProps {
+  title: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default "back"
+   */
+  leave?: "back" | "close";
+  /**
+   * The name of the back or close button for assistive technology.
+   */
+  leaveLabel?: string;
+  /**
+   * Goes back or closes; without it the bar has no such button, as on a tab's first screen.
+   */
+  onLeave?: () => void;
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Element;
+
+// screen
+
+/**
+ * One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`).
+ * It sets the phone layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in
+ * `overlay`. The bars keep clear of the system's own areas at the top and the bottom.
+ */
+export interface ScreenProps {
+  /**
+   * The screen's name for assistive technology.
+   */
+  label: string;
+  top?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  bottom?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  overlay?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children?: React.ReactNode;
+  /**
+   * Classes of the scrolling body.
+   */
+  className?: string;
+}
+export declare function Screen(props: ScreenProps): React.JSX.Element;
+
+// select-row
+
+/**
+ * A setting with its current value; a tap opens the choices in a `BottomSheet`. The web opens a `Select` instead.
+ */
+export interface SelectRowProps {
+  label: ReactNode;
+  value: ReactNode;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onOpen: () => void;
+}
+export declare function SelectRow(props: SelectRowProps): React.JSX.Element;
+
+// stepper
+
+/**
+ * A number moved by small steps, with a full touch target on each side; the end of the range turns its button off.
+ */
+export interface StepperProps {
+  /**
+   * What the number is, for assistive technology.
+   */
+  label: string;
+  value: number;
+  /**
+   * The value as it reads, when a bare number does not say enough ("$1.50").
+   */
+  shown?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  min: number;
+  max: number;
+  /**
+   * @default 1
+   */
+  step?: number;
+  lessLabel: string;
+  moreLabel: string;
+  onValueChange: (value: number) => void;
+}
+export declare function Stepper(props: StepperProps): React.JSX.Element;
+
 // badge
 
 /**
@@ -11,7 +311,7 @@ export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
   /**
    * @default "default"
    */
-  variant?: "default" | "secondary" | "outline" | "accent" | "destructive" | "waiting" | "running" | "success" | "danger" | "warning" | "info";
+  variant?: "info" | "warning" | "danger" | "waiting" | "running" | "success" | "default" | "secondary" | "outline" | "accent" | "destructive";
   /**
    * @default "default"
    */
@@ -37,7 +337,7 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "default"
    */
-  variant?: "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "warning" | "ghost";
+  variant?: "warning" | "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "ghost";
   /**
    * @default "default"
    */
@@ -503,7 +803,7 @@ export interface GaugeProps {
   /**
    * @default "auto"
    */
-  tone?: "accent" | "success" | "danger" | "warning" | "auto";
+  tone?: "warning" | "danger" | "success" | "accent" | "auto";
   /**
    * @default false
    */
@@ -549,7 +849,7 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "ghost"
    */
-  variant?: "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "warning" | "ghost";
+  variant?: "warning" | "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "ghost";
   /**
    * @default "icon"
    */
@@ -718,7 +1018,7 @@ export interface NoteProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "default"
    */
-  variant?: "default" | "success" | "danger" | "warning" | "info";
+  variant?: "info" | "warning" | "danger" | "success" | "default";
   /**
    * @default "default"
    */
@@ -1202,7 +1502,7 @@ export declare const fieldFrame: "border border-line-input bg-surface-ground tex
 /**
  * The height, corner, text inset and text of a one-line field by size: select and combobox triggers.
  */
-export declare const fieldSizes: { readonly sm: "h-control-sm rounded-control px-control-padding-sm text-copy-13"; readonly default: "h-control-height rounded-control px-control-padding text-copy-14"; readonly lg: "h-control-lg rounded-control-lg px-control-padding-lg text-copy-16"; };
+export declare const fieldSizes: { readonly sm: "h-control-sm rounded-control px-control-padding-sm text-copy-13"; readonly default: "h-control-height rounded-control px-control-padding text-body"; readonly lg: "h-control-lg rounded-control-lg px-control-padding-lg text-copy-16"; };
 
 /**
  * A field's size.

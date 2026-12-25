@@ -11,6 +11,19 @@ Change a value or a component at its source and regenerate; an edit made to a co
 sync.
 The version is in `tokens.json` (`meta.ref`).
 
+## Component groups
+
+The components come in three groups, the first word of each card:
+
+- **Shared**: one component for the web and the phone. It takes its size from the layer: inside `data-layer="phone"` a
+  control is a touch target high and its text grows. Its card shows both sizes.
+- **Web**: only for a web or desktop window (sidebar, table, menus, dialogs, keyboard hints).
+- **Phone**: only for a phone screen. `Screen` sets the phone layer; `ScreenHeader`, `BottomNav`, `ActionBar` and
+  `BottomSheet` are its parts. These are the design of the phone components: a phone app that does not run React writes
+  them again in its own toolkit from their cards. `DeviceFrame` is a drawing for boards, not a component of an app.
+
+A phone board uses Shared and Phone components, a web board Shared and Web ones; neither draws a control by hand.
+
 ## Rules
 
 - Use semantic tokens only (`--am-color-surface-raised`, `--am-density-padding-x`, `.am-typography-body`). Never

@@ -13,7 +13,7 @@ export const buttonVariants = cva(
         default: "bg-text-primary text-text-inverse hover:bg-text-primary/85",
         secondary: "border border-line-subtle bg-surface-ground text-text-primary hover:bg-surface-hover",
         outline: "border border-line-subtle bg-transparent text-text-primary hover:bg-surface-hover",
-        ghost: "text-label-13 text-text-secondary hover:bg-surface-hover hover:text-text-primary",
+        ghost: "font-normal text-text-secondary hover:bg-surface-hover hover:text-text-primary",
         destructive:
           "border border-status-danger-border bg-status-danger-bg text-status-danger-fg hover:bg-status-danger-bg/70",
         warning:
@@ -30,7 +30,6 @@ export const buttonVariants = cva(
         "icon-xs": "size-control-xs rounded-control",
       },
     },
-    compoundVariants: [{ variant: "ghost", size: "lg", className: "text-copy-16" }],
     defaultVariants: { variant: "default", size: "default" },
   },
 );

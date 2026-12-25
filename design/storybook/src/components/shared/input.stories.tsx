@@ -68,3 +68,13 @@ export const SearchField: StoryObj = {
     </div>
   ),
 };
+
+/** The same on a phone: a touch target high, with the phone's text. */
+export const OnPhone: StoryObj = {
+  render: () => (
+    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+      <Input aria-label="Title" placeholder="Chapter title" />
+      <Input aria-label="Remote" leading="https://" defaultValue="git.example.org/app" />
+    </div>
+  ),
+};

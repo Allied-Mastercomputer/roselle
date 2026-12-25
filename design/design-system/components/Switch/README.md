@@ -9,6 +9,7 @@ An on and off toggle.
 ## Preview
 
 - **States**
+- **On Phone**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

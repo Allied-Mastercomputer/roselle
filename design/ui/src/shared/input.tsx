@@ -5,7 +5,7 @@ import { fieldFrame } from "./styles";
 
 const heights = {
   sm: "h-control-sm rounded-control text-copy-13",
-  default: "h-control-height rounded-control text-copy-14",
+  default: "h-control-height rounded-control text-body",
   lg: "h-control-lg rounded-control-lg text-copy-16",
 };
 

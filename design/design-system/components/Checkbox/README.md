@@ -9,6 +9,7 @@ A box that is checked, unchecked or, with `checked="indeterminate"`, part of a s
 ## Preview
 
 - **States**: Unchecked, checked, partly checked and disabled.
+- **On Phone**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

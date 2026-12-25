@@ -58,6 +58,14 @@ export async function generate() {
   };
 
   const modules = readLibrary({ uiDir, tsconfig: join(root, "tsconfig.json") });
+  const taken = new Map();
+  for (const module of modules)
+    for (const one of module.exports) {
+      const from = `${module.group}/${module.file}`;
+      if (taken.has(one.name))
+        throw new Error(`${one.name} is in ${taken.get(one.name)} and in ${from}: names are unique`);
+      taken.set(one.name, from);
+    }
   const moduleIds = modules.map((module) =>
     module.group === "shared"
       ? `@allied/ui/${module.file}`

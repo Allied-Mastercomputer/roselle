@@ -8,7 +8,7 @@ A short label: a count, a kind or a run state.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"default" \| "secondary" \| "outline" \| "accent" \| "destructive" \| "waiting" \| "running" \| "success" \| "danger" \| "warning" \| "info"` | `"default"` |  |
+| `variant` | `"info" \| "warning" \| "danger" \| "waiting" \| "running" \| "success" \| "default" \| "secondary" \| "outline" \| "accent" \| "destructive"` | `"default"` |  |
 | `size` | `"default" \| "sm"` | `"default"` |  |
 | `asChild` | `boolean` | `false` |  |
 

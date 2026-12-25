@@ -26,3 +26,12 @@ export const Choice: StoryObj = { render: () => <Density /> };
 
 /** A choice that cannot change now. */
 export const Disabled: StoryObj = { render: () => <Density disabled /> };
+
+/** The same on a phone: a touch target high, with the phone's text. */
+export const OnPhone: StoryObj = {
+  render: () => (
+    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+      <Density />
+    </div>
+  ),
+};

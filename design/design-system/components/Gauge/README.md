@@ -11,7 +11,7 @@ A share from 0 to 100 as a ring with a gap at the top. `tone` colours it; `auto`
 | `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
 | `value` (required) | `number` |  |  |
 | `label` (required) | `string` |  |  |
-| `tone` | `"accent" \| "success" \| "danger" \| "warning" \| "auto"` | `"auto"` |  |
+| `tone` | `"warning" \| "danger" \| "success" \| "accent" \| "auto"` | `"auto"` |  |
 | `showValue` | `boolean` | `false` |  |
 | `className` | `string` |  |  |
 

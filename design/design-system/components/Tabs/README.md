@@ -28,6 +28,7 @@ The panel of one tab. `TabsContent` takes the props of radix-ui's `Tabs.Content`
 
 - **Line**: Page sections: an underline along a hairline.
 - **Segmented**: A view switch in a toolbar: the chosen tab raised in a sunken track.
+- **On Phone**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

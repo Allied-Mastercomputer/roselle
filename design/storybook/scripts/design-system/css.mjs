@@ -21,12 +21,13 @@ const references = (text) => [...text.matchAll(/var\((--am-[\w-]+)/g)].map((matc
 
 /**
  * The variables `theme` reads that the design system's tokens.css does not define, with every variable their values
- * read in turn, from the web tokens' comfortable (`:root`) and compact blocks.
+ * read in turn, from the web tokens' comfortable (`:root`), compact and layer blocks.
  */
 function missingVariables(theme, webTokens, designTokens) {
   const web = blocks(webTokens);
   const root = web.get(":root");
   const compact = web.get('[data-density="compact"]') ?? new Map();
+  const layers = [...web].filter(([selector]) => /^\[data-layer="[a-z]+"\]$/.test(selector));
   const defined = new Set(
     [...blocks(designTokens).values()].flatMap((values) => [...values.keys()]),
   );
@@ -35,8 +36,8 @@ function missingVariables(theme, webTokens, designTokens) {
     if (defined.has(name) || wanted.has(name)) return;
     if (!root.has(name)) throw new Error(`${name} is read by theme.css but defined nowhere`);
     wanted.add(name);
-    for (const next of [...references(root.get(name)), ...references(compact.get(name) ?? "")])
-      visit(next);
+    const values = [root, compact, ...layers.map(([, own]) => own)].map((one) => one.get(name) ?? "");
+    for (const next of values.flatMap(references)) visit(next);
   };
   for (const name of references(theme)) visit(name);
   const sorted = [...wanted].sort();
@@ -50,6 +51,9 @@ function missingVariables(theme, webTokens, designTokens) {
     '[data-density="compact"] {',
     ...lines(compact),
     "}",
+    ...layers
+      .filter(([, own]) => lines(own).length > 0)
+      .flatMap(([selector, own]) => ["", `${selector} {`, ...lines(own), "}"]),
   ].join("\n");
 }
 

@@ -33,3 +33,17 @@ export const Open: StoryObj = {
     </Select>
   ),
 };
+
+/** The same on a phone: a touch target high, with the phone's text. */
+export const OnPhone: StoryObj = {
+  render: () => (
+    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+      <Select defaultValue="review">
+        <SelectTrigger aria-label="State" className="w-menu-width">
+          <SelectValue />
+        </SelectTrigger>
+        {items}
+      </Select>
+    </div>
+  ),
+};

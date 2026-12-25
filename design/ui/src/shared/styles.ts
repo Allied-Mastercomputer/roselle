@@ -11,7 +11,7 @@ export const fieldFrame =
 /** The height, corner, text inset and text of a one-line field by size: select and combobox triggers. */
 export const fieldSizes = {
   sm: "h-control-sm rounded-control px-control-padding-sm text-copy-13",
-  default: "h-control-height rounded-control px-control-padding text-copy-14",
+  default: "h-control-height rounded-control px-control-padding text-body",
   lg: "h-control-lg rounded-control-lg px-control-padding-lg text-copy-16",
 } as const;
 
