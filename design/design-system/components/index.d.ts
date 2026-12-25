@@ -74,11 +74,15 @@ export declare function BottomNav(props: BottomNavProps): React.JSX.Element;
 
 /**
  * A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A
- * tap beside it, Escape or its own action closes it. It lives in the `overlay` of its `Screen`; `Sheet` is the web's
- * side panel.
+ * tap beside it, Escape or its own action closes it. With `modal={false}` the screen behind stays undimmed and in use,
+ * for a note about what it shows. It lives in the `overlay` of its `Screen`; `Sheet` is the web's side panel.
  */
 export interface BottomSheetProps {
   open: boolean;
+  /**
+   * @default true
+   */
+  modal?: boolean;
   title: ReactNode;
   description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
