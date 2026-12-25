@@ -90,7 +90,7 @@ in
     version = "0";
     src = lib.fileset.toSource {
       inherit root;
-      fileset = lib.fileset.unions [ ../design/ui/package.json ../design/ui/pnpm-lock.yaml ../design/ui/tsconfig.json ../design/ui/src ];
+      fileset = lib.fileset.unions [ ../design/ui/package.json ../design/ui/pnpm-lock.yaml ../design/ui/tsconfig.json ../design/ui/src ../design/ui/test ../design/tokens/theme.css ];
     };
     pnpmRoot = "design/ui";
     pnpmDeps = pkgs.fetchPnpmDeps {
@@ -106,6 +106,7 @@ in
     buildPhase = ''
       runHook preBuild
       pnpm --dir design/ui run typecheck
+      pnpm --dir design/ui run test
       runHook postBuild
     '';
     installPhase = "touch $out";

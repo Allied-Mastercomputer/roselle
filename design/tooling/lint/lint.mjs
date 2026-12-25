@@ -51,6 +51,11 @@ export const RULES = [
     what: "a primitive token; use a semantic or component token",
     pattern: /--am-primitive-|\bprimitive\.[a-z]/,
   },
+  {
+    name: "unknown-line",
+    what: "a line token that does not exist, so nothing sets its colour; use subtle, strong, input or focus",
+    pattern: new RegExp(`\\b(?:${PAINT})(?:-[trblxy])?-line-(?!(?:subtle|strong|input|focus)(?![\\w-]))[a-z][\\w-]*`),
+  },
 ];
 
 /** The groups of a component library whose folders are `shared`, `web` and `phone`, and the groups each may not take from. */

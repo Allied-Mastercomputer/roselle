@@ -12,9 +12,37 @@ const textStyles = [
   "button-16", "button-14", "button-13", "button-12",
 ];
 
-/** Class merging that knows the token text styles are font sizes, not colours. */
+/** The names the theme gives its sizes, corners, shadows and easings; `test/cn.test.mjs` holds them to theme.css. */
+export const themeScales = {
+  spacing: [
+    "control-height", "row-gap", "padding-x", "padding-y", "item-padding-x", "item-padding-y", "card-padding",
+    "inline-gap", "stack-gap", "section-gap", "region-gap", "inset-tight", "inset", "inset-wide", "panel-padding",
+    "indicator", "bar", "icon-sm", "icon", "icon-lg", "icon-xl", "control-xs", "control-sm", "control-lg",
+    "control-padding-sm", "control-padding", "control-padding-lg", "sidebar-width", "sidebar-min", "sidebar-max",
+    "sidebar-rail", "sidebar-header", "composer-min-height", "composer-max-height", "chat-width", "chat-bubble",
+    "tree-row", "reader-measure", "tool-card-padding", "toast-width", "panel-min", "centre-min", "hairline-width",
+    "menu-width", "menu-min", "menu-max-height", "field-width", "field-narrow", "popover-width", "dialog-width",
+    "dialog-narrow", "header-height", "placeholder-height", "textarea-min-height", "editor-min-height",
+    "pane-min-height", "shell-inset", "shell-header", "column-narrow", "column-label", "column-wide", "page-narrow",
+    "page-width", "page-wide",
+  ],
+  radius: [
+    "check", "control", "control-lg", "card", "overlay", "tooltip", "fullscreen", "pill",
+  ],
+  shadow: [
+    "base", "small", "medium", "large", "tooltip", "menu", "modal", "fullscreen", "card", "popover",
+  ],
+  ease: [
+    "fade", "slide", "expand", "exit",
+  ],
+};
+
+/**
+ * Class merging that knows the token text styles are font sizes, not colours, and that the theme's names are sizes,
+ * corners, shadows and easings: `w-full` replaces `w-sidebar-width`.
+ */
 const twMerge = extendTailwindMerge({
-  extend: { classGroups: { "font-size": [{ text: textStyles }] } },
+  extend: { theme: themeScales, classGroups: { "font-size": [{ text: textStyles }] } },
 });
 
 /** Joins class names; a later Tailwind class wins over an earlier one of the same group. */

@@ -30,7 +30,7 @@ export function SettingsLayerBadge({
 }) {
   return (
     <span data-slot="settings-layer-badge" className={cn("inline-flex shrink-0 items-center gap-inline-gap", className)}>
-      <span className="rounded-check border border-line-default px-inset font-mono text-label-12-mono whitespace-nowrap text-text-secondary">
+      <span className="rounded-check border border-line-subtle px-inset font-mono text-label-12-mono whitespace-nowrap text-text-secondary">
         {children}
       </span>
       {onReset && (

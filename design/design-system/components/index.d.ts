@@ -640,6 +640,11 @@ export declare function Source(props: SourceProps): React.JSX.Element;
 // cn
 
 /**
+ * The names the theme gives its sizes, corners, shadows and easings; `test/cn.test.mjs` holds them to theme.css.
+ */
+export declare const themeScales: { spacing: string[]; radius: string[]; shadow: string[]; ease: string[]; };
+
+/**
  * Joins class names; a later Tailwind class wins over an earlier one of the same group.
  */
 export declare const cn: (...inputs: ClassValue[]) => string;
@@ -1644,9 +1649,10 @@ export declare function StatusIcon(props: StatusIconProps): React.JSX.Element;
 export declare const focusRing: "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
 
 /**
- * The border and focus of a text field: a hairline that turns to the focus colour with a soft halo.
+ * The border and focus of a text field: a hairline like every other, stronger under the pointer, that turns to
+ * the focus colour with a soft halo.
  */
-export declare const fieldFrame: "border border-line-input bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
+export declare const fieldFrame: "border border-line-subtle hover:border-line-strong bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
 
 /**
  * The height, corner, text inset and text of a one-line field by size: select and combobox triggers.
@@ -3415,9 +3421,15 @@ export declare function SheetDescription(props: SheetDescriptionProps): React.JS
 // sidebar
 
 /**
- * The app's navigation column, standing on the frame beside the floating panel.
+ * The app's navigation column, standing on the frame beside the floating panel. `rail` collapses it: its items show
+ * their icons only, each with its name in a tooltip (which needs a `TooltipProvider`), and its sections lose their titles.
  */
-export interface SidebarProps extends React.ComponentPropsWithRef<"nav"> {}
+export interface SidebarProps extends React.ComponentPropsWithRef<"nav"> {
+  /**
+   * @default false
+   */
+  rail?: boolean;
+}
 export declare function Sidebar(props: SidebarProps): React.JSX.Element;
 
 /**
@@ -3438,9 +3450,11 @@ export interface SidebarSectionProps {
 export declare function SidebarSection(props: SidebarSectionProps): React.JSX.Element;
 
 /**
- * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
+ * One place in the navigation: `active` marks the one shown, `count` says how many things wait there, `trailing` holds a shortcut
+ * or a mark. `asChild`
  * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
- * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus.
+ * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus. In a rail only the icon
+ * and the count show.
  */
 export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> {
   icon?: LucideIcon;
@@ -3448,6 +3462,7 @@ export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> 
    * @default false
    */
   active?: boolean;
+  count?: number;
   trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**

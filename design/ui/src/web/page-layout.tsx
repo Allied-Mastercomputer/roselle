@@ -63,8 +63,8 @@ export function PickItem({ active, children }: { readonly active: boolean; reado
       aria-current={active ? "page" : undefined}
       className={cn(
         focusRing,
-        "flex flex-col gap-inline-gap rounded-control-lg p-inset-wide text-copy-13 text-text-secondary transition-colors ease-fade hover:bg-surface-hover",
-        active && "bg-surface-selected",
+        "flex flex-col gap-inline-gap rounded-control-lg p-inset-wide text-copy-13 text-text-secondary transition-colors ease-fade",
+        active ? "bg-surface-selected" : "hover:bg-surface-hover",
       )}
     >
       {children}

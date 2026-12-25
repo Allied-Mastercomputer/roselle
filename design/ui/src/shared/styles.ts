@@ -4,9 +4,12 @@
 export const focusRing =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
 
-/** The border and focus of a text field: a hairline that turns to the focus colour with a soft halo. */
+/**
+ * The border and focus of a text field: a hairline like every other, stronger under the pointer, that turns to
+ * the focus colour with a soft halo.
+ */
 export const fieldFrame =
-  "border border-line-input bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
+  "border border-line-subtle hover:border-line-strong bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
 
 /** The height, corner, text inset and text of a one-line field by size: select and combobox triggers. */
 export const fieldSizes = {

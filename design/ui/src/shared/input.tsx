@@ -17,7 +17,7 @@ const pads = {
 };
 
 const groupFrame =
-  "flex w-full min-w-0 items-center overflow-hidden rounded-control border border-line-input bg-surface-ground text-text-primary transition-[color,border-color,box-shadow] ease-fade has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-line-focus/25 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-status-danger-border";
+  "flex w-full min-w-0 items-center overflow-hidden rounded-control border border-line-subtle bg-surface-ground hover:border-line-strong text-text-primary transition-[color,border-color,box-shadow] ease-fade has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-line-focus/25 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-status-danger-border";
 
 function Addon({ content, side }: { readonly content: ReactNode; readonly side: "leading" | "trailing" }) {
   if (typeof content === "string") {
@@ -25,7 +25,7 @@ function Addon({ content, side }: { readonly content: ReactNode; readonly side: 
       <span
         className={cn(
           "flex h-full shrink-0 items-center bg-surface-sunken px-inset-wide text-text-secondary",
-          side === "leading" ? "border-r border-line-input" : "border-l border-line-input",
+          side === "leading" ? "border-r border-line-subtle" : "border-l border-line-subtle",
         )}
       >
         {content}

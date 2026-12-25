@@ -52,6 +52,11 @@ test("web and phone components stay apart, and shared ones stand alone", () => {
   assert.deepEqual(lintGroups('import { X } from "../web/table";', "app/src/page.tsx"), []);
 });
 
+test("a line token that does not exist is refused", () => {
+  assert.deepEqual(rules('<div className="border border-line-default" />'), ["unknown-line"]);
+  assert.deepEqual(rules('<div className="border-line-subtle hover:border-line-strong focus-visible:ring-line-focus/25" />'), []);
+});
+
 test("a finding names its line", () => {
   const [finding] = lintText('ok\n<p className="bg-black" />', "a.tsx");
   assert.deepEqual([finding.file, finding.line, finding.rule], ["a.tsx", 2, "palette-colour"]);

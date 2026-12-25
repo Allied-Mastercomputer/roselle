@@ -1,20 +1,31 @@
 import type { LucideIcon } from "lucide-react";
 import { Slot } from "radix-ui";
-import { cloneElement, isValidElement, type ComponentProps, type ReactNode } from "react";
+import { cloneElement, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../shared/tooltip";
 
-/** The app's navigation column, standing on the frame beside the floating panel. */
-export function Sidebar({ className, ...props }: ComponentProps<"nav">) {
+/** Whether the sidebar around a part is collapsed to its rail. */
+const RailContext = createContext(false);
+
+/**
+ * The app's navigation column, standing on the frame beside the floating panel. `rail` collapses it: its items show
+ * their icons only, each with its name in a tooltip (which needs a `TooltipProvider`), and its sections lose their titles.
+ */
+export function Sidebar({ rail = false, className, ...props }: ComponentProps<"nav"> & { readonly rail?: boolean }) {
   return (
-    <nav
-      data-slot="sidebar"
-      className={cn(
-        "flex h-full w-sidebar-width shrink-0 flex-col gap-section-gap p-inset text-copy-14 text-text-secondary",
-        className,
-      )}
-      {...props}
-    />
+    <RailContext value={rail}>
+      <nav
+        data-slot="sidebar"
+        data-rail={rail || undefined}
+        className={cn(
+          "flex h-full w-sidebar-width shrink-0 flex-col gap-section-gap p-inset text-copy-14 text-text-secondary",
+          rail && "w-sidebar-rail",
+          className,
+        )}
+        {...props}
+      />
+    </RailContext>
   );
 }
 
@@ -41,9 +52,10 @@ export function SidebarSection({
   readonly children: ReactNode;
   readonly className?: string;
 }) {
+  const rail = useContext(RailContext);
   return (
     <div data-slot="sidebar-section" className={cn("flex flex-col", className)}>
-      {title !== undefined && (
+      {title !== undefined && !rail && (
         <div className="flex h-control-sm items-center justify-between px-inset text-label-12 text-text-tertiary">
           {title}
           {action}
@@ -55,13 +67,16 @@ export function SidebarSection({
 }
 
 /**
- * One place in the navigation: `active` marks the one shown, `trailing` holds a count or a shortcut. `asChild`
+ * One place in the navigation: `active` marks the one shown, `count` says how many things wait there, `trailing` holds a shortcut
+ * or a mark. `asChild`
  * renders its single child (a router link, an `<a href>`) with the item's look, the icon, label and trailing inside it.
- * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus.
+ * `action` (a menu) takes the end of the row while the item is pointed at or holds the focus. In a rail only the icon
+ * and the count show.
  */
 export function SidebarItem({
   icon: Icon,
   active = false,
+  count,
   trailing,
   action,
   asChild = false,
@@ -71,44 +86,68 @@ export function SidebarItem({
 }: ComponentProps<"button"> & {
   readonly icon?: LucideIcon;
   readonly active?: boolean;
+  readonly count?: number;
   readonly trailing?: ReactNode;
   readonly action?: ReactNode;
   readonly asChild?: boolean;
 }) {
-  const inner = (label: ReactNode) => (
-    <>
-      {Icon && <Icon aria-hidden />}
-      <span className="flex min-w-0 flex-1 items-center gap-row-gap overflow-hidden whitespace-nowrap">{label}</span>
-      {trailing !== undefined && (
-        <span
-          className={cn(
-            "flex items-center text-label-12 text-text-tertiary",
-            action !== undefined &&
-              "[@media(hover:hover)]:group-focus-within/item:invisible [@media(hover:hover)]:group-hover/item:invisible [@media(hover:none)]:mr-control-sm",
-          )}
-        >
-          {trailing}
-        </span>
-      )}
-    </>
-  );
+  const rail = useContext(RailContext);
+  const end = count ?? trailing;
+  const inner = (label: ReactNode) =>
+    rail ? (
+      <>
+        {Icon && <Icon aria-hidden />}
+        <span className="sr-only">{label}</span>
+        {count !== undefined && <span className="absolute top-0 right-0 rounded-pill bg-accent-default px-inset-tight text-label-12 text-text-on-accent tabular-nums">{count}</span>}
+      </>
+    ) : (
+      <>
+        {Icon && <Icon aria-hidden />}
+        <span className="flex min-w-0 flex-1 items-center gap-row-gap overflow-hidden whitespace-nowrap">{label}</span>
+        {end !== undefined && (
+          <span
+            className={cn(
+              "flex items-center text-label-12 text-text-tertiary",
+              action !== undefined &&
+                "[@media(hover:hover)]:group-focus-within/item:invisible [@media(hover:hover)]:group-hover/item:invisible [@media(hover:none)]:mr-control-sm",
+            )}
+          >
+            {end}
+          </span>
+        )}
+      </>
+    );
   const link = asChild && isValidElement<{ children?: ReactNode }>(children) ? children : null;
+  const label = link ? link.props.children : children;
   const Comp = link ? Slot.Root : "button";
+  const row = (
+    <Comp
+      data-slot="sidebar-item"
+      data-active={active}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        focusRing,
+        "flex h-control-height w-full items-center gap-row-gap rounded-control px-inset text-left transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary data-[active=true]:bg-surface-selected data-[active=true]:text-text-primary [&_svg]:size-icon [&_svg]:shrink-0",
+        rail && "relative justify-center px-0",
+        className,
+      )}
+      {...props}
+    >
+      {link ? cloneElement(link, undefined, inner(label)) : inner(label)}
+    </Comp>
+  );
+  if (rail)
+    return (
+      <li>
+        <Tooltip>
+          <TooltipTrigger asChild>{row}</TooltipTrigger>
+          <TooltipContent side="right">{label}</TooltipContent>
+        </Tooltip>
+      </li>
+    );
   return (
     <li className="group/item relative">
-      <Comp
-        data-slot="sidebar-item"
-        data-active={active}
-        aria-current={active ? "page" : undefined}
-        className={cn(
-          focusRing,
-          "flex h-control-height w-full items-center gap-row-gap rounded-control px-inset text-left transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary data-[active=true]:bg-surface-selected data-[active=true]:text-text-primary [&_svg]:size-icon [&_svg]:shrink-0",
-          className,
-        )}
-        {...props}
-      >
-        {link ? cloneElement(link, undefined, inner(link.props.children)) : inner(children)}
-      </Comp>
+      {row}
       {action !== undefined && (
         <div className="absolute inset-y-0 right-inset-tight flex items-center has-data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/item:opacity-100 [@media(hover:hover)]:group-hover/item:opacity-100">
           {action}
