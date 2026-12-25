@@ -19,7 +19,7 @@ The layer that set a value, beside its control. With `onReset` a button hands th
 
 ### SettingsLayers
 
-The layers settings are read from, lowest first: a later one wins. `SettingsLayers` takes the props below.
+The layers settings are read from, lowest first: a later one wins. The names share a column as wide as the longest of them; in a narrow place each stands above where its layer is kept. `SettingsLayers` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

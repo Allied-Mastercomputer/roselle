@@ -3250,7 +3250,8 @@ export declare function SettingsLayerBadge(props: SettingsLayerBadgeProps): Reac
 export declare const SettingsLayer: any;
 
 /**
- * The layers settings are read from, lowest first: a later one wins.
+ * The layers settings are read from, lowest first: a later one wins. The names share a column as wide as the longest
+ * of them; in a narrow place each stands above where its layer is kept.
  */
 export interface SettingsLayersProps {
   layers: readonly SettingsLayer[];

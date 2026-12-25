@@ -53,26 +53,31 @@ export interface SettingsLayer {
   readonly note?: string | undefined;
 }
 
-/** The layers settings are read from, lowest first: a later one wins. */
+/**
+ * The layers settings are read from, lowest first: a later one wins. The names share a column as wide as the longest
+ * of them; in a narrow place each stands above where its layer is kept.
+ */
 export function SettingsLayers({ layers, className }: { readonly layers: readonly SettingsLayer[]; readonly className?: string }) {
   return (
-    <ol data-slot="settings-layers" className={cn("flex flex-col divide-y divide-line-subtle", className)}>
-      {layers.map((layer, index) => (
-        <li key={layer.id} className="flex items-baseline gap-row-gap py-inset">
-          <span aria-hidden className="w-icon shrink-0 text-label-12 text-text-tertiary tabular-nums">
-            {index + 1}
-          </span>
-          <span className="flex w-column-label shrink-0">
-            <SettingsLayerBadge>{layer.name}</SettingsLayerBadge>
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-inline-gap">
-            <span className="font-mono text-label-13-mono break-all text-text-primary">{layer.place}</span>
-            {layer.about !== undefined && <span className="text-copy-13 text-text-secondary">{layer.about}</span>}
-            {layer.note !== undefined && <span className="text-copy-13 text-status-warning-fg">{layer.note}</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div data-slot="settings-layers" className={cn("@container", className)}>
+      <ol className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-row-gap divide-y divide-line-subtle @md:grid-cols-[auto_auto_minmax(0,1fr)]">
+        {layers.map((layer, index) => (
+          <li key={layer.id} className="col-span-full grid grid-cols-subgrid items-baseline gap-y-inline-gap py-inset">
+            <span aria-hidden className="w-icon text-label-12 text-text-tertiary tabular-nums">
+              {index + 1}
+            </span>
+            <span className="flex">
+              <SettingsLayerBadge>{layer.name}</SettingsLayerBadge>
+            </span>
+            <span className="col-start-2 flex flex-col gap-inline-gap @md:col-start-3">
+              <span className="font-mono text-label-13-mono break-all text-text-primary">{layer.place}</span>
+              {layer.about !== undefined && <span className="text-copy-13 text-text-secondary">{layer.about}</span>}
+              {layer.note !== undefined && <span className="text-copy-13 text-status-warning-fg">{layer.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

@@ -57,6 +57,7 @@ export const Layers: StoryObj = {
           place: "~/work/first/app.toml",
           note: "2 settings are skipped until you trust this project.",
         },
+        { id: "local", name: "this project on this machine", place: "~/work/first/.app/local.toml" },
       ]}
     />
   ),
