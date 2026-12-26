@@ -292,4 +292,42 @@ void main() {
     expect(picked, 'scroll');
     await tester.pumpAndSettle();
   });
+
+  testWidgets('a choice goes under the name of its row where it does not fit', (
+    tester,
+  ) async {
+    Widget row(String title, List<String> words) => host(
+      page([
+        ListRow(
+          title: Text(title),
+          trailing: Segmented<int>(
+            label: title,
+            value: 0,
+            hug: true,
+            options: [
+              for (final (i, word) in words.indexed)
+                SegmentItem(value: i, label: word),
+            ],
+            onValueChange: (_) {},
+          ),
+        ),
+      ]),
+    );
+    for (final scale in [1.0, 1.3, 2.0]) {
+      setPhone(tester, textScale: scale);
+      await tester.pumpWidget(
+        row('Ngôn ngữ hiển thị', ['Tiếng Trung', 'Tiếng Việt', 'Cả hai']),
+      );
+      expect(tester.takeException(), isNull, reason: 'texts at $scale');
+      final name = tester.getRect(find.text('Ngôn ngữ hiển thị'));
+      final choice = tester.getRect(find.byType(Segmented<int>));
+      expect(choice.top, greaterThanOrEqualTo(name.bottom));
+      expect(choice.right, lessThanOrEqualTo(phone.width));
+    }
+    setPhone(tester);
+    await tester.pumpWidget(row('Chữ', ['Nhỏ', 'Vừa', 'To']));
+    final name = tester.getRect(find.text('Chữ'));
+    final choice = tester.getRect(find.byType(Segmented<int>));
+    expect(choice.left, greaterThan(name.right));
+  });
 }

@@ -96,80 +96,82 @@ class SegmentTrack<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final fade = AlliedMotion.fade;
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      label: label,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.surfaceSunken,
-          borderRadius: BorderRadius.circular(AlliedRadius.controlLg),
-          boxShadow: context.allied.elevation.base,
-        ),
-        child: Row(
-          mainAxisSize: hug ? MainAxisSize.min : MainAxisSize.max,
-          children: [
-            for (final item in items)
-              Flexible(
-                flex: hug ? 0 : 1,
-                fit: hug ? FlexFit.loose : FlexFit.tight,
-                child: Press(
-                  role: role,
-                  on: item.value == value,
-                  onPressed: onValueChange == null
-                      ? null
-                      : () => onValueChange!(item.value),
-                  builder: (context, states) {
-                    final on = item.value == value;
-                    final strong = on || states.contains(WidgetState.pressed);
-                    return Opacity(
-                      opacity: states.contains(WidgetState.disabled)
-                          ? AlliedOpacity.disabled
-                          : 1,
-                      child: Padding(
-                        padding: const EdgeInsets.all(AlliedDensity.insetTight),
-                        child: FocusRing(
-                          visible: states.contains(WidgetState.focused),
-                          radius: AlliedRadius.control,
-                          child: AnimatedContainer(
-                            duration: fade.durationIn(context),
-                            curve: fade.curve,
-                            width: hug ? null : double.infinity,
-                            constraints: const BoxConstraints(
-                              minHeight: AlliedDensity.controlSm,
+    final track = DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surfaceSunken,
+        borderRadius: BorderRadius.circular(AlliedRadius.controlLg),
+        boxShadow: context.allied.elevation.base,
+      ),
+      child: Row(
+        mainAxisSize: hug ? MainAxisSize.min : MainAxisSize.max,
+        children: [
+          for (final item in items)
+            Flexible(
+              flex: hug ? 0 : 1,
+              fit: hug ? FlexFit.loose : FlexFit.tight,
+              child: Press(
+                role: role,
+                on: item.value == value,
+                onPressed: onValueChange == null
+                    ? null
+                    : () => onValueChange!(item.value),
+                builder: (context, states) {
+                  final on = item.value == value;
+                  final strong = on || states.contains(WidgetState.pressed);
+                  return Opacity(
+                    opacity: states.contains(WidgetState.disabled)
+                        ? AlliedOpacity.disabled
+                        : 1,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AlliedDensity.insetTight),
+                      child: FocusRing(
+                        visible: states.contains(WidgetState.focused),
+                        radius: AlliedRadius.control,
+                        child: AnimatedContainer(
+                          duration: fade.durationIn(context),
+                          curve: fade.curve,
+                          width: hug ? null : double.infinity,
+                          constraints: const BoxConstraints(
+                            minHeight: AlliedDensity.controlSm,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AlliedDensity.inset,
+                          ),
+                          decoration: BoxDecoration(
+                            color: on
+                                ? c.surfaceGround
+                                : c.surfaceGround.withValues(alpha: 0),
+                            borderRadius: BorderRadius.circular(
+                              AlliedRadius.control,
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AlliedDensity.inset,
-                            ),
-                            decoration: BoxDecoration(
-                              color: on
-                                  ? c.surfaceGround
-                                  : c.surfaceGround.withValues(alpha: 0),
-                              borderRadius: BorderRadius.circular(
-                                AlliedRadius.control,
-                              ),
-                              boxShadow: on
-                                  ? context.allied.elevation.small
-                                  : null,
-                            ),
-                            child: Center(
-                              heightFactor: 1,
-                              // words too long for their part shrink, so none is cut off
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: SegmentText(item: item, strong: strong),
-                              ),
+                            boxShadow: on
+                                ? context.allied.elevation.small
+                                : null,
+                          ),
+                          child: Center(
+                            heightFactor: 1,
+                            // words too long for their part shrink, so none is cut off
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: SegmentText(item: item, strong: strong),
                             ),
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
-          ],
-        ),
+            ),
+        ],
       ),
+    );
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: label,
+      // a hugging track that is wider than its place shrinks whole
+      child: hug ? FittedBox(fit: BoxFit.scaleDown, child: track) : track,
     );
   }
 }

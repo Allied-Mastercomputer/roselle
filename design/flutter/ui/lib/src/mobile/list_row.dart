@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../press.dart';
 import '../theme.dart';
 import 'avatar.dart';
+import 'beside_or_under.dart';
 
 /// A row that says where its text starts, so the hairline over it starts there too.
 abstract interface class RuledRow {
@@ -45,13 +46,16 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
         _ => AlliedMobile.rowIcon + AlliedDensity.stackGap,
       };
 
-  /// The row, as tall as its lines, with [trailing] at its end.
+  /// The row, as tall as its lines, with [trailing] at its end. [value] stands before that, or under the text where the
+  /// two do not fit on one line.
   Widget frame(
     BuildContext context, {
     Set<WidgetState> states = const {},
     List<Widget> trailing = const [],
+    Widget? value,
     Color? ground,
   }) {
+    final text = _text(context);
     final c = context.colors;
     final quiet = AlliedType.copy14.copyWith(color: c.textSecondary);
     final lines = 1 + (overline == null ? 0 : 1) + (detail == null ? 0 : 1);
@@ -102,23 +106,9 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
                       ),
                     ),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (overline != null)
-                          DefaultTextStyle.merge(
-                            style: quiet,
-                            child: overline!,
-                          ),
-                        DefaultTextStyle.merge(
-                          style: AlliedType.body.copyWith(color: c.textPrimary),
-                          child: title,
-                        ),
-                        if (detail != null)
-                          DefaultTextStyle.merge(style: quiet, child: detail!),
-                      ],
-                    ),
+                    child: value == null
+                        ? text
+                        : BesideOrUnder(text: text, value: value),
                   ),
                   ...trailing,
                 ],
@@ -127,6 +117,25 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _text(BuildContext context) {
+    final c = context.colors;
+    final quiet = AlliedType.copy14.copyWith(color: c.textSecondary);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (overline != null)
+          DefaultTextStyle.merge(style: quiet, child: overline!),
+        DefaultTextStyle.merge(
+          style: AlliedType.body.copyWith(color: c.textPrimary),
+          child: title,
+        ),
+        if (detail != null)
+          DefaultTextStyle.merge(style: quiet, child: detail!),
+      ],
     );
   }
 }
@@ -148,7 +157,8 @@ class ListRow extends TextRow {
     super.key,
   });
 
-  /// A value or a state after the text; a control when the row itself is no button.
+  /// A value or a state after the text; a control when the row itself is no button. It goes under the text where the two
+  /// do not fit on one line.
   final Widget? trailing;
 
   /// It is the place being shown.
@@ -164,12 +174,13 @@ class ListRow extends TextRow {
   Widget build(BuildContext context) {
     final c = context.colors;
     final select = onSelect;
+    final value = trailing == null
+        ? null
+        : DefaultTextStyle.merge(
+            style: AlliedType.copy14.copyWith(color: c.textSecondary),
+            child: trailing!,
+          );
     final ends = [
-      if (trailing != null)
-        DefaultTextStyle.merge(
-          style: AlliedType.copy14.copyWith(color: c.textSecondary),
-          child: trailing!,
-        ),
       if (select != null && opens)
         Icon(
           LucideIcons.chevronRight,
@@ -180,7 +191,7 @@ class ListRow extends TextRow {
     final ground = current ? c.surfaceSelected : null;
     if (select == null) {
       return MergeSemantics(
-        child: frame(context, trailing: ends, ground: ground),
+        child: frame(context, trailing: ends, value: value, ground: ground),
       );
     }
     return Press(
@@ -188,8 +199,13 @@ class ListRow extends TextRow {
       on: current ? true : null,
       target: false,
       onPressed: select,
-      builder: (context, states) =>
-          frame(context, states: states, trailing: ends, ground: ground),
+      builder: (context, states) => frame(
+        context,
+        states: states,
+        trailing: ends,
+        value: value,
+        ground: ground,
+      ),
     );
   }
 }
