@@ -50,6 +50,7 @@ class Button extends StatelessWidget {
   const Button({
     required Widget this.child,
     required this.onPressed,
+    this.onLongPress,
     this.icon,
     this.variant = ButtonVariant.primary,
     this.size = ButtonSize.medium,
@@ -62,6 +63,7 @@ class Button extends StatelessWidget {
     required Widget this.icon,
     required String this.label,
     required this.onPressed,
+    this.onLongPress,
     this.variant = ButtonVariant.ghost,
     this.size = ButtonSize.medium,
     this.round = false,
@@ -76,6 +78,9 @@ class Button extends StatelessWidget {
 
   /// What a tap does; without it the button is off.
   final VoidCallback? onPressed;
+
+  /// What holding it does, for a second way to do the same act.
+  final VoidCallback? onLongPress;
 
   /// Its kind.
   final ButtonVariant variant;
@@ -109,6 +114,7 @@ class Button extends StatelessWidget {
     final onlyIcon = child == null;
     return Press(
       onPressed: onPressed,
+      onLongPress: onLongPress,
       label: label,
       builder: (context, states) {
         final look = _Look.of(context.colors, variant, states);

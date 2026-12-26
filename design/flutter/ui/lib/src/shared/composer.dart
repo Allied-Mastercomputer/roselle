@@ -16,6 +16,7 @@ class Composer extends StatefulWidget {
     required this.placeholder,
     required this.sendLabel,
     required this.onSend,
+    this.onSendHeld,
     this.stopLabel,
     this.onStop,
     this.controller,
@@ -38,6 +39,9 @@ class Composer extends StatefulWidget {
 
   /// Takes the text, without the space around it; the field is then empty.
   final ValueChanged<String> onSend;
+
+  /// Takes the text when the button is held instead of tapped, to ask how it is to be sent; the field keeps the text.
+  final ValueChanged<String>? onSendHeld;
 
   /// The name of the button while it stops the assistant.
   final String? stopLabel;
@@ -154,6 +158,9 @@ class _ComposerState extends State<Composer> with FieldState<Composer> {
                     variant: ButtonVariant.primary,
                     size: ButtonSize.sm,
                     round: true,
+                    onLongPress: written && widget.onSendHeld != null
+                        ? () => widget.onSendHeld!(controller.text.trim())
+                        : null,
                     onPressed: stops
                         ? widget.onStop
                         : written

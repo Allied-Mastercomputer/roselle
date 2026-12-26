@@ -32,6 +32,7 @@ class Press extends StatefulWidget {
   const Press({
     required this.onPressed,
     required this.builder,
+    this.onLongPress,
     this.label,
     this.role = PressRole.button,
     this.on,
@@ -41,6 +42,9 @@ class Press extends StatefulWidget {
 
   /// What a tap does.
   final VoidCallback? onPressed;
+
+  /// What holding it does, for a second way to do the same act; assistive technology offers it too.
+  final VoidCallback? onLongPress;
 
   /// Draws the control in the states that hold.
   final Widget Function(BuildContext context, Set<WidgetState> states) builder;
@@ -93,8 +97,15 @@ class _PressState extends State<Press> {
     act();
   }
 
+  void _hold() {
+    Feedback.forLongPress(context);
+    _show(false);
+    widget.onLongPress?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final holds = _enabled && widget.onLongPress != null;
     Widget child = widget.builder(context, {
       if (_pressed && _enabled) WidgetState.pressed,
       if (_focused && _enabled) WidgetState.focused,
@@ -118,6 +129,7 @@ class _PressState extends State<Press> {
         inMutuallyExclusiveGroup: role == PressRole.choice ? true : null,
         selected: role == PressRole.place ? on : null,
         onTap: _enabled ? _activate : null,
+        onLongPress: holds ? _hold : null,
         child: FocusableActionDetector(
           enabled: _enabled,
           mouseCursor: _enabled
@@ -138,6 +150,7 @@ class _PressState extends State<Press> {
             onTapDown: _enabled ? (_) => _show(true) : null,
             onTapCancel: _enabled ? () => _show(false) : null,
             onTap: _enabled ? _activate : null,
+            onLongPress: holds ? _hold : null,
             child: child,
           ),
         ),

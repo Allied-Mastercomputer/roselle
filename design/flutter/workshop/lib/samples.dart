@@ -494,6 +494,120 @@ final samples = <Sample>[
       ),
     ]),
   ),
+  Sample(
+    'Answer',
+    (context) => _Column([
+      Markdown(
+        text: sampleAnswer,
+        copyLabel: 'Copy',
+        copiedLabel: 'Copied',
+        onOpenLink: (_) {},
+      ),
+    ]),
+  ),
+  Sample(
+    'Question',
+    (context) => _Column([
+      RequestCard(
+        title: 'A question',
+        closeLabel: 'Later',
+        onClose: _nothing,
+        actions: [
+          Button(onPressed: _nothing, child: const Text('Answer')),
+          Button(
+            variant: ButtonVariant.ghost,
+            onPressed: _nothing,
+            child: const Text('Skip'),
+          ),
+        ],
+        children: [
+          const Text('Ai cầm chiếc đèn ở cuối chương mười hai?'),
+          _Held<String?>(
+            'keeper',
+            (value, change) => ChoiceList<String>(
+              label: 'Answers',
+              value: value,
+              onValueChange: change,
+              children: const [
+                ChoiceRow(value: 'keeper', title: Text('Người lái đò')),
+                ChoiceRow(value: 'child', title: Text('Đứa bé')),
+              ],
+            ),
+          ),
+          const Textarea(
+            label: 'Your own answer',
+            placeholder: 'Or in your own words',
+            minLines: 2,
+          ),
+        ],
+      ),
+      RequestCard(
+        title: 'May it run this?',
+        closeLabel: 'Later',
+        onClose: _nothing,
+        actions: [
+          Button(onPressed: _nothing, child: const Text('Allow once')),
+          Button(
+            variant: ButtonVariant.secondary,
+            onPressed: _nothing,
+            child: const Text('Always allow'),
+          ),
+          Button(
+            variant: ButtonVariant.ghost,
+            onPressed: _nothing,
+            child: const Text('Deny'),
+          ),
+        ],
+        children: const [
+          Text('search --all river', style: AlliedType.copy13Mono),
+        ],
+      ),
+    ]),
+  ),
+  Sample(
+    'Transcript parts',
+    (context) => _Column([
+      const Reasoning(
+        label: 'Thinking',
+        streaming: true,
+        text: 'The lamp was lit in chapter three.',
+      ),
+      const Reasoning(
+        label: 'Thought for 12 seconds',
+        initiallyOpen: true,
+        text: 'The lamp was lit in chapter three, so it cannot be new here.',
+      ),
+      ChangeSummary(
+        title: '2 files changed',
+        files: const [
+          ChangedFile(path: 'plan/volume-2/outline.md', added: 12, removed: 3),
+          ChangedFile(path: 'notes.md', added: 0, removed: 41),
+        ],
+        onOpen: (_) {},
+      ),
+      const Note(child: Text('The conversation was shortened here.')),
+      ErrorCard(
+        title: 'The answer could not be finished',
+        hint: 'The connection to the model was lost.',
+        action: Button(
+          variant: ButtonVariant.secondary,
+          icon: const Icon(LucideIcons.rotateCcw),
+          onPressed: _nothing,
+          child: const Text('Try again'),
+        ),
+      ),
+    ]),
+  ),
+  Sample(
+    'Change',
+    (context) => DiffView(
+      scrolls: false,
+      lines: sampleChange,
+      foldLabel: (count) => '$count lines unchanged',
+      addedLabel: 'Added',
+      removedLabel: 'Removed',
+    ),
+  ),
 ];
 
 /// A row whose value changes, that still says where its hairline starts.
@@ -629,3 +743,42 @@ class SampleSheet extends StatelessWidget {
     ],
   );
 }
+
+/// An answer with every kind of block.
+const sampleAnswer = '''
+## Ba chỗ cần sửa
+
+Chương hai gọi ông là **Lão Quỳ**, chương năm lại là *ông lái đò*. Xem [bảng tên](names.md) và `names.toml`.
+
+1. Đổi ở chương năm
+2. Giữ nguyên lời thoại
+   - trừ câu cuối
+
+- [x] Đã đọc
+- [ ] Chưa sửa
+
+> Thuyền này nuôi cả nhà tôi.
+
+| Chương | Tên | Lần |
+|---|:---:|---:|
+| 2 | Lão Quỳ | 14 |
+| 5 | ông lái đò | 3 |
+
+```toml
+[names]
+keeper = "Lão Quỳ" # một tên cho cả truyện, không đổi theo người nói
+```
+''';
+
+/// A change with a long unchanged stretch in its middle.
+final sampleChange = <DiffLine>[
+  const DiffLine(DiffKind.context, '# Outline', number: 1),
+  const DiffLine(DiffKind.removed, 'The ferry waits.', number: 2),
+  const DiffLine(
+    DiffKind.added,
+    'The ferry waits for a man who never comes, and the river rises.',
+    number: 2,
+  ),
+  for (var i = 3; i < 20; i++) DiffLine(DiffKind.context, 'Line $i', number: i),
+  const DiffLine(DiffKind.added, 'A lamp is lit.', number: 20),
+];
