@@ -25,9 +25,9 @@ export const Several: StoryObj = {
 };
 
 /** The same on a phone: a touch target high, with the phone's text. */
-export const OnPhone: StoryObj = {
+export const OnMobile: StoryObj = {
   render: () => (
-    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+    <div data-layer="mobile" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
       <Choicebox defaultValue="team" aria-label="Who uses this project" className="w-full">
         <ChoiceboxItem value="solo" title="Just me" description="One person keeps the knowledge base." />
         <ChoiceboxItem value="team" title="A team" description="Shared through git; each statement records who checked it." />

@@ -30,7 +30,7 @@ A large choice that is on or off by itself, for a set where several can be picke
 
 - **Single**: One of several.
 - **Several**: Several at once.
-- **On Phone**: The same on a phone: a touch target high, with the phone's text.
+- **On Mobile**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

@@ -114,6 +114,10 @@
                 "level": "body"
               },
               {
+                "on": "color.surface.active",
+                "level": "body"
+              },
+              {
                 "on": "color.diff.add",
                 "level": "body"
               },

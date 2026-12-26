@@ -187,7 +187,7 @@ export function MultiSelect({
           trigger,
           fieldSizes.default,
           "h-auto min-h-control-height flex-wrap py-inset-tight has-[button:focus-visible]:border-line-focus",
-          disabled && "opacity-50",
+          disabled && "opacity-disabled",
           className,
         )}
       >

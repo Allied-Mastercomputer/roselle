@@ -11,12 +11,13 @@ use crate::emit::Contexts;
 use crate::{Token, TokenSet, Type, Value};
 
 /// The top-level groups a token may live in.
-pub const TOP_LEVELS: [&str; 14] = [
+pub const TOP_LEVELS: [&str; 15] = [
     "primitive",
     "color",
     "typography",
     "radius",
     "border-width",
+    "opacity",
     "elevation",
     "glass",
     "z",
@@ -25,7 +26,7 @@ pub const TOP_LEVELS: [&str; 14] = [
     "component",
     "tui",
     "reading",
-    "phone",
+    "mobile",
 ];
 
 /// The categories of semantic colour (`color.<category>.…`).

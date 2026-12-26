@@ -43,9 +43,9 @@ export const Segmented: StoryObj = {
 };
 
 /** The same on a phone: a touch target high, with the phone's text. */
-export const OnPhone: StoryObj = {
+export const OnMobile: StoryObj = {
   render: () => (
-    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+    <div data-layer="mobile" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
       <Tabs defaultValue="preview">
         <TabsList variant="segmented">
           <TabsTrigger value="preview">Preview</TabsTrigger>

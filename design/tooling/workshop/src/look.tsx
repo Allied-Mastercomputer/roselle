@@ -2,7 +2,7 @@ import type { Decorator } from "@storybook/react-vite";
 import { themes } from "@allied/tokens";
 
 /** The token layers an app may run in; `none` is the core alone. */
-const layers = ["none", "workspace", "phone"] as const;
+const layers = ["none", "workspace", "mobile"] as const;
 
 /** Puts the toolbar's theme, mode, density and layer on the document root, the way an app does. */
 export const withLook: Decorator = (Story, context) => {

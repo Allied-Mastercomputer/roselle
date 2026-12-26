@@ -15,19 +15,19 @@ The version is in `tokens.json` (`meta.ref`).
 
 The components come in three groups, the first word of each card:
 
-- **Shared**: one component for the web and the phone. It takes its size from the layer: inside `data-layer="phone"` a
+- **Shared**: one component for the web and the phone. It takes its size from the layer: inside `data-layer="mobile"` a
   control is a touch target high and its text grows. Its card shows both sizes.
 - **Web**: only for a web or desktop window (sidebar, table, menus, dialogs, keyboard hints).
-- **Phone**: only for a phone screen. `Screen` sets the phone layer; `ScreenHeader`, `BottomNav`, `ActionBar` and
-  `BottomSheet` are its parts. These are the design of the phone components: a phone app that does not run React writes
+- **Mobile**: only for a phone screen. `Screen` sets the mobile layer; `ScreenHeader`, `BottomNav`, `ActionBar` and
+  `BottomSheet` are its parts. These are the design of the mobile components: a phone app that does not run React writes
   them again in its own toolkit from their cards. `DeviceFrame` is a drawing for boards, not a component of an app.
 
-A phone board uses Shared and Phone components, a web board Shared and Web ones; neither draws a control by hand.
+A mobile board uses Shared and Mobile components, a web board Shared and Web ones; neither draws a control by hand.
 
-## Phone screens
+## Mobile screens
 
 A phone screen follows the habits of Android and iOS, never a web page made narrow. One look serves both; sizes come from
-the `phone.*` tokens.
+the `mobile.*` tokens.
 
 - **Touch**: every control answers a finger over at least 48px, with 8px between two of them, and shows it while pressed.
   Nothing depends on a pointer resting over it: no hover text, no hover-only action.
@@ -40,7 +40,7 @@ the `phone.*` tokens.
   with many values a `SelectRow` that opens a sheet. The whole row answers. `Choicebox`, `Select` and menus are for the web.
 - **Sheets**: one at a time; a drag down, a tap beside it or its button closes it. A long one rests at half and at full
   height. A sheet that asks (`ConfirmSheet`) has no handle; its act is named, first, and cancel is last.
-- **Messages**: a `PhoneToast` over the bottom leaves by itself (5s, 10s with an action); what can be undone is done at
+- **Messages**: a `MobileToast` over the bottom leaves by itself (5s, 10s with an action); what can be undone is done at
   once with "Undo" there, what cannot asks first; a state that lasts is a `Banner`.
 - **The system's own**: content stays clear of the status bar, the home mark and the keyboard. The side edges belong to
   the back gesture, so nothing is dragged from them. Text follows the system's text size; reduced motion is honoured.

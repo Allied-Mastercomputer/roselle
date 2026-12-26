@@ -3,7 +3,7 @@
 @import "./tokens.css";
 
 @custom-variant dark (&:where(.dark, .dark *, [data-mode="dark"], [data-mode="dark"] *));
-@custom-variant phone (&:where([data-layer="phone"], [data-layer="phone"] *));
+@custom-variant mobile (&:where([data-layer="mobile"], [data-layer="mobile"] *));
 
 :root {
   --background: var(--am-color-surface-ground);
@@ -215,6 +215,10 @@
   --text-body--line-height: var(--am-typography-body-line-height);
   --text-body--font-weight: var(--am-typography-body-font-weight);
   --text-body--letter-spacing: var(--am-typography-body-letter-spacing);
+  --text-body-strong: var(--am-typography-body-strong-font-size);
+  --text-body-strong--line-height: var(--am-typography-body-strong-line-height);
+  --text-body-strong--font-weight: var(--am-typography-body-strong-font-weight);
+  --text-body-strong--letter-spacing: var(--am-typography-body-strong-letter-spacing);
   --text-secondary: var(--am-typography-secondary-font-size);
   --text-secondary--line-height: var(--am-typography-secondary-line-height);
   --text-secondary--font-weight: var(--am-typography-secondary-font-weight);
@@ -275,6 +279,10 @@
   --text-copy-16--line-height: var(--am-typography-copy-16-line-height);
   --text-copy-16--font-weight: var(--am-typography-copy-16-font-weight);
   --text-copy-16--letter-spacing: var(--am-typography-copy-16-letter-spacing);
+  --text-copy-16-strong: var(--am-typography-copy-16-strong-font-size);
+  --text-copy-16-strong--line-height: var(--am-typography-copy-16-strong-line-height);
+  --text-copy-16-strong--font-weight: var(--am-typography-copy-16-strong-font-weight);
+  --text-copy-16-strong--letter-spacing: var(--am-typography-copy-16-strong-letter-spacing);
   --text-copy-14: var(--am-typography-copy-14-font-size);
   --text-copy-14--line-height: var(--am-typography-copy-14-line-height);
   --text-copy-14--font-weight: var(--am-typography-copy-14-font-weight);
@@ -357,6 +365,13 @@
   --ease-slide: var(--am-motion-slide-easing);
   --ease-expand: var(--am-motion-expand-easing);
   --ease-exit: var(--am-motion-exit-easing);
+  --opacity-hover: calc(var(--am-opacity-hover) * 100%);
+  --opacity-pressed: calc(var(--am-opacity-pressed) * 100%);
+  --opacity-disabled: calc(var(--am-opacity-disabled) * 100%);
+  --opacity-veil: calc(var(--am-opacity-veil) * 100%);
+  --opacity-halo: calc(var(--am-opacity-halo) * 100%);
+  --opacity-mark: calc(var(--am-opacity-mark) * 100%);
+  --opacity-wash: calc(var(--am-opacity-wash) * 100%);
   --spacing-control-height: var(--am-density-control-height);
   --spacing-row-gap: var(--am-density-row-gap);
   --spacing-padding-x: var(--am-density-padding-x);

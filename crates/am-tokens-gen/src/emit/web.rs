@@ -220,7 +220,7 @@ pub fn tokens_css(contexts: &Contexts) -> String {
 pub fn theme_css(contexts: &Contexts) -> String {
     let set = &contexts.light;
     let mut out = format!(
-        "{HEADER}\n@import \"./tokens.css\";\n\n@custom-variant dark (&:where(.dark, .dark *, [data-mode=\"dark\"], [data-mode=\"dark\"] *));\n@custom-variant phone (&:where([data-layer=\"phone\"], [data-layer=\"phone\"] *));\n"
+        "{HEADER}\n@import \"./tokens.css\";\n\n@custom-variant dark (&:where(.dark, .dark *, [data-mode=\"dark\"], [data-mode=\"dark\"] *));\n@custom-variant mobile (&:where([data-layer=\"mobile\"], [data-layer=\"mobile\"] *));\n"
     );
     let mut shadcn: Vec<(String, String)> =
         SHADCN.iter().map(|(n, p)| (format!("--{n}"), format!("var({})", var_name(p)))).collect();
@@ -256,6 +256,11 @@ pub fn theme_css(contexts: &Contexts) -> String {
             let name = token.path.trim_start_matches(group).trim_start_matches('.').replace('.', "-");
             theme.push((format!("--{prefix}-{name}"), format!("var({}{suffix})", var_name(&token.path))));
         }
+    }
+    // A colour takes them as a modifier (`bg-text-primary/pressed`), an element as `opacity-disabled`.
+    for token in set.under("opacity") {
+        let name = token.path.trim_start_matches("opacity.");
+        theme.push((format!("--opacity-{name}"), format!("calc(var({}) * 100%)", var_name(&token.path))));
     }
     // Only lengths become spacing utilities; a component number (a share of the viewport) stays a plain variable.
     for token in

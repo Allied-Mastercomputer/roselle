@@ -18,6 +18,10 @@
       "$value": "{typography.copy-14}",
       "$description": "Running interface text."
     },
+    "body-strong": {
+      "$value": "{typography.label-14-strong}",
+      "$description": "A line of running text that leads the ones under it: a name, a title inside a card."
+    },
     "secondary": {
       "$value": "{typography.copy-13}",
       "$description": "Supporting text beside the body: steps, metadata, hints."
@@ -149,6 +153,22 @@
         },
         "lineHeight": 1.5
       }
+    },
+    "copy-16-strong": {
+      "$value": {
+        "fontFamily": "{primitive.font.family.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": "{primitive.font.weight.medium}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      },
+      "$description": "copy-16 at medium weight."
     },
     "copy-14": {
       "$value": {

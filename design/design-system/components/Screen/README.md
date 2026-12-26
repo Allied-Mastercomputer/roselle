@@ -1,6 +1,6 @@
 # Screen
 
-One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`). It sets the phone layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in `overlay`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar draws its edge once the body scrolls under it.
+One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`). It sets the mobile layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in `overlay`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar draws its edge once the body scrolls under it.
 
 ## Props
 

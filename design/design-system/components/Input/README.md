@@ -32,7 +32,7 @@ A search field: the magnifier in front, a clear button (`clearLabel`) once somet
 - **Sizes**: Small, default and large.
 - **Leading And Trailing**: Text boxes and icons inside the frame.
 - **Search Field**: Empty with its shortcut, then typed in with the clear button.
-- **On Phone**: The same on a phone: a touch target high, with the phone's text.
+- **On Mobile**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

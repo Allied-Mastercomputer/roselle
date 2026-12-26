@@ -1,0 +1,13 @@
+{
+  "opacity": {
+    "$type": "number",
+    "$description": "How much of a colour is left when a state or a layer thins it.",
+    "hover": { "$value": 0.85, "$description": "A filled control under the pointer." },
+    "pressed": { "$value": 0.7, "$description": "A filled control while it is pressed." },
+    "disabled": { "$value": 0.5, "$description": "A control that cannot be used now." },
+    "veil": { "$value": 0.7, "$description": "A ground laid thinly over a colour, and a tinted control under the pointer." },
+    "halo": { "$value": 0.25, "$description": "The soft ring around a field that has the focus." },
+    "mark": { "$value": 0.2, "$description": "An accent laid over the ground of a text to mark a place in it: the passage read aloud, the one picked." },
+    "wash": { "$value": 0.5, "$description": "A colour washed into the ground beside it." }
+  }
+}

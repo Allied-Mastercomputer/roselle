@@ -1,0 +1,185 @@
+import 'package:allied_tokens/allied_tokens.dart';
+import 'package:flutter/widgets.dart';
+
+import '../motion.dart';
+import '../press.dart';
+import '../theme.dart';
+
+/// One place of the bottom navigation.
+@immutable
+class BottomNavItem<T> {
+  /// The place [value].
+  const BottomNavItem({
+    required this.value,
+    required this.label,
+    required this.icon,
+    this.count = 0,
+    this.countLabel,
+  });
+
+  /// What a tap gives.
+  final T value;
+
+  /// Its name.
+  final String label;
+
+  /// Its icon.
+  final IconData icon;
+
+  /// How many things wait there; none shows no mark.
+  final int count;
+
+  /// The count in words, for assistive technology ("3 questions wait").
+  final String? countLabel;
+}
+
+/// The app's three to five main places, in reach of the thumb; the one shown has a pill behind its icon.
+class BottomNav<T> extends StatelessWidget {
+  /// The navigation named [label].
+  const BottomNav({
+    required this.label,
+    required this.items,
+    required this.value,
+    required this.onValueChange,
+    super.key,
+  });
+
+  /// Its name for assistive technology.
+  final String label;
+
+  /// The places.
+  final List<BottomNavItem<T>> items;
+
+  /// The place shown.
+  final T value;
+
+  /// Takes the place that is tapped, the one shown too: it goes back to its start.
+  final ValueChanged<T> onValueChange;
+
+  @override
+  Widget build(BuildContext context) {
+    assert(
+      items.length >= 3 && items.length <= 5,
+      'a bottom navigation has three to five places',
+    );
+    final c = context.colors;
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: label,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.surfaceGround,
+          border: Border(
+            top: BorderSide(
+              color: c.lineSubtle,
+              width: AlliedLineWidth.standard,
+            ),
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.paddingOf(context).bottom,
+          ),
+          // the words under the icons grow a little with the system's text, never so far that they are cut off
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: AlliedMobile.textScaleStack,
+            child: Row(
+              children: [
+                for (final item in items)
+                  Expanded(child: _place(context, item)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _place(BuildContext context, BottomNavItem<T> item) {
+    final c = context.colors;
+    final on = item.value == value;
+    return Press(
+      role: PressRole.place,
+      on: on,
+      label: item.count > 0 ? item.countLabel : null,
+      onPressed: () => onValueChange(item.value),
+      builder: (context, states) {
+        final pressed = states.contains(WidgetState.pressed);
+        final colour = on || pressed ? c.textPrimary : c.textSecondary;
+        return FocusRing(
+          visible: states.contains(WidgetState.focused),
+          radius: AlliedRadius.control,
+          inside: true,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AlliedMobile.barBottom,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedContainer(
+                  duration: AlliedMotion.fade.durationIn(context),
+                  curve: AlliedMotion.fade.curve,
+                  width: AlliedMobile.barIndicatorWidth,
+                  height: AlliedMobile.barIndicatorHeight,
+                  decoration: BoxDecoration(
+                    color: on || pressed
+                        ? c.surfaceActive
+                        : c.surfaceActive.withValues(alpha: 0),
+                    borderRadius: BorderRadius.circular(AlliedRadius.pill),
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Icon(
+                        item.icon,
+                        size: AlliedMobile.barIcon,
+                        color: colour,
+                      ),
+                      if (item.count > 0)
+                        PositionedDirectional(
+                          top: 0,
+                          end: AlliedDensity.inset,
+                          child: ExcludeSemantics(
+                            excluding: item.countLabel != null,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: c.statusWarningFg,
+                                borderRadius: BorderRadius.circular(
+                                  AlliedRadius.pill,
+                                ),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AlliedDensity.insetTight,
+                                ),
+                                child: Text(
+                                  item.count > 99 ? '99+' : '${item.count}',
+                                  style: AlliedType.label12Strong.copyWith(
+                                    color: c.textInverse,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: (on ? AlliedType.label12Strong : AlliedType.label12)
+                      .copyWith(color: colour),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

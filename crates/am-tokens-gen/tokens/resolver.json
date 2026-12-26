@@ -35,6 +35,9 @@
           "$ref": "semantic/elevation.tokens.json"
         },
         {
+          "$ref": "semantic/opacity.tokens.json"
+        },
+        {
           "$ref": "semantic/motion.tokens.json"
         },
         {
@@ -50,7 +53,7 @@
           "$ref": "semantic/reading.tokens.json"
         },
         {
-          "$ref": "semantic/phone.tokens.json"
+          "$ref": "semantic/mobile.tokens.json"
         }
       ]
     },
@@ -84,9 +87,9 @@
             "$ref": "layers/reading.tokens.json"
           }
         ],
-        "phone": [
+        "mobile": [
           {
-            "$ref": "layers/phone.tokens.json"
+            "$ref": "layers/mobile.tokens.json"
           }
         ]
       },

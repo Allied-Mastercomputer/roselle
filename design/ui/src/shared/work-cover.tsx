@@ -4,7 +4,7 @@ export function WorkCover({ title }: { readonly title: string }) {
     <div
       aria-hidden
       data-slot="work-cover"
-      className="flex h-field-narrow w-column-label shrink-0 items-end rounded-control-lg bg-linear-to-br from-accent-default/50 to-surface-sunken p-inset-wide shadow-medium"
+      className="flex h-field-narrow w-column-label shrink-0 items-end rounded-control-lg bg-linear-to-br from-accent-default/wash to-surface-sunken p-inset-wide shadow-medium"
     >
       <span className="line-clamp-3 font-serif text-heading-24 text-text-primary">{title}</span>
     </div>

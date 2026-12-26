@@ -330,7 +330,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
 }
 
 /// The single-value families the design system lists: spacing (with its compact value), shape, layout, motion,
-/// reading and phone.
+/// reading and mobile.
 fn listed_families(base: &Contexts) -> Vec<Family> {
     let set = &base.light;
     let spacing = set
@@ -355,6 +355,7 @@ fn listed_families(base: &Contexts) -> Vec<Family> {
         },
         Family { key: "radius", note: None, tokens: single(set, "radius") },
         Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
+        Family { key: "opacity", note: None, tokens: single(set, "opacity") },
         Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
         Family {
             key: "duration",
@@ -368,12 +369,12 @@ fn listed_families(base: &Contexts) -> Vec<Family> {
             tokens: single(set, "reading"),
         },
         Family {
-            key: "phone",
+            key: "mobile",
             note: Some(
-                "What a phone app adds: window classes, touch, rows, bars, sheets and margins; the phone layer sets the \
+                "What a phone app adds: window classes, touch, rows, bars, sheets and margins; the mobile layer sets the \
                  touch control height and the larger text.",
             ),
-            tokens: single(set, "phone"),
+            tokens: single(set, "mobile"),
         },
     ]
 }

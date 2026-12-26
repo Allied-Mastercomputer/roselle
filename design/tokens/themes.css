@@ -2154,7 +2154,7 @@
   --am-color-surface-active: oklch(0.7706 0.0574 267.1173);
   --am-color-surface-highlight: oklch(0.8441 0.0451 259.9436);
   --am-color-surface-scrim: oklch(0.5121 0.1563 264.0959 / 0.5);
-  --am-color-text-primary: oklch(0.4169 0.157 264.1929);
+  --am-color-text-primary: oklch(0.3966 0.1562 264.1644);
   --am-color-text-secondary: oklch(0.416 0.0982 271.3555);
   --am-color-text-tertiary: oklch(0.4146 0.0673 276.5398);
   --am-color-text-inverse: var(--am-primitive-color-tokyo-night-bg0);

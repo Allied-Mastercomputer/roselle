@@ -6,7 +6,7 @@ import { focusRing, secondaryText } from "../shared/styles";
 
 const card = cn(
   focusRing,
-  "group/choice flex w-full items-start gap-row-gap rounded-control-lg border border-line-subtle bg-surface-ground p-panel-padding text-left transition-colors ease-fade hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent-default data-[state=checked]:bg-accent-subtle",
+  "group/choice flex w-full items-start gap-row-gap rounded-control-lg border border-line-subtle bg-surface-ground p-panel-padding text-left transition-colors ease-fade hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-disabled data-[state=checked]:border-accent-default data-[state=checked]:bg-accent-subtle",
 );
 
 function Text({ title, description }: { readonly title: ReactNode; readonly description?: ReactNode }) {

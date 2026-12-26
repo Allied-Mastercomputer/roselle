@@ -19,7 +19,7 @@ One choice of a few, all in sight, in a sunken track with the chosen one raised:
 
 - **Choice**: One of two views.
 - **Disabled**: A choice that cannot change now.
-- **On Phone**: The same on a phone: a touch target high, with the phone's text.
+- **On Mobile**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

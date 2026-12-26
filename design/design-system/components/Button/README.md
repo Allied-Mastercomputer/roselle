@@ -22,7 +22,7 @@ A button; `asChild` renders its single child (a link, say) with the button's loo
 - **Variants**: Every variant side by side.
 - **Sizes**: The three heights (32, 36, 40) and the icon-only squares.
 - **Disabled**
-- **On Phone**: The same on a phone: a touch target high, with the phone's text.
+- **On Mobile**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

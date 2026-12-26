@@ -8,7 +8,7 @@ export function Label({ className, ...props }: ComponentProps<typeof LabelPrimit
     <LabelPrimitive.Root
       data-slot="label"
       className={cn(
-        "text-label-13 text-text-secondary select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        "text-label-13 text-text-secondary select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-disabled",
         className,
       )}
       {...props}

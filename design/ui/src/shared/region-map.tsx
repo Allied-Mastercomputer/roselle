@@ -99,7 +99,7 @@ export function RegionDot({ index }: { readonly index: number }) {
 /** One thing in a region: its name, and a count at the end. */
 export function RegionItem({ children, trailing }: { readonly children: ReactNode; readonly trailing?: ReactNode }) {
   return (
-    <div className="flex items-baseline gap-row-gap rounded-control bg-surface-ground/70 p-inset">
+    <div className="flex items-baseline gap-row-gap rounded-control bg-surface-ground/veil p-inset">
       <span className="min-w-0 flex-1 truncate text-label-13 text-text-primary">{children}</span>
       {trailing !== undefined && <span className="text-label-12 text-text-secondary tabular-nums">{trailing}</span>}
     </div>

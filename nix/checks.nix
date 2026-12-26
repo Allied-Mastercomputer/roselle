@@ -22,6 +22,8 @@ let
       ../design/tokens
       ../design/design-system/tokens.json
       ../design/design-system/tokens.css
+      ../design/flutter/tokens
+      ../design/flutter/ui/pubspec.yaml
       ../docs/tokens.html
     ];
   };
@@ -75,7 +77,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../design/tokens} ${../design/ui/src} ${../design/ui/package.json} ${../design/tooling/lint} ${../design/storybook/src} ${../design/storybook/.storybook} ${../design/tooling/workshop}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../design/tokens} ${../design/ui/src} ${../design/ui/package.json} ${../design/tooling/lint} ${../design/storybook/src} ${../design/storybook/.storybook} ${../design/tooling/workshop} ${../design/flutter/tokens/lib} ${../design/flutter/ui/lib} ${../design/flutter/ui/test} ${../design/flutter/workshop/lib} ${../design/flutter/workshop/test}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
@@ -181,6 +183,12 @@ in
     node design/tooling/lint/lint.mjs design/ui/src design/tooling/sample/src design/storybook/.storybook design/storybook/src/components design/tooling/workshop/src
     touch $out
   '';
+
+  # the Flutter packages (design/flutter)
+  flutter = import ./flutter.nix {
+    inherit pkgs name;
+    src = lib.fileset.toSource { inherit root; fileset = ../design/flutter; };
+  };
 
   # cargo-deny reads its database from $CARGO_HOME/advisory-dbs/<name derived from the db URL> and wants a git repo
   # there (it reads HEAD's date): the flake input becomes a one-commit repo dated by its lastModified

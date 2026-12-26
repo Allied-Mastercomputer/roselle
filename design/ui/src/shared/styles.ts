@@ -9,7 +9,7 @@ export const focusRing =
  * the focus colour with a soft halo.
  */
 export const fieldFrame =
-  "border border-line-subtle hover:border-line-strong bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
+  "border border-line-subtle hover:border-line-strong bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/halo disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/halo";
 
 /** The height, corner, text inset and text of a one-line field by size: select and combobox triggers. */
 export const fieldSizes = {
@@ -21,7 +21,7 @@ export const fieldSizes = {
 /** A field's size. */
 export type FieldSize = keyof typeof fieldSizes;
 
-/** The text of a second line: 13px, and 14px inside the phone layer. */
+/** The text of a second line: 13px, and 14px inside the mobile layer. */
 export const secondaryText =
   "text-[length:var(--am-typography-secondary-font-size)] leading-(--am-typography-secondary-line-height)";
 
@@ -37,7 +37,7 @@ export const menuRowBase =
   "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary";
 
 /** One row of a menu or list; a row with the `data-disabled` attribute is dimmed and takes no pointer. */
-export const menuRow = `${menuRowBase} data-[disabled]:pointer-events-none data-[disabled]:opacity-50`;
+export const menuRow = `${menuRowBase} data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled`;
 
 /** The scrim behind a modal window. */
 export const scrim =

@@ -17,7 +17,7 @@ const pads = {
 };
 
 const groupFrame =
-  "flex w-full min-w-0 items-center overflow-hidden rounded-control border border-line-subtle bg-surface-ground hover:border-line-strong text-text-primary transition-[color,border-color,box-shadow] ease-fade has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-line-focus/25 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-status-danger-border";
+  "flex w-full min-w-0 items-center overflow-hidden rounded-control border border-line-subtle bg-surface-ground hover:border-line-strong text-text-primary transition-[color,border-color,box-shadow] ease-fade has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-line-focus/halo has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-disabled has-[input[aria-invalid=true]]:border-status-danger-border";
 
 function Addon({ content, side }: { readonly content: ReactNode; readonly side: "leading" | "trailing" }) {
   if (typeof content === "string") {
@@ -120,15 +120,15 @@ export function SearchInput({
         onClick={() => {
           onValueChange("");
         }}
-        className="flex size-control-xs items-center justify-center rounded-control text-text-tertiary hover:bg-surface-hover hover:text-text-primary phone:size-control-sm phone:active:bg-surface-active"
+        className="flex size-control-xs items-center justify-center rounded-control text-text-tertiary hover:bg-surface-hover hover:text-text-primary mobile:size-control-sm mobile:active:bg-surface-active"
       >
-        <XIcon className="size-icon-sm phone:size-icon-lg" />
+        <XIcon className="size-icon-sm mobile:size-icon-lg" />
       </button>
     );
   return (
     <Input
       type="search"
-      className={cn("phone:rounded-pill", className)}
+      className={cn("mobile:rounded-pill", className)}
       value={value}
       onChange={(event) => {
         onValueChange(event.target.value);

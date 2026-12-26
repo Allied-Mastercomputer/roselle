@@ -185,7 +185,7 @@ export declare function ChoiceRow(props: ChoiceRowProps): React.JSX.Element;
 /**
  * Asks before something that spends or cannot be undone: what will happen, then the two answers. The button names the
  * act, never "OK"; `destructive` marks one that removes. A step that can be undone does not ask: it
- * happens, and a `PhoneToast` offers the way back.
+ * happens, and a `MobileToast` offers the way back.
  */
 export interface ConfirmSheetProps {
   open: boolean;
@@ -327,13 +327,13 @@ export interface ListSectionProps {
 }
 export declare function ListSection(props: ListSectionProps): React.JSX.Element;
 
-// phone-toast
+// mobile-toast
 
 /**
  * A short word that something is done, over the bottom of the screen, one at a time; `action` undoes it or opens it.
  * It leaves by itself: with `onDone` it says when, later when there is an action to reach.
  */
-export interface PhoneToastProps {
+export interface MobileToastProps {
   /**
    * @default "success"
    */
@@ -345,7 +345,7 @@ export interface PhoneToastProps {
   action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   onDone?: () => void;
 }
-export declare function PhoneToast(props: PhoneToastProps): React.JSX.Element;
+export declare function MobileToast(props: MobileToastProps): React.JSX.Element;
 
 // row-actions
 
@@ -398,7 +398,7 @@ export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Elemen
 
 /**
  * One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`).
- * It sets the phone layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in
+ * It sets the mobile layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in
  * `overlay`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar
  * draws its edge once the body scrolls under it.
  */
@@ -468,12 +468,12 @@ export declare const rowGroup: "flex flex-col overflow-hidden rounded-overlay bg
 /**
  * The holder of one row: a hairline over every row but the first, starting where the row's text starts.
  */
-export declare const rowHolder: "relative [--rule-start:var(--am-phone-margin-compact)] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-phone-margin-compact)+var(--am-phone-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-phone-margin-compact)+var(--am-phone-avatar)+var(--am-density-stack-gap))]";
+export declare const rowHolder: "relative [--rule-start:var(--am-mobile-margin-compact)] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-mobile-margin-compact)+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-mobile-margin-compact)+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
 
 /**
  * What a row that answers a tap adds: the pressed colour and the focus ring inside its edges.
  */
-export declare const rowPress: "cursor-pointer outline-none transition-colors ease-fade active:bg-surface-active focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-50 has-disabled:pointer-events-none";
+export declare const rowPress: "cursor-pointer outline-none transition-colors ease-fade active:bg-surface-active focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-disabled has-disabled:pointer-events-none";
 
 // switch-row
 
@@ -638,6 +638,11 @@ export interface SourceProps {
 export declare function Source(props: SourceProps): React.JSX.Element;
 
 // cn
+
+/**
+ * The names of the opacity tokens, as in `opacity-disabled`; `test/cn.test.mjs` holds them to theme.css.
+ */
+export declare const opacities: string[];
 
 /**
  * The names the theme gives its sizes, corners, shadows and easings; `test/cn.test.mjs` holds them to theme.css.
@@ -939,6 +944,27 @@ export interface FormStepProps {
 }
 export declare function FormStep(props: FormStepProps): React.JSX.Element;
 
+// frequency-strip
+
+/**
+ * How often something comes up in one part of a work: not at all, now and then, or often.
+ */
+export declare const Frequency: any;
+
+/**
+ * Where in a work something comes up: a cell for each part (a chapter, a page), darker the more often it is there. It
+ * shows a pattern, not numbers; `label` says what the pattern is, for assistive technology.
+ */
+export interface FrequencyStripProps {
+  /**
+   * What the strip shows, in words ("Hands shake: in 9 of 14 chapters").
+   */
+  label: string;
+  parts: readonly Frequency[];
+  className?: string;
+}
+export declare function FrequencyStrip(props: FrequencyStripProps): React.JSX.Element;
+
 // gauge
 
 /**
@@ -964,6 +990,36 @@ export interface GaugeProps {
   className?: string;
 }
 export declare function Gauge(props: GaugeProps): React.JSX.Element;
+
+// highlight-picker
+
+/**
+ * The colours a reader marks a passage with.
+ */
+export declare const highlightColours: readonly ["yellow", "red", "green", "blue"];
+
+/**
+ * A colour of a highlight.
+ */
+export declare const HighlightColour: any;
+
+/**
+ * The highlight colours in a row, the one in use on a raised ground; a tap picks one, a tap on the one in use takes it off.
+ */
+export interface HighlightPickerProps {
+  /**
+   * The group's name for assistive technology.
+   */
+  label: string;
+  /**
+   * Each colour's name for assistive technology.
+   */
+  names: Readonly<Record<"yellow" | "red" | "green" | "blue", string>>;
+  value?: "yellow" | "red" | "green" | "blue";
+  onValueChange: (value: HighlightColour | undefined) => void;
+  className?: string;
+}
+export declare function HighlightPicker(props: HighlightPickerProps): React.JSX.Element;
 
 // highlight
 
@@ -1652,7 +1708,7 @@ export declare const focusRing: "outline-none focus-visible:outline-2 focus-visi
  * The border and focus of a text field: a hairline like every other, stronger under the pointer, that turns to
  * the focus colour with a soft halo.
  */
-export declare const fieldFrame: "border border-line-subtle hover:border-line-strong bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/20";
+export declare const fieldFrame: "border border-line-subtle hover:border-line-strong bg-surface-ground text-text-primary outline-none transition-[color,border-color,box-shadow] ease-fade placeholder:text-text-tertiary focus-visible:border-line-focus focus-visible:ring-3 focus-visible:ring-line-focus/halo disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-status-danger-border aria-invalid:ring-status-danger-fg/halo";
 
 /**
  * The height, corner, text inset and text of a one-line field by size: select and combobox triggers.
@@ -1665,7 +1721,7 @@ export declare const fieldSizes: { readonly sm: "h-control-sm rounded-control px
 export declare const FieldSize: any;
 
 /**
- * The text of a second line: 13px, and 14px inside the phone layer.
+ * The text of a second line: 13px, and 14px inside the mobile layer.
  */
 export declare const secondaryText: "text-[length:var(--am-typography-secondary-font-size)] leading-(--am-typography-secondary-line-height)";
 
@@ -1687,7 +1743,7 @@ export declare const menuRowBase: "relative flex min-h-control-height cursor-def
 /**
  * One row of a menu or list; a row with the `data-disabled` attribute is dimmed and takes no pointer.
  */
-export declare const menuRow: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+export declare const menuRow: "relative flex min-h-control-height cursor-default items-center gap-row-gap rounded-control px-inset text-copy-14 text-text-primary outline-hidden select-none focus:bg-surface-hover data-[highlighted]:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon [&_svg:not([class*='text-'])]:text-text-secondary data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled";
 
 /**
  * The scrim behind a modal window.

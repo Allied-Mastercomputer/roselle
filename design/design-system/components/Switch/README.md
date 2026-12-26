@@ -9,7 +9,7 @@ An on and off toggle. On a phone it is larger, its handle grows when on and unde
 ## Preview
 
 - **States**
-- **On Phone**: The same on a phone: a touch target high, with the phone's text.
+- **On Mobile**: The same on a phone: a touch target high, with the phone's text.
 
 ## In a design
 

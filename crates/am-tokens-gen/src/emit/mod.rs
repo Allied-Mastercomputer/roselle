@@ -1,5 +1,6 @@
 //! The outputs: each emitter writes one surface's files from the resolved contexts.
 
+pub mod dart;
 pub mod design_system;
 pub mod docs;
 pub mod rust;
@@ -84,6 +85,8 @@ pub struct AppTheme {
     pub rust: String,
     /// The CSS rules under `[data-theme="<name>"]`.
     pub css: String,
+    /// The Dart constants (`<name>Light` and `<name>Dark`), over the classes of `allied_ui`.
+    pub dart: String,
     /// The checks' findings on the themed set.
     pub findings: Vec<Finding>,
 }
@@ -96,6 +99,7 @@ pub fn app_theme(names: &rust::ThemeNames, loader: &dyn Loader, light: &Path, da
     Ok(AppTheme {
         rust: rust::theme(names, &themed)?,
         css: web::theme_block(names.name, &base, &themed),
+        dart: dart::app_theme(names.name, &themed)?,
         findings: checks::run(&themed),
     })
 }
@@ -143,6 +147,14 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
         },
         Output { path: design_dir.join("tokens.css"), contents: design_system::tokens_css(&design) },
     ]);
+    let dart_dir = Path::new("design/flutter/tokens");
+    for (path, contents) in dart::package(&contexts, &web_themes, env!("CARGO_PKG_VERSION"))? {
+        outputs.push(Output { path: dart_dir.join(path), contents });
+    }
+    outputs.push(Output {
+        path: PathBuf::from("design/flutter/ui/pubspec.yaml"),
+        contents: dart::ui_pubspec(env!("CARGO_PKG_VERSION")),
+    });
     Ok(outputs)
 }
 

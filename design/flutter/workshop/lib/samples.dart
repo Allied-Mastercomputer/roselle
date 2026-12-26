@@ -1,0 +1,631 @@
+import 'package:allied_ui/allied_ui.dart';
+import 'package:flutter/widgets.dart';
+
+/// One sheet of the workshop: a name, and a component in the states worth seeing.
+@immutable
+class Sample {
+  /// The sheet [name].
+  const Sample(this.name, this.builder);
+
+  /// The component's name.
+  final String name;
+
+  /// Builds the sheet.
+  final WidgetBuilder builder;
+}
+
+void _nothing() {}
+
+/// The column of a sheet whose parts have no margins of their own.
+class _Column extends StatelessWidget {
+  const _Column(this.children);
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(AlliedMobile.marginCompact),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      spacing: AlliedDensity.stackGap,
+      children: children,
+    ),
+  );
+}
+
+Widget _wrap(List<Widget> children) =>
+    Wrap(spacing: AlliedMobile.touchGap, children: children);
+
+/// Holds a value a sheet's control changes.
+class _Held<T> extends StatefulWidget {
+  const _Held(this.start, this.builder);
+
+  final T start;
+  final Widget Function(T value, ValueChanged<T> change) builder;
+
+  @override
+  State<_Held<T>> createState() => _HeldState<T>();
+}
+
+class _HeldState<T> extends State<_Held<T>> {
+  late T _value = widget.start;
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.builder(_value, (value) => setState(() => _value = value));
+}
+
+/// Every sheet, in the order of the workshop's list.
+final samples = <Sample>[
+  Sample(
+    'Button',
+    (context) => _Column([
+      for (final size in ButtonSize.values)
+        _wrap([
+          for (final variant in [
+            ButtonVariant.primary,
+            ButtonVariant.secondary,
+            ButtonVariant.ghost,
+          ])
+            Button(
+              variant: variant,
+              size: size,
+              onPressed: _nothing,
+              child: Text(variant.name),
+            ),
+        ]),
+      _wrap([
+        for (final variant in [
+          ButtonVariant.outline,
+          ButtonVariant.accent,
+          ButtonVariant.destructive,
+          ButtonVariant.warning,
+          ButtonVariant.link,
+        ])
+          Button(
+            variant: variant,
+            onPressed: _nothing,
+            child: Text(variant.name),
+          ),
+      ]),
+      _wrap([
+        const Button(onPressed: null, child: Text('Off')),
+        Button(
+          icon: const Icon(LucideIcons.play),
+          onPressed: _nothing,
+          child: const Text('Start'),
+        ),
+        Button.icon(
+          icon: const Icon(LucideIcons.ellipsis),
+          label: 'More',
+          onPressed: _nothing,
+        ),
+        Button.icon(
+          icon: const Icon(LucideIcons.arrowUp),
+          label: 'Send',
+          variant: ButtonVariant.primary,
+          size: ButtonSize.sm,
+          round: true,
+          onPressed: _nothing,
+        ),
+      ]),
+    ]),
+  ),
+  Sample(
+    'Badge and status',
+    (context) => _Column([
+      Wrap(
+        spacing: AlliedDensity.rowGap,
+        runSpacing: AlliedDensity.rowGap,
+        children: [
+          for (final variant in BadgeVariant.values)
+            Badge(variant: variant, child: Text(variant.name)),
+          const Badge(small: true, child: Text('small')),
+        ],
+      ),
+      Row(
+        spacing: AlliedDensity.stackGap,
+        children: [
+          for (final status in RunStatus.values) ...[
+            StatusIcon(status: status, label: status.name),
+            StatusDot(status: status, label: status.name),
+          ],
+          const Spinner(label: 'Loading'),
+          const LoadingDots(label: 'The assistant is writing'),
+        ],
+      ),
+      const Progress(value: 40, label: 'Pages read'),
+      const Skeleton(height: AlliedDensity.controlHeight),
+    ]),
+  ),
+  Sample(
+    'Note and status card',
+    (context) => _Column([
+      for (final variant in NoteVariant.values)
+        Note(variant: variant, child: Text('A note that is ${variant.name}.')),
+      const Note(
+        label: 'Note:',
+        variant: NoteVariant.warning,
+        child: Text('two settings are skipped.'),
+      ),
+      StatusCard(
+        status: RunStatus.waiting,
+        title: const Text('Waiting for an answer'),
+        trailing: const Text(r'$0.42'),
+        actions: [
+          Button(onPressed: _nothing, child: const Text('Answer')),
+          Button(
+            variant: ButtonVariant.ghost,
+            onPressed: _nothing,
+            child: const Text('Later'),
+          ),
+        ],
+        child: const Text('Two questions hold the run.'),
+      ),
+      EmptyState(
+        icon: LucideIcons.inbox,
+        title: 'Nothing waits',
+        hint: 'New questions appear here.',
+        action: Button(
+          variant: ButtonVariant.secondary,
+          onPressed: _nothing,
+          child: const Text('Look again'),
+        ),
+      ),
+    ]),
+  ),
+  Sample(
+    'Card',
+    (context) => _Column([
+      Card(
+        title: 'This computer',
+        description: 'Reached over the home network.',
+        action: Button.icon(
+          icon: const Icon(LucideIcons.ellipsis),
+          label: 'More',
+          onPressed: _nothing,
+        ),
+        footer: const Text('Last seen two minutes ago'),
+        child: const Text('Two works, one of them waits for an answer.'),
+      ),
+      const Card(child: Text('Only a body.')),
+    ]),
+  ),
+  Sample(
+    'Fields',
+    (context) => _Column([
+      const Field(
+        label: 'Name',
+        description: 'Shown at the top of its screen.',
+        child: Input(label: 'Name', placeholder: 'Sách mới'),
+      ),
+      const Field(
+        label: 'Address',
+        error: 'This address does not answer.',
+        child: Input(
+          label: 'Address',
+          invalid: true,
+          leading: InputText('ssh://'),
+          placeholder: 'host',
+        ),
+      ),
+      const Input(label: 'Off', placeholder: 'Off', enabled: false),
+      SearchInput(
+        label: 'Search',
+        clearLabel: 'Clear',
+        placeholder: 'Search the chapters',
+        onValueChange: (_) {},
+      ),
+      const Textarea(label: 'Comment', placeholder: 'What should change?'),
+    ]),
+  ),
+  Sample(
+    'Choices',
+    (context) => _Column([
+      _Held(
+        'day',
+        (value, change) => Segmented<String>(
+          label: 'View',
+          value: value,
+          options: const [
+            SegmentItem(value: 'day', label: 'Day'),
+            SegmentItem(value: 'week', label: 'Week'),
+            SegmentItem(value: 'month', label: 'Month', count: 4),
+          ],
+          onValueChange: change,
+        ),
+      ),
+      _Held(
+        0,
+        (value, change) => Tabs<int>(
+          label: 'Parts',
+          value: value,
+          tabs: const [
+            SegmentItem(value: 0, label: 'Outline'),
+            SegmentItem(value: 1, label: 'Comments', count: 12),
+            SegmentItem(value: 2, label: 'Changes'),
+          ],
+          onValueChange: change,
+        ),
+      ),
+      _Held(
+        40.0,
+        (value, change) =>
+            Slider(label: 'Text size', value: value, onValueChange: change),
+      ),
+      _Held(
+        3 as num,
+        (value, change) => Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Stepper(
+            label: 'Rounds',
+            value: value,
+            min: 0,
+            max: 3,
+            lessLabel: 'Fewer',
+            moreLabel: 'More',
+            onValueChange: change,
+          ),
+        ),
+      ),
+      _wrap([
+        _Held(
+          true,
+          (on, change) =>
+              Switch(label: 'Sync', checked: on, onCheckedChange: change),
+        ),
+        const Switch(label: 'Off', checked: false, onCheckedChange: null),
+        for (final checked in [true, false, null])
+          Checkbox(label: 'Pick', checked: checked, onCheckedChange: (_) {}),
+      ]),
+    ]),
+  ),
+  Sample(
+    'Rows',
+    (context) => ListSection(
+      title: 'Chapters',
+      note: 'A row opens the chapter.',
+      action: Button(
+        variant: ButtonVariant.ghost,
+        size: ButtonSize.sm,
+        onPressed: _nothing,
+        child: const Text('All'),
+      ),
+      children: [
+        ListRow(title: const Text('One line'), onSelect: _nothing),
+        ListRow(
+          leading: const Icon(LucideIcons.bookOpen),
+          title: const Text('With an icon and a detail'),
+          detail: const Text('Read to page 12'),
+          trailing: const Text('62%'),
+          onSelect: _nothing,
+        ),
+        ListRow(
+          leading: const Avatar(name: 'Lan Anh', child: Text('LA')),
+          overline: const Text('Yesterday'),
+          title: const Text('Ba dòng, với tiếng Việt có dấu'),
+          detail: const Text('Dòng thứ ba'),
+          onSelect: _nothing,
+        ),
+        ListRow(
+          current: true,
+          title: const Text('The one shown'),
+          onSelect: _nothing,
+        ),
+        const ListRow(title: Text('No button'), trailing: Text('fact')),
+      ],
+    ),
+  ),
+  Sample(
+    'Setting rows',
+    (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListSection(
+          title: 'Reading',
+          children: [
+            _RuledHeld(
+              true,
+              (on, change) => SwitchRow(
+                title: const Text('Keep the screen on'),
+                detail: const Text('While a chapter is open'),
+                checked: on,
+                onCheckedChange: change,
+              ),
+            ),
+            const SwitchRow(
+              title: Text('Not on this phone'),
+              checked: false,
+              onCheckedChange: null,
+            ),
+            const SelectRow(
+              title: Text('Page'),
+              value: 'Paper',
+              onOpen: _nothing,
+            ),
+            _RuledHeld(
+              false,
+              (on, change) => CheckRow(
+                title: const Text('Volume one'),
+                checked: on,
+                onCheckedChange: change,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AlliedDensity.sectionGap),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AlliedMobile.marginCompact,
+          ),
+          child: _Held(
+            'paper',
+            (value, change) => ChoiceList<String>(
+              label: 'Page',
+              value: value,
+              onValueChange: change,
+              children: const [
+                ChoiceRow(value: 'day', title: Text('Day')),
+                ChoiceRow(
+                  value: 'paper',
+                  title: Text('Paper'),
+                  detail: Text('Warm, for long reading'),
+                ),
+                ChoiceRow(value: 'night', title: Text('Night'), enabled: false),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AlliedDensity.sectionGap),
+        ListSection(
+          plain: true,
+          children: [
+            for (final name in ['Swipe this row', 'And this one'])
+              RowActions(
+                actions: [
+                  const RowAction(
+                    label: 'Later',
+                    icon: LucideIcons.clock,
+                    onSelect: _nothing,
+                  ),
+                  const RowAction(
+                    label: 'Remove',
+                    icon: LucideIcons.trash2,
+                    danger: true,
+                    onSelect: _nothing,
+                  ),
+                ],
+                child: ListRow(title: Text(name), onSelect: _nothing),
+              ),
+          ],
+        ),
+        FilterChips(
+          label: 'Show',
+          children: [
+            FilterChip(
+              label: 'Open',
+              count: 4,
+              selected: true,
+              onSelectedChange: (_) {},
+            ),
+            FilterChip(
+              label: 'Done',
+              selected: false,
+              onSelectedChange: (_) {},
+            ),
+            const FilterChip(
+              label: 'Off',
+              selected: false,
+              onSelectedChange: null,
+            ),
+          ],
+        ),
+      ],
+    ),
+  ),
+  Sample(
+    'Reading marks',
+    (context) => _Column([
+      const FrequencyStrip(
+        label: 'Hands shake: in 4 of 7 chapters',
+        parts: [
+          Frequency.none,
+          Frequency.some,
+          Frequency.often,
+          Frequency.none,
+          Frequency.some,
+          Frequency.often,
+          Frequency.none,
+        ],
+      ),
+      _Held<HighlightColour?>(
+        HighlightColour.yellow,
+        (value, change) => HighlightPicker(
+          label: 'Highlight',
+          nameOf: (colour) => colour.name,
+          value: value,
+          onValueChange: change,
+        ),
+      ),
+      const Text('A line that leads', style: AlliedType.bodyStrong),
+    ]),
+  ),
+  Sample(
+    'Conversation',
+    (context) => _Column([
+      const Message(
+        sender: MessageSender.user,
+        child: Text('Đổi tên nhân vật ở chương hai giúp tôi.'),
+      ),
+      Message(
+        sender: MessageSender.assistant,
+        actions: [
+          Button.icon(
+            icon: const Icon(LucideIcons.copy),
+            label: 'Copy',
+            size: ButtonSize.sm,
+            onPressed: _nothing,
+          ),
+        ],
+        child: const Text('Done. Three places changed, all in chapter two.'),
+      ),
+      const ToolCall(
+        name: 'search',
+        status: RunStatus.success,
+        summary: 'the name in chapter two',
+        duration: '1.2s',
+        initiallyOpen: true,
+        children: [ToolSection(label: 'Found', text: 'line 12\nline 40')],
+      ),
+      const ToolCall(name: 'write', status: RunStatus.running),
+      Composer(
+        placeholder: 'Write to the assistant',
+        sendLabel: 'Send',
+        tools: [
+          Button.icon(
+            icon: const Icon(LucideIcons.paperclip),
+            label: 'Attach',
+            size: ButtonSize.sm,
+            onPressed: _nothing,
+          ),
+        ],
+        onSend: (_) {},
+      ),
+    ]),
+  ),
+];
+
+/// A row whose value changes, that still says where its hairline starts.
+class _RuledHeld extends StatefulWidget implements RuledRow {
+  const _RuledHeld(this.start, this.builder);
+
+  final bool start;
+  final Widget Function(bool value, ValueChanged<bool> change) builder;
+
+  @override
+  double get ruleStart => AlliedMobile.marginCompact;
+
+  @override
+  State<_RuledHeld> createState() => _RuledHeldState();
+}
+
+class _RuledHeldState extends State<_RuledHeld> {
+  late bool _on = widget.start;
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.builder(_on, (on) => setState(() => _on = on));
+}
+
+/// A whole screen: its large title, a banner, rows, a toast and the bottom navigation.
+class SampleScreen extends StatelessWidget {
+  /// The screen; [sheet] stands over it when given.
+  const SampleScreen({this.sheet, super.key});
+
+  /// A sheet that leaves the screen in use.
+  final Widget? sheet;
+
+  @override
+  Widget build(BuildContext context) => Screen(
+    label: 'Studio',
+    top: ScreenHeader(
+      title: 'Studio',
+      detail: 'Two works on this machine',
+      large: true,
+      actions: [
+        Button.icon(
+          icon: const Icon(LucideIcons.search),
+          label: 'Search',
+          onPressed: _nothing,
+        ),
+      ],
+    ),
+    banner: StatusBanner(
+      tone: BannerTone.warning,
+      icon: const Icon(LucideIcons.wifiOff),
+      message: 'No connection to the computer',
+      action: Button(
+        variant: ButtonVariant.ghost,
+        size: ButtonSize.sm,
+        onPressed: _nothing,
+        child: const Text('Try again'),
+      ),
+    ),
+    toast: sheet == null
+        ? MobileToast(
+            message: 'Comment removed',
+            action: Button(
+              variant: ButtonVariant.ghost,
+              size: ButtonSize.sm,
+              onPressed: _nothing,
+              child: const Text('Undo'),
+            ),
+          )
+        : null,
+    overlay: sheet,
+    bottom: BottomNav<int>(
+      label: 'Main places',
+      value: 0,
+      onValueChange: (_) {},
+      items: const [
+        BottomNavItem(value: 0, label: 'Studio', icon: LucideIcons.house),
+        BottomNavItem(
+          value: 1,
+          label: 'Asks',
+          icon: LucideIcons.messageCircleQuestionMark,
+          count: 3,
+          countLabel: '3 questions wait',
+        ),
+        BottomNavItem(value: 2, label: 'Read', icon: LucideIcons.bookOpen),
+        BottomNavItem(value: 3, label: 'More', icon: LucideIcons.menu),
+      ],
+    ),
+    children: [
+      ListSection(
+        title: 'Works',
+        children: [
+          for (final (name, state) in [
+            ('The long river', 'Chapter 12 is being written'),
+            ('Mùa nước nổi', 'Waits for two answers'),
+          ])
+            ListRow(
+              leading: Avatar(name: name, child: Text(name[0])),
+              title: Text(name),
+              detail: Text(state),
+              onSelect: _nothing,
+            ),
+        ],
+      ),
+    ],
+  );
+}
+
+/// A sheet with two heights and a choice on it.
+class SampleSheet extends StatelessWidget {
+  /// The sheet.
+  const SampleSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) => BottomSheet(
+    title: 'Page',
+    description: 'The ground a chapter is read on.',
+    resizeLabel: 'Change the height',
+    detents: const [SheetDetent.medium, SheetDetent.large],
+    actions: [Button(onPressed: _nothing, child: const Text('Use this page'))],
+    children: [
+      _Held(
+        AlliedPage.paper,
+        (value, change) => ChoiceList<AlliedPage>(
+          label: 'Page',
+          value: value,
+          onValueChange: change,
+          children: [
+            for (final page in AlliedPage.values)
+              ChoiceRow(value: page, title: Text(page.id)),
+          ],
+        ),
+      ),
+    ],
+  );
+}

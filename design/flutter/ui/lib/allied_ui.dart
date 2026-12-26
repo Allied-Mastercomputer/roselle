@@ -1,0 +1,54 @@
+/// Allied components for a phone app: the parts of a screen, its rows and sheets, and the shared controls, over the Allied
+/// design tokens. An app imports this library alone; the tokens and the icons come with it.
+library;
+
+export 'package:allied_tokens/allied_tokens.dart';
+export 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
+
+export 'src/mobile/action_bar.dart';
+export 'src/mobile/avatar.dart';
+export 'src/mobile/bottom_nav.dart';
+export 'src/mobile/bottom_sheet.dart';
+export 'src/mobile/check_row.dart';
+export 'src/mobile/choice_list.dart';
+export 'src/mobile/confirm_sheet.dart';
+export 'src/mobile/filter_chip.dart';
+export 'src/mobile/list_row.dart';
+export 'src/mobile/list_section.dart' show ListSection, RowGroup, SliverRows;
+export 'src/mobile/mobile_toast.dart';
+export 'src/mobile/row_actions.dart';
+export 'src/mobile/screen.dart';
+export 'src/mobile/screen_header.dart';
+export 'src/mobile/select_row.dart';
+export 'src/mobile/status_banner.dart';
+export 'src/mobile/stepper.dart';
+export 'src/mobile/switch_row.dart';
+export 'src/motion.dart';
+export 'src/platform/page_route.dart';
+export 'src/press.dart';
+export 'src/shared/badge.dart';
+export 'src/shared/button.dart';
+export 'src/shared/card.dart';
+export 'src/shared/checkbox.dart';
+export 'src/shared/composer.dart';
+export 'src/shared/empty_state.dart';
+export 'src/shared/field.dart';
+export 'src/shared/field_text.dart' show FieldFrame, FieldText;
+export 'src/shared/frequency_strip.dart';
+export 'src/shared/highlight_picker.dart';
+export 'src/shared/input.dart';
+export 'src/shared/message.dart';
+export 'src/shared/note.dart';
+export 'src/shared/progress.dart';
+export 'src/shared/reading_selection.dart';
+export 'src/shared/segmented.dart' show SegmentItem, Segmented;
+export 'src/shared/separator.dart';
+export 'src/shared/skeleton.dart';
+export 'src/shared/slider.dart';
+export 'src/shared/status.dart';
+export 'src/shared/status_card.dart';
+export 'src/shared/switch.dart';
+export 'src/shared/tabs.dart';
+export 'src/shared/textarea.dart';
+export 'src/shared/tool_call.dart';
+export 'src/theme.dart';

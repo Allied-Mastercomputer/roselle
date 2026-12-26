@@ -57,9 +57,9 @@ export const Sizes: Story = {
 export const Disabled: Story = { args: { disabled: true } };
 
 /** The same on a phone: a touch target high, with the phone's text. */
-export const OnPhone: Story = {
+export const OnMobile: Story = {
   render: () => (
-    <div data-layer="phone" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
+    <div data-layer="mobile" className="flex max-w-dialog-narrow flex-col items-start gap-stack-gap">
       <div className="flex flex-wrap gap-row-gap">
         <Button>Agree</Button>
         <Button variant="secondary">Say more</Button>

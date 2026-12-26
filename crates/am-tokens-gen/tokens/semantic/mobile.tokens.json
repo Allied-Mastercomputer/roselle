@@ -1,0 +1,262 @@
+{
+  "mobile": {
+    "$description": "Sizes a phone app adds to the core: window classes, touch, rows, bars, sheets, page margins and where layouts stack under large system text. System insets (status bar, navigation bar, cutout, keyboard) are read at run time, never stored here.",
+    "window": {
+      "$type": "dimension",
+      "width-medium": {
+        "$value": {
+          "value": 600,
+          "unit": "px"
+        },
+        "$description": "From this window width up the layout is medium (a tablet in portrait, an unfolded phone); below it, compact (every phone in portrait)."
+      },
+      "width-expanded": {
+        "$value": {
+          "value": 840,
+          "unit": "px"
+        },
+        "$description": "From this window width up the layout is expanded (a tablet in landscape)."
+      },
+      "width-large": {
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        },
+        "$description": "From this window width up the layout is large (a large tablet)."
+      },
+      "height-medium": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "Below this window height the layout is compact in height (a phone in landscape)."
+      }
+    },
+    "touch": {
+      "$type": "dimension",
+      "target": {
+        "$value": "{primitive.size.touch}",
+        "$description": "The smallest tappable area; an icon smaller than this sits inside padding that brings its target to this size."
+      },
+      "gap": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "The least space between two touch targets."
+      }
+    },
+    "row": {
+      "$type": "dimension",
+      "one": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "A list row of one line."
+      },
+      "two": {
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        },
+        "$description": "A list row of two lines."
+      },
+      "three": {
+        "$value": {
+          "value": 88,
+          "unit": "px"
+        },
+        "$description": "A list row of three lines."
+      },
+      "icon": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "An icon at the head of a list row."
+      }
+    },
+    "bar": {
+      "$type": "dimension",
+      "top": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The top bar, under the status bar inset."
+      },
+      "bottom": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "The bottom navigation bar, above the navigation bar inset."
+      },
+      "icon": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "An icon in the top or bottom bar."
+      },
+      "indicator-width": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The pill behind the icon of the place shown in the bottom bar."
+      },
+      "indicator-height": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "The height of that pill."
+      }
+    },
+    "sheet": {
+      "handle-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "The drag handle at the top of a sheet."
+      },
+      "handle-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$description": "The widest a bottom sheet gets; wider windows centre it."
+      },
+      "detent-medium": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "The resting height of a half-open sheet, as a share of the window height; the other rest is full height."
+      }
+    },
+    "margin": {
+      "$type": "dimension",
+      "compact": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "The page edge margin in a compact-width window."
+      },
+      "medium": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "The page edge margin in a medium or wider window."
+      }
+    },
+    "text-scale": {
+      "stack": {
+        "$type": "number",
+        "$value": 1.35,
+        "$description": "At this system text scale and above, rows stack their parts vertically, the bottom bar shows icons only (a long press names them), and screens scroll rather than cut text."
+      }
+    },
+    "chip": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "A chip, a tag or a small pill on a phone; its touch area is the touch target around it."
+    },
+    "avatar": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "A list row's leading avatar, icon tile or thumbnail."
+    },
+    "switch": {
+      "$type": "dimension",
+      "width": {
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$description": "A switch's track."
+      },
+      "height": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "A switch's track; its touch area is the touch target around it."
+      },
+      "handle-off": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "The handle of a switch that is off."
+      },
+      "handle-on": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "The handle of a switch that is on."
+      },
+      "handle-pressed": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$description": "The handle under the finger."
+      }
+    },
+    "slider": {
+      "$type": "dimension",
+      "track": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "A slider's track."
+      },
+      "handle-width": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "A slider's handle, a bar across the track."
+      },
+      "handle-height": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "A slider's handle, tall enough to hold."
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "time": {
+        "$value": 5000,
+        "$description": "How long a toast without an action stays, in milliseconds. A reading time, so reduced motion leaves it alone."
+      },
+      "time-action": {
+        "$value": 10000,
+        "$description": "How long a toast with an action stays, in milliseconds, so there is time to reach it."
+      }
+    }
+  }
+}

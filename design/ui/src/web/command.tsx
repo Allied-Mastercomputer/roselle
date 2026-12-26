@@ -30,7 +30,7 @@ export function CommandInput({
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "flex h-shell-header w-full bg-transparent text-copy-14 outline-hidden placeholder:text-text-tertiary disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-shell-header w-full bg-transparent text-copy-14 outline-hidden placeholder:text-text-tertiary disabled:cursor-not-allowed disabled:opacity-disabled",
           className,
         )}
         {...props}
@@ -88,7 +88,7 @@ export function CommandItem({ className, ...props }: ComponentProps<typeof Comma
       data-slot="command-item"
       className={cn(
         menuRowBase,
-        "min-h-control-lg data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-surface-hover",
+        "min-h-control-lg data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-disabled data-[selected=true]:bg-surface-hover",
         className,
       )}
       {...props}
