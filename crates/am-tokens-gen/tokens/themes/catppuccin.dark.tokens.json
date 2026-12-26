@@ -3,7 +3,7 @@
     "color": {
       "catppuccin": {
         "$type": "color",
-        "$description": "Catppuccin Latte (light), Mocha (dark) (dark). Colours as published by catppuccin/palette, MIT, Copyright (c) 2021 Catppuccin; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.687 to 0.692; text.gloss fg3 lightness 0.687 to 0.692.",
+        "$description": "Catppuccin Latte (light), Mocha (dark) (dark). Colours as published by catppuccin/palette, MIT, Copyright (c) 2021 Catppuccin; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.687 to 0.692; text.gloss fg3 lightness 0.687 to 0.692; status.danger.solid red lightness 0.756 to 0.581.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -978,6 +978,26 @@
               0.423529,
               0.282353,
               0.360784
+            ]
+          }
+        },
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.717647,
+              0.337255,
+              0.45098
+            ]
+          }
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
             ]
           }
         }

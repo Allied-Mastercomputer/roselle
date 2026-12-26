@@ -58,18 +58,23 @@ export const RULES = [
   },
 ];
 
-/** The groups of a component library whose folders are `shared`, `web` and `mobile`, and the groups each may not take from. */
-const APART = { shared: ["web", "mobile"], web: ["mobile"], mobile: ["web"] };
+/** The groups of a component library whose folders are `shared`, `web`, `mobile` and `desktop`, and the groups each may not take from. */
+const APART = {
+  shared: ["web", "mobile", "desktop"],
+  web: ["mobile", "desktop"],
+  mobile: ["web", "desktop"],
+  desktop: ["web", "mobile"],
+};
 
 /** A context rendered as an element: only the newest React takes it, and the design tool loads the library in an older one. */
 const CONTEXT_ELEMENT = /<\w*Context\s+value=/;
 
 /**
- * The findings of a component library alone: a web part in a mobile component, or either in a shared one, and a context
+ * The findings of a component library alone: a part of one group in another, or of any in a shared one, and a context
  * rendered without its Provider.
  */
 export function lintGroups(text, file) {
-  const group = /\/ui\/src\/(shared|web|mobile)\//.exec(file.replaceAll("\\", "/"))?.[1];
+  const group = /\/ui\/src\/(shared|web|mobile|desktop)\//.exec(file.replaceAll("\\", "/"))?.[1];
   if (!group) return [];
   const other = new RegExp(`from\\s+"(?:\\.\\./|@allied/ui/)(${APART[group].join("|")})/[^"]+"`);
   return text.split("\n").flatMap((line, index) => {

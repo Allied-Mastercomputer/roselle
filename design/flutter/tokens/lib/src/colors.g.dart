@@ -48,6 +48,8 @@ class AlliedColors with Diagnosticable {
     required this.statusDangerFg,
     required this.statusDangerBg,
     required this.statusDangerBorder,
+    required this.statusDangerSolid,
+    required this.statusDangerOnSolid,
     required this.statusWarningFg,
     required this.statusWarningBg,
     required this.statusWarningBorder,
@@ -252,6 +254,12 @@ class AlliedColors with Diagnosticable {
 
   /// `color.status.danger.border`.
   final Color statusDangerBorder;
+
+  /// A filled ground for an act that cannot be missed: recording, stopping, removing for good.
+  final Color statusDangerSolid;
+
+  /// Text and icons on status.danger.solid.
+  final Color statusDangerOnSolid;
 
   /// `color.status.warning.fg`.
   final Color statusWarningFg;
@@ -568,6 +576,8 @@ class AlliedColors with Diagnosticable {
     Color? statusDangerFg,
     Color? statusDangerBg,
     Color? statusDangerBorder,
+    Color? statusDangerSolid,
+    Color? statusDangerOnSolid,
     Color? statusWarningFg,
     Color? statusWarningBg,
     Color? statusWarningBorder,
@@ -699,6 +709,8 @@ class AlliedColors with Diagnosticable {
       statusDangerFg: statusDangerFg ?? this.statusDangerFg,
       statusDangerBg: statusDangerBg ?? this.statusDangerBg,
       statusDangerBorder: statusDangerBorder ?? this.statusDangerBorder,
+      statusDangerSolid: statusDangerSolid ?? this.statusDangerSolid,
+      statusDangerOnSolid: statusDangerOnSolid ?? this.statusDangerOnSolid,
       statusWarningFg: statusWarningFg ?? this.statusWarningFg,
       statusWarningBg: statusWarningBg ?? this.statusWarningBg,
       statusWarningBorder: statusWarningBorder ?? this.statusWarningBorder,
@@ -837,6 +849,8 @@ class AlliedColors with Diagnosticable {
       statusDangerFg: Color.lerp(a.statusDangerFg, b.statusDangerFg, t)!,
       statusDangerBg: Color.lerp(a.statusDangerBg, b.statusDangerBg, t)!,
       statusDangerBorder: Color.lerp(a.statusDangerBorder, b.statusDangerBorder, t)!,
+      statusDangerSolid: Color.lerp(a.statusDangerSolid, b.statusDangerSolid, t)!,
+      statusDangerOnSolid: Color.lerp(a.statusDangerOnSolid, b.statusDangerOnSolid, t)!,
       statusWarningFg: Color.lerp(a.statusWarningFg, b.statusWarningFg, t)!,
       statusWarningBg: Color.lerp(a.statusWarningBg, b.statusWarningBg, t)!,
       statusWarningBorder: Color.lerp(a.statusWarningBorder, b.statusWarningBorder, t)!,
@@ -970,6 +984,8 @@ class AlliedColors with Diagnosticable {
     statusDangerFg,
     statusDangerBg,
     statusDangerBorder,
+    statusDangerSolid,
+    statusDangerOnSolid,
     statusWarningFg,
     statusWarningBg,
     statusWarningBorder,
@@ -1115,6 +1131,8 @@ class AlliedColors with Diagnosticable {
     properties.add(ColorProperty('statusDangerFg', statusDangerFg));
     properties.add(ColorProperty('statusDangerBg', statusDangerBg));
     properties.add(ColorProperty('statusDangerBorder', statusDangerBorder));
+    properties.add(ColorProperty('statusDangerSolid', statusDangerSolid));
+    properties.add(ColorProperty('statusDangerOnSolid', statusDangerOnSolid));
     properties.add(ColorProperty('statusWarningFg', statusWarningFg));
     properties.add(ColorProperty('statusWarningBg', statusWarningBg));
     properties.add(ColorProperty('statusWarningBorder', statusWarningBorder));

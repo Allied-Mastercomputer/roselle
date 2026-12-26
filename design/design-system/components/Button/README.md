@@ -8,7 +8,7 @@ A button; `asChild` renders its single child (a link, say) with the button's loo
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"warning" \| "link" \| "default" \| "secondary" \| "outline" \| "accent" \| "destructive" \| "ghost"` | `"default"` |  |
+| `variant` | `"link" \| "warning" \| "default" \| "secondary" \| "outline" \| "accent" \| "destructive" \| "ghost" \| "danger-solid"` | `"default"` |  |
 | `size` | `"default" \| "sm" \| "lg" \| "icon" \| "icon-sm" \| "icon-xs"` | `"default"` |  |
 | `asChild` | `boolean` | `false` |  |
 

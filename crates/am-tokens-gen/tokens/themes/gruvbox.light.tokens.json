@@ -1127,6 +1127,19 @@
               0.482353
             ]
           }
+        },
+        "solid": {
+          "$value": "{primitive.color.gruvbox.red}"
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ]
+          }
         }
       },
       "warning": {

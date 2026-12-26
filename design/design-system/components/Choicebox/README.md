@@ -10,7 +10,7 @@ A set of large choices of which one is picked; lays its items out in a grid. A p
 
 ### ChoiceboxItem
 
-One large choice: a title, a line under it, and the round mark on the right. `ChoiceboxItem` takes the props below and the props of radix-ui's `RadioGroup.Item` (except `title`): `value`, `asChild`, `checked`, `required`.
+One large choice: a title, a line under it, and the round mark on the right. `ChoiceboxItem` takes the props below and the props of radix-ui's `RadioGroup.Item` (except `title`): `asChild`, `value`, `checked`, `required`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

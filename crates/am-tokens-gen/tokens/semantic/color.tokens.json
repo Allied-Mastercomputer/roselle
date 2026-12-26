@@ -567,6 +567,24 @@
         },
         "border": {
           "$value": "{primitive.color.red.300}"
+        },
+        "solid": {
+          "$value": "{primitive.color.red.700}",
+          "$description": "A filled ground for an act that cannot be missed: recording, stopping, removing for good.",
+          "$extensions": {
+            "allied": {
+              "contrast": [
+                {
+                  "on": "color.status.danger.on-solid",
+                  "level": "body"
+                }
+              ]
+            }
+          }
+        },
+        "on-solid": {
+          "$value": "{primitive.color.neutral.50}",
+          "$description": "Text and icons on status.danger.solid."
         }
       },
       "warning": {

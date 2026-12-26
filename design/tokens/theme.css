@@ -109,6 +109,8 @@
   --color-status-danger-fg: var(--am-color-status-danger-fg);
   --color-status-danger-bg: var(--am-color-status-danger-bg);
   --color-status-danger-border: var(--am-color-status-danger-border);
+  --color-status-danger-solid: var(--am-color-status-danger-solid);
+  --color-status-danger-on-solid: var(--am-color-status-danger-on-solid);
   --color-status-warning-fg: var(--am-color-status-warning-fg);
   --color-status-warning-bg: var(--am-color-status-warning-bg);
   --color-status-warning-border: var(--am-color-status-warning-border);

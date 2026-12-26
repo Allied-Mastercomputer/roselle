@@ -27,7 +27,7 @@ const fontList = "crates/am-tokens-gen/fonts.json";
 const namespace = "Allied";
 
 /** The groups of components, each a folder of the package and of the stories, in the order the page lists them. */
-const groups = { shared: "Shared", web: "Web", mobile: "Mobile" };
+const groups = { shared: "Shared", web: "Web", mobile: "Mobile", desktop: "Desktop" };
 
 /** The folders under components/ that are written by hand, not by this build. */
 export const handWritten = ["Cover"];

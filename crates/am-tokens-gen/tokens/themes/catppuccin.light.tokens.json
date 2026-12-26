@@ -1316,6 +1316,19 @@
               0.658824
             ]
           }
+        },
+        "solid": {
+          "$value": "{primitive.color.catppuccin.red}"
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ]
+          }
         }
       },
       "warning": {

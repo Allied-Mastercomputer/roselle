@@ -22,6 +22,9 @@ enum ButtonVariant {
   /// It removes or ends something.
   destructive,
 
+  /// An act that cannot be missed, on a filled ground: recording, stopping (`danger-solid` in the web's component).
+  dangerSolid,
+
   /// It goes on in spite of a warning.
   warning,
 
@@ -221,6 +224,10 @@ class _Look {
         pressed ? c.statusDangerBorder : c.statusDangerBg,
         c.statusDangerFg,
         c.statusDangerBorder,
+      ),
+      ButtonVariant.dangerSolid => _Look(
+        thin(c.statusDangerSolid),
+        c.statusDangerOnSolid,
       ),
       ButtonVariant.warning => _Look(
         pressed ? c.statusWarningBorder : c.statusWarningBg,

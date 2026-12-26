@@ -80,6 +80,7 @@ final samples = <Sample>[
           ButtonVariant.outline,
           ButtonVariant.accent,
           ButtonVariant.destructive,
+          ButtonVariant.dangerSolid,
           ButtonVariant.warning,
           ButtonVariant.link,
         ])

@@ -3,7 +3,7 @@
     "color": {
       "tokyo-night": {
         "$type": "color",
-        "$description": "Tokyo Night Day (light), Night (dark) (dark). Colours as published by enkia/tokyo-night-vscode-theme, MIT, Copyright (c) 2018-present Enkia; colours as published in folke/tokyonight.nvim, Apache-2.0; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.589 to 0.679; text.gloss fg3 lightness 0.589 to 0.679; diff.line-number fg3 lightness 0.589 to 0.619; harness.thinking fg3 lightness 0.589 to 0.619; syntax.comment fg3 lightness 0.589 to 0.639; syntax.punctuation fg3 lightness 0.589 to 0.639; studio.chapter-draft fg3 lightness 0.589 to 0.639.",
+        "$description": "Tokyo Night Day (light), Night (dark) (dark). Colours as published by enkia/tokyo-night-vscode-theme, MIT, Copyright (c) 2018-present Enkia; colours as published in folke/tokyonight.nvim, Apache-2.0; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.589 to 0.679; text.gloss fg3 lightness 0.589 to 0.679; status.danger.solid red lightness 0.723 to 0.583; diff.line-number fg3 lightness 0.589 to 0.619; harness.thinking fg3 lightness 0.589 to 0.619; syntax.comment fg3 lightness 0.589 to 0.639; syntax.punctuation fg3 lightness 0.589 to 0.639; studio.chapter-draft fg3 lightness 0.589 to 0.639.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -1013,6 +1013,26 @@
               0.419608,
               0.247059,
               0.305882
+            ]
+          }
+        },
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.776471,
+              0.290196,
+              0.396078
+            ]
+          }
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
             ]
           }
         }

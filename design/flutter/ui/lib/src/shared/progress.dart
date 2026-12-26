@@ -4,13 +4,36 @@ import 'package:flutter/widgets.dart';
 import '../motion.dart';
 import '../theme.dart';
 
+/// How good it is that a bar is full.
+enum ProgressTone {
+  /// It only moves on.
+  accent,
+
+  /// Good.
+  success,
+
+  /// It needs a look, as a disk that runs full.
+  warning,
+
+  /// Bad.
+  danger,
+}
+
 /// A bar that fills to [value] percent; [label] says of what.
 class Progress extends StatelessWidget {
   /// A bar at [value], 0 to 100.
-  const Progress({required this.value, required this.label, super.key});
+  const Progress({
+    required this.value,
+    required this.label,
+    this.tone = ProgressTone.accent,
+    super.key,
+  });
 
   /// How far it is, 0 to 100.
   final double value;
+
+  /// How good that is.
+  final ProgressTone tone;
 
   /// What moves on, for assistive technology.
   final String label;
@@ -36,7 +59,12 @@ class Progress extends StatelessWidget {
               widthFactor: share,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: c.accentDefault,
+                  color: switch (tone) {
+                    ProgressTone.accent => c.accentDefault,
+                    ProgressTone.success => c.statusSuccessFg,
+                    ProgressTone.warning => c.statusWarningFg,
+                    ProgressTone.danger => c.statusDangerFg,
+                  },
                   borderRadius: BorderRadius.circular(AlliedRadius.pill),
                 ),
               ),

@@ -79,6 +79,10 @@ pub struct Roles<C = TermPaint> {
     pub status_danger_bg: C,
     /// `color.status.danger.border`.
     pub status_danger_border: C,
+    /// A filled ground for an act that cannot be missed: recording, stopping, removing for good.
+    pub status_danger_solid: C,
+    /// Text and icons on status.danger.solid.
+    pub status_danger_on_solid: C,
     /// `color.status.warning.fg`.
     pub status_warning_fg: C,
     /// `color.status.warning.bg`.
@@ -305,6 +309,8 @@ impl<C: Copy> Roles<C> {
         "status.danger.fg",
         "status.danger.bg",
         "status.danger.border",
+        "status.danger.solid",
+        "status.danger.on-solid",
         "status.warning.fg",
         "status.warning.bg",
         "status.warning.border",
@@ -441,6 +447,8 @@ impl<C: Copy> Roles<C> {
             status_danger_fg: f(self.status_danger_fg),
             status_danger_bg: f(self.status_danger_bg),
             status_danger_border: f(self.status_danger_border),
+            status_danger_solid: f(self.status_danger_solid),
+            status_danger_on_solid: f(self.status_danger_on_solid),
             status_warning_fg: f(self.status_warning_fg),
             status_warning_bg: f(self.status_warning_bg),
             status_warning_border: f(self.status_warning_border),
@@ -577,6 +585,8 @@ impl<C: Copy> Roles<C> {
             ("status.danger.fg", self.status_danger_fg),
             ("status.danger.bg", self.status_danger_bg),
             ("status.danger.border", self.status_danger_border),
+            ("status.danger.solid", self.status_danger_solid),
+            ("status.danger.on-solid", self.status_danger_on_solid),
             ("status.warning.fg", self.status_warning_fg),
             ("status.warning.bg", self.status_warning_bg),
             ("status.warning.border", self.status_warning_border),

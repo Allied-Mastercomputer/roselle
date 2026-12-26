@@ -2,6 +2,121 @@
 // Generated from @allied/ui; edit the components there.
 import type * as React from "react";
 
+// floating-card
+
+/**
+ * A card that stands in a corner of the screen, over every window, for something just made: its picture, its name with a
+ * `detail`, and what can be done with it. It asks nothing and can be left alone; the app decides when it goes.
+ */
+export interface FloatingCardProps {
+  /**
+   * The picture; it takes the card's full width.
+   */
+  media?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  title: string;
+  detail?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Small buttons, the main one first.
+   */
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  closeLabel: string;
+  onClose: () => void;
+}
+export declare function FloatingCard(props: FloatingCardProps): React.JSX.Element;
+
+// swatch-picker
+
+/**
+ * One colour to pick.
+ */
+export declare const Swatch: any;
+
+/**
+ * One colour of a few, each a round dot, with a ring around the picked one.
+ */
+export interface SwatchPickerProps {
+  /**
+   * What the colour is for, for assistive technology.
+   */
+  label: string;
+  swatches: readonly Swatch[];
+  value: string;
+  onValueChange: (value: string) => void;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+export declare function SwatchPicker(props: SwatchPickerProps): React.JSX.Element;
+
+// title-bar
+
+/**
+ * The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the
+ * window's own `actions`, then minimise and close. An empty stretch of it moves the window.
+ */
+export interface TitleBarProps {
+  icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  title: string;
+  /**
+   * What the window is doing, a `Badge` or a short text.
+   */
+  status?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * The name of the button that minimises, for assistive technology.
+   */
+  minimizeLabel?: string;
+  /**
+   * Minimises the window; without it there is no such button, as in a dialog.
+   */
+  onMinimize?: () => void;
+  closeLabel: string;
+  onClose: () => void;
+}
+export declare function TitleBar(props: TitleBarProps): React.JSX.Element;
+
+// toolbar
+
+/**
+ * Tools that float over what they work on, in one row: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
+ * the end, with a `ToolbarSeparator` between groups. Tab enters and leaves it, the arrow keys move inside.
+ */
+export interface ToolbarProps extends React.ComponentPropsWithRef<"div"> {
+  dir?: Direction;
+  asChild?: boolean;
+  orientation?: Orientation;
+  loop?: boolean;
+  /**
+   * The toolbar's name for assistive technology.
+   */
+  label: string;
+}
+export declare function Toolbar(props: ToolbarProps): React.JSX.Element;
+
+/**
+ * The line between two groups of tools.
+ */
+export interface ToolbarSeparatorProps {}
+export declare function ToolbarSeparator(props: ToolbarSeparatorProps): React.JSX.Element;
+
+/**
+ * One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it
+ * the label is the tooltip. `pressed` marks the tool in use, or one that is on; leave it out for a tool that acts once.
+ */
+export interface ToolButtonProps extends React.ComponentPropsWithRef<"button"> {
+  asChild?: boolean;
+  icon: ReactNode;
+  label: string;
+  /**
+   * @default false
+   */
+  showLabel?: boolean;
+  pressed?: boolean;
+}
+export declare function ToolButton(props: ToolButtonProps): React.JSX.Element;
+
 // action-bar
 
 /**
@@ -523,7 +638,7 @@ export declare function Badge(props: BadgeProps): React.JSX.Element;
 /**
  * The classes of a button by variant and size, for elements that look like one.
  */
-export declare const buttonVariants: (props?: (ConfigVariants<{ variant: { default: string; secondary: string; outline: string; ghost: string; destructive: string; warning: string; accent: string; link: string; }; size: { sm: string; default: string; lg: string; icon: string; "icon-sm": string; "icon-xs": string; }; }> & ClassProp) | undefined) => string;
+export declare const buttonVariants: (props?: (ConfigVariants<{ variant: { default: string; secondary: string; outline: string; ghost: string; destructive: string; warning: string; "danger-solid": string; accent: string; link: string; }; size: { sm: string; default: string; lg: string; icon: string; "icon-sm": string; "icon-xs": string; }; }> & ClassProp) | undefined) => string;
 
 /**
  * A button; `asChild` renders its single child (a link, say) with the button's look.
@@ -532,7 +647,7 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "default"
    */
-  variant?: "warning" | "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "ghost";
+  variant?: "link" | "warning" | "default" | "secondary" | "outline" | "accent" | "destructive" | "ghost" | "danger-solid";
   /**
    * @default "default"
    */
@@ -982,7 +1097,7 @@ export interface GaugeProps {
   /**
    * @default "auto"
    */
-  tone?: "warning" | "danger" | "auto" | "success" | "accent";
+  tone?: "auto" | "warning" | "danger" | "success" | "accent";
   /**
    * @default false
    */
@@ -1059,7 +1174,7 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "ghost"
    */
-  variant?: "warning" | "link" | "default" | "secondary" | "outline" | "accent" | "destructive" | "ghost";
+  variant?: "link" | "warning" | "default" | "secondary" | "outline" | "accent" | "destructive" | "ghost" | "danger-solid";
   /**
    * @default "icon"
    */
@@ -1240,13 +1355,17 @@ export declare function Note(props: NoteProps): React.JSX.Element;
 // progress
 
 /**
- * A bar that fills to `value` percent.
+ * A bar that fills to `value` percent; `tone` says how good that is, as for a disk that runs full.
  */
 export interface ProgressProps extends React.ComponentPropsWithRef<"div"> {
   value?: number;
   max?: number;
   getValueLabel?: (value: number, max: number) => string;
   asChild?: boolean;
+  /**
+   * @default "accent"
+   */
+  tone?: "warning" | "danger" | "success" | "accent";
 }
 export declare function Progress(props: ProgressProps): React.JSX.Element;
 
@@ -2257,8 +2376,8 @@ export declare function Choicebox(props: ChoiceboxProps): React.JSX.Element;
  * One large choice: a title, a line under it, and the round mark on the right.
  */
 export interface ChoiceboxItemProps extends React.ComponentPropsWithRef<"button"> {
-  value: string;
   asChild?: boolean;
+  value: string;
   checked?: boolean;
   required?: boolean;
   title: ReactNode;
@@ -2800,9 +2919,9 @@ export declare function DropdownMenuGroup(props: DropdownMenuGroupProps): React.
  * One item; `inset` lines it up with items that carry an indicator.
  */
 export interface DropdownMenuItemProps extends React.ComponentPropsWithRef<"div"> {
-  disabled?: boolean;
   onSelect?: (event: Event) => void;
   asChild?: boolean;
+  disabled?: boolean;
   textValue?: string;
   inset?: boolean;
   /**
@@ -2816,9 +2935,9 @@ export declare function DropdownMenuItem(props: DropdownMenuItemProps): React.JS
  * An item that toggles on and off.
  */
 export interface DropdownMenuCheckboxItemProps extends React.ComponentPropsWithRef<"div"> {
-  disabled?: boolean;
   onSelect?: (event: Event) => void;
   asChild?: boolean;
+  disabled?: boolean;
   checked?: CheckedState;
   onCheckedChange?: (checked: boolean) => void;
   textValue?: string;
@@ -2829,8 +2948,8 @@ export declare function DropdownMenuCheckboxItem(props: DropdownMenuCheckboxItem
  * A set of items of which one is chosen.
  */
 export interface DropdownMenuRadioGroupProps extends React.ComponentPropsWithRef<"div"> {
-  value?: string;
   asChild?: boolean;
+  value?: string;
   onValueChange?: (value: string) => void;
 }
 export declare function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): React.JSX.Element;
@@ -2839,10 +2958,10 @@ export declare function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProp
  * One choice of a radio group.
  */
 export interface DropdownMenuRadioItemProps extends React.ComponentPropsWithRef<"div"> {
-  disabled?: boolean;
-  value: string;
   onSelect?: (event: Event) => void;
   asChild?: boolean;
+  disabled?: boolean;
+  value: string;
   textValue?: string;
 }
 export declare function DropdownMenuRadioItem(props: DropdownMenuRadioItemProps): React.JSX.Element;
@@ -2885,8 +3004,8 @@ export declare function DropdownMenuSub(props: DropdownMenuSubProps): React.JSX.
  * The item that opens a nested menu.
  */
 export interface DropdownMenuSubTriggerProps extends React.ComponentPropsWithRef<"div"> {
-  disabled?: boolean;
   asChild?: boolean;
+  disabled?: boolean;
   textValue?: string;
   inset?: boolean;
 }

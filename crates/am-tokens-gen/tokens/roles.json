@@ -112,6 +112,8 @@
   "status.danger.fg": "red",
   "status.danger.bg": "mix(bg0,red,0.12)",
   "status.danger.border": "mix(bg0,red,0.4)",
+  "status.danger.solid": "red",
+  "status.danger.on-solid": "#ffffff",
   "status.warning.fg": "orange",
   "status.warning.bg": "mix(bg0,orange,0.12)",
   "status.warning.border": "mix(bg0,orange,0.4)",

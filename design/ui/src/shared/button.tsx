@@ -18,6 +18,8 @@ export const buttonVariants = cva(
           "border border-status-danger-border bg-status-danger-bg text-status-danger-fg hover:bg-status-danger-bg/veil active:bg-status-danger-border",
         warning:
           "border border-status-warning-border bg-status-warning-bg text-status-warning-fg hover:bg-status-warning-bg/veil active:bg-status-warning-border",
+        "danger-solid":
+          "bg-status-danger-solid text-status-danger-on-solid hover:bg-status-danger-solid/hover active:bg-status-danger-solid/pressed",
         accent: "bg-accent-default text-text-on-accent hover:bg-accent-strong active:bg-accent-strong active:opacity-hover",
         link: "h-auto px-0 text-text-link underline-offset-4 hover:underline active:underline",
       },

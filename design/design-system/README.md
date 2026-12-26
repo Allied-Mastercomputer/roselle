@@ -24,6 +24,11 @@ The components come in three groups, the first word of each card:
 
 A mobile board uses Shared and Mobile components, a web board Shared and Web ones; neither draws a control by hand.
 
+- **Desktop**: only for an app with a window of its own: `TitleBar`, the `Toolbar` that floats over what it works on with its
+  `ToolButton`s, `SwatchPicker`, and the `FloatingCard` in a corner of the screen. Like the mobile group they are a design:
+  an app in another toolkit writes them again from their cards. A desktop board uses Shared, Desktop and, for settings and
+  keys, Web ones.
+
 ## Mobile screens
 
 A phone screen follows the habits of Android and iOS, never a web page made narrow. One look serves both; sizes come from

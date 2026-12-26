@@ -1,0 +1,47 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ArrowUpRightIcon, CheckIcon, DropletIcon, SquareIcon, TypeIcon, UndoIcon } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@allied/ui/button";
+import { Toolbar, ToolbarSeparator, ToolButton } from "@allied/ui/desktop/toolbar";
+
+const meta: Meta = { title: "Desktop/Toolbar", component: Toolbar };
+export default meta;
+
+const tools = [
+  { value: "box", label: "Box", icon: <SquareIcon aria-hidden /> },
+  { value: "arrow", label: "Arrow", icon: <ArrowUpRightIcon aria-hidden /> },
+  { value: "text", label: "Text", icon: <TypeIcon aria-hidden /> },
+  { value: "blur", label: "Blur", icon: <DropletIcon aria-hidden /> },
+];
+
+function Tools({ showLabel = false }: { readonly showLabel?: boolean }) {
+  const [tool, setTool] = useState("arrow");
+  return (
+    <Toolbar label="Drawing">
+      {tools.map(({ value, label, icon }) => (
+        <ToolButton
+          key={value}
+          icon={icon}
+          label={label}
+          showLabel={showLabel}
+          pressed={tool === value}
+          onClick={() => {
+            setTool(value);
+          }}
+        />
+      ))}
+      <ToolbarSeparator />
+      <ToolButton icon={<UndoIcon aria-hidden />} label="Undo" showLabel={showLabel} disabled />
+      <Button size="lg">
+        <CheckIcon aria-hidden />
+        Done
+      </Button>
+    </Toolbar>
+  );
+}
+
+/** Icons alone; each label is a tooltip. */
+export const Icons: StoryObj = { render: () => <Tools /> };
+
+/** With the label under each icon. */
+export const Labelled: StoryObj = { render: () => <Tools showLabel /> };

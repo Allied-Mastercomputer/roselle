@@ -3,7 +3,7 @@
     "color": {
       "rose-pine": {
         "$type": "color",
-        "$description": "Rosé Pine Dawn (light), Main (dark) (dark). Colours as published by rose-pine/rose-pine-palette, MIT, Copyright (c) mvllow; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.538 to 0.648; text.gloss fg3 lightness 0.538 to 0.648; status.running.fg blue lightness 0.528 to 0.623; diff.line-number fg3 lightness 0.538 to 0.613; harness.thinking fg3 lightness 0.538 to 0.613; syntax.comment fg3 lightness 0.538 to 0.628; syntax.function blue lightness 0.528 to 0.618; syntax.punctuation fg3 lightness 0.538 to 0.628; tool.read blue lightness 0.528 to 0.618; studio.finding-note blue lightness 0.528 to 0.618; studio.chapter-draft fg3 lightness 0.538 to 0.628.",
+        "$description": "Rosé Pine Dawn (light), Main (dark) (dark). Colours as published by rose-pine/rose-pine-palette, MIT, Copyright (c) mvllow; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.tertiary fg3 lightness 0.538 to 0.648; text.gloss fg3 lightness 0.538 to 0.648; status.running.fg blue lightness 0.528 to 0.623; status.danger.solid red lightness 0.698 to 0.583; diff.line-number fg3 lightness 0.538 to 0.613; harness.thinking fg3 lightness 0.538 to 0.613; syntax.comment fg3 lightness 0.538 to 0.628; syntax.function blue lightness 0.528 to 0.618; syntax.punctuation fg3 lightness 0.538 to 0.628; tool.read blue lightness 0.528 to 0.618; studio.finding-note blue lightness 0.528 to 0.618; studio.chapter-draft fg3 lightness 0.538 to 0.628.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -1041,6 +1041,26 @@
               0.4,
               0.223529,
               0.301961
+            ]
+          }
+        },
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.764706,
+              0.294118,
+              0.439216
+            ]
+          }
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
             ]
           }
         }

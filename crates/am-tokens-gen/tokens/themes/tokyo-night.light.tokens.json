@@ -3,7 +3,7 @@
     "color": {
       "tokyo-night": {
         "$type": "color",
-        "$description": "Tokyo Night Day (light), Night (dark) (light). Colours as published by enkia/tokyo-night-vscode-theme, MIT, Copyright (c) 2018-present Enkia; colours as published in folke/tokyonight.nvim, Apache-2.0; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.primary fg1 lightness 0.512 to 0.397; text.secondary fg2 lightness 0.565 to 0.415; text.tertiary fg3 lightness 0.555 to 0.415; text.link accent lightness 0.600 to 0.415; text.section accent lightness 0.600 to 0.415; text.gloss fg3 lightness 0.555 to 0.415; line.focus accent lightness 0.600 to 0.570; status.waiting.fg yellow lightness 0.553 to 0.473; status.running.fg blue lightness 0.600 to 0.480; status.success.fg green lightness 0.525 to 0.460; status.danger.fg red lightness 0.634 to 0.469; status.warning.fg orange lightness 0.565 to 0.480; status.info.fg cyan lightness 0.514 to 0.459; diff.hunk accent lightness 0.600 to 0.505; diff.line-number fg3 lightness 0.555 to 0.505; gutter.block red lightness 0.634 to 0.629; harness.approval yellow lightness 0.553 to 0.503; harness.thinking fg3 lightness 0.555 to 0.505; chart.4 red lightness 0.634 to 0.629; syntax.keyword purple lightness 0.515 to 0.490; syntax.string green lightness 0.525 to 0.465; syntax.comment fg3 lightness 0.555 to 0.475; syntax.number orange lightness 0.565 to 0.485; syntax.function blue lightness 0.600 to 0.480; syntax.type cyan lightness 0.514 to 0.464; syntax.variable fg1 lightness 0.512 to 0.477; syntax.operator fg2 lightness 0.565 to 0.475; syntax.punctuation fg3 lightness 0.555 to 0.475; syntax.constant orange lightness 0.565 to 0.485; syntax.builtin purple lightness 0.515 to 0.490; syntax.property fg2 lightness 0.565 to 0.475; syntax.attribute cyan lightness 0.514 to 0.464; syntax.tag red lightness 0.634 to 0.469; syntax.parameter yellow lightness 0.553 to 0.473; syntax.escape cyan lightness 0.514 to 0.464; markdown.heading computed lightness 0.578 to 0.478; markdown.code red lightness 0.634 to 0.469; markdown.quote fg2 lightness 0.565 to 0.475; markdown.list-marker accent lightness 0.600 to 0.480; tool.exec orange lightness 0.565 to 0.485; tool.read blue lightness 0.600 to 0.480; tool.write green lightness 0.525 to 0.465; tool.web cyan lightness 0.514 to 0.464; tool.task accent lightness 0.600 to 0.480; agent.subagent cyan lightness 0.514 to 0.464; agent.plan-mode purple lightness 0.515 to 0.490; studio.finding-block red lightness 0.634 to 0.469; studio.finding-warn orange lightness 0.565 to 0.485; studio.finding-note blue lightness 0.600 to 0.480; studio.chapter-draft fg3 lightness 0.555 to 0.475; studio.chapter-review yellow lightness 0.553 to 0.473; studio.chapter-done green lightness 0.525 to 0.465; accent.default accent lightness 0.600 to 0.505; status.danger.fg computed lightness 0.497 to 0.492.",
+        "$description": "Tokyo Night Day (light), Night (dark) (light). Colours as published by enkia/tokyo-night-vscode-theme, MIT, Copyright (c) 2018-present Enkia; colours as published in folke/tokyonight.nvim, Apache-2.0; see THIRD-PARTY.md. Roles the declared contrast pairs moved: text.primary fg1 lightness 0.512 to 0.397; text.secondary fg2 lightness 0.565 to 0.415; text.tertiary fg3 lightness 0.555 to 0.415; text.link accent lightness 0.600 to 0.415; text.section accent lightness 0.600 to 0.415; text.gloss fg3 lightness 0.555 to 0.415; line.focus accent lightness 0.600 to 0.570; status.waiting.fg yellow lightness 0.553 to 0.473; status.running.fg blue lightness 0.600 to 0.480; status.success.fg green lightness 0.525 to 0.460; status.danger.fg red lightness 0.634 to 0.469; status.danger.solid red lightness 0.634 to 0.594; status.warning.fg orange lightness 0.565 to 0.480; status.info.fg cyan lightness 0.514 to 0.459; diff.hunk accent lightness 0.600 to 0.505; diff.line-number fg3 lightness 0.555 to 0.505; gutter.block red lightness 0.634 to 0.629; harness.approval yellow lightness 0.553 to 0.503; harness.thinking fg3 lightness 0.555 to 0.505; chart.4 red lightness 0.634 to 0.629; syntax.keyword purple lightness 0.515 to 0.490; syntax.string green lightness 0.525 to 0.465; syntax.comment fg3 lightness 0.555 to 0.475; syntax.number orange lightness 0.565 to 0.485; syntax.function blue lightness 0.600 to 0.480; syntax.type cyan lightness 0.514 to 0.464; syntax.variable fg1 lightness 0.512 to 0.477; syntax.operator fg2 lightness 0.565 to 0.475; syntax.punctuation fg3 lightness 0.555 to 0.475; syntax.constant orange lightness 0.565 to 0.485; syntax.builtin purple lightness 0.515 to 0.490; syntax.property fg2 lightness 0.565 to 0.475; syntax.attribute cyan lightness 0.514 to 0.464; syntax.tag red lightness 0.634 to 0.469; syntax.parameter yellow lightness 0.553 to 0.473; syntax.escape cyan lightness 0.514 to 0.464; markdown.heading computed lightness 0.578 to 0.478; markdown.code red lightness 0.634 to 0.469; markdown.quote fg2 lightness 0.565 to 0.475; markdown.list-marker accent lightness 0.600 to 0.480; tool.exec orange lightness 0.565 to 0.485; tool.read blue lightness 0.600 to 0.480; tool.write green lightness 0.525 to 0.465; tool.web cyan lightness 0.514 to 0.464; tool.task accent lightness 0.600 to 0.480; agent.subagent cyan lightness 0.514 to 0.464; agent.plan-mode purple lightness 0.515 to 0.490; studio.finding-block red lightness 0.634 to 0.469; studio.finding-warn orange lightness 0.565 to 0.485; studio.finding-note blue lightness 0.600 to 0.480; studio.chapter-draft fg3 lightness 0.555 to 0.475; studio.chapter-review yellow lightness 0.553 to 0.473; studio.chapter-done green lightness 0.525 to 0.465; accent.default accent lightness 0.600 to 0.505; status.danger.fg computed lightness 0.497 to 0.492.",
         "bg0": {
           "$value": {
             "colorSpace": "srgb",
@@ -1328,6 +1328,26 @@
               0.952941,
               0.647059,
               0.698039
+            ]
+          }
+        },
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.901961,
+              0.058824,
+              0.352941
+            ]
+          }
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
             ]
           }
         }

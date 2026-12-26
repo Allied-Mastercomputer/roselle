@@ -10,6 +10,7 @@
     "./highlight": "./src/shared/highlight.ts",
     "./web/code-view": "./src/web/code-view.ts",
     "./web/*": "./src/web/*.tsx",
+    "./desktop/*": "./src/desktop/*.tsx",
     "./mobile/styles": "./src/mobile/styles.ts",
     "./mobile/*": "./src/mobile/*.tsx",
     "./*": "./src/shared/*.tsx"

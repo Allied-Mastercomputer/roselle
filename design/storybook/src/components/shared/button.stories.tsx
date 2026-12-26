@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpIcon, PlusIcon } from "lucide-react";
 import { Button } from "@allied/ui/button";
 
-const variants = ["default", "secondary", "outline", "ghost", "accent", "destructive", "warning", "link"] as const;
+const variants = ["default", "secondary", "outline", "ghost", "accent", "destructive", "danger-solid", "warning", "link"] as const;
 
 const meta: Meta<typeof Button> = {
   title: "Shared/Button",

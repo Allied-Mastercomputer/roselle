@@ -26,7 +26,7 @@ A group of related items. `DropdownMenuGroup` takes the props of radix-ui's `Dro
 
 ### DropdownMenuItem
 
-One item; `inset` lines it up with items that carry an indicator. `DropdownMenuItem` takes the props below and the props of radix-ui's `DropdownMenu.Item`: `disabled`, `onSelect`, `asChild`, `textValue`.
+One item; `inset` lines it up with items that carry an indicator. `DropdownMenuItem` takes the props below and the props of radix-ui's `DropdownMenu.Item`: `onSelect`, `asChild`, `disabled`, `textValue`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -35,15 +35,15 @@ One item; `inset` lines it up with items that carry an indicator. `DropdownMenuI
 
 ### DropdownMenuCheckboxItem
 
-An item that toggles on and off. `DropdownMenuCheckboxItem` takes the props of radix-ui's `DropdownMenu.CheckboxItem`: `disabled`, `onSelect`, `asChild`, `checked`, `onCheckedChange`, `textValue`.
+An item that toggles on and off. `DropdownMenuCheckboxItem` takes the props of radix-ui's `DropdownMenu.CheckboxItem`: `onSelect`, `asChild`, `disabled`, `checked`, `onCheckedChange`, `textValue`.
 
 ### DropdownMenuRadioGroup
 
-A set of items of which one is chosen. `DropdownMenuRadioGroup` takes the props of radix-ui's `DropdownMenu.RadioGroup`: `value`, `asChild`, `onValueChange`.
+A set of items of which one is chosen. `DropdownMenuRadioGroup` takes the props of radix-ui's `DropdownMenu.RadioGroup`: `asChild`, `value`, `onValueChange`.
 
 ### DropdownMenuRadioItem
 
-One choice of a radio group. `DropdownMenuRadioItem` takes the props of radix-ui's `DropdownMenu.RadioItem`: `disabled`, `value`, `onSelect`, `asChild`, `textValue`.
+One choice of a radio group. `DropdownMenuRadioItem` takes the props of radix-ui's `DropdownMenu.RadioItem`: `onSelect`, `asChild`, `disabled`, `value`, `textValue`.
 
 ### DropdownMenuLabel
 
@@ -67,7 +67,7 @@ A nested menu. `DropdownMenuSub` takes the props of radix-ui's `DropdownMenu.Sub
 
 ### DropdownMenuSubTrigger
 
-The item that opens a nested menu. `DropdownMenuSubTrigger` takes the props below and the props of radix-ui's `DropdownMenu.SubTrigger`: `disabled`, `asChild`, `textValue`.
+The item that opens a nested menu. `DropdownMenuSubTrigger` takes the props below and the props of radix-ui's `DropdownMenu.SubTrigger`: `asChild`, `disabled`, `textValue`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

@@ -1071,6 +1071,19 @@
               0.670588
             ]
           }
+        },
+        "solid": {
+          "$value": "{primitive.color.github.red}"
+        },
+        "on-solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ]
+          }
         }
       },
       "warning": {

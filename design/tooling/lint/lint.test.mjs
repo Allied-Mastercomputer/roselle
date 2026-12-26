@@ -41,10 +41,12 @@ test("a primitive token is refused, a semantic one is not", () => {
   assert.deepEqual(rules("const x = 'var(--am-density-row-gap)';"), []);
 });
 
-test("web and mobile components stay apart, and shared ones stand alone", () => {
+test("the groups of components stay apart, and shared ones stand alone", () => {
   const found = (group, from) => lintGroups(`import { X } from "${from}";`, `design/ui/src/${group}/x.tsx`).map((f) => f.rule);
   assert.deepEqual(found("mobile", "../web/table"), ["group-import"]);
   assert.deepEqual(found("web", "../mobile/top-bar"), ["group-import"]);
+  assert.deepEqual(found("desktop", "../web/table"), ["group-import"]);
+  assert.deepEqual(found("shared", "../desktop/toolbar"), ["group-import"]);
   assert.deepEqual(found("shared", "../web/table"), ["group-import"]);
   assert.deepEqual(found("shared", "@allied/ui/mobile/top-bar"), ["group-import"]);
   assert.deepEqual(found("mobile", "../shared/button"), []);
