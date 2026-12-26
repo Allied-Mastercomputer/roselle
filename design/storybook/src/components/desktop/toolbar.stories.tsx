@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRightIcon, CheckIcon, DropletIcon, SquareIcon, TypeIcon, UndoIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@allied/ui/button";
-import { Toolbar, ToolbarSeparator, ToolbarStatus, ToolButton } from "@allied/ui/desktop/toolbar";
+import { Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, ToolButton } from "@allied/ui/desktop/toolbar";
 
 const meta: Meta = { title: "Desktop/Toolbar", component: Toolbar };
 export default meta;
@@ -18,6 +18,7 @@ function Tools({ showLabel = false }: { readonly showLabel?: boolean }) {
   const [tool, setTool] = useState("arrow");
   return (
     <Toolbar label="Drawing">
+      <ToolbarGrip label="Move the toolbar" />
       {tools.map(({ value, label, icon }) => (
         <ToolButton
           key={value}

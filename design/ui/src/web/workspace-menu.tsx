@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { Input } from "../shared/input";
-import { focusRing } from "../shared/styles";
+import { focusRing, overlayGround } from "../shared/styles";
 
 /** One workspace in the list: its name, where it lives, and a note (when it was opened, a warning). */
 export type WorkspaceEntry = {
@@ -53,7 +53,7 @@ export function WorkspaceMenu({
     <div
       data-slot="workspace-menu"
       className={cn(
-        "flex w-popover-width flex-col overflow-hidden rounded-overlay border border-line-subtle bg-surface-overlay shadow-menu",
+        `flex w-popover-width flex-col overflow-hidden rounded-overlay border border-line-subtle ${overlayGround} shadow-menu`,
         className,
       )}
     >

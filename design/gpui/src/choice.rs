@@ -3,11 +3,11 @@
 use std::rc::Rc;
 
 use gpui_kit::{
-    App, ClickEvent, ElementId, Hsla, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
-    StatefulInteractiveElement, Styled, Window, anchored, deferred, div, prelude::FluentBuilder,
+    App, ClickEvent, ElementId, Hsla, InteractiveElement, IntoElement, MouseButton, ParentElement, RenderOnce,
+    SharedString, StatefulInteractiveElement, Styled, Window, anchored, deferred, div, prelude::FluentBuilder,
 };
 
-use super::{Change, Icon, Look, Styling, shadows};
+use super::{Change, Icon, Look, Styling, found_by, shadows};
 
 /// One of a few, all in sight.
 #[derive(IntoElement)]
@@ -61,6 +61,7 @@ impl RenderOnce for Segmented {
                 let (on, change) = (i == self.chosen, self.change.clone());
                 div()
                     .id(ElementId::from(SharedString::from(format!("{}-{i}", self.id))))
+                    .debug_selector(|| found_by(&label, self.disabled))
                     .flex()
                     .items_center()
                     .justify_center()
@@ -102,6 +103,7 @@ impl RenderOnce for Switch {
         let look = Look::of(cx);
         let (c, d, on, change) = (&look.color, &look.density, self.on, self.change);
         div()
+            .debug_selector(|| self.id.to_string())
             .id(self.id)
             .flex()
             .flex_none()
@@ -148,6 +150,7 @@ impl RenderOnce for Checkbox {
         let (c, d, on, change) = (&look.color, &look.density, self.on, self.change);
         div()
             .id(self.id)
+            .debug_selector(|| self.label.to_string())
             .flex()
             .items_center()
             .gap(d.row_gap)
@@ -170,6 +173,15 @@ impl RenderOnce for Checkbox {
             .child(self.label)
             .on_click(move |_: &ClickEvent, window, cx| change(&!on, window, cx))
     }
+}
+
+/// What a press of the mouse did to an open menu, so that the click it becomes does not open the menu again.
+#[derive(Default)]
+struct Press {
+    /// The press handled right now shut the menu.
+    shut_now: bool,
+    /// It was on the field itself.
+    shut_here: bool,
 }
 
 /// One of several, shown when asked for.
@@ -197,10 +209,16 @@ impl RenderOnce for Select {
         let look = Look::of(cx);
         let (c, d) = (&look.color, &look.density);
         let open = window.use_keyed_state(ElementId::from(self.id.clone()), cx, |_, _| false);
+        let press =
+            window.use_keyed_state(ElementId::from(SharedString::from(format!("{}-press", self.id))), cx, |_, _| {
+                Press::default()
+            });
         let (flip, away) = (open.clone(), open.clone());
+        let (pressed, clicked, left) = (press.clone(), press.clone(), press);
         let label = self.options.get(self.chosen).cloned().unwrap_or_default();
         let field = div()
             .id(ElementId::from(SharedString::from(format!("{}-field", self.id))))
+            .debug_selector(|| self.id.to_string())
             .flex()
             .items_center()
             .justify_between()
@@ -220,7 +238,14 @@ impl RenderOnce for Select {
             .focus_visible(|s| s.border_color(c.line_focus))
             .child(div().flex_1().min_w_0().truncate().child(label))
             .child(Icon::Chevron.draw(d.icon, c.text_tertiary))
+            .on_mouse_down(MouseButton::Left, move |_, _, cx| {
+                pressed.update(cx, |press, _| press.shut_here = press.shut_now);
+            })
             .on_click(move |_: &ClickEvent, _, cx| {
+                // The press of this click has shut the menu already.
+                if clicked.update(cx, |press, _| std::mem::take(&mut press.shut_here)) {
+                    return;
+                }
                 flip.update(cx, |open, cx| {
                     *open = !*open;
                     cx.notify();
@@ -230,6 +255,7 @@ impl RenderOnce for Select {
             let (change, shut) = (self.change.clone(), open.clone());
             div()
                 .id(ElementId::from(SharedString::from(format!("{}-{i}", self.id))))
+                .debug_selector(|| option.to_string())
                 .flex()
                 .items_center()
                 .justify_between()
@@ -240,7 +266,8 @@ impl RenderOnce for Select {
                 .text(&look.text.copy_14)
                 .text_color(c.text_primary)
                 .whitespace_nowrap()
-                .hover(|s| s.bg(c.surface_hover))
+                .cursor_pointer()
+                .hover(|s| s.bg(c.surface_active))
                 .child(option)
                 .when(i == self.chosen, |row| row.child(Icon::Check.draw(d.icon, c.text_secondary)))
                 .on_click(move |_: &ClickEvent, window, cx| {
@@ -267,6 +294,9 @@ impl RenderOnce for Select {
                     *open = false;
                     cx.notify();
                 });
+                left.update(cx, |press, _| press.shut_now = true);
+                let after = left.clone();
+                cx.defer(move |cx| after.update(cx, |press, _| press.shut_now = false));
             });
         let shown = *open.read(cx);
         div().w_full().child(field).when(shown, |s| s.child(deferred(anchored().snap_to_window().child(menu))))
@@ -300,6 +330,7 @@ impl RenderOnce for Swatches {
                 let change = self.change.clone();
                 div()
                     .id(ElementId::from(SharedString::from(format!("swatch-{name}"))))
+                    .debug_selector(|| name.to_string())
                     .flex()
                     .flex_none()
                     .items_center()

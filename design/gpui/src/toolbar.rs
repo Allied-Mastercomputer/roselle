@@ -1,13 +1,13 @@
 //! The floating bar of tools.
 
 use gpui_kit::{
-    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
-    StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, MouseButton, MouseDownEvent,
+    ParentElement, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
 };
 
 use gpui_kit::FontFeatures;
 
-use super::{Act, Icon, Look, Styling, shadows};
+use super::{Act, Change, Icon, Look, Styling, found_by, shadows};
 
 /// Controls side by side, over whatever is behind.
 #[derive(IntoElement, Default)]
@@ -39,6 +39,33 @@ impl RenderOnce for Toolbar {
             .bg(look.color.surface_overlay)
             .shadow(shadows(look.elevation.menu))
             .children(self.0)
+    }
+}
+
+/// Where a toolbar is taken hold of to move it off what it covers; it stands first.
+#[derive(IntoElement)]
+pub struct ToolbarGrip(Change<MouseDownEvent>);
+
+impl ToolbarGrip {
+    /// `press` is told where the mouse took hold; the app moves the toolbar with it until the button is let go.
+    pub fn new(press: impl Fn(&MouseDownEvent, &mut Window, &mut App) + 'static) -> Self {
+        Self(std::rc::Rc::new(press))
+    }
+}
+
+impl RenderOnce for ToolbarGrip {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        div()
+            .id("toolbar-grip")
+            .flex()
+            .flex_none()
+            .items_center()
+            .h(d.control_lg)
+            .cursor_grab()
+            .child(Icon::Grip.draw(d.icon, c.text_tertiary))
+            .on_mouse_down(MouseButton::Left, move |event, window, cx| (self.0)(event, window, cx))
     }
 }
 
@@ -138,6 +165,7 @@ impl RenderOnce for ToolButton {
         let icon = if self.pressed { c.text_link } else { c.text_primary };
         div()
             .id(self.id)
+            .debug_selector(|| found_by(&self.label, self.disabled))
             .flex()
             .flex_none()
             .items_center()
@@ -167,7 +195,7 @@ impl RenderOnce for ToolButton {
                 }
                 s.cursor_pointer()
                     .tab_index(0)
-                    .hover(|s| s.bg(c.surface_active.opacity(look.opacity.wash)))
+                    .when(!self.pressed, |s| s.hover(|s| s.bg(c.surface_active.opacity(look.opacity.wash))))
                     .active(|s| s.bg(c.surface_active))
                     .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
             })

@@ -22,6 +22,14 @@ What goes on while the toolbar is up: a lamp that is red while `live`, the time 
 | `value` (required) | `string` |  | The time so far, or a short state. |
 | `detail` | `string` |  |  |
 
+### ToolbarGrip
+
+Where a `Toolbar` is taken hold of to move it off what it covers; it stands first. The app moves the toolbar with the pointer, from `onPointerDown` on. A mouse only: whatever the toolbar covers can be reached without it too. `ToolbarGrip` takes the props below and the attributes of `<span>` (except `title`, `children`, `className`).
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` (required) | `string` |  |  |
+
 ### ToolbarSeparator
 
 The line between two groups of tools. `ToolbarSeparator` takes no props.
@@ -46,5 +54,5 @@ One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for
 ## In a design
 
 ```js
-const { Toolbar, ToolbarStatus, ToolbarSeparator, ToolButton } = window.Allied;
+const { Toolbar, ToolbarStatus, ToolbarGrip, ToolbarSeparator, ToolButton } = window.Allied;
 ```

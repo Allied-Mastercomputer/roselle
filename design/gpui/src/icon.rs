@@ -33,6 +33,7 @@ icons! {
     Region: r#"<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/>"#;
     Check: r#"<path d="M5 12l5 5L20 7"/>"#;
     Close: r#"<path d="M6 6l12 12M18 6L6 18"/>"#;
+    Grip: r#"<path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/>"#;
     Minus: r#"<path d="M5 12h14"/>"#;
     Chevron: r#"<path d="M6 9l6 6 6-6"/>"#;
     Save: r#"<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>"#;

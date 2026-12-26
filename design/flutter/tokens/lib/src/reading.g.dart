@@ -32,6 +32,9 @@ abstract final class AlliedReading {
   /// The second language's size against the first when both show.
   static const double sizeRatioSecond = 0.9;
 
+  /// The share of the width, at the left and at the right edge each, where a tap turns the page; a tap between them shows the bars.
+  static const double tapZoneEdge = 0.25;
+
   /// `reading.line-height.zh`.
   static const double lineHeightZh = 1.7;
 

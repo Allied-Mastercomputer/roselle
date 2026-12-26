@@ -5,7 +5,7 @@ use gpui_kit::{
     StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
 };
 
-use super::{Act, Icon, Look, Styling};
+use super::{Act, Icon, Look, Styling, found_by};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Tone {
@@ -102,7 +102,7 @@ fn paint(tone: Tone, look: &Look) -> (Hsla, Hsla, Hsla, Hsla) {
             (c.text_primary, c.text_inverse, c.text_primary.opacity(o.hover), c.text_primary.opacity(o.pressed))
         }
         Tone::Secondary => (c.surface_ground, c.text_primary, c.surface_hover, c.surface_active),
-        Tone::Ghost => (clear, c.text_secondary, c.surface_hover, c.surface_active),
+        Tone::Ghost => (clear, c.text_secondary, c.surface_active.opacity(o.wash), c.surface_active),
         Tone::Link => (clear, c.text_link, clear, clear),
         Tone::Danger => (
             c.status_danger_solid,
@@ -126,6 +126,7 @@ impl RenderOnce for Button {
         let label = self.label.unwrap_or_default();
         div()
             .id(self.id)
+            .debug_selector(|| found_by(&label, self.disabled))
             .flex()
             .flex_none()
             .items_center()
@@ -201,6 +202,7 @@ impl RenderOnce for ActionTile {
         let act = self.act;
         div()
             .id(self.id)
+            .debug_selector(|| self.label.to_string())
             .flex()
             .flex_col()
             .flex_1()

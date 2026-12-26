@@ -274,6 +274,15 @@ export interface ToolbarStatusProps {
 export declare function ToolbarStatus(props: ToolbarStatusProps): React.JSX.Element;
 
 /**
+ * Where a `Toolbar` is taken hold of to move it off what it covers; it stands first. The app moves the toolbar with the
+ * pointer, from `onPointerDown` on. A mouse only: whatever the toolbar covers can be reached without it too.
+ */
+export interface ToolbarGripProps extends React.ComponentPropsWithRef<"span"> {
+  label: string;
+}
+export declare function ToolbarGrip(props: ToolbarGripProps): React.JSX.Element;
+
+/**
  * The line between two groups of tools.
  */
 export interface ToolbarSeparatorProps {}
@@ -1529,10 +1538,16 @@ export declare function MarginRow(props: MarginRowProps): React.JSX.Element;
 // markdown
 
 /**
+ * The marks of an answer that stand for something else, such as the code of a source.
+ */
+export declare const Citations: any;
+
+/**
  * Markdown from the model, CJK aware. Fenced code is drawn by `CodeBlock` (a fence's meta may give
  * `title="file.ts"` and `{2,5-7}` for marked lines) and inline code by `InlineCode`, so an answer's code looks like
  * every other code block. `streaming` renders unfinished blocks (an open code fence, half a table) as they will end
  * up, so text does not jump while it arrives; `copyLabel` names the copy button of each block.
+ * `citations` draws the marks of an answer, such as the codes of its sources, as elements; code keeps its text.
  */
 export interface MarkdownProps {
   text: string;
@@ -1544,6 +1559,7 @@ export interface MarkdownProps {
    * @default "Copy code"
    */
   copyLabel?: string;
+  citations?: Citations;
   className?: string;
 }
 export declare function Markdown(props: MarkdownProps): React.JSX.Element;
@@ -2101,9 +2117,15 @@ export declare const FieldSize: any;
 export declare const secondaryText: "text-[length:var(--am-typography-secondary-font-size)] leading-(--am-typography-secondary-line-height)";
 
 /**
+ * The ground of whatever floats above the page. In some themes the ground under the pointer is the very colour of an
+ * overlay, so everything inside one takes the stronger ground instead.
+ */
+export declare const overlayGround: "bg-surface-overlay [--am-color-surface-hover:var(--am-color-surface-active)]";
+
+/**
  * A floating panel: menus, popovers, select lists. The shadow carries its ring.
  */
-export declare const floatingPanel: "rounded-overlay bg-surface-overlay text-text-primary shadow-menu";
+export declare const floatingPanel: "rounded-overlay bg-surface-overlay [--am-color-surface-hover:var(--am-color-surface-active)] text-text-primary shadow-menu";
 
 /**
  * Open and close motion of a floating panel.
@@ -2128,7 +2150,7 @@ export declare const scrim: "fixed inset-0 z-50 bg-surface-scrim data-[state=clo
 /**
  * A modal window's frame.
  */
-export declare const modalFrame: "fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap overflow-hidden rounded-overlay bg-surface-overlay p-card-padding text-text-primary shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
+export declare const modalFrame: "fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap overflow-hidden rounded-overlay bg-surface-overlay [--am-color-surface-hover:var(--am-color-surface-active)] p-card-padding text-text-primary shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
 
 /**
  * A modal window's action bar: a sunken strip along its bottom edge.

@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../shared/cn";
-import { focusRing } from "../shared/styles";
+import { focusRing, overlayGround } from "../shared/styles";
 
 /** A height a sheet rests at: about half of the screen, or all of it below the status bar. */
 export type SheetDetent = "medium" | "large";
@@ -116,7 +116,7 @@ export function BottomSheet({
         aria-modal={modal}
         aria-labelledby={id}
         style={style}
-        className="pointer-events-auto relative flex w-full max-w-(--am-mobile-sheet-max-width) animate-in flex-col rounded-t-overlay bg-surface-overlay pb-[max(var(--am-density-card-padding),var(--safe-area-bottom,env(safe-area-inset-bottom)))] text-text-primary shadow-modal transition-[height,transform] duration-(--am-motion-slide-duration) ease-slide slide-in-from-bottom"
+        className={`pointer-events-auto relative flex w-full max-w-(--am-mobile-sheet-max-width) animate-in flex-col rounded-t-overlay ${overlayGround} pb-[max(var(--am-density-card-padding),var(--safe-area-bottom,env(safe-area-inset-bottom)))] text-text-primary shadow-modal transition-[height,transform] duration-(--am-motion-slide-duration) ease-slide slide-in-from-bottom`}
       >
         <div
           {...drag}

@@ -25,8 +25,14 @@ export type FieldSize = keyof typeof fieldSizes;
 export const secondaryText =
   "text-[length:var(--am-typography-secondary-font-size)] leading-(--am-typography-secondary-line-height)";
 
+/**
+ * The ground of whatever floats above the page. In some themes the ground under the pointer is the very colour of an
+ * overlay, so everything inside one takes the stronger ground instead.
+ */
+export const overlayGround = "bg-surface-overlay [--am-color-surface-hover:var(--am-color-surface-active)]";
+
 /** A floating panel: menus, popovers, select lists. The shadow carries its ring. */
-export const floatingPanel = "rounded-overlay bg-surface-overlay text-text-primary shadow-menu";
+export const floatingPanel = `rounded-overlay ${overlayGround} text-text-primary shadow-menu`;
 
 /** Open and close motion of a floating panel. */
 export const floatingMotion =
@@ -45,7 +51,7 @@ export const scrim =
 
 /** A modal window's frame. */
 export const modalFrame =
-  "fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap overflow-hidden rounded-overlay bg-surface-overlay p-card-padding text-text-primary shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
+  `fixed inset-x-padding-x inset-y-0 z-50 m-auto grid h-fit max-w-dialog-width gap-section-gap overflow-hidden rounded-overlay ${overlayGround} p-card-padding text-text-primary shadow-modal duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95`;
 
 /** A modal window's action bar: a sunken strip along its bottom edge. */
 export const modalFooter =

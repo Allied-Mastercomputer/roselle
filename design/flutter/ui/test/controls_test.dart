@@ -259,4 +259,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('line 12'), findsOneWidget);
   });
+
+  testWidgets('a segmented choice hugs its words at the end of a row', (
+    tester,
+  ) async {
+    setPhone(tester);
+    String? picked;
+    await tester.pumpWidget(
+      host(
+        page([
+          ListRow(
+            title: const Text('Turning'),
+            trailing: Segmented<String>(
+              label: 'Turning',
+              value: 'page',
+              hug: true,
+              options: const [
+                SegmentItem(value: 'scroll', label: 'Scroll'),
+                SegmentItem(value: 'page', label: 'Page'),
+              ],
+              onValueChange: (value) => picked = value,
+            ),
+          ),
+        ]),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final choice = tester.getSize(find.byType(Segmented<String>));
+    final row = tester.getSize(find.byType(ListRow));
+    expect(choice.width, lessThan(row.width / 2));
+    await tester.tap(find.text('Scroll'));
+    expect(picked, 'scroll');
+    await tester.pumpAndSettle();
+  });
 }

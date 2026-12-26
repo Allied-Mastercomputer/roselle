@@ -70,7 +70,7 @@ export const cards = {
   WindowFrame: { height: 560 },
   SwatchPicker: { height: 96 },
   TitleBar: { height: 208 },
-  Toolbar: { height: 208 },
+  Toolbar: { height: 328 },
   Segmented: { height: 280 },
   Select: { height: 208, stories: ["Open"] },
   Separator: { height: 120 },

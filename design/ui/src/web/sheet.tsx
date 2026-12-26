@@ -4,7 +4,7 @@ import { Dialog as SheetPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { buttonVariants } from "../shared/button";
 import { cn } from "../shared/cn";
-import { scrim } from "../shared/styles";
+import { scrim, overlayGround } from "../shared/styles";
 
 /** A panel that slides in from an edge of the screen. */
 export function Sheet(props: ComponentProps<typeof SheetPrimitive.Root>) {
@@ -35,7 +35,7 @@ function SheetOverlay({ className, ...props }: ComponentProps<typeof SheetPrimit
 }
 
 const sheetVariants = cva(
-  "fixed z-50 flex flex-col overflow-hidden rounded-overlay bg-surface-overlay text-text-primary shadow-modal transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500",
+  `fixed z-50 flex flex-col overflow-hidden rounded-overlay ${overlayGround} text-text-primary shadow-modal transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500`,
   {
     variants: {
       side: {

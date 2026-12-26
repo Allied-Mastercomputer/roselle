@@ -33,7 +33,7 @@ pub use media::{MediaTile, SelectionFrame};
 pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Progress, ProgressTone, ScreenNote};
 pub use row::{OptionList, OptionRow};
 pub use step::StepRow;
-pub use toolbar::{ToolButton, Toolbar, ToolbarSeparator, ToolbarStatus};
+pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus};
 pub use trim::TrimStrip;
 pub use window::{TitleBar, WindowBar, WindowFrame, WindowNav};
 
@@ -53,4 +53,9 @@ pub fn init(cx: &mut App) -> gpui_kit::Result<()> {
     ])?;
     Look::set(Look::default(), cx);
     Ok(())
+}
+
+/// The name a test finds a control by: the words a person sees, and whether it can be pressed.
+fn found_by(name: &str, disabled: bool) -> String {
+    format!("{name}{}", if disabled { " (disabled)" } else { "" })
 }

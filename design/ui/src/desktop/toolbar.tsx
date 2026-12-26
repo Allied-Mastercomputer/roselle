@@ -1,7 +1,8 @@
+import { GripVerticalIcon } from "lucide-react";
 import { Toolbar as ToolbarPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
-import { focusRing } from "../shared/styles";
+import { focusRing, overlayGround } from "../shared/styles";
 
 /**
  * Tools that float over what they work on, in one row: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
@@ -19,7 +20,7 @@ export function Toolbar({
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       aria-label={label}
-      className={cn("inline-flex items-center gap-inline-gap rounded-overlay bg-surface-overlay p-inset shadow-menu", className)}
+      className={cn(`inline-flex items-center gap-inline-gap rounded-overlay ${overlayGround} p-inset shadow-menu`, className)}
       {...props}
     />
   );
@@ -42,6 +43,23 @@ export function ToolbarStatus({
       <span className="text-heading-16 text-text-primary tabular-nums">{value}</span>
       {detail !== undefined && <span className="text-copy-13 whitespace-nowrap text-text-secondary">{detail}</span>}
     </div>
+  );
+}
+
+/**
+ * Where a `Toolbar` is taken hold of to move it off what it covers; it stands first. The app moves the toolbar with the
+ * pointer, from `onPointerDown` on. A mouse only: whatever the toolbar covers can be reached without it too.
+ */
+export function ToolbarGrip({ label, ...props }: Omit<ComponentProps<"span">, "title" | "children" | "className"> & { readonly label: string }) {
+  return (
+    <span
+      data-slot="toolbar-grip"
+      title={label}
+      className="inline-flex h-control-lg shrink-0 cursor-grab touch-none items-center text-text-tertiary hover:text-text-primary active:cursor-grabbing [&_svg]:size-icon"
+      {...props}
+    >
+      <GripVerticalIcon aria-hidden />
+    </span>
   );
 }
 

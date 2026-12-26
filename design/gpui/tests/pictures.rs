@@ -10,7 +10,7 @@ use allied_gpui::{
     ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, Checkbox, CountBadge, Countdown, EmptyState, Field,
     FloatingCard, Icon, Look, MediaTile, Note, NoteTone, OptionList, OptionRow, Progress, ProgressTone, ScreenNote,
     Segmented, Select, SelectionFrame, StepRow, Styling, Swatches, Switch, TitleBar, Tone, ToolButton, Toolbar,
-    ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
+    ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -94,6 +94,7 @@ impl Render for Gallery {
                 cx,
                 vec![
                     Toolbar::new()
+                        .child(ToolbarGrip::new(|_, _, _| {}))
                         .child(ToolButton::new("box", Icon::Frame, "Box", |_, _| {}).show_label())
                         .child(ToolButton::new("arrow", Icon::Arrow, "Arrow", |_, _| {}).show_label().pressed(true))
                         .child(ToolbarSeparator)

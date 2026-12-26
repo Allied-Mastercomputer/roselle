@@ -2,7 +2,7 @@
 
 use gpui_kit::{
     AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, MouseButton, ParentElement, RenderOnce,
-    SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+    SharedString, StatefulInteractiveElement, Styled, Window, WindowControlArea, div, prelude::FluentBuilder,
 };
 
 use super::{Act, Change, Icon, Look, Styling};
@@ -91,6 +91,8 @@ impl RenderOnce for TitleBar {
             let pressed = if danger { c.status_danger_solid.opacity(look.opacity.pressed) } else { c.surface_active };
             div()
                 .id(id)
+                .debug_selector(|| format!("window-{id}"))
+                .occlude()
                 .group(id)
                 .flex()
                 .flex_none()
@@ -114,6 +116,8 @@ impl RenderOnce for TitleBar {
             .pl(d.panel_padding)
             .border_b(look.border.default)
             .border_color(c.line_subtle)
+            // Windows moves a window by its drag area, every other system by the call.
+            .window_control_area(WindowControlArea::Drag)
             .on_mouse_down(MouseButton::Left, |_, window, _| window.start_window_move())
             .children(self.icon)
             .child(div().min_w_0().truncate().text(&look.text.label_13_strong).child(self.title))
@@ -128,6 +132,7 @@ impl RenderOnce for TitleBar {
                     .when(!self.actions.is_empty(), |s| {
                         s.child(
                             div()
+                                .occlude()
                                 .flex()
                                 .items_center()
                                 .gap(d.inline_gap)
@@ -224,6 +229,7 @@ impl RenderOnce for WindowNav {
                 let (on, change) = (i == self.chosen, self.change.clone());
                 div()
                     .id(ElementId::from(("place", i)))
+                    .debug_selector(|| item.to_string())
                     .flex()
                     .items_center()
                     .h(d.control_height)

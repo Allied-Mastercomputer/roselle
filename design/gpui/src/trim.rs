@@ -86,6 +86,7 @@ impl RenderOnce for TrimStrip {
             let grip = Handle { strip: self.id.clone(), end };
             div()
                 .id(ElementId::from(SharedString::from(format!("{}-{}", self.id, if end { "end" } else { "start" }))))
+                .debug_selector(|| format!("{}-{}", self.id, if end { "to" } else { "from" }))
                 .absolute()
                 .top_0()
                 .h_full()

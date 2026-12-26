@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Citation } from "@allied/ui/citation";
 import { Markdown } from "@allied/ui/markdown";
 
 const meta: Meta = { title: "Shared/Markdown", component: Markdown };
@@ -29,4 +30,23 @@ export const Static: StoryObj = { render: () => <Markdown text={text} className=
 
 export const Streaming: StoryObj = {
   render: () => <Markdown text={text.slice(0, 120)} streaming className="max-w-reader-measure" />,
+};
+
+const sources = ["LOAN-0142", "LOAN-0107"];
+
+/** The codes of the sources become their numbers; one that is not known, and one in code, stay as they are. */
+export const Citations: StoryObj = {
+  render: () => (
+    <Markdown
+      text={"A loan is **renewed alone** (LOAN-0142), at most twice (LOAN-0107). No rule names the fee (LOAN-9999).\n\nLook it up with `find (LOAN-0142)`."}
+      citations={{
+        pattern: /\([A-Z]+-\d+\)/,
+        render: (mark) => {
+          const at = sources.indexOf(mark.slice(1, -1));
+          return at < 0 ? undefined : <Citation index={at + 1} title={sources[at] ?? ""} />;
+        },
+      }}
+      className="max-w-reader-measure"
+    />
+  ),
 };

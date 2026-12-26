@@ -57,14 +57,17 @@ impl RenderOnce for StepRow {
         let (ground, text) =
             if self.selected { (c.accent_default, c.text_on_accent) } else { (c.surface_active, c.text_primary) };
         let remove = self.remove.map(|act| {
-            Button::new(("remove-step", self.index), self.remove_label)
-                .icon_only(Icon::Close)
-                .tone(Tone::Ghost)
-                .size(ButtonSize::Small)
-                .on_click(move |window, cx| act(window, cx))
+            div().flex_none().debug_selector(|| format!("remove step {}", self.index)).child(
+                Button::new(("remove-step", self.index), self.remove_label)
+                    .icon_only(Icon::Close)
+                    .tone(Tone::Ghost)
+                    .size(ButtonSize::Small)
+                    .on_click(move |window, cx| act(window, cx)),
+            )
         });
         div()
             .id(ElementId::from(("step", self.index)))
+            .debug_selector(|| format!("step {}", self.index))
             .flex()
             .items_center()
             .gap(d.row_gap)

@@ -2,7 +2,7 @@ import { Command as CommandPrimitive } from "cmdk";
 import { SearchIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
-import { menuRowBase } from "../shared/styles";
+import { menuRowBase, overlayGround } from "../shared/styles";
 import { Kbd } from "./kbd";
 
 /** A filterable list of actions driven by the keyboard. */
@@ -11,7 +11,7 @@ export function Command({ className, ...props }: ComponentProps<typeof CommandPr
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex h-full w-full flex-col overflow-hidden rounded-overlay bg-surface-overlay text-text-primary",
+        `flex h-full w-full flex-col overflow-hidden rounded-overlay ${overlayGround} text-text-primary`,
         className,
       )}
       {...props}

@@ -634,6 +634,7 @@
   --am-reading-size-min: 12px;
   --am-reading-size-max: 40px;
   --am-reading-size-ratio-second: 0.9;
+  --am-reading-tap-zone-edge: 0.25;
   --am-reading-line-height-zh: 1.7;
   --am-reading-line-height-zh-min: 1.5;
   --am-reading-line-height-vi: 1.6;

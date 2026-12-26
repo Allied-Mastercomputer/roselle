@@ -1,6 +1,7 @@
 import { XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "../shared/button";
+import { overlayGround } from "../shared/styles";
 
 /**
  * A card that stands in a corner of the screen, over every window, for something just made: its picture, its name with a
@@ -32,7 +33,7 @@ export function FloatingCard({
       role="status"
       aria-label={title}
       data-slot="floating-card"
-      className="flex w-popover-width flex-col overflow-hidden rounded-overlay bg-surface-overlay text-text-primary shadow-modal"
+      className={`flex w-popover-width flex-col overflow-hidden rounded-overlay ${overlayGround} text-text-primary shadow-modal`}
     >
       {media !== undefined && <div className="border-b border-line-subtle [&_img]:block [&_img]:w-full">{media}</div>}
       <div className="flex items-start gap-row-gap p-panel-padding">

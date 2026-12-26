@@ -477,6 +477,7 @@ export const cssVar = {
   "reading.size.min": "--am-reading-size-min",
   "reading.size.max": "--am-reading-size-max",
   "reading.size-ratio.second": "--am-reading-size-ratio-second",
+  "reading.tap-zone.edge": "--am-reading-tap-zone-edge",
   "reading.line-height.zh": "--am-reading-line-height-zh",
   "reading.line-height.zh-min": "--am-reading-line-height-zh-min",
   "reading.line-height.vi": "--am-reading-line-height-vi",

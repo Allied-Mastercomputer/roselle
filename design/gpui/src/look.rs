@@ -55,7 +55,8 @@ impl Look {
         cx.global::<Current>().0.clone()
     }
 
-    /// Changes the look of every window, and hands its colours to the library's text field.
+    /// Changes the look of every window, and hands its colours to the library's text field. The library paints no ground
+    /// of its own: a window has the one of its `WindowFrame`, and a floating one is clear.
     pub fn set(look: Self, cx: &mut App) {
         let c = &look.color;
         let (text, muted, caret, selection) =
@@ -65,6 +66,8 @@ impl Look {
         theme.muted_foreground = muted;
         theme.caret = caret;
         theme.selection = selection;
+        theme.background = gpui_kit::transparent_black();
+        theme.tokens.background = gpui_kit::transparent_black().into();
         cx.set_global(Current(Arc::new(look)));
         cx.refresh_windows();
     }

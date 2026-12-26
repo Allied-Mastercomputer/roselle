@@ -2,6 +2,7 @@ import { ArrowUpIcon, SquareIcon } from "lucide-react";
 import { useId, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "./button";
 import { cn } from "./cn";
+import { overlayGround } from "./styles";
 
 /** One completion of what is being written: its text and a line about it. */
 export interface ComposerOption {
@@ -118,7 +119,7 @@ export function Composer({
           id={listId}
           role="listbox"
           aria-label={options?.label}
-          className="absolute inset-x-0 bottom-full z-10 mb-inset max-h-menu-max-height overflow-y-auto rounded-overlay bg-surface-overlay p-inset-tight shadow-menu"
+          className={`absolute inset-x-0 bottom-full z-10 mb-inset max-h-menu-max-height overflow-y-auto rounded-overlay ${overlayGround} p-inset-tight shadow-menu`}
         >
           {items.map((item, index) => (
             <div

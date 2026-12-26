@@ -30,6 +30,7 @@ class Segmented<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onValueChange,
+    this.hug = false,
     super.key,
   });
 
@@ -45,6 +46,10 @@ class Segmented<T> extends StatelessWidget {
   /// Takes the new choice; without it the group is off.
   final ValueChanged<T>? onValueChange;
 
+  /// Is as wide as its words, to stand beside a name as the `trailing` of a `ListRow`; otherwise it takes the width it
+  /// is given, in equal parts.
+  final bool hug;
+
   @override
   Widget build(BuildContext context) => SegmentTrack<T>(
     label: label,
@@ -52,6 +57,7 @@ class Segmented<T> extends StatelessWidget {
     value: value,
     items: options,
     onValueChange: onValueChange,
+    hug: hug,
   );
 }
 
@@ -64,6 +70,7 @@ class SegmentTrack<T> extends StatelessWidget {
     required this.value,
     required this.items,
     required this.onValueChange,
+    this.hug = false,
     super.key,
   });
 
@@ -82,6 +89,9 @@ class SegmentTrack<T> extends StatelessWidget {
   /// Takes the part that is tapped.
   final ValueChanged<T>? onValueChange;
 
+  /// Each part is as wide as its words.
+  final bool hug;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -97,9 +107,12 @@ class SegmentTrack<T> extends StatelessWidget {
           boxShadow: context.allied.elevation.base,
         ),
         child: Row(
+          mainAxisSize: hug ? MainAxisSize.min : MainAxisSize.max,
           children: [
             for (final item in items)
-              Expanded(
+              Flexible(
+                flex: hug ? 0 : 1,
+                fit: hug ? FlexFit.loose : FlexFit.tight,
                 child: Press(
                   role: role,
                   on: item.value == value,
@@ -121,7 +134,7 @@ class SegmentTrack<T> extends StatelessWidget {
                           child: AnimatedContainer(
                             duration: fade.durationIn(context),
                             curve: fade.curve,
-                            width: double.infinity,
+                            width: hug ? null : double.infinity,
                             constraints: const BoxConstraints(
                               minHeight: AlliedDensity.controlSm,
                             ),

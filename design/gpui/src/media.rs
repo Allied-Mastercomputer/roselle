@@ -72,6 +72,7 @@ impl RenderOnce for MediaTile {
             .child(Icon::Check.draw(d.icon_sm, c.text_on_accent));
         div()
             .id(self.id)
+            .debug_selector(|| self.title.to_string())
             .flex()
             .flex_col()
             .min_w_0()
