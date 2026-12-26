@@ -5,6 +5,7 @@ pub mod design_system;
 pub mod docs;
 pub mod rust;
 pub mod web;
+pub mod window;
 
 use std::path::{Path, PathBuf};
 
@@ -126,6 +127,7 @@ pub fn allied(root: &Path) -> Result<Vec<Output>, Error> {
         Output { path: generated.join("kinds.rs"), contents: rust::kinds(&contexts)? },
         Output { path: generated.join("neutral.rs"), contents: rust::theme(&rust::ThemeNames::NEUTRAL, &contexts)? },
         Output { path: generated.join("terminal.rs"), contents: rust::terminal(&contexts)? },
+        Output { path: generated.join("window.rs"), contents: window::module(&contexts, &web_themes)? },
     ];
     for (names, themed) in &shared {
         outputs.push(Output {

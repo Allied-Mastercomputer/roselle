@@ -10,6 +10,7 @@ mod rose_pine;
 mod steel;
 mod terminal;
 mod tokyo_night;
+pub(crate) mod window;
 
 pub use catppuccin::{CATPPUCCIN, CATPPUCCIN_TOKENS};
 pub use github::{GITHUB, GITHUB_TOKENS};

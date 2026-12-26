@@ -6,6 +6,9 @@
 //! [`Palette::map`]. Widgets ask for roles (`t1`, `accent`, `fail`), never for a colour. An app offers its own
 //! themes beside the built-in [`NEUTRAL`] through [`Themes`].
 //!
+//! A program that draws its own window takes its tokens from [`window`]: colours with their transparency, sizes, text
+//! styles, shadows and motion.
+//!
 //! The full terminal layer ([`TokenTheme`]: every colour role at each depth, text roles, glyphs, cells) and the
 //! built-in theme's constants are generated from the token source (`crates/am-tokens-gen/tokens/`) by `am-tokens-gen`.
 
@@ -16,6 +19,7 @@ mod paint;
 mod palette;
 mod term;
 mod themes;
+pub mod window;
 
 pub use generated::{
     Cells, Glyphs, Roles, TerminalMotion, TextRoles, Tiers, CELLS, COMFORTABLE, COMPACT, GLYPHS, MONO, MOTION, NEUTRAL,
