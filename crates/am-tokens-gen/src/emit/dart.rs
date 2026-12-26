@@ -161,8 +161,9 @@ fn doc(out: &mut String, token: &Token) {
 
 fn colour(c: &Color) -> String {
     let (r, g, b) = c.oklch.to_srgb().to_u8();
-    let alpha = (c.alpha.clamp(0.0, 1.0) * 255.0).round();
-    format!("Color(0x{:02X}{r:02X}{g:02X}{b:02X})", alpha as u8)
+    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to 0–255 and rounded")]
+    let alpha = (c.alpha.clamp(0.0, 1.0) * 255.0).round() as u8;
+    format!("Color(0x{alpha:02X}{r:02X}{g:02X}{b:02X})")
 }
 
 /// A length in logical pixels; a phone has no root font size, so `rem` is refused.
@@ -373,7 +374,7 @@ fn text_style(style: &Typography, path: &str) -> Result<String, Error> {
         return Err(Error::Emit { what: format!("{path} names no font a phone has") });
     };
     let weight = style.font_weight;
-    if weight % 100 != 0 || !(100..=900).contains(&weight) {
+    if !weight.is_multiple_of(100) || !(100..=900).contains(&weight) {
         return Err(Error::Emit { what: format!("{path} has the weight {weight}, which Flutter has no name for") });
     }
     Ok(format!(
