@@ -1,0 +1,187 @@
+//! Pictures the person made, and the frame around what is being captured.
+
+use gpui_kit::{
+    AnyElement, App, Bounds, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement, Pixels, RenderOnce,
+    SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder, relative,
+};
+
+use am_tokens::window::RATIO;
+
+use super::{Act, Badge, Icon, Look, Styling};
+
+/// A small picture with its name.
+#[derive(IntoElement)]
+pub struct MediaTile {
+    id: ElementId,
+    media: AnyElement,
+    tag: Option<SharedString>,
+    title: SharedString,
+    detail: Option<SharedString>,
+    selected: bool,
+    act: Act,
+}
+
+impl MediaTile {
+    pub fn new(
+        id: impl Into<ElementId>,
+        media: impl IntoElement,
+        title: impl Into<SharedString>,
+        act: impl Fn(&mut Window, &mut App) + 'static,
+    ) -> Self {
+        let media = media.into_any_element();
+        let act = std::rc::Rc::new(act);
+        Self { id: id.into(), media, tag: None, title: title.into(), detail: None, selected: false, act }
+    }
+
+    pub fn tag(mut self, tag: impl Into<SharedString>) -> Self {
+        self.tag = Some(tag.into());
+        self
+    }
+
+    pub fn detail(mut self, detail: impl Into<SharedString>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    pub fn selected(mut self, selected: bool) -> Self {
+        self.selected = selected;
+        self
+    }
+}
+
+impl RenderOnce for MediaTile {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d, act) = (&look.color, &look.density, self.act);
+        let (line, color) =
+            if self.selected { (look.border.focus, c.accent_default) } else { (look.border.default, c.line_strong) };
+        let tick = div()
+            .absolute()
+            .top(d.inset)
+            .right(d.inset)
+            .flex()
+            .items_center()
+            .justify_center()
+            .size(d.icon_lg)
+            .rounded(look.radius.pill)
+            .bg(c.accent_default)
+            .child(Icon::Check.draw(d.icon_sm, c.text_on_accent));
+        div()
+            .id(self.id)
+            .flex()
+            .flex_col()
+            .min_w_0()
+            .gap(d.inline_gap)
+            .cursor_pointer()
+            .tab_index(0)
+            .child(
+                div()
+                    .relative()
+                    .w_full()
+                    .overflow_hidden()
+                    .rounded(look.radius.control_lg)
+                    .child(div().w_full().aspect_ratio(RATIO.media_ratio).child(self.media))
+                    .child(
+                        div()
+                            .absolute()
+                            .top_0()
+                            .left_0()
+                            .size_full()
+                            .rounded(look.radius.control_lg)
+                            .border(line)
+                            .border_color(color),
+                    )
+                    .children(
+                        self.tag
+                            .map(|tag| div().absolute().bottom(d.inset).left(d.inset).child(Badge::new(tag).small())),
+                    )
+                    .when(self.selected, |s| s.child(tick)),
+            )
+            .child(
+                div().w_full().truncate().text(&look.text.label_13_strong).text_color(c.text_primary).child(self.title),
+            )
+            .children(self.detail.map(|text| {
+                div().w_full().truncate().text(&look.text.copy_13).text_color(c.text_secondary).child(text)
+            }))
+            .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+    }
+}
+
+/// The frame around what is captured. Everything outside it can be shaded.
+#[derive(IntoElement)]
+pub struct SelectionFrame {
+    bounds: Bounds<Pixels>,
+    live: bool,
+    handles: bool,
+    shade: bool,
+}
+
+impl SelectionFrame {
+    pub fn new(bounds: Bounds<Pixels>) -> Self {
+        Self { bounds, live: false, handles: false, shade: false }
+    }
+
+    /// A recording runs inside it.
+    pub fn live(mut self, live: bool) -> Self {
+        self.live = live;
+        self
+    }
+
+    pub fn handles(mut self, handles: bool) -> Self {
+        self.handles = handles;
+        self
+    }
+
+    pub fn shade(mut self) -> Self {
+        self.shade = true;
+        self
+    }
+}
+
+impl RenderOnce for SelectionFrame {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, side) = (&look.color, look.density.inset_wide);
+        let (left, top) = (self.bounds.origin.x, self.bounds.origin.y);
+        let (width, height) = (self.bounds.size.width, self.bounds.size.height);
+        let (right, bottom) = (left + width, top + height);
+        let line = look.border.focus;
+        let shades = [
+            div().top_0().left_0().w_full().h(top),
+            div().top(bottom).left_0().w_full().bottom_0(),
+            div().top(top).left_0().w(left).h(height),
+            div().top(top).left(right).right_0().h(height),
+        ];
+        let ends = [0.0, 0.5, 1.0];
+        let places = ends.into_iter().flat_map(|y| ends.map(|x| (x, y))).filter(|place| *place != (0.5, 0.5));
+        div()
+            .absolute()
+            .top_0()
+            .left_0()
+            .size_full()
+            .when(self.shade, |s| s.children(shades.map(|part| part.absolute().bg(c.surface_scrim))))
+            .child(
+                div()
+                    .absolute()
+                    .left(left - line)
+                    .top(top - line)
+                    .w(width + line + line)
+                    .h(height + line + line)
+                    .border(line)
+                    .border_color(if self.live { c.status_danger_solid } else { c.accent_default }),
+            )
+            .when(self.handles, |s| {
+                s.child(div().absolute().left(left).top(top).w(width).h(height).children(places.map(|(x, y)| {
+                    div()
+                        .absolute()
+                        .left(relative(x))
+                        .top(relative(y))
+                        .ml(-side / 2.0)
+                        .mt(-side / 2.0)
+                        .size(side)
+                        .rounded(look.radius.pill)
+                        .bg(c.accent_default)
+                })))
+            })
+    }
+}

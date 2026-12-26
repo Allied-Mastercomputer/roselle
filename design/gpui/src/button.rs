@@ -1,0 +1,233 @@
+//! Buttons. In one place only one button has a filled ground: the main one.
+
+use gpui_kit::{
+    App, ClickEvent, ElementId, Hsla, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
+    StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+};
+
+use super::{Act, Icon, Look, Styling};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Tone {
+    /// The main action of its place.
+    #[default]
+    Primary,
+    Secondary,
+    Ghost,
+    Link,
+    /// Starts or stops a recording, and nothing else.
+    Danger,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ButtonSize {
+    Small,
+    #[default]
+    Default,
+    Large,
+}
+
+#[derive(IntoElement)]
+pub struct Button {
+    id: ElementId,
+    label: Option<SharedString>,
+    icon: Option<Icon>,
+    tone: Tone,
+    size: ButtonSize,
+    /// Shows only the icon; the label is told to screen readers and on hover.
+    icon_only: bool,
+    disabled: bool,
+    wide: bool,
+    act: Option<Act>,
+}
+
+impl Button {
+    pub fn new(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
+        Self {
+            id: id.into(),
+            label: Some(label.into()),
+            icon: None,
+            tone: Tone::default(),
+            size: ButtonSize::default(),
+            icon_only: false,
+            disabled: false,
+            wide: false,
+            act: None,
+        }
+    }
+
+    pub fn icon(mut self, icon: Icon) -> Self {
+        self.icon = Some(icon);
+        self
+    }
+
+    pub fn icon_only(mut self, icon: Icon) -> Self {
+        self.icon_only = true;
+        self.icon(icon)
+    }
+
+    pub fn tone(mut self, tone: Tone) -> Self {
+        self.tone = tone;
+        self
+    }
+
+    pub fn size(mut self, size: ButtonSize) -> Self {
+        self.size = size;
+        self
+    }
+
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+
+    /// Takes the whole width it is given.
+    pub fn wide(mut self) -> Self {
+        self.wide = true;
+        self
+    }
+
+    pub fn on_click(mut self, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.act = Some(std::rc::Rc::new(act));
+        self
+    }
+}
+
+/// Ground, text, ground under the pointer and ground while pressed.
+fn paint(tone: Tone, look: &Look) -> (Hsla, Hsla, Hsla, Hsla) {
+    let (c, o) = (&look.color, &look.opacity);
+    let clear = gpui_kit::transparent_black();
+    match tone {
+        Tone::Primary => {
+            (c.text_primary, c.text_inverse, c.text_primary.opacity(o.hover), c.text_primary.opacity(o.pressed))
+        }
+        Tone::Secondary => (c.surface_ground, c.text_primary, c.surface_hover, c.surface_active),
+        Tone::Ghost => (clear, c.text_secondary, c.surface_hover, c.surface_active),
+        Tone::Link => (clear, c.text_link, clear, clear),
+        Tone::Danger => (
+            c.status_danger_solid,
+            c.status_danger_on_solid,
+            c.status_danger_solid.opacity(o.hover),
+            c.status_danger_solid.opacity(o.pressed),
+        ),
+    }
+}
+
+impl RenderOnce for Button {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (d, link) = (&look.density, self.tone == Tone::Link);
+        let (ground, text, hover, pressed) = paint(self.tone, &look);
+        let (height, padding, radius, words) = match self.size {
+            ButtonSize::Small => (d.control_sm, d.control_padding_sm, look.radius.control, &look.text.button_13),
+            ButtonSize::Default => (d.control_height, d.control_padding, look.radius.control, &look.text.button_13),
+            ButtonSize::Large => (d.control_lg, d.control_padding_lg, look.radius.control_lg, &look.text.button_16),
+        };
+        let label = self.label.unwrap_or_default();
+        div()
+            .id(self.id)
+            .flex()
+            .flex_none()
+            .items_center()
+            .justify_center()
+            .gap(d.inline_gap)
+            .rounded(radius)
+            .bg(ground)
+            .text(words)
+            .text_color(text)
+            .whitespace_nowrap()
+            .when(!link, |b| b.h(height))
+            .when(self.icon_only, |b| b.w(height))
+            .when(!link && !self.icon_only, |b| b.px(padding))
+            .when(self.wide, |b| b.flex_1().min_w_0())
+            .when(self.tone == Tone::Secondary, |b| b.border(look.border.default).border_color(look.color.line_subtle))
+            .when(self.disabled, |b| b.opacity(look.opacity.disabled))
+            .when(!self.disabled, |b| {
+                b.cursor_pointer().hover(|s| if link { s.underline() } else { s.bg(hover) }).active(|s| s.bg(pressed))
+            })
+            .focus_visible(|s| s.border(look.border.focus).border_color(look.color.line_focus))
+            .tab_index(0)
+            .children(self.icon.map(|icon| icon.draw(d.icon, text)))
+            .when(!self.icon_only, |b| b.child(label))
+            .when_some(self.act.filter(|_| !self.disabled), |b, act| {
+                b.on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+            })
+    }
+}
+
+/// One of the few things the app is for, with its hotkey inside.
+#[derive(IntoElement)]
+pub struct ActionTile {
+    id: ElementId,
+    icon: Icon,
+    label: SharedString,
+    hint: SharedString,
+    primary: bool,
+    /// The icon has the colour of a recording.
+    live: bool,
+    act: Act,
+}
+
+impl ActionTile {
+    pub fn new(
+        id: impl Into<ElementId>,
+        icon: Icon,
+        label: impl Into<SharedString>,
+        hint: impl Into<SharedString>,
+        act: impl Fn(&mut Window, &mut App) + 'static,
+    ) -> Self {
+        let (label, hint) = (label.into(), hint.into());
+        Self { id: id.into(), icon, label, hint, primary: false, live: false, act: std::rc::Rc::new(act) }
+    }
+
+    pub fn primary(mut self) -> Self {
+        self.primary = true;
+        self
+    }
+
+    pub fn live(mut self) -> Self {
+        self.live = true;
+        self
+    }
+}
+
+impl RenderOnce for ActionTile {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        let tone = if self.primary { Tone::Primary } else { Tone::Secondary };
+        let (ground, text, hover, pressed) = paint(tone, &look);
+        let icon = if self.live { look.color.status_danger_fg } else { text };
+        let act = self.act;
+        div()
+            .id(self.id)
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_w_0()
+            .items_center()
+            .justify_center()
+            .gap(d.inline_gap)
+            .py(d.inset_wide)
+            .rounded(look.radius.control_lg)
+            .bg(ground)
+            .text_color(text)
+            .cursor_pointer()
+            .when(!self.primary, |b| b.border(look.border.default).border_color(look.color.line_subtle))
+            .hover(|s| s.bg(hover))
+            .active(|s| s.bg(pressed))
+            .focus_visible(|s| s.border(look.border.focus).border_color(look.color.line_focus))
+            .tab_index(0)
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(d.row_gap)
+                    .text(&look.text.button_16)
+                    .child(self.icon.draw(d.icon_lg, icon))
+                    .child(self.label),
+            )
+            .child(div().text(&look.text.label_12).child(self.hint))
+            .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+    }
+}

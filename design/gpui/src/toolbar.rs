@@ -1,0 +1,162 @@
+//! The floating bar of tools.
+
+use gpui_kit::{
+    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
+    StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+};
+
+use super::{Act, Icon, Look, Styling, shadows};
+
+/// Controls side by side, over whatever is behind.
+#[derive(IntoElement, Default)]
+pub struct Toolbar(Vec<AnyElement>);
+
+impl Toolbar {
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+impl ParentElement for Toolbar {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.0.extend(elements);
+    }
+}
+
+impl RenderOnce for Toolbar {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        div()
+            .occlude()
+            .flex()
+            .items_center()
+            .gap(d.inline_gap)
+            .p(d.inset)
+            .rounded(look.radius.overlay)
+            .bg(look.color.surface_overlay)
+            .shadow(shadows(look.elevation.menu))
+            .children(self.0)
+    }
+}
+
+#[derive(IntoElement)]
+pub struct ToolbarSeparator;
+
+impl RenderOnce for ToolbarSeparator {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        div().flex_none().mx(d.inline_gap).w(look.border.default).h(d.icon_xl).bg(look.color.line_subtle)
+    }
+}
+
+/// What is going on, such as the time of a recording.
+#[derive(IntoElement)]
+pub struct ToolbarStatus {
+    pub live: bool,
+    pub value: SharedString,
+    pub detail: SharedString,
+}
+
+impl RenderOnce for ToolbarStatus {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(d.row_gap)
+            .px(d.inset)
+            .child(div().flex_none().size(d.indicator).rounded(look.radius.pill).bg(if self.live {
+                c.status_danger_solid
+            } else {
+                c.line_input
+            }))
+            .child(div().text(&look.text.heading_16).text_color(c.text_primary).child(self.value))
+            .child(div().text(&look.text.copy_13).text_color(c.text_secondary).whitespace_nowrap().child(self.detail))
+    }
+}
+
+/// One tool. It may stay pressed.
+#[derive(IntoElement)]
+pub struct ToolButton {
+    id: ElementId,
+    icon: Icon,
+    label: SharedString,
+    show_label: bool,
+    pressed: bool,
+    disabled: bool,
+    act: Act,
+}
+
+impl ToolButton {
+    pub fn new(
+        id: impl Into<ElementId>,
+        icon: Icon,
+        label: impl Into<SharedString>,
+        act: impl Fn(&mut Window, &mut App) + 'static,
+    ) -> Self {
+        let act = std::rc::Rc::new(act);
+        Self { id: id.into(), icon, label: label.into(), show_label: false, pressed: false, disabled: false, act }
+    }
+
+    pub fn show_label(mut self) -> Self {
+        self.show_label = true;
+        self
+    }
+
+    pub fn pressed(mut self, pressed: bool) -> Self {
+        self.pressed = pressed;
+        self
+    }
+
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+}
+
+impl RenderOnce for ToolButton {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d, act) = (&look.color, &look.density, self.act);
+        let icon = if self.pressed { c.text_link } else { c.text_primary };
+        div()
+            .id(self.id)
+            .flex()
+            .flex_none()
+            .items_center()
+            .justify_center()
+            .rounded(look.radius.control)
+            .text_color(c.text_primary)
+            .map(|s| {
+                if self.show_label {
+                    s.flex_col()
+                        .gap(d.inline_gap)
+                        .min_w(look.part.shell_header)
+                        .px(d.inset)
+                        .py(d.inset_tight)
+                        .text(&look.text.label_12)
+                        .whitespace_nowrap()
+                } else {
+                    s.size(d.control_lg)
+                }
+            })
+            .when(self.pressed, |s| s.bg(c.surface_active))
+            .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+            .child(self.icon.draw(d.icon, icon))
+            .when(self.show_label, |s| s.child(self.label))
+            .map(|s| {
+                if self.disabled {
+                    return s.opacity(look.opacity.disabled);
+                }
+                s.cursor_pointer()
+                    .tab_index(0)
+                    .hover(|s| s.bg(c.surface_active.opacity(look.opacity.wash)))
+                    .active(|s| s.bg(c.surface_active))
+                    .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+            })
+    }
+}

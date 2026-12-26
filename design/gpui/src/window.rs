@@ -1,0 +1,243 @@
+//! The parts of a window: its frame, title bar, bars of controls and places.
+
+use gpui_kit::{
+    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, MouseButton, ParentElement, RenderOnce,
+    SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+};
+
+use super::{Act, Change, Icon, Look, Styling};
+
+/// Everything inside a window.
+#[derive(IntoElement, Default)]
+pub struct WindowFrame(Vec<AnyElement>);
+
+impl WindowFrame {
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+impl ParentElement for WindowFrame {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.0.extend(elements);
+    }
+}
+
+impl RenderOnce for WindowFrame {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        div()
+            .flex()
+            .flex_col()
+            .size_full()
+            .overflow_hidden()
+            .bg(look.color.surface_ground)
+            .text(&look.text.copy_14)
+            .text_color(look.color.text_primary)
+            .children(self.0)
+    }
+}
+
+/// The name of the window and the ways out of it. The window is moved by it.
+#[derive(IntoElement)]
+pub struct TitleBar {
+    icon: Option<AnyElement>,
+    title: SharedString,
+    status: Option<AnyElement>,
+    actions: Vec<AnyElement>,
+    minimize: Option<Act>,
+    close: Act,
+}
+
+impl TitleBar {
+    pub fn new(title: impl Into<SharedString>, close: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        let close = std::rc::Rc::new(close);
+        Self { icon: None, title: title.into(), status: None, actions: Vec::new(), minimize: None, close }
+    }
+
+    /// The app's mark, before the title.
+    pub fn icon(mut self, icon: impl IntoElement) -> Self {
+        self.icon = Some(icon.into_any_element());
+        self
+    }
+
+    /// Stands right behind the title.
+    pub fn status(mut self, status: impl IntoElement) -> Self {
+        self.status = Some(status.into_any_element());
+        self
+    }
+
+    pub fn action(mut self, action: impl IntoElement) -> Self {
+        self.actions.push(action.into_any_element());
+        self
+    }
+
+    pub fn minimize(mut self, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.minimize = Some(std::rc::Rc::new(act));
+        self
+    }
+}
+
+impl RenderOnce for TitleBar {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        let caption = |id: &'static str, icon: Icon, danger: bool, act: Act| {
+            let (ground, mark) = if danger {
+                (c.status_danger_solid, c.status_danger_on_solid)
+            } else {
+                (c.surface_hover, c.text_primary)
+            };
+            let pressed = if danger { c.status_danger_solid.opacity(look.opacity.pressed) } else { c.surface_active };
+            div()
+                .id(id)
+                .group(id)
+                .flex()
+                .flex_none()
+                .items_center()
+                .justify_center()
+                .h_full()
+                .w(look.part.shell_header)
+                .hover(|s| s.bg(ground))
+                .active(|s| s.bg(pressed))
+                .child(icon.draw(d.icon, c.text_secondary).group_hover(id, |s| s.text_color(mark)))
+                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+        };
+        div()
+            .id("title-bar")
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(d.row_gap)
+            .h(look.part.shell_header)
+            .pl(d.panel_padding)
+            .border_b(look.border.default)
+            .border_color(c.line_subtle)
+            .on_mouse_down(MouseButton::Left, |_, window, _| window.start_window_move())
+            .children(self.icon)
+            .child(div().min_w_0().truncate().text(&look.text.label_13_strong).child(self.title))
+            .children(self.status)
+            .child(
+                div()
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .h_full()
+                    .ml_auto()
+                    .when(!self.actions.is_empty(), |s| {
+                        s.child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(d.inline_gap)
+                                .pr(d.inset)
+                                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                .children(self.actions),
+                        )
+                    })
+                    .children(self.minimize.map(|act| caption("minimize", Icon::Minus, false, act)))
+                    .child(caption("close", Icon::Close, true, self.close)),
+            )
+    }
+}
+
+/// A row of controls along the upper or lower edge of a window. What acts on the whole window stands at its end.
+#[derive(IntoElement)]
+pub struct WindowBar {
+    bottom: bool,
+    start: Vec<AnyElement>,
+    end: Vec<AnyElement>,
+}
+
+impl WindowBar {
+    pub fn top() -> Self {
+        Self { bottom: false, start: Vec::new(), end: Vec::new() }
+    }
+
+    pub fn bottom() -> Self {
+        Self { bottom: true, ..Self::top() }
+    }
+
+    pub fn end(mut self, element: impl IntoElement) -> Self {
+        self.end.push(element.into_any_element());
+        self
+    }
+}
+
+impl ParentElement for WindowBar {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.start.extend(elements);
+    }
+}
+
+impl RenderOnce for WindowBar {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (d, line) = (&look.density, look.border.default);
+        div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(d.stack_gap)
+            .px(d.panel_padding)
+            .py(d.inset_wide)
+            .border_color(look.color.line_subtle)
+            .map(|s| if self.bottom { s.border_t(line) } else { s.border_b(line) })
+            .children(self.start)
+            .child(div().flex().flex_none().items_center().gap(d.row_gap).ml_auto().children(self.end))
+    }
+}
+
+/// The places of a window, one under the other.
+#[derive(IntoElement)]
+pub struct WindowNav {
+    items: Vec<SharedString>,
+    chosen: usize,
+    change: Change<usize>,
+}
+
+impl WindowNav {
+    pub fn new(
+        items: impl IntoIterator<Item = impl Into<SharedString>>,
+        chosen: usize,
+        change: impl Fn(&usize, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        Self { items: items.into_iter().map(Into::into).collect(), chosen, change: std::rc::Rc::new(change) }
+    }
+}
+
+impl RenderOnce for WindowNav {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        div()
+            .flex()
+            .flex_col()
+            .flex_none()
+            .gap(d.inline_gap)
+            .w(look.part.column_wide)
+            .p(d.inset_wide)
+            .border_r(look.border.default)
+            .border_color(c.line_subtle)
+            .children(self.items.into_iter().enumerate().map(|(i, item)| {
+                let (on, change) = (i == self.chosen, self.change.clone());
+                div()
+                    .id(ElementId::from(("place", i)))
+                    .flex()
+                    .items_center()
+                    .h(d.control_height)
+                    .px(d.control_padding)
+                    .rounded(look.radius.control)
+                    .text(&look.text.label_13)
+                    .text_color(if on { c.text_primary } else { c.text_secondary })
+                    .when(on, |s| s.bg(c.surface_active))
+                    .when(!on, |s| s.hover(|s| s.bg(c.surface_hover).text_color(c.text_primary)))
+                    .cursor_pointer()
+                    .tab_index(0)
+                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+                    .child(item)
+                    .on_click(move |_: &ClickEvent, window, cx| change(&i, window, cx))
+            }))
+    }
+}

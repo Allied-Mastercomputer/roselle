@@ -1,0 +1,326 @@
+//! Controls that hold a value: one of a few, on or off, a colour.
+
+use std::rc::Rc;
+
+use gpui_kit::{
+    App, ClickEvent, ElementId, Hsla, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
+    StatefulInteractiveElement, Styled, Window, anchored, deferred, div, prelude::FluentBuilder,
+};
+
+use super::{Change, Icon, Look, Styling, shadows};
+
+/// One of a few, all in sight.
+#[derive(IntoElement)]
+pub struct Segmented {
+    id: SharedString,
+    options: Vec<SharedString>,
+    chosen: usize,
+    fill: bool,
+    disabled: bool,
+    change: Change<usize>,
+}
+
+impl Segmented {
+    pub fn new(
+        id: impl Into<SharedString>,
+        options: impl IntoIterator<Item = impl Into<SharedString>>,
+        chosen: usize,
+        change: impl Fn(&usize, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        let options = options.into_iter().map(Into::into).collect();
+        Self { id: id.into(), options, chosen, fill: false, disabled: false, change: Rc::new(change) }
+    }
+
+    /// Takes the whole width, in equal parts.
+    pub fn fill(mut self) -> Self {
+        self.fill = true;
+        self
+    }
+
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+}
+
+impl RenderOnce for Segmented {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        div()
+            .flex()
+            .items_center()
+            .gap(look.border.default)
+            .p(d.inset_tight)
+            .rounded(look.radius.control_lg)
+            .bg(c.surface_sunken)
+            .shadow(shadows(look.elevation.base))
+            .when(self.fill, Styled::w_full)
+            .when(self.disabled, |s| s.opacity(look.opacity.disabled))
+            .children(self.options.into_iter().enumerate().map(|(i, label)| {
+                let (on, change) = (i == self.chosen, self.change.clone());
+                div()
+                    .id(ElementId::from(SharedString::from(format!("{}-{i}", self.id))))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .h(d.control_sm)
+                    .rounded(look.radius.control)
+                    .text(&look.text.copy_14)
+                    .whitespace_nowrap()
+                    .text_color(if on { c.text_primary } else { c.text_secondary })
+                    .map(|s| if self.fill { s.flex_1().min_w_0().px(d.inset) } else { s.px(d.control_padding) })
+                    .when(on, |s| s.bg(c.surface_ground).shadow(shadows(look.elevation.small)))
+                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+                    .child(label)
+                    .when(!self.disabled, |s| {
+                        s.cursor_pointer()
+                            .tab_index(0)
+                            .hover(|s| s.text_color(c.text_primary))
+                            .on_click(move |_: &ClickEvent, window, cx| change(&i, window, cx))
+                    })
+            }))
+    }
+}
+
+/// On or off, at once.
+#[derive(IntoElement)]
+pub struct Switch {
+    id: ElementId,
+    on: bool,
+    change: Change<bool>,
+}
+
+impl Switch {
+    pub fn new(id: impl Into<ElementId>, on: bool, change: impl Fn(&bool, &mut Window, &mut App) + 'static) -> Self {
+        Self { id: id.into(), on, change: Rc::new(change) }
+    }
+}
+
+impl RenderOnce for Switch {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d, on, change) = (&look.color, &look.density, self.on, self.change);
+        div()
+            .id(self.id)
+            .flex()
+            .flex_none()
+            .items_center()
+            .w(d.control_height)
+            .h(d.icon_lg)
+            .p(look.border.focus)
+            .rounded(look.radius.pill)
+            .bg(if on { c.accent_default } else { c.surface_active })
+            .when(on, Styled::justify_end)
+            .cursor_pointer()
+            .tab_index(0)
+            .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+            .child(
+                div().size(d.icon).rounded(look.radius.pill).bg(c.surface_ground).shadow(shadows(look.elevation.small)),
+            )
+            .on_click(move |_: &ClickEvent, window, cx| change(&!on, window, cx))
+    }
+}
+
+/// Yes or no, as part of what is done next. The label belongs to it.
+#[derive(IntoElement)]
+pub struct Checkbox {
+    id: ElementId,
+    label: SharedString,
+    on: bool,
+    change: Change<bool>,
+}
+
+impl Checkbox {
+    pub fn new(
+        id: impl Into<ElementId>,
+        label: impl Into<SharedString>,
+        on: bool,
+        change: impl Fn(&bool, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        Self { id: id.into(), label: label.into(), on, change: Rc::new(change) }
+    }
+}
+
+impl RenderOnce for Checkbox {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d, on, change) = (&look.color, &look.density, self.on, self.change);
+        div()
+            .id(self.id)
+            .flex()
+            .items_center()
+            .gap(d.row_gap)
+            .cursor_pointer()
+            .tab_index(0)
+            .text(&look.text.copy_13)
+            .text_color(c.text_primary)
+            .child(
+                div()
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .justify_center()
+                    .size(d.icon)
+                    .rounded(look.radius.check)
+                    .border(look.border.default)
+                    .border_color(if on { c.accent_default } else { c.line_input })
+                    .when(on, |s| s.bg(c.accent_default).child(Icon::Check.draw(d.icon_sm, c.text_on_accent))),
+            )
+            .child(self.label)
+            .on_click(move |_: &ClickEvent, window, cx| change(&!on, window, cx))
+    }
+}
+
+/// One of several, shown when asked for.
+#[derive(IntoElement)]
+pub struct Select {
+    id: SharedString,
+    options: Vec<SharedString>,
+    chosen: usize,
+    change: Change<usize>,
+}
+
+impl Select {
+    pub fn new(
+        id: impl Into<SharedString>,
+        options: impl IntoIterator<Item = impl Into<SharedString>>,
+        chosen: usize,
+        change: impl Fn(&usize, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        Self { id: id.into(), options: options.into_iter().map(Into::into).collect(), chosen, change: Rc::new(change) }
+    }
+}
+
+impl RenderOnce for Select {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        let open = window.use_keyed_state(ElementId::from(self.id.clone()), cx, |_, _| false);
+        let (flip, away) = (open.clone(), open.clone());
+        let label = self.options.get(self.chosen).cloned().unwrap_or_default();
+        let field = div()
+            .id(ElementId::from(SharedString::from(format!("{}-field", self.id))))
+            .flex()
+            .items_center()
+            .justify_between()
+            .gap(d.row_gap)
+            .w_full()
+            .h(d.control_height)
+            .px(d.control_padding)
+            .rounded(look.radius.control)
+            .border(look.border.default)
+            .border_color(if *open.read(cx) { c.line_focus } else { c.line_subtle })
+            .bg(c.surface_ground)
+            .text(&look.text.copy_14)
+            .text_color(c.text_primary)
+            .cursor_pointer()
+            .tab_index(0)
+            .hover(|s| s.border_color(c.line_strong))
+            .focus_visible(|s| s.border_color(c.line_focus))
+            .child(div().flex_1().min_w_0().truncate().child(label))
+            .child(Icon::Chevron.draw(d.icon, c.text_tertiary))
+            .on_click(move |_: &ClickEvent, _, cx| {
+                flip.update(cx, |open, cx| {
+                    *open = !*open;
+                    cx.notify();
+                });
+            });
+        let rows = self.options.into_iter().enumerate().map(|(i, option)| {
+            let (change, shut) = (self.change.clone(), open.clone());
+            div()
+                .id(ElementId::from(SharedString::from(format!("{}-{i}", self.id))))
+                .flex()
+                .items_center()
+                .justify_between()
+                .gap(d.row_gap)
+                .min_h(d.control_height)
+                .px(d.inset)
+                .rounded(look.radius.control)
+                .text(&look.text.copy_14)
+                .text_color(c.text_primary)
+                .whitespace_nowrap()
+                .hover(|s| s.bg(c.surface_hover))
+                .child(option)
+                .when(i == self.chosen, |row| row.child(Icon::Check.draw(d.icon, c.text_secondary)))
+                .on_click(move |_: &ClickEvent, window, cx| {
+                    shut.update(cx, |open, cx| {
+                        *open = false;
+                        cx.notify();
+                    });
+                    change(&i, window, cx);
+                })
+        });
+        let menu = div()
+            .occlude()
+            .flex()
+            .flex_col()
+            .min_w(look.part.menu_min)
+            .p(d.inset)
+            .mt(d.inset_tight)
+            .rounded(look.radius.overlay)
+            .bg(c.surface_overlay)
+            .shadow(shadows(look.elevation.menu))
+            .children(rows)
+            .on_mouse_down_out(move |_, _, cx| {
+                away.update(cx, |open, cx| {
+                    *open = false;
+                    cx.notify();
+                });
+            });
+        let shown = *open.read(cx);
+        div().w_full().child(field).when(shown, |s| s.child(deferred(anchored().snap_to_window().child(menu))))
+    }
+}
+
+/// One colour of a few. The app hands the colours over: they belong to what it makes, not to the theme.
+#[derive(IntoElement)]
+pub struct Swatches {
+    colors: Vec<(SharedString, Hsla)>,
+    chosen: usize,
+    change: Change<usize>,
+}
+
+impl Swatches {
+    pub fn new(
+        colors: Vec<(SharedString, Hsla)>,
+        chosen: usize,
+        change: impl Fn(&usize, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        Self { colors, chosen, change: Rc::new(change) }
+    }
+}
+
+impl RenderOnce for Swatches {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        div().flex().items_center().gap(d.inline_gap).children(self.colors.into_iter().enumerate().map(
+            |(i, (name, color))| {
+                let change = self.change.clone();
+                div()
+                    .id(ElementId::from(SharedString::from(format!("swatch-{name}"))))
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .justify_center()
+                    .size(d.control_sm)
+                    .rounded(look.radius.pill)
+                    .cursor_pointer()
+                    .tab_index(0)
+                    .border(look.border.focus)
+                    .border_color(if i == self.chosen { c.text_primary } else { gpui_kit::transparent_black() })
+                    .focus_visible(|s| s.border_color(c.line_focus))
+                    .child(
+                        div()
+                            .size(d.icon_lg)
+                            .rounded(look.radius.pill)
+                            .border(look.border.default)
+                            .border_color(c.line_input)
+                            .bg(color),
+                    )
+                    .on_click(move |_: &ClickEvent, window, cx| change(&i, window, cx))
+            },
+        ))
+    }
+}
