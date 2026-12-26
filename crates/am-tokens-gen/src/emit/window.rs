@@ -30,7 +30,12 @@ pub fn module(base: &Contexts, themes: &[(String, Contexts)]) -> Result<String, 
     let mut out =
         format!("{HEADER}\nuse crate::window::{{Rgba, Shadow, TextStyle, Transition, WindowLook, WindowTheme}};\nuse crate::Roles;\n");
     numbers_type(&mut out, "Density", "Heights, gaps and insets in logical pixels, at one density.", layer, "density");
-    numbers_const(&mut out, ("COMFORTABLE", "Density", "Room for the hand and the eye; where an app starts."), layer, "density")?;
+    numbers_const(
+        &mut out,
+        ("COMFORTABLE", "Density", "Room for the hand and the eye; where an app starts."),
+        layer,
+        "density",
+    )?;
     numbers_const(&mut out, ("COMPACT", "Density", "More on the screen at once."), &base.light_compact, "density")?;
     for (group, ty, name, about) in GROUPS {
         numbers_type(&mut out, ty, about, layer, group);
@@ -63,7 +68,10 @@ pub fn module(base: &Contexts, themes: &[(String, Contexts)]) -> Result<String, 
 fn same_density(base: &Contexts, layer: &TokenSet) -> Result<(), Error> {
     for token in layer.under("density") {
         if base.light.get(&token.path).map(|t| &t.value) != Some(&token.value) {
-            return Err(emit_fault(format!("the layer {LAYER} changes {}, which compact would not follow", token.path)));
+            return Err(emit_fault(format!(
+                "the layer {LAYER} changes {}, which compact would not follow",
+                token.path
+            )));
         }
     }
     Ok(())
@@ -114,7 +122,12 @@ fn numbers_type(out: &mut String, ty: &str, about: &str, set: &TokenSet, group: 
     out.push_str("        }\n    }\n}\n");
 }
 
-fn numbers_const(out: &mut String, (constant, ty, about): (&str, &str, &str), set: &TokenSet, group: &str) -> Result<(), Error> {
+fn numbers_const(
+    out: &mut String,
+    (constant, ty, about): (&str, &str, &str),
+    set: &TokenSet,
+    group: &str,
+) -> Result<(), Error> {
     let _ = writeln!(out, "\n/// {about}\npub const {constant}: {ty} = {ty} {{");
     for token in set.under(group) {
         let _ = writeln!(out, "    {}: {},", name(token), plain(token)?);
@@ -156,7 +169,9 @@ fn motion(out: &mut String, set: &TokenSet) {
         .under("motion")
         .filter_map(|token| if let Value::Transition(t) = &token.value { Some((token, t)) } else { None })
         .collect();
-    out.push_str("\n/// How things move, by what moves.\n#[derive(Debug, Clone, Copy, PartialEq)]\npub struct Motion {\n");
+    out.push_str(
+        "\n/// How things move, by what moves.\n#[derive(Debug, Clone, Copy, PartialEq)]\npub struct Motion {\n",
+    );
     for (token, _) in &moves {
         let _ = writeln!(out, "    /// {}\n    pub {}: Transition,", doc(token), name(token));
     }
@@ -176,8 +191,13 @@ fn motion(out: &mut String, set: &TokenSet) {
 }
 
 fn shadows_of(set: &TokenSet) -> impl Iterator<Item = (&Token, &Vec<Shadow>)> {
-    set.under("elevation")
-        .filter_map(|token| if let Value::Shadow(layers) = &token.value { Some((token, layers)) } else { None })
+    set.under("elevation").filter_map(|token| {
+        if let Value::Shadow(layers) = &token.value {
+            Some((token, layers))
+        } else {
+            None
+        }
+    })
 }
 
 fn elevation_type(out: &mut String, set: &TokenSet) {

@@ -133,9 +133,10 @@ mod tests {
 
     #[test]
     fn compact_is_never_larger_than_comfortable() {
-        for (name, comfortable, compact) in
-            [("control", COMFORTABLE.control_height, COMPACT.control_height), ("inset", COMFORTABLE.inset, COMPACT.inset)]
-        {
+        for (name, comfortable, compact) in [
+            ("control", COMFORTABLE.control_height, COMPACT.control_height),
+            ("inset", COMFORTABLE.inset, COMPACT.inset),
+        ] {
             assert!(compact <= comfortable, "{name}");
         }
     }
