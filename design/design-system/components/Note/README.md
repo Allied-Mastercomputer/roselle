@@ -8,7 +8,7 @@ A line that asks for attention or adds a fact: an icon, an optional bold `label`
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"info" \| "warning" \| "danger" \| "success" \| "default"` | `"default"` |  |
+| `variant` | `"success" \| "warning" \| "info" \| "danger" \| "default"` | `"default"` |  |
 | `size` | `"default" \| "sm"` | `"default"` |  |
 | `label` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |

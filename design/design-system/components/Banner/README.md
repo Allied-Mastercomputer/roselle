@@ -8,7 +8,7 @@ A state of the whole app under the top bar while it lasts: the connection is los
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `tone` | `"info" \| "warning" \| "danger"` | `"info"` |  |
+| `tone` | `"warning" \| "info" \| "danger"` | `"info"` |  |
 | `icon` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `children` (required) | `React.ReactNode` |  |  |
 | `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |

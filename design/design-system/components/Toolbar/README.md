@@ -12,13 +12,23 @@ Tools that float over what they work on, in one row: `ToolButton`s, a `SwatchPic
 
 ## Parts
 
+### ToolbarStatus
+
+What goes on while the toolbar is up: a lamp that is red while `live`, the time so far and a `detail`. `ToolbarStatus` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `live` (required) | `boolean` |  |  |
+| `value` (required) | `string` |  | The time so far, or a short state. |
+| `detail` | `string` |  |  |
+
 ### ToolbarSeparator
 
 The line between two groups of tools. `ToolbarSeparator` takes no props.
 
 ### ToolButton
 
-One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it the label is the tooltip. `pressed` marks the tool in use, or one that is on; leave it out for a tool that acts once. `ToolButton` takes the props below and the props of radix-ui's `Toolbar.Button` (except `aria-pressed`, `aria-label`, `title`, `children`): `asChild`.
+One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it the label is the tooltip. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill is the main act's alone. Leave it out for a tool that acts once. `ToolButton` takes the props below and the props of radix-ui's `Toolbar.Button` (except `aria-pressed`, `aria-label`, `title`, `children`): `asChild`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -31,9 +41,10 @@ One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for
 
 - **Icons**: Icons alone; each label is a tooltip.
 - **Labelled**: With the label under each icon.
+- **Recording**: While something is being recorded.
 
 ## In a design
 
 ```js
-const { Toolbar, ToolbarSeparator, ToolButton } = window.Allied;
+const { Toolbar, ToolbarStatus, ToolbarSeparator, ToolButton } = window.Allied;
 ```

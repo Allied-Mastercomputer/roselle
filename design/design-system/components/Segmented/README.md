@@ -1,6 +1,6 @@
 # Segmented
 
-One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of radio buttons; `Tabs` with `segmented` is for switching panels. On a phone it fills the width in equal parts.
+One choice of a few, all in sight, in a sunken track with the chosen one raised: a view, a density. It is a group of radio buttons; `Tabs` with `segmented` is for switching panels. On a phone it fills the width in equal parts, as it does with `fill` anywhere.
 
 ## Props
 
@@ -13,6 +13,7 @@ One choice of a few, all in sight, in a sunken track with the chosen one raised:
 | `options` (required) | `readonly { readonly value: Value; readonly label: ReactNode; }[]` |  |  |
 | `onValueChange` (required) | `(value: Value) => void` |  |  |
 | `disabled` | `boolean` | `false` |  |
+| `fill` | `boolean` | `false` |  |
 | `className` | `string` |  |  |
 
 ## Preview

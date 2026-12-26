@@ -254,8 +254,8 @@
   --am-color-status-danger-fg: var(--am-primitive-color-red-700);
   --am-color-status-danger-bg: var(--am-primitive-color-red-50);
   --am-color-status-danger-border: var(--am-primitive-color-red-300);
-  --am-color-status-danger-solid: var(--am-primitive-color-red-700);
-  --am-color-status-danger-on-solid: var(--am-primitive-color-neutral-50);
+  --am-color-status-danger-solid: var(--am-primitive-color-red-600);
+  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-amber-700);
   --am-color-status-warning-bg: var(--am-primitive-color-amber-50);
   --am-color-status-warning-border: var(--am-primitive-color-amber-300);

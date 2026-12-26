@@ -8,7 +8,7 @@ A bar that fills to `value` percent; `tone` says how good that is, as for a disk
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `tone` | `"warning" \| "danger" \| "success" \| "accent"` | `"accent"` |  |
+| `tone` | `"success" \| "warning" \| "accent" \| "danger"` | `"accent"` |  |
 
 ## Preview
 

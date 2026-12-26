@@ -2073,8 +2073,8 @@
   --am-color-status-danger-fg: oklch(0.505 0.153 21);
   --am-color-status-danger-bg: oklch(0.975 0.0136 21);
   --am-color-status-danger-border: oklch(0.825 0.0935 21);
-  --am-color-status-danger-solid: oklch(0.505 0.153 21);
-  --am-color-status-danger-on-solid: oklch(0.985 0.002 250);
+  --am-color-status-danger-solid: oklch(0.585 0.17 21);
+  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.505 0.126 64);
   --am-color-status-warning-bg: oklch(0.975 0.0112 64);
   --am-color-status-warning-border: oklch(0.825 0.077 64);
@@ -2280,8 +2280,8 @@
   --am-color-status-danger-fg: oklch(0.825 0.0935 21);
   --am-color-status-danger-bg: oklch(0.27 0.0714 21);
   --am-color-status-danger-border: oklch(0.505 0.153 21);
-  --am-color-status-danger-solid: oklch(0.505 0.153 21);
-  --am-color-status-danger-on-solid: oklch(0.985 0.002 250);
+  --am-color-status-danger-solid: oklch(0.585 0.17 21);
+  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.825 0.077 64);
   --am-color-status-warning-bg: oklch(0.27 0.0588 64);
   --am-color-status-warning-border: oklch(0.505 0.126 64);

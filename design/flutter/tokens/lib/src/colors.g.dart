@@ -258,7 +258,7 @@ class AlliedColors with Diagnosticable {
   /// A filled ground for an act that cannot be missed: recording, stopping, removing for good.
   final Color statusDangerSolid;
 
-  /// Text and icons on status.danger.solid.
+  /// Text and icons on status.danger.solid; plain white, which the red needs to stay bright.
   final Color statusDangerOnSolid;
 
   /// `color.status.warning.fg`.

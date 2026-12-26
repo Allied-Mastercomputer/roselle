@@ -59,7 +59,6 @@
   --am-color-status-danger-bg: oklch(0.909 0.0233 10.9897);
   --am-color-status-danger-border: oklch(0.7947 0.0855 17.3247);
   --am-color-status-danger-solid: var(--am-primitive-color-catppuccin-red);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.5307 0.1947 33.2184);
   --am-color-status-warning-bg: oklch(0.9261 0.0206 32.533);
   --am-color-status-warning-border: oklch(0.8522 0.0786 41.2618);
@@ -244,7 +243,6 @@
   --am-color-status-danger-bg: oklch(0.3034 0.0329 311.0535);
   --am-color-status-danger-border: oklch(0.4486 0.057 345.2279);
   --am-color-status-danger-solid: oklch(0.5808 0.1287 3.0584);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-catppuccin-orange);
   --am-color-status-warning-bg: oklch(0.312 0.021 309.6253);
   --am-color-status-warning-border: oklch(0.4768 0.0324 26.5868);
@@ -417,7 +415,6 @@
   --am-color-status-danger-bg: oklch(0.9478 0.0245 26.9182);
   --am-color-status-danger-border: oklch(0.8235 0.0817 24.576);
   --am-color-status-danger-solid: var(--am-primitive-color-github-red);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.5424 0.1592 43.5131);
   --am-color-status-warning-bg: oklch(0.947 0.0189 46.809);
   --am-color-status-warning-border: oklch(0.824 0.0645 45.3962);
@@ -602,7 +599,6 @@
   --am-color-status-danger-bg: oklch(0.3168 0.0155 343.4959);
   --am-color-status-danger-border: oklch(0.4195 0.0647 20.1589);
   --am-color-status-danger-solid: oklch(0.5871 0.1827 26.7616);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.7007 0.1433 50.1387);
   --am-color-status-warning-bg: oklch(0.317 0.0055 337.6116);
   --am-color-status-warning-border: oklch(0.4162 0.0475 45.9709);
@@ -775,7 +771,6 @@
   --am-color-status-danger-bg: oklch(0.8928 0.0599 75.9771);
   --am-color-status-danger-border: oklch(0.7469 0.0894 48.1912);
   --am-color-status-danger-solid: var(--am-primitive-color-gruvbox-red);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-gruvbox-orange);
   --am-color-status-warning-bg: oklch(0.9017 0.0614 80.5966);
   --am-color-status-warning-border: oklch(0.7783 0.0876 57.4131);
@@ -960,7 +955,6 @@
   --am-color-status-danger-bg: oklch(0.3237 0.0257 29.962);
   --am-color-status-danger-border: oklch(0.4304 0.086 30.781);
   --am-color-status-danger-solid: oklch(0.5891 0.2174 30.3694);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-gruvbox-orange);
   --am-color-status-warning-bg: oklch(0.3319 0.0211 51.9677);
   --am-color-status-warning-border: oklch(0.4581 0.0733 51.0293);
@@ -1133,7 +1127,6 @@
   --am-color-status-danger-bg: oklch(0.9099 0.0127 345.5065);
   --am-color-status-danger-border: oklch(0.8129 0.0466 9.702);
   --am-color-status-danger-solid: oklch(0.576 0.1207 15.6053);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.5179 0.0965 37.9309);
   --am-color-status-warning-bg: oklch(0.9196 0.0091 0.1443);
   --am-color-status-warning-border: oklch(0.8469 0.0356 33.2831);
@@ -1318,7 +1311,6 @@
   --am-color-status-danger-bg: oklch(0.3578 0.0198 305.9161);
   --am-color-status-danger-border: oklch(0.4365 0.0461 358.776);
   --am-color-status-danger-solid: oklch(0.576 0.1207 15.6053);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.7641 0.0966 38.4945);
   --am-color-status-warning-bg: oklch(0.3689 0.0138 297.1584);
   --am-color-status-warning-border: oklch(0.4727 0.0307 21.2006);
@@ -1491,7 +1483,6 @@
   --am-color-status-danger-bg: oklch(0.9253 0.0195 33.3666);
   --am-color-status-danger-border: oklch(0.821 0.0452 11.1608);
   --am-color-status-danger-solid: oklch(0.5781 0.1068 2.606);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.5268 0.1062 42.4482);
   --am-color-status-warning-bg: oklch(0.935 0.0221 54.3327);
   --am-color-status-warning-border: oklch(0.8539 0.0483 46.1018);
@@ -1676,7 +1667,6 @@
   --am-color-status-danger-bg: oklch(0.271 0.0337 324.245);
   --am-color-status-danger-border: oklch(0.4066 0.0692 352.4898);
   --am-color-status-danger-solid: oklch(0.5828 0.1565 4.193);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-rose-pine-orange);
   --am-color-status-warning-bg: oklch(0.2804 0.0244 323.268);
   --am-color-status-warning-border: oklch(0.4366 0.0427 12.5591);
@@ -1849,7 +1839,6 @@
   --am-color-status-danger-bg: oklch(0.9278 0.0158 42.3785);
   --am-color-status-danger-border: oklch(0.7926 0.0417 29.4229);
   --am-color-status-danger-solid: var(--am-primitive-color-steel-red);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-steel-orange);
   --am-color-status-warning-bg: oklch(0.9271 0.0173 67.6115);
   --am-color-status-warning-border: oklch(0.7937 0.0434 61.3053);
@@ -2034,7 +2023,6 @@
   --am-color-status-danger-bg: oklch(0.2767 0.0057 337.6747);
   --am-color-status-danger-border: oklch(0.4245 0.0345 21.2463);
   --am-color-status-danger-solid: oklch(0.575 0.0996 24.6038);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-steel-orange);
   --am-color-status-warning-bg: oklch(0.2772 0.0039 84.5847);
   --am-color-status-warning-border: oklch(0.4248 0.0341 58.0449);
@@ -2207,7 +2195,6 @@
   --am-color-status-danger-bg: oklch(0.8794 0.0283 358.0906);
   --am-color-status-danger-border: oklch(0.8011 0.0935 8.4442);
   --am-color-status-danger-solid: oklch(0.5936 0.2324 11.4177);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: oklch(0.4821 0.1281 49.6405);
   --am-color-status-warning-bg: oklch(0.8718 0.0129 35.7266);
   --am-color-status-warning-border: oklch(0.7739 0.0521 53.1472);
@@ -2392,7 +2379,6 @@
   --am-color-status-danger-bg: oklch(0.2862 0.0265 323.5448);
   --am-color-status-danger-border: oklch(0.425 0.0645 358.2786);
   --am-color-status-danger-solid: oklch(0.5832 0.1588 10.2585);
-  --am-color-status-danger-on-solid: oklch(1 0 89.8756);
   --am-color-status-warning-fg: var(--am-primitive-color-tokyo-night-orange);
   --am-color-status-warning-bg: oklch(0.2921 0.0157 334.7555);
   --am-color-status-warning-border: oklch(0.4498 0.048 37.5528);

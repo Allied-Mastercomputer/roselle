@@ -10,6 +10,7 @@ export function FloatingCard({
   media,
   title,
   detail,
+  children,
   actions,
   closeLabel,
   onClose,
@@ -18,10 +19,13 @@ export function FloatingCard({
   readonly media?: ReactNode;
   readonly title: string;
   readonly detail?: ReactNode;
+  /** A choice the card carries, above its actions. */
+  readonly children?: ReactNode;
   /** Small buttons, the main one first. */
   readonly actions?: ReactNode;
-  readonly closeLabel: string;
-  readonly onClose: () => void;
+  readonly closeLabel?: string;
+  /** Closes the card; without it the card stays until the app takes it away. */
+  readonly onClose?: () => void;
 }) {
   return (
     <section
@@ -36,10 +40,13 @@ export function FloatingCard({
           <p className="truncate text-label-13-strong">{title}</p>
           {detail !== undefined && <p className="text-copy-13 text-text-secondary">{detail}</p>}
         </div>
-        <Button variant="ghost" size="icon-xs" aria-label={closeLabel} title={closeLabel} onClick={onClose}>
-          <XIcon aria-hidden />
-        </Button>
+        {onClose && (
+          <Button variant="ghost" size="icon-xs" aria-label={closeLabel} title={closeLabel} onClick={onClose}>
+            <XIcon aria-hidden />
+          </Button>
+        )}
       </div>
+      {children !== undefined && <div className="px-panel-padding pb-panel-padding">{children}</div>}
       {actions !== undefined && <div className="flex flex-wrap gap-inline-gap px-panel-padding pb-panel-padding">{actions}</div>}
     </section>
   );

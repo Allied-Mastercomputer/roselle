@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRightIcon, CheckIcon, DropletIcon, SquareIcon, TypeIcon, UndoIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@allied/ui/button";
-import { Toolbar, ToolbarSeparator, ToolButton } from "@allied/ui/desktop/toolbar";
+import { Toolbar, ToolbarSeparator, ToolbarStatus, ToolButton } from "@allied/ui/desktop/toolbar";
 
 const meta: Meta = { title: "Desktop/Toolbar", component: Toolbar };
 export default meta;
@@ -45,3 +45,17 @@ export const Icons: StoryObj = { render: () => <Tools /> };
 
 /** With the label under each icon. */
 export const Labelled: StoryObj = { render: () => <Tools showLabel /> };
+
+/** While something is being recorded. */
+export const Recording: StoryObj = {
+  render: () => (
+    <Toolbar label="Recording">
+      <ToolbarStatus live value="00:42" detail="Recording" />
+      <ToolbarSeparator />
+      <Button variant="danger-solid" size="lg">
+        <SquareIcon aria-hidden />
+        Stop
+      </Button>
+    </Toolbar>
+  ),
+};

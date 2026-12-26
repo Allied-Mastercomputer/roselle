@@ -1,0 +1,38 @@
+# OptionList
+
+Settings that belong together, one `OptionRow` each, in one frame.
+
+## Props
+
+`OptionList` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` (required) | `string` |  |  |
+| `children` (required) | `React.ReactNode` |  |  |
+
+## Parts
+
+### OptionRow
+
+One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end. Pressing anywhere on the row works the control. `warning` says the detail needs a look. `OptionRow` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `label` (required) | `string` |  |  |
+| `detail` | `string` |  |  |
+| `value` | `string` |  |  |
+| `warning` | `boolean` | `false` |  |
+| `control` (required) | `ReactNode` |  | A `Switch`, a `Select` or a `Button`. |
+
+## Preview
+
+- **Switches**: On and off, with what each is set to.
+- **Values**: A value to change, and one that needs a look.
+
+## In a design
+
+```js
+const { OptionList, OptionRow } = window.Allied;
+```

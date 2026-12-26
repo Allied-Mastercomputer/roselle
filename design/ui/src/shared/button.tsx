@@ -32,6 +32,8 @@ export const buttonVariants = cva(
         "icon-xs": "size-control-xs rounded-control",
       },
     },
+    // A link stands in a line of text or at the edge of a row, so no size may give it a height or an inset.
+    compoundVariants: [{ variant: "link", class: "h-auto px-0" }],
     defaultVariants: { variant: "default", size: "default" },
   },
 );

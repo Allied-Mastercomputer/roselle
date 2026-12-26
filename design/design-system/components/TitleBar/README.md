@@ -1,6 +1,6 @@
 # TitleBar
 
-The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the window's own `actions`, then minimise and close. An empty stretch of it moves the window.
+The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the window's own `actions`, then minimise and close, up against the corner. An empty stretch of it moves the window.
 
 ## Props
 

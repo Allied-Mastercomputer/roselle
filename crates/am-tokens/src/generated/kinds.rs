@@ -81,7 +81,7 @@ pub struct Roles<C = TermPaint> {
     pub status_danger_border: C,
     /// A filled ground for an act that cannot be missed: recording, stopping, removing for good.
     pub status_danger_solid: C,
-    /// Text and icons on status.danger.solid.
+    /// Text and icons on status.danger.solid; plain white, which the red needs to stay bright.
     pub status_danger_on_solid: C,
     /// `color.status.warning.fg`.
     pub status_warning_fg: C,

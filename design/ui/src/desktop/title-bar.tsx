@@ -1,10 +1,14 @@
 import { MinusIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button } from "../shared/button";
+import { cn } from "../shared/cn";
+
+/** A caption button: the bar's full height, so the corner of the window itself can be hit. */
+const caption =
+  "flex h-full w-shell-header shrink-0 items-center justify-center text-text-secondary outline-none transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus active:bg-surface-active [&_svg]:size-icon";
 
 /**
  * The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the
- * window's own `actions`, then minimise and close. An empty stretch of it moves the window.
+ * window's own `actions`, then minimise and close, up against the corner. An empty stretch of it moves the window.
  */
 export function TitleBar({
   icon,
@@ -31,7 +35,7 @@ export function TitleBar({
   return (
     <header
       data-slot="title-bar"
-      className="flex h-shell-header shrink-0 items-center gap-row-gap border-b border-line-subtle pr-inset pl-panel-padding select-none"
+      className="flex h-shell-header shrink-0 items-center gap-row-gap border-b border-line-subtle pl-panel-padding select-none"
     >
       {icon !== undefined && (
         <span aria-hidden className="flex shrink-0 items-center text-text-secondary [&_svg]:size-icon-lg">
@@ -40,16 +44,22 @@ export function TitleBar({
       )}
       <h1 className="min-w-0 truncate text-label-13-strong text-text-primary">{title}</h1>
       {status}
-      <div className="ml-auto flex shrink-0 items-center gap-inline-gap">
-        {actions}
+      <div className="ml-auto flex h-full shrink-0 items-center">
+        {actions !== undefined && <div className="flex items-center gap-inline-gap pr-inset">{actions}</div>}
         {onMinimize && (
-          <Button variant="ghost" size="icon" aria-label={minimizeLabel} title={minimizeLabel} onClick={onMinimize}>
+          <button type="button" aria-label={minimizeLabel} title={minimizeLabel} onClick={onMinimize} className={caption}>
             <MinusIcon aria-hidden />
-          </Button>
+          </button>
         )}
-        <Button variant="ghost" size="icon" aria-label={closeLabel} title={closeLabel} onClick={onClose}>
+        <button
+          type="button"
+          aria-label={closeLabel}
+          title={closeLabel}
+          onClick={onClose}
+          className={cn(caption, "hover:bg-status-danger-solid hover:text-status-danger-on-solid active:bg-status-danger-solid/pressed")}
+        >
           <XIcon aria-hidden />
-        </Button>
+        </button>
       </div>
     </header>
   );
