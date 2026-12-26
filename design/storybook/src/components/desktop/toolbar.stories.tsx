@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowUpRightIcon, CheckIcon, DropletIcon, SquareIcon, TypeIcon, UndoIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon, DropletIcon, KeyboardIcon, MicIcon, SquareIcon, TypeIcon, UndoIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@allied/ui/button";
 import { Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, ToolButton } from "@allied/ui/desktop/toolbar";
@@ -57,6 +57,16 @@ export const Recording: StoryObj = {
         <SquareIcon aria-hidden />
         Stop
       </Button>
+    </Toolbar>
+  ),
+};
+
+/** What a recording takes with it; the icon of one that is off is struck through. */
+export const Switches: StoryObj = {
+  render: () => (
+    <Toolbar label="Recorded with it">
+      <ToolButton icon={<MicIcon aria-hidden />} label="Microphone" showLabel pressed />
+      <ToolButton icon={<KeyboardIcon aria-hidden />} label="Keys" showLabel pressed={false} off />
     </Toolbar>
   ),
 };

@@ -3172,10 +3172,13 @@
   --am-motion-expand-delay: 0ms;
   --am-motion-exit-duration: 100ms;
   --am-motion-exit-delay: 0ms;
+  --am-motion-travel-duration: 450ms;
+  --am-motion-travel-delay: 0ms;
   --am-motion-fade-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --am-motion-slide-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --am-motion-expand-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --am-motion-exit-easing: cubic-bezier(0.3, 0, 1, 1);
+  --am-motion-travel-easing: cubic-bezier(0.65, 0, 0.35, 1);
   --am-reading-font-zh: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --am-reading-font-zh-song: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --am-reading-font-zh-kai: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif;

@@ -11,17 +11,26 @@ use super::{Act, Change, Icon, Look, Styling, found_by, shadows};
 
 /// Controls side by side, over whatever is behind.
 #[derive(IntoElement, Default)]
-pub struct Toolbar(Vec<AnyElement>);
+pub struct Toolbar {
+    children: Vec<AnyElement>,
+    framed: bool,
+}
 
 impl Toolbar {
     pub fn new() -> Self {
         Self::default()
     }
+
+    /// With a line around it instead of its shadow, for a window that is just as large as the bar.
+    pub fn framed(mut self) -> Self {
+        self.framed = true;
+        self
+    }
 }
 
 impl ParentElement for Toolbar {
     fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
-        self.0.extend(elements);
+        self.children.extend(elements);
     }
 }
 
@@ -37,8 +46,14 @@ impl RenderOnce for Toolbar {
             .p(d.inset)
             .rounded(look.radius.overlay)
             .bg(look.color.surface_overlay)
-            .shadow(shadows(look.elevation.menu))
-            .children(self.0)
+            .map(|s| {
+                if self.framed {
+                    s.border(look.border.default).border_color(look.color.line_strong)
+                } else {
+                    s.shadow(shadows(look.elevation.menu))
+                }
+            })
+            .children(self.children)
     }
 }
 
@@ -119,6 +134,15 @@ impl RenderOnce for ToolbarStatus {
     }
 }
 
+/// How a tool stands.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ToolState {
+    /// It acts, and is neither on nor off.
+    Plain,
+    On,
+    Off,
+}
+
 /// One tool. It may stay pressed.
 #[derive(IntoElement)]
 pub struct ToolButton {
@@ -126,7 +150,7 @@ pub struct ToolButton {
     icon: Icon,
     label: SharedString,
     show_label: bool,
-    pressed: bool,
+    state: ToolState,
     disabled: bool,
     act: Act,
 }
@@ -139,7 +163,15 @@ impl ToolButton {
         act: impl Fn(&mut Window, &mut App) + 'static,
     ) -> Self {
         let act = std::rc::Rc::new(act);
-        Self { id: id.into(), icon, label: label.into(), show_label: false, pressed: false, disabled: false, act }
+        Self {
+            id: id.into(),
+            icon,
+            label: label.into(),
+            show_label: false,
+            state: ToolState::Plain,
+            disabled: false,
+            act,
+        }
     }
 
     pub fn show_label(mut self) -> Self {
@@ -148,7 +180,13 @@ impl ToolButton {
     }
 
     pub fn pressed(mut self, pressed: bool) -> Self {
-        self.pressed = pressed;
+        self.state = if pressed { ToolState::On } else { ToolState::Plain };
+        self
+    }
+
+    /// It turns something on and off: on, it is pressed; off, its icon is struck through.
+    pub fn switch(mut self, on: bool) -> Self {
+        self.state = if on { ToolState::On } else { ToolState::Off };
         self
     }
 
@@ -162,7 +200,12 @@ impl RenderOnce for ToolButton {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
         let (c, d, act) = (&look.color, &look.density, self.act);
-        let icon = if self.pressed { c.text_link } else { c.text_primary };
+        let on = self.state == ToolState::On;
+        let icon = match self.state {
+            ToolState::On => self.icon.draw(d.icon, c.text_link),
+            ToolState::Off => self.icon.draw_off(d.icon, c.text_secondary),
+            ToolState::Plain => self.icon.draw(d.icon, c.text_primary),
+        };
         div()
             .id(self.id)
             .debug_selector(|| found_by(&self.label, self.disabled))
@@ -171,7 +214,7 @@ impl RenderOnce for ToolButton {
             .items_center()
             .justify_center()
             .rounded(look.radius.control)
-            .text_color(c.text_primary)
+            .text_color(if self.state == ToolState::Off { c.text_secondary } else { c.text_primary })
             .map(|s| {
                 if self.show_label {
                     s.flex_col()
@@ -185,9 +228,9 @@ impl RenderOnce for ToolButton {
                     s.size(d.control_lg)
                 }
             })
-            .when(self.pressed, |s| s.bg(c.surface_active))
+            .when(on, |s| s.bg(c.surface_active))
             .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
-            .child(self.icon.draw(d.icon, icon))
+            .child(icon)
             .when(self.show_label, |s| s.child(self.label))
             .map(|s| {
                 if self.disabled {
@@ -195,7 +238,7 @@ impl RenderOnce for ToolButton {
                 }
                 s.cursor_pointer()
                     .tab_index(0)
-                    .when(!self.pressed, |s| s.hover(|s| s.bg(c.surface_active.opacity(look.opacity.wash))))
+                    .when(!on, |s| s.hover(|s| s.bg(c.surface_active.opacity(look.opacity.wash))))
                     .active(|s| s.bg(c.surface_active))
                     .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
             })

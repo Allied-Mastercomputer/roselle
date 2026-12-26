@@ -78,6 +78,7 @@ export function ToolButton({
   label,
   showLabel = false,
   pressed,
+  off = false,
   className,
   ...props
 }: Omit<ComponentProps<typeof ToolbarPrimitive.Button>, "aria-pressed" | "aria-label" | "title" | "children"> & {
@@ -85,6 +86,8 @@ export function ToolButton({
   readonly label: string;
   readonly showLabel?: boolean;
   readonly pressed?: boolean;
+  /** What it turns on and off is off: its icon is struck through. It goes with `pressed={false}`. */
+  readonly off?: boolean;
 }) {
   return (
     <ToolbarPrimitive.Button
@@ -99,8 +102,19 @@ export function ToolButton({
       )}
       {...props}
     >
-      {icon}
-      {showLabel && <span className="whitespace-nowrap">{label}</span>}
+      {off ? (
+        <span className="relative inline-flex text-text-secondary">
+          <span className="inline-flex [mask-image:linear-gradient(to_top_right,black_calc(50%-var(--am-border-width-focus)),transparent_0,transparent_calc(50%+var(--am-border-width-focus)),black_0)]">
+            {icon}
+          </span>
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="absolute inset-0">
+            <path d="m4 4 16 16" />
+          </svg>
+        </span>
+      ) : (
+        icon
+      )}
+      {showLabel && <span className={cn("whitespace-nowrap", off && "text-text-secondary")}>{label}</span>}
     </ToolbarPrimitive.Button>
   );
 }

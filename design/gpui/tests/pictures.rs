@@ -106,6 +106,16 @@ impl Render for Gallery {
                         .child(ToolButton::new("undo", Icon::Undo, "Undo", |_, _| {}).disabled(true))
                         .into_any_element(),
                     Toolbar::new()
+                        .framed()
+                        .child(
+                            ToolButton::new("mic", Icon::Microphone, "Microphone", |_, _| {}).show_label().switch(true),
+                        )
+                        .child(ToolButton::new("sound", Icon::Sound, "Sound", |_, _| {}).show_label().switch(false))
+                        .child(ToolButton::new("keys", Icon::Keys, "Keys", |_, _| {}).show_label().switch(false))
+                        .child(ToolButton::new("clicks", Icon::Click, "Clicks", |_, _| {}).show_label().switch(false))
+                        .child(ToolButton::new("cam", Icon::Webcam, "Webcam", |_, _| {}).show_label().switch(false))
+                        .into_any_element(),
+                    Toolbar::new()
                         .child(ToolbarStatus { live: true, value: "00:42".into(), detail: "Recording".into() })
                         .into_any_element(),
                 ],

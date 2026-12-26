@@ -334,6 +334,11 @@ export interface ToolButtonProps extends React.ComponentPropsWithRef<"button"> {
    */
   showLabel?: boolean;
   pressed?: boolean;
+  /**
+   * What it turns on and off is off: its icon is struck through. It goes with `pressed={false}`.
+   * @default false
+   */
+  off?: boolean;
 }
 export declare function ToolButton(props: ToolButtonProps): React.JSX.Element;
 

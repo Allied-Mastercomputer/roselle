@@ -44,12 +44,14 @@ One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for
 | `label` (required) | `string` |  |  |
 | `showLabel` | `boolean` | `false` |  |
 | `pressed` | `boolean` |  |  |
+| `off` | `boolean` | `false` | What it turns on and off is off: its icon is struck through. It goes with `pressed={false}`. |
 
 ## Preview
 
 - **Icons**: Icons alone; each label is a tooltip.
 - **Labelled**: With the label under each icon.
 - **Recording**: While something is being recorded.
+- **Switches**: What a recording takes with it; the icon of one that is off is struck through.
 
 ## In a design
 

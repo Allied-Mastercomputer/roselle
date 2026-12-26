@@ -28,6 +28,14 @@
         "delay": "{primitive.duration.instant}",
         "timingFunction": "{primitive.easing.exit}"
       }
+    },
+    "travel": {
+      "$value": {
+        "duration": "{primitive.duration.long}",
+        "delay": "{primitive.duration.instant}",
+        "timingFunction": "{primitive.easing.travel}"
+      },
+      "$description": "Something that crosses the screen to its place: slow at both ends, and long enough that the eye can follow it."
     }
   }
 }

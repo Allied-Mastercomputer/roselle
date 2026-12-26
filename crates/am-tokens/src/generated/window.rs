@@ -646,6 +646,8 @@ pub struct Motion {
     pub expand: Transition,
     /// `motion.exit`.
     pub exit: Transition,
+    /// Something that crosses the screen to its place: slow at both ends, and long enough that the eye can follow it.
+    pub travel: Transition,
 }
 
 /// The motion of a window.
@@ -654,6 +656,7 @@ pub const MOTION: Motion = Motion {
     slide: Transition { duration_ms: 250, delay_ms: 0, curve: [0.25, 0.46, 0.45, 0.94] },
     expand: Transition { duration_ms: 250, delay_ms: 0, curve: [0.25, 0.46, 0.45, 0.94] },
     exit: Transition { duration_ms: 100, delay_ms: 0, curve: [0.3, 0.0, 1.0, 1.0] },
+    travel: Transition { duration_ms: 450, delay_ms: 0, curve: [0.65, 0.0, 0.35, 1.0] },
 };
 
 /// The shadows by what they lift, each a list of layers with the topmost first.

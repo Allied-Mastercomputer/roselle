@@ -367,6 +367,7 @@
   --ease-slide: var(--am-motion-slide-easing);
   --ease-expand: var(--am-motion-expand-easing);
   --ease-exit: var(--am-motion-exit-easing);
+  --ease-travel: var(--am-motion-travel-easing);
   --opacity-hover: calc(var(--am-opacity-hover) * 100%);
   --opacity-pressed: calc(var(--am-opacity-pressed) * 100%);
   --opacity-disabled: calc(var(--am-opacity-disabled) * 100%);

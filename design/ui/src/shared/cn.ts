@@ -37,7 +37,7 @@ export const themeScales = {
     "base", "small", "medium", "large", "tooltip", "menu", "modal", "fullscreen", "card", "popover",
   ],
   ease: [
-    "fade", "slide", "expand", "exit",
+    "fade", "slide", "expand", "exit", "travel",
   ],
 };
 

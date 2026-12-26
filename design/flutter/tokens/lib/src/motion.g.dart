@@ -35,4 +35,11 @@ abstract final class AlliedMotion {
     curve: Cubic(0.3, 0, 1, 1),
   );
 
+  /// Something that crosses the screen to its place: slow at both ends, and long enough that the eye can follow it.
+  static const AlliedTransition travel = AlliedTransition(
+    duration: Duration(milliseconds: 450),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0.65, 0, 0.35, 1),
+  );
+
 }

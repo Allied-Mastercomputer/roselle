@@ -213,10 +213,12 @@
   --am-primitive-duration-slow: 320ms;
   --am-primitive-duration-quick: 100ms;
   --am-primitive-duration-regular: 250ms;
+  --am-primitive-duration-long: 450ms;
   --am-primitive-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --am-primitive-easing-enter: cubic-bezier(0, 0, 0, 1);
   --am-primitive-easing-exit: cubic-bezier(0.3, 0, 1, 1);
   --am-primitive-easing-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --am-primitive-easing-travel: cubic-bezier(0.65, 0, 0.35, 1);
   --am-color-surface-ground: var(--am-primitive-color-background-100);
   --am-color-surface-raised: var(--am-primitive-color-gray-100);
   --am-color-surface-overlay: var(--am-primitive-color-background-100);
@@ -571,6 +573,10 @@
   --am-motion-exit-delay: 0ms;
   --am-motion-exit-easing: cubic-bezier(0.3, 0, 1, 1);
   --am-motion-exit: 100ms cubic-bezier(0.3, 0, 1, 1) 0ms;
+  --am-motion-travel-duration: 450ms;
+  --am-motion-travel-delay: 0ms;
+  --am-motion-travel-easing: cubic-bezier(0.65, 0, 0.35, 1);
+  --am-motion-travel: 450ms cubic-bezier(0.65, 0, 0.35, 1) 0ms;
   --am-density-control-height: var(--am-primitive-size-control-32);
   --am-density-row-gap: var(--am-primitive-space-8);
   --am-density-padding-x: var(--am-primitive-space-12);
@@ -1020,6 +1026,7 @@
     --am-primitive-duration-slow: 0ms;
     --am-primitive-duration-quick: 0ms;
     --am-primitive-duration-regular: 0ms;
+    --am-primitive-duration-long: 0ms;
     --am-motion-fade-duration: 0ms;
     --am-motion-fade-delay: 0ms;
     --am-motion-fade-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -1036,5 +1043,9 @@
     --am-motion-exit-delay: 0ms;
     --am-motion-exit-easing: cubic-bezier(0.3, 0, 1, 1);
     --am-motion-exit: 0ms cubic-bezier(0.3, 0, 1, 1) 0ms;
+    --am-motion-travel-duration: 0ms;
+    --am-motion-travel-delay: 0ms;
+    --am-motion-travel-easing: cubic-bezier(0.65, 0, 0.35, 1);
+    --am-motion-travel: 0ms cubic-bezier(0.65, 0, 0.35, 1) 0ms;
   }
 }

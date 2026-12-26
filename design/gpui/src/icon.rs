@@ -5,6 +5,8 @@ use std::borrow::Cow;
 use gpui_kit::{AssetSource, Hsla, Pixels, SharedString, Styled, Svg, svg};
 
 const FOLDER: &str = "allied/";
+/// Ends the name of an icon that is struck through.
+const OFF: &str = "-off";
 
 macro_rules! icons {
     ($($name:ident: $body:literal;)+) => {
@@ -64,6 +66,25 @@ impl Icon {
     pub fn draw(self, side: Pixels, color: Hsla) -> Svg {
         svg().path(SharedString::from(format!("{FOLDER}{}", self.name()))).size(side).flex_none().text_color(color)
     }
+
+    /// The same, struck through: what it stands for is off.
+    pub fn draw_off(self, side: Pixels, color: Hsla) -> Svg {
+        let path = SharedString::from(format!("{FOLDER}{}{OFF}", self.name()));
+        svg().path(path).size(side).flex_none().text_color(color)
+    }
+
+    /// The picture as a file. The stroke through it stands in a gap of its own, so it reads on any icon.
+    fn file(self, off: bool) -> String {
+        let head = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black""#;
+        let line = r#" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">"#;
+        let body = self.body();
+        if off {
+            let gap = r#"<mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path d="M0 0h24v24H0z" fill="white" stroke="none"/><path d="M4 4l16 16" stroke="black" stroke-width="6"/></mask>"#;
+            format!(r#"{head}{line}{gap}<g mask="url(#gap)">{body}</g><path d="M4 4l16 16"/></svg>"#)
+        } else {
+            format!("{head}{line}{body}</svg>")
+        }
+    }
 }
 
 /// Gives GPUI the icons of this package, and those of the component library for everything else.
@@ -72,11 +93,8 @@ pub struct Assets;
 impl AssetSource for Assets {
     fn load(&self, path: &str) -> gpui_kit::Result<Option<Cow<'static, [u8]>>> {
         let Some(name) = path.strip_prefix(FOLDER) else { return gpui_kit::assets::Assets.load(path) };
-        Ok(Icon::ALL.iter().find(|icon| icon.name() == name).map(|icon| {
-            let head = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black""#;
-            let line = r#" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">"#;
-            Cow::Owned(format!("{head}{line}{}</svg>", icon.body()).into_bytes())
-        }))
+        let (name, off) = name.strip_suffix(OFF).map_or((name, false), |name| (name, true));
+        Ok(Icon::ALL.iter().find(|icon| icon.name() == name).map(|icon| Cow::Owned(icon.file(off).into_bytes())))
     }
 
     fn list(&self, path: &str) -> gpui_kit::Result<Vec<SharedString>> {
