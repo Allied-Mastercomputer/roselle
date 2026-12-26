@@ -117,7 +117,7 @@ mod tests {
                 let colors = window.on(shade).colors;
                 assert_eq!(colors.surface_overlay.a, 255, "{}", full.name);
                 assert!(colors.surface_scrim.a < 255, "{} dims nothing", full.name);
-                assert!(!window.on(shade).elevation.menu.is_empty());
+                assert!(window.on(shade).elevation.menu.len() > 1, "{} lifts no menu", full.name);
                 assert!(matches!(full.tokens_on(shade).roles.accent_default.rgb, Paint::Rgb(..)));
             }
         }
