@@ -121,16 +121,22 @@ class _RowActionsState extends State<RowActions>
             children: [
               Positioned.fill(
                 child: ExcludeSemantics(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Row(
-                      key: _behind,
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final action in widget.actions)
-                          _button(context, action),
-                      ],
+                  // however large the texts are, a touch's width of the row stays in sight to swipe it back
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: AlliedMobile.touchTarget,
+                    ),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Row(
+                        key: _behind,
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final action in widget.actions)
+                            Flexible(child: _button(context, action)),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -180,10 +186,14 @@ class _RowActionsState extends State<RowActions>
               children: [
                 if (action.icon != null)
                   Icon(action.icon, size: AlliedDensity.iconLg, color: text),
-                Text(
-                  action.label,
-                  maxLines: 1,
-                  style: AlliedType.label12Strong.copyWith(color: text),
+                // a name too long for its share shrinks, so none is cut off
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    action.label,
+                    maxLines: 1,
+                    style: AlliedType.label12Strong.copyWith(color: text),
+                  ),
                 ),
               ],
             ),

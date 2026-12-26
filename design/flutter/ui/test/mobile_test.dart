@@ -348,4 +348,28 @@ void main() {
     await tester.pump();
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
+
+  testWidgets('three actions fit behind a row, however large the texts are', (
+    tester,
+  ) async {
+    setPhone(tester, textScale: 2);
+    await tester.pumpWidget(
+      host(
+        page([
+          RowActions(
+            actions: [
+              RowAction(label: 'Ghim lại', onSelect: () {}),
+              RowAction(label: 'Lưu trữ', onSelect: () {}),
+              RowAction(label: 'Xóa hẳn', onSelect: () {}, danger: true),
+            ],
+            child: const ListRow(title: Text('Chat')),
+          ),
+        ]),
+      ),
+    );
+    await tester.drag(find.text('Chat'), const Offset(-300, 0));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(tester.getTopLeft(find.text('Ghim lại')).dx, greaterThan(0));
+  });
 }

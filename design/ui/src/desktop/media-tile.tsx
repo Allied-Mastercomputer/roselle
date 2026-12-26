@@ -7,6 +7,7 @@ import { focusRing } from "../shared/styles";
 /**
  * A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`.
  * With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once.
+ * `onOpen` is the double click of a tile that is picked by a click, as in a folder.
  */
 export function MediaTile({
   media,
@@ -15,6 +16,7 @@ export function MediaTile({
   detail,
   selected,
   onSelect,
+  onOpen,
 }: {
   readonly media: ReactNode;
   readonly tag?: string;
@@ -22,6 +24,7 @@ export function MediaTile({
   readonly detail?: string;
   readonly selected?: boolean;
   readonly onSelect: () => void;
+  readonly onOpen?: () => void;
 }) {
   return (
     <button
@@ -29,6 +32,7 @@ export function MediaTile({
       data-slot="media-tile"
       aria-pressed={selected}
       onClick={onSelect}
+      onDoubleClick={onOpen}
       className={cn(focusRing, "group/tile flex min-w-0 flex-col gap-inline-gap rounded-control-lg text-left")}
     >
       <span className="relative block w-full overflow-hidden rounded-control-lg [&_img]:object-cover">

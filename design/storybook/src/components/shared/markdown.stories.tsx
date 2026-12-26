@@ -50,3 +50,23 @@ export const Citations: StoryObj = {
     />
   ),
 };
+
+/** The app draws the links into itself; a web address stays a link, an address nobody knows is plain words. */
+export const Links: StoryObj = {
+  render: () => (
+    <Markdown
+      text={
+        "It belongs in [the outline of chapter 45](unit:outline/45), as [the guide](https://example.com/guide) says; [this one](other:1) and [that one](javascript:alert) lead nowhere."
+      }
+      links={{
+        render: (href, children) =>
+          href.startsWith("unit:") ? (
+            <a href={`#${href.slice(5)}`} data-opens={href} className="text-text-link hover:underline">
+              {children}
+            </a>
+          ) : undefined,
+      }}
+      className="max-w-reader-measure"
+    />
+  ),
+};

@@ -5,9 +5,10 @@ use gpui_kit::{
     SharedString, StatefulInteractiveElement, Styled, Window, WindowControlArea, div, prelude::FluentBuilder,
 };
 
+use super::toast::ToastLayer;
 use super::{Act, Change, Icon, Look, Styling};
 
-/// Everything inside a window.
+/// Everything inside a window, with its toast over it.
 #[derive(IntoElement, Default)]
 pub struct WindowFrame(Vec<AnyElement>);
 
@@ -34,7 +35,9 @@ impl RenderOnce for WindowFrame {
             .bg(look.color.surface_ground)
             .text(&look.text.copy_14)
             .text_color(look.color.text_primary)
+            .relative()
             .children(self.0)
+            .child(ToastLayer)
     }
 }
 

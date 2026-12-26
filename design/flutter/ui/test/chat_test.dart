@@ -216,4 +216,29 @@ void main() {
       lessThan(phone.height),
     );
   });
+
+  testWidgets('a link the app has no place for is plain text', (tester) async {
+    setPhone(tester);
+    final opened = <String>[];
+    await tester.pumpWidget(
+      host(
+        page([
+          Markdown(
+            text: '[here](unit:outline/45)\n\n[nowhere](unit:other/1)',
+            copyLabel: 'Copy',
+            copiedLabel: 'Copied',
+            onOpenLink: opened.add,
+            opensLink: (address) => address.startsWith('unit:outline/'),
+          ),
+        ]),
+      ),
+    );
+    for (final words in ['here', 'nowhere']) {
+      await tester.tapAt(
+        tester.getTopLeft(find.text(words, findRichText: true)) +
+            const Offset(8, 8),
+      );
+    }
+    expect(opened, ['unit:outline/45']);
+  });
 }

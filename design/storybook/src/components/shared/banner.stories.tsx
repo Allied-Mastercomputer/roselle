@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Banner } from "@allied/ui/mobile/banner";
+import { Banner } from "@allied/ui/banner";
 import { CloudOffIcon, DownloadIcon, WifiIcon } from "lucide-react";
 import { Button } from "@allied/ui/button";
 
-const meta: Meta = { title: "Mobile/Banner", component: Banner };
+const meta: Meta = { title: "Shared/Banner", component: Banner };
 export default meta;
 
 /** Reconnecting, out of reach, and an update. */

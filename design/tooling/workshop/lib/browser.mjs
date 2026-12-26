@@ -18,6 +18,10 @@ export async function openPage({ width = 1280, height = 800 } = {}) {
       ...(process.env.ALLIED_BROWSER_NO_SANDBOX ? ["--no-sandbox"] : []), "about:blank"],
     { stdio: ["ignore", "ignore", "pipe"] },
   );
+  // A script that ends without `close`, or fails, leaves no browser behind.
+  const reap = () => chrome.kill();
+  process.on("exit", reap);
+  chrome.on("close", () => process.off("exit", reap));
   const endpoint = await new Promise((found, fail) => {
     let seen = "";
     chrome.stderr.on("data", (chunk) => {

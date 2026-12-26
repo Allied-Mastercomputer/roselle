@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "../shared/cn";
+import { cn } from "./cn";
 
 /** A key or a key combination, as the keyboard shows it: one `Kbd` per key. */
 export function Kbd({ className, ...props }: ComponentProps<"kbd">) {

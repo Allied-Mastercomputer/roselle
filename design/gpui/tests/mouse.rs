@@ -1,15 +1,18 @@
-//! Opens, points at and shuts the menu of a `Select` with the mouse, without a screen.
+//! Uses components with the mouse, without a screen.
 #![cfg(target_os = "linux")]
 
+use std::cell::Cell;
+use std::rc::Rc;
 use std::sync::Arc;
+use std::time::Duration;
 
-use allied_gpui::{Assets, Look, Select};
+use allied_gpui::{Assets, Button, Look, MediaTile, Select, Toast, WindowFrame};
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
 use gpui_kit::{
-    AnyWindowHandle, AppContext, Context, HeadlessAppContext, IntoElement, Modifiers, MouseButton, MouseDownEvent,
-    MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, PlatformInput, Point, Render, Styled, Window, div, point, px,
-    size,
+    AnyWindowHandle, AppContext, Context, Empty, HeadlessAppContext, IntoElement, Modifiers, MouseButton,
+    MouseDownEvent, MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, PlatformInput, Point, Render, Styled, Window,
+    div, point, px, size,
 };
 
 struct One;
@@ -31,7 +34,7 @@ struct Screen {
 }
 
 impl Screen {
-    fn new(theme: &WindowTheme, shade: Shade) -> Self {
+    fn new<V: Render>(theme: &WindowTheme, shade: Shade, view: V) -> Self {
         let mut cx = HeadlessAppContext::with_platform(
             gpui_kit::platform::current_platform(true).text_system(),
             Arc::new(Assets),
@@ -39,7 +42,7 @@ impl Screen {
         );
         cx.update(allied_gpui::init).expect("the typefaces load");
         cx.update(|cx| Look::set(Look::new(theme, shade, &COMFORTABLE), cx));
-        let window = cx.open_window(size(px(400.0), px(300.0)), |_, cx| cx.new(|_| One)).expect("a window").into();
+        let window = cx.open_window(size(px(400.0), px(300.0)), |_, cx| cx.new(|_| view)).expect("a window").into();
         cx.run_until_parked();
         Self { cx, window }
     }
@@ -62,16 +65,26 @@ impl Screen {
     }
 
     fn click(&mut self, position: Point<Pixels>) {
+        self.press(position, 1);
+    }
+
+    /// The press of a click, `click_count` of them so far.
+    fn press(&mut self, position: Point<Pixels>, click_count: usize) {
         let (button, modifiers) = (MouseButton::Left, Modifiers::default());
         self.point_at(position);
         self.send(PlatformInput::MouseDown(MouseDownEvent {
             button,
             position,
             modifiers,
-            click_count: 1,
+            click_count,
             first_mouse: false,
         }));
-        self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count: 1 }));
+        self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count }));
+    }
+
+    fn wait(&mut self, seconds: u64) {
+        self.cx.advance_clock(Duration::from_secs(seconds));
+        self.cx.run_until_parked();
     }
 
     /// The colour of the picture at `position`.
@@ -94,7 +107,7 @@ const ROW: Point<Pixels> = Point { x: px(110.0), y: px(88.0) };
 
 #[test]
 fn a_second_click_on_the_field_shuts_the_menu() {
-    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark);
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, One);
     let shut = screen.color(ROW);
     screen.click(FIELD);
     assert_ne!(screen.color(ROW), shut, "the first click opens it");
@@ -112,7 +125,7 @@ fn a_second_click_on_the_field_shuts_the_menu() {
 fn the_row_under_the_pointer_stands_out_in_every_theme() {
     for theme in THEMES {
         for shade in [Shade::Dark, Shade::Light] {
-            let mut screen = Screen::new(theme, shade);
+            let mut screen = Screen::new(theme, shade, One);
             screen.click(FIELD);
             let still = screen.color(ROW);
             screen.point_at(ROW);
@@ -121,4 +134,64 @@ fn the_row_under_the_pointer_stands_out_in_every_theme() {
             assert!(apart >= 24, "{} {shade:?}: {still:?} and {pointed:?}", theme.name);
         }
     }
+}
+
+/// A window whose one button answers with a toast.
+struct Answers;
+
+impl Render for Answers {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        WindowFrame::new().child(Button::new("copy", "Copy").on_click(|window, cx| {
+            Toast::done("Copied 2 files; press Ctrl + V to send").show(window, cx);
+        }))
+    }
+}
+
+/// On the button, on the toast and beside both.
+const BUTTON: Point<Pixels> = Point { x: px(30.0), y: px(15.0) };
+const TOAST: Point<Pixels> = Point { x: px(200.0), y: px(210.0) };
+const BESIDE: Point<Pixels> = Point { x: px(10.0), y: px(150.0) };
+
+#[test]
+fn a_toast_leaves_by_itself_but_not_under_the_pointer() {
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Answers);
+    let empty = screen.color(TOAST);
+    screen.click(BUTTON);
+    let shown = screen.color(TOAST);
+    assert_ne!(shown, empty, "the press is answered");
+    screen.wait(4);
+    screen.point_at(TOAST);
+    screen.wait(20);
+    assert_eq!(screen.color(TOAST), shown, "it stays while it is pointed at");
+    screen.point_at(BESIDE);
+    screen.wait(4);
+    assert_eq!(screen.color(TOAST), shown, "and has its whole time again after that");
+    screen.wait(2);
+    assert_eq!(screen.color(TOAST), empty, "then it leaves");
+}
+
+/// One tile over the whole window, which counts how often it is picked and opened.
+struct Tile {
+    picked: Rc<Cell<u32>>,
+    opened: Rc<Cell<u32>>,
+}
+
+impl Render for Tile {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let (picked, opened) = (self.picked.clone(), self.opened.clone());
+        MediaTile::new("one", |_| Empty.into_any_element(), "Empty cart", move |_, _| picked.set(picked.get() + 1))
+            .on_open(move |_, _| opened.set(opened.get() + 1))
+    }
+}
+
+#[test]
+fn a_click_picks_a_tile_and_a_double_click_opens_it() {
+    let (picked, opened) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)));
+    let tile = Tile { picked: picked.clone(), opened: opened.clone() };
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, tile);
+    let middle = point(px(200.0), px(120.0));
+    screen.click(middle);
+    assert_eq!((picked.get(), opened.get()), (1, 0));
+    screen.press(middle, 2);
+    assert_eq!((picked.get(), opened.get()), (1, 1));
 }

@@ -592,6 +592,8 @@ export const cssVar = {
   "component.reader.measure": "--am-component-reader-measure",
   "component.tool-card.padding": "--am-component-tool-card-padding",
   "component.toast.width": "--am-component-toast-width",
+  "component.toast.time": "--am-component-toast-time",
+  "component.toast.time-action": "--am-component-toast-time-action",
   "component.panel.min": "--am-component-panel-min",
   "component.panel.first-share": "--am-component-panel-first-share",
   "component.panel.max-share": "--am-component-panel-max-share",

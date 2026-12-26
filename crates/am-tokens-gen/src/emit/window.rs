@@ -16,7 +16,12 @@ const GROUPS: [(&str, &str, &str, &str); 5] = [
     ("border-width", "BorderWidth", "BORDER_WIDTH", "How thick lines are."),
     ("opacity", "Opacity", "OPACITY", "How much of a colour is left in a state, 0 to 1."),
     ("component", "Size", "SIZE", "The sizes of single components."),
-    ("component", "Ratio", "RATIO", "The shares and proportions of single components, which have no unit."),
+    (
+        "component",
+        "Ratio",
+        "RATIO",
+        "The plain numbers of single components: shares, proportions and times in milliseconds.",
+    ),
 ];
 
 /// The module's file: `base` is the built-in theme, `themes` the shared ones by name.

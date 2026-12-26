@@ -476,9 +476,13 @@ pub const SIZE: Size = Size {
     command_width: 640.0,
 };
 
-/// The shares and proportions of single components, which have no unit.
+/// The plain numbers of single components: shares, proportions and times in milliseconds.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Ratio<T = f32> {
+    /// How long a toast without an action stays in a window, in milliseconds. A reading time, so reduced motion leaves it alone.
+    pub toast_time: T,
+    /// How long a toast with an action stays in a window, in milliseconds, so there is time to reach it.
+    pub toast_time_action: T,
     /// The right panel's first width, as a share of the viewport.
     pub panel_first_share: T,
     /// The right panel's widest push width, as a share of the viewport.
@@ -494,6 +498,8 @@ impl<T: Copy> Ratio<T> {
     #[must_use]
     pub fn map<U>(&self, f: impl Fn(T) -> U) -> Ratio<U> {
         Ratio {
+            toast_time: f(self.toast_time),
+            toast_time_action: f(self.toast_time_action),
             panel_first_share: f(self.panel_first_share),
             panel_max_share: f(self.panel_max_share),
             media_ratio: f(self.media_ratio),
@@ -502,8 +508,10 @@ impl<T: Copy> Ratio<T> {
     }
 }
 
-/// The shares and proportions of single components, which have no unit.
+/// The plain numbers of single components: shares, proportions and times in milliseconds.
 pub const RATIO: Ratio = Ratio {
+    toast_time: 5000.0,
+    toast_time_action: 10000.0,
     panel_first_share: 0.45,
     panel_max_share: 0.7,
     media_ratio: 1.6,

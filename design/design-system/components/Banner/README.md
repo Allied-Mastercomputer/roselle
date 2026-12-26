@@ -1,6 +1,6 @@
 # Banner
 
-A state of the whole app under the top bar while it lasts: the connection is lost, an update waits.
+A state of the whole screen under its top bar while it lasts: the connection is lost, an update waits, a chat is archived.
 
 ## Props
 
@@ -8,7 +8,7 @@ A state of the whole app under the top bar while it lasts: the connection is los
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `tone` | `"warning" \| "info" \| "danger"` | `"info"` |  |
+| `tone` | `"warning" \| "danger" \| "info"` | `"info"` |  |
 | `icon` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `children` (required) | `React.ReactNode` |  |  |
 | `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |

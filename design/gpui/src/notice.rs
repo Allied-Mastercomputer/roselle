@@ -112,7 +112,8 @@ impl RenderOnce for ScreenNote {
     }
 }
 
-/// A card in the corner of the screen, for what was just made.
+/// A card in the corner of the screen, for what was just made or went wrong. Left alone it goes by itself, an error later
+/// than the rest; the app keeps it while the pointer is on it.
 #[derive(IntoElement)]
 pub struct FloatingCard {
     media: Option<Corner>,
@@ -121,17 +122,24 @@ pub struct FloatingCard {
     body: Vec<AnyElement>,
     actions: Vec<AnyElement>,
     close: Option<(SharedString, Act)>,
+    framed: bool,
 }
 
 impl FloatingCard {
     pub fn new(title: impl Into<SharedString>, detail: impl Into<SharedString>) -> Self {
         let (title, detail) = (title.into(), detail.into());
-        Self { media: None, title, detail, body: Vec::new(), actions: Vec::new(), close: None }
+        Self { media: None, title, detail, body: Vec::new(), actions: Vec::new(), close: None, framed: false }
     }
 
     /// A picture across the card, drawn with the given radius at its two upper corners.
     pub fn media(mut self, media: impl FnOnce(Pixels) -> AnyElement + 'static) -> Self {
         self.media = Some(Box::new(media));
+        self
+    }
+
+    /// With a line around it instead of its shadow, for a window that is just as large as the card.
+    pub fn framed(mut self) -> Self {
+        self.framed = true;
         self
     }
 
@@ -172,7 +180,13 @@ impl RenderOnce for FloatingCard {
             .rounded(look.radius.overlay)
             .bg(c.surface_overlay)
             .text_color(c.text_primary)
-            .shadow(shadows(look.elevation.modal))
+            .map(|s| {
+                if self.framed {
+                    s.border(look.border.default).border_color(c.line_strong)
+                } else {
+                    s.shadow(shadows(look.elevation.modal))
+                }
+            })
             .children(self.media.map(|media| {
                 let picture = media(look.radius.overlay);
                 div().border_b(look.border.default).border_color(c.line_subtle).child(picture)

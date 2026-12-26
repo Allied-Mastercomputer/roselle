@@ -3,7 +3,7 @@ import { SearchIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { menuRowBase, overlayGround } from "../shared/styles";
-import { Kbd } from "./kbd";
+import { Kbd } from "../shared/kbd";
 
 /** A filterable list of actions driven by the keyboard. */
 export function Command({ className, ...props }: ComponentProps<typeof CommandPrimitive>) {

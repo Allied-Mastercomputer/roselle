@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Kbd } from "@allied/ui/web/kbd";
+import { Kbd } from "@allied/ui/kbd";
 
-const meta: Meta = { title: "Web/Kbd", component: Kbd };
+const meta: Meta = { title: "Shared/Kbd", component: Kbd };
 export default meta;
 
 /** Single keys and a combination. */

@@ -6,7 +6,7 @@ const tones = {
   danger: "border-status-danger-border bg-status-danger-bg text-status-danger-fg",
 };
 
-/** A state of the whole app under the top bar while it lasts: the connection is lost, an update waits. */
+/** A state of the whole screen under its top bar while it lasts: the connection is lost, an update waits, a chat is archived. */
 export function Banner({
   tone = "info",
   icon,
@@ -22,7 +22,7 @@ export function Banner({
     <div
       role="status"
       data-slot="banner"
-      className={`flex min-h-(--am-mobile-touch-target) shrink-0 items-center gap-row-gap border-b px-(--am-mobile-margin-compact) py-inset-tight text-label-14 [&_svg]:size-icon [&_svg]:shrink-0 ${tones[tone]}`}
+      className={`flex min-h-control-lg shrink-0 items-center gap-row-gap border-b px-panel-padding py-inset-tight text-label-14 mobile:min-h-(--am-mobile-touch-target) mobile:px-(--am-mobile-margin-compact) [&_svg]:size-icon [&_svg]:shrink-0 ${tones[tone]}`}
     >
       {icon}
       <span className="min-w-0 flex-1 text-text-primary">{children}</span>

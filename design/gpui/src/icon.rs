@@ -34,6 +34,7 @@ icons! {
     Check: r#"<path d="M5 12l5 5L20 7"/>"#;
     Close: r#"<path d="M6 6l12 12M18 6L6 18"/>"#;
     Grip: r#"<path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/>"#;
+    Help: r#"<path d="M9 9a3 3 0 115 2.200c-1.200.8-2 1.400-2 2.800M12 18h.01"/>"#;
     Minus: r#"<path d="M5 12h14"/>"#;
     Chevron: r#"<path d="M6 9l6 6 6-6"/>"#;
     Save: r#"<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>"#;

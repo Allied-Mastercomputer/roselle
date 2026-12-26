@@ -83,6 +83,7 @@ export declare function FloatingCard(props: FloatingCardProps): React.JSX.Elemen
 /**
  * A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`.
  * With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once.
+ * `onOpen` is the double click of a tile that is picked by a click, as in a folder.
  */
 export interface MediaTileProps {
   media: ReactNode;
@@ -91,6 +92,7 @@ export interface MediaTileProps {
   detail?: string;
   selected?: boolean;
   onSelect: () => void;
+  onOpen?: () => void;
 }
 export declare function MediaTile(props: MediaTileProps): React.JSX.Element;
 
@@ -166,6 +168,36 @@ export interface SelectionFrameProps {
   shade?: boolean;
 }
 export declare function SelectionFrame(props: SelectionFrameProps): React.JSX.Element;
+
+// shortcut-list
+
+/**
+ * Shortcuts that belong together under one title, one `ShortcutRow` each; `action` stands beside the title.
+ */
+export interface ShortcutListProps {
+  title: string;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+}
+export declare function ShortcutList(props: ShortcutListProps): React.JSX.Element;
+
+/**
+ * What can be done, and how: `keys` holds the ways to press it, each a list of keys held together, and `gesture` a way
+ * with the mouse, in words. A row with neither names something to know about, with a `detail` that tells what it does.
+ * `unset` says that it has no keys now, `warning` that its keys do not work.
+ */
+export interface ShortcutRowProps {
+  label: string;
+  detail?: string;
+  /**
+   * @default []
+   */
+  keys?: readonly (readonly string[])[];
+  gesture?: string;
+  unset?: string;
+  warning?: string;
+}
+export declare function ShortcutRow(props: ShortcutRowProps): React.JSX.Element;
 
 // step-row
 
@@ -408,22 +440,6 @@ export interface AvatarProps {
   children: React.ReactNode;
 }
 export declare function Avatar(props: AvatarProps): React.JSX.Element;
-
-// banner
-
-/**
- * A state of the whole app under the top bar while it lasts: the connection is lost, an update waits.
- */
-export interface BannerProps {
-  /**
-   * @default "info"
-   */
-  tone?: "warning" | "info" | "danger";
-  icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
-  children: React.ReactNode;
-  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
-}
-export declare function Banner(props: BannerProps): React.JSX.Element;
 
 // bottom-nav
 
@@ -882,7 +898,7 @@ export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
   /**
    * @default "default"
    */
-  variant?: "success" | "warning" | "accent" | "info" | "danger" | "waiting" | "running" | "default" | "secondary" | "outline" | "destructive";
+  variant?: "success" | "warning" | "accent" | "waiting" | "running" | "default" | "secondary" | "outline" | "destructive" | "danger" | "info";
   /**
    * @default "default"
    */
@@ -893,6 +909,22 @@ export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
   asChild?: boolean;
 }
 export declare function Badge(props: BadgeProps): React.JSX.Element;
+
+// banner
+
+/**
+ * A state of the whole screen under its top bar while it lasts: the connection is lost, an update waits, a chat is archived.
+ */
+export interface BannerProps {
+  /**
+   * @default "info"
+   */
+  tone?: "warning" | "danger" | "info";
+  icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+  action?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Banner(props: BannerProps): React.JSX.Element;
 
 // button
 
@@ -1490,6 +1522,14 @@ export interface JsonViewProps {
 }
 export declare function JsonView(props: JsonViewProps): React.JSX.Element;
 
+// kbd
+
+/**
+ * A key or a key combination, as the keyboard shows it: one `Kbd` per key.
+ */
+export interface KbdProps extends React.ComponentPropsWithRef<"kbd"> {}
+export declare function Kbd(props: KbdProps): React.JSX.Element;
+
 // label
 
 /**
@@ -1543,11 +1583,17 @@ export declare function MarginRow(props: MarginRowProps): React.JSX.Element;
 export declare const Citations: any;
 
 /**
+ * The links of an answer that the app opens itself, such as a page of its own.
+ */
+export declare const AppLinks: any;
+
+/**
  * Markdown from the model, CJK aware. Fenced code is drawn by `CodeBlock` (a fence's meta may give
  * `title="file.ts"` and `{2,5-7}` for marked lines) and inline code by `InlineCode`, so an answer's code looks like
  * every other code block. `streaming` renders unfinished blocks (an open code fence, half a table) as they will end
  * up, so text does not jump while it arrives; `copyLabel` names the copy button of each block.
  * `citations` draws the marks of an answer, such as the codes of its sources, as elements; code keeps its text.
+ * `links` lets the app draw the links that lead into itself.
  */
 export interface MarkdownProps {
   text: string;
@@ -1560,6 +1606,7 @@ export interface MarkdownProps {
    */
   copyLabel?: string;
   citations?: Citations;
+  links?: AppLinks;
   className?: string;
 }
 export declare function Markdown(props: MarkdownProps): React.JSX.Element;
@@ -1610,7 +1657,7 @@ export interface NoteProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "default"
    */
-  variant?: "success" | "warning" | "info" | "danger" | "default";
+  variant?: "success" | "warning" | "default" | "danger" | "info";
   /**
    * @default "default"
    */
@@ -3393,14 +3440,6 @@ export interface FileViewProps {
   className?: string;
 }
 export declare function FileView(props: FileViewProps): React.JSX.Element;
-
-// kbd
-
-/**
- * A key or a key combination, as the keyboard shows it: one `Kbd` per key.
- */
-export interface KbdProps extends React.ComponentPropsWithRef<"kbd"> {}
-export declare function Kbd(props: KbdProps): React.JSX.Element;
 
 // page-layout
 

@@ -3127,6 +3127,8 @@
   --am-component-reader-measure: 684px;
   --am-component-tool-card-padding: 12px;
   --am-component-toast-width: 360px;
+  --am-component-toast-time: 5000;
+  --am-component-toast-time-action: 10000;
   --am-component-panel-min: 300px;
   --am-component-panel-first-share: 0.45;
   --am-component-panel-max-share: 0.7;

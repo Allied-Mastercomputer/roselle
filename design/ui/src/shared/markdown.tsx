@@ -34,6 +34,16 @@ export interface Citations {
   readonly render: (mark: string) => ReactNode;
 }
 
+/** The links of an answer that the app opens itself, such as a page of its own. */
+export interface AppLinks {
+  /**
+   * Draws the link to `href` around its words. `undefined` leaves it to the page: a web address stays a link, and one
+   * only the app could have known becomes plain words. It is asked twice, the first time without the words, so it only
+   * draws. An address that would run code is never handed over.
+   */
+  readonly render: (href: string, children: ReactNode) => ReactNode;
+}
+
 /** A part of the page as the markdown library hands it over, as far as it is needed here. */
 interface PageNode {
   type: string;
@@ -72,28 +82,94 @@ function markCitations(pattern: RegExp) {
   };
 }
 
+const scheme = /^\s*([a-z][a-z\d+.-]*):/i;
+const unsafe = new Set(["javascript", "vbscript", "data", "blob", "file"]);
+/** Addresses a browser opens, and the one the markdown library gives a link that is still arriving. */
+const forThePage = new Set(["http", "https", "mailto", "tel", "sms", "irc", "ircs", "xmpp", "streamdown"]);
+
+/**
+ * Takes the links the app draws past the cleaning of the page, which drops every address it does not know: `take` runs
+ * before it and leaves a mark in place of each, `give` runs after it and puts them back.
+ */
+function appLinks(render: AppLinks["render"]) {
+  let taken: string[] = [];
+  const take = (node: PageNode) => {
+    if (node.children === undefined) return;
+    node.children = node.children.flatMap((child) => {
+      take(child);
+      const href = child.tagName === "a" ? child.properties?.["href"] : undefined;
+      if (typeof href !== "string") return [child];
+      const name = scheme.exec(href)?.[1]?.toLowerCase();
+      if (name === "streamdown") return [child];
+      const words = child.children ?? [];
+      if (name !== undefined && unsafe.has(name)) return words;
+      if (render(href, null) !== undefined) {
+        const mark = { itemProp: `app-link-${String(taken.push(href) - 1)}` };
+        return [{ type: "element", tagName: "span", properties: mark, children: words }];
+      }
+      return name === undefined || forThePage.has(name) ? [child] : words;
+    });
+  };
+  const give = (node: PageNode) => {
+    const mark = node.tagName === "span" ? node.properties?.["itemProp"] : undefined;
+    const to = typeof mark === "string" && mark.startsWith("app-link-") ? taken[Number(mark.slice(9))] : undefined;
+    if (to !== undefined) {
+      node.tagName = "app-link";
+      node.properties = { to };
+    }
+    node.children?.forEach(give);
+  };
+  return {
+    take: () => (tree: PageNode) => {
+      taken = [];
+      take(tree);
+    },
+    give: () => (tree: PageNode) => {
+      give(tree);
+    },
+  };
+}
+
+/** The library's own cleaning of the page, with the marks and the links of the app around it. */
+function pagePlugins(citations: Citations | undefined, links: AppLinks | undefined) {
+  const { raw, ...cleaning } = defaultRehypePlugins;
+  const own = links && appLinks(links.render);
+  return [
+    ...(raw ? [raw] : []),
+    ...(own ? [own.take] : []),
+    ...Object.values(cleaning),
+    ...(own ? [own.give] : []),
+    ...(citations ? [markCitations(citations.pattern)] : []),
+  ];
+}
+
 /**
  * Markdown from the model, CJK aware. Fenced code is drawn by `CodeBlock` (a fence's meta may give
  * `title="file.ts"` and `{2,5-7}` for marked lines) and inline code by `InlineCode`, so an answer's code looks like
  * every other code block. `streaming` renders unfinished blocks (an open code fence, half a table) as they will end
  * up, so text does not jump while it arrives; `copyLabel` names the copy button of each block.
  * `citations` draws the marks of an answer, such as the codes of its sources, as elements; code keeps its text.
+ * `links` lets the app draw the links that lead into itself.
  */
 export function Markdown({
   text,
   streaming = false,
   copyLabel = "Copy code",
   citations,
+  links,
   className,
 }: {
   readonly text: string;
   readonly streaming?: boolean;
   readonly copyLabel?: string;
   readonly citations?: Citations;
+  readonly links?: AppLinks;
   readonly className?: string;
 }) {
   const components = {
     citation: ({ children }: { children?: ReactNode }) => citations?.render(String(children)) ?? children,
+    "app-link": ({ to, children }: { to?: unknown; children?: ReactNode }) =>
+      (typeof to === "string" ? links?.render(to, children) : undefined) ?? children,
     code: ({ className: fence, children, node }: ComponentProps<"code"> & { node?: unknown }) => {
       const meta = (node as { data?: { meta?: string | null } } | undefined)?.data?.meta ?? "";
       const language = /language-(\S+)/.exec(fence ?? "")?.[1];
@@ -126,9 +202,7 @@ export function Markdown({
       isAnimating={streaming}
       plugins={plugins}
       components={components}
-      {...(citations && {
-        rehypePlugins: [...Object.values(defaultRehypePlugins), markCitations(citations.pattern)],
-      })}
+      {...((citations ?? links) && { rehypePlugins: pagePlugins(citations, links) })}
       className={cn("text-copy-14 break-words text-text-primary", className)}
     >
       {text}

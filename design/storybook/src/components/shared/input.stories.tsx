@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FileTextIcon } from "lucide-react";
 import { useState } from "react";
 import { Input, SearchInput } from "@allied/ui/input";
-import { Kbd } from "@allied/ui/web/kbd";
+import { Kbd } from "@allied/ui/kbd";
 
 const meta: Meta = { title: "Shared/Input", component: Input };
 export default meta;

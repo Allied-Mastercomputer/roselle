@@ -94,6 +94,16 @@
           "value": 360,
           "unit": "px"
         }
+      },
+      "time": {
+        "$type": "number",
+        "$value": 5000,
+        "$description": "How long a toast without an action stays in a window, in milliseconds. A reading time, so reduced motion leaves it alone."
+      },
+      "time-action": {
+        "$type": "number",
+        "$value": 10000,
+        "$description": "How long a toast with an action stays in a window, in milliseconds, so there is time to reach it."
       }
     },
     "panel": {

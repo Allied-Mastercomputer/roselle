@@ -9,8 +9,8 @@ use std::sync::Arc;
 use allied_gpui::{
     ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, Checkbox, CountBadge, Countdown, EmptyState, Field,
     FloatingCard, Icon, Look, MediaTile, Note, NoteTone, OptionList, OptionRow, Progress, ProgressTone, ScreenNote,
-    Segmented, Select, SelectionFrame, StepRow, Styling, Swatches, Switch, TitleBar, Tone, ToolButton, Toolbar,
-    ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
+    Segmented, Select, SelectionFrame, ShortcutList, ShortcutRow, StepRow, Styling, Swatches, Switch, TitleBar, Tone,
+    ToolButton, Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -118,6 +118,15 @@ impl Render for Gallery {
                     .icon(Icon::Keys)
                     .warning("Used by another app"),
             ]))
+            .child(ShortcutList::new(
+                "Everywhere",
+                [
+                    ShortcutRow::new("Take a picture").keys(["Ctrl", "Shift", "1"]),
+                    ShortcutRow::new("Cancel").gesture("Right click").keys(["Esc"]),
+                    ShortcutRow::new("Hide keys").unset("Not set"),
+                    ShortcutRow::new("Record").keys(["Ctrl", "Shift", "2"]).warning("Taken by another program"),
+                ],
+            ))
             .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}))
             .child(Progress(0.95, ProgressTone::Success))
             .child(Note::new("Over 20 MB; it will be refused").tone(NoteTone::Warning))
@@ -183,7 +192,7 @@ fn every_component_draws_on_both_grounds() {
         let github = theme("github").expect("the theme");
         cx.update(|cx| Look::set(Look::new(github, shade, &COMFORTABLE), cx));
         let window = cx
-            .open_window(size(px(1100.0), px(1180.0)), |window, cx| {
+            .open_window(size(px(1100.0), px(1400.0)), |window, cx| {
                 let name = cx.new(|cx| InputState::new(window, cx).placeholder("Find by name"));
                 let step = cx.new(|cx| InputState::new(window, cx).default_value("Open the Checkout page"));
                 cx.new(|_| Gallery { name, step })

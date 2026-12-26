@@ -13,7 +13,7 @@ use super::{Act, Badge, Icon, Look, Styling};
 /// picture rounds itself, as in `|corner| img(path).size_full().rounded(corner).into_any_element()`.
 pub(crate) type Corner = Box<dyn FnOnce(Pixels) -> AnyElement>;
 
-/// A small picture with its name.
+/// A small picture with its name. A click acts at once, or picks it where a double click opens it, as in a folder.
 #[derive(IntoElement)]
 pub struct MediaTile {
     id: ElementId,
@@ -22,6 +22,7 @@ pub struct MediaTile {
     title: SharedString,
     detail: Option<SharedString>,
     selected: bool,
+    open: Option<Act>,
     act: Act,
 }
 
@@ -34,7 +35,7 @@ impl MediaTile {
     ) -> Self {
         let media = Box::new(media);
         let act = std::rc::Rc::new(act);
-        Self { id: id.into(), media, tag: None, title: title.into(), detail: None, selected: false, act }
+        Self { id: id.into(), media, tag: None, title: title.into(), detail: None, selected: false, open: None, act }
     }
 
     pub fn tag(mut self, tag: impl Into<SharedString>) -> Self {
@@ -51,12 +52,18 @@ impl MediaTile {
         self.selected = selected;
         self
     }
+
+    /// The double click; its second press does not pick again.
+    pub fn on_open(mut self, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.open = Some(std::rc::Rc::new(act));
+        self
+    }
 }
 
 impl RenderOnce for MediaTile {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
-        let (c, d, act) = (&look.color, &look.density, self.act);
+        let (c, d, act, open) = (&look.color, &look.density, self.act, self.open);
         let (line, color) =
             if self.selected { (look.border.focus, c.accent_default) } else { (look.border.default, c.line_strong) };
         let tick = div()
@@ -108,7 +115,10 @@ impl RenderOnce for MediaTile {
             .children(self.detail.map(|text| {
                 div().w_full().truncate().text(&look.text.copy_13).text_color(c.text_secondary).child(text)
             }))
-            .on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+            .on_click(move |event: &ClickEvent, window, cx| match &open {
+                Some(open) if event.click_count() > 1 => open(window, cx),
+                _ => act(window, cx),
+            })
     }
 }
 

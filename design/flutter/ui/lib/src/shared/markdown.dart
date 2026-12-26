@@ -20,6 +20,7 @@ class Markdown extends StatefulWidget {
     required this.copiedLabel,
     this.streaming = false,
     this.onOpenLink,
+    this.opensLink,
     super.key,
   });
 
@@ -31,6 +32,9 @@ class Markdown extends StatefulWidget {
 
   /// Opens the address of a link; without it links are plain text.
   final ValueChanged<String>? onOpenLink;
+
+  /// Whether the app has a place for an address; a link it says no to is plain text. Without it every link opens.
+  final bool Function(String address)? opensLink;
 
   /// The name of the button that copies a code block.
   final String copyLabel;
@@ -411,7 +415,9 @@ class _BlockState extends State<_Block> {
         );
       case 'a':
         final address = node.attributes['href'];
-        if (address == null || widget.owner.onOpenLink == null) {
+        if (address == null ||
+            widget.owner.onOpenLink == null ||
+            !(widget.owner.opensLink?.call(address) ?? true)) {
           return _span(children, style, tap: tap);
         }
         final open = TapGestureRecognizer()
