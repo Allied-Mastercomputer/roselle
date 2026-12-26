@@ -1,5 +1,5 @@
 //! Draws every component in both grounds without a screen, checks that nothing is missing, and leaves the pictures in
-//! `target/pictures` to be looked at.
+//! `pictures` to be looked at.
 #![cfg(target_os = "linux")]
 #![allow(clippy::too_many_lines, reason = "one line per component")]
 
@@ -16,8 +16,8 @@ use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
 use gpui_kit::component::input::InputState;
 use gpui_kit::{
-    AnyElement, App, AppContext, Bounds, Context, Entity, HeadlessAppContext, IntoElement, ParentElement, Render,
-    Styled, Window, div, point, px, rgb, size,
+    AnyElement, App, AppContext, Bounds, Context, Entity, HeadlessAppContext, IntoElement, ParentElement, Pixels,
+    Render, Styled, Window, div, point, px, rgb, size,
 };
 
 struct Gallery {
@@ -30,8 +30,14 @@ fn row(cx: &App, parts: Vec<AnyElement>) -> impl IntoElement {
     div().flex().flex_wrap().items_center().gap(look.density.stack_gap).children(parts)
 }
 
-fn picture() -> impl IntoElement {
-    div().w_full().h_full().min_h(px(60.0)).bg(rgb(0x00ee_f0ec))
+/// Stands in for a picture, with the corners a component asks for.
+fn picture(corner: Pixels) -> AnyElement {
+    div().size_full().min_h(px(60.0)).rounded(corner).bg(rgb(0x00ee_f0ec)).into_any_element()
+}
+
+/// The same across the top of a card.
+fn cover(corner: Pixels) -> AnyElement {
+    div().w_full().h(px(90.0)).rounded_t(corner).bg(rgb(0x00ee_f0ec)).into_any_element()
 }
 
 impl Render for Gallery {
@@ -111,7 +117,7 @@ impl Render for Gallery {
                     .icon(Icon::Keys)
                     .warning("Used by another app"),
             ]))
-            .child(TrimStrip::new("trim", picture(), 144, (30, 110), |_, _, _| {}))
+            .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}))
             .child(Progress(0.95, ProgressTone::Success))
             .child(Note::new("Over 20 MB; it will be refused").tone(NoteTone::Warning))
             .child(StepRow::new(1, &self.step, "What was done", "Remove").selected(true).on_remove(|_, _| {}))
@@ -120,14 +126,14 @@ impl Render for Gallery {
                     .flex()
                     .gap(d.section_gap)
                     .child(div().w(look.part.field_narrow).child(
-                        MediaTile::new("one", picture(), "Empty cart", |_, _| {}).tag("PNG").detail("Today, 11:15"),
+                        MediaTile::new("one", picture, "Empty cart", |_, _| {}).tag("PNG").detail("Today, 11:15"),
                     ))
                     .child(div().w(look.part.field_narrow).child(
-                        MediaTile::new("two", picture(), "Error on ordering", |_, _| {}).tag("2:24").selected(true),
+                        MediaTile::new("two", picture, "Error on ordering", |_, _| {}).tag("2:24").selected(true),
                     ))
                     .child(
                         FloatingCard::new("Copied", "Press Ctrl + V to send it")
-                            .media(picture())
+                            .media(cover)
                             .action(Button::new("mark", "Annotate").tone(Tone::Secondary).size(ButtonSize::Small))
                             .on_close("Close", |_, _| {}),
                     )
@@ -170,7 +176,7 @@ fn every_component_draws_on_both_grounds() {
         gpui_kit::platform::current_headless_renderer,
     );
     cx.update(allied_gpui::init).expect("the typefaces load");
-    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/pictures");
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("pictures");
     std::fs::create_dir_all(&folder).expect("a folder for the pictures");
     for (shade, name) in [(Shade::Dark, "dark"), (Shade::Light, "light")] {
         let github = theme("github").expect("the theme");

@@ -35,6 +35,13 @@
         default = pkgs.mkShell {
           packages = [ (toolchainFor pkgs) pkgs.cargo-deny pkgs.cargo-watch pkgs.taplo pkgs.ast-grep ];
         };
+      } // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        # design/gpui, with what GPUI links and loads
+        gpui = pkgs.mkShell {
+          packages = [ (toolchainFor pkgs) pkgs.pkg-config pkgs.cmake ];
+          buildInputs = import ./nix/gpui-libs.nix pkgs;
+          LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (import ./nix/gpui-libs.nix pkgs);
+        };
       });
     };
 }

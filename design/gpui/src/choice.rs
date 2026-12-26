@@ -164,8 +164,8 @@ impl RenderOnce for Checkbox {
                     .size(d.icon)
                     .rounded(look.radius.check)
                     .border(look.border.default)
-                    .border_color(if on { c.accent_default } else { c.line_input })
-                    .when(on, |s| s.bg(c.accent_default).child(Icon::Check.draw(d.icon_sm, c.text_on_accent))),
+                    .border_color(if on { c.text_primary } else { c.line_input })
+                    .when(on, |s| s.bg(c.text_primary).child(Icon::Check.draw(d.icon_sm, c.text_inverse))),
             )
             .child(self.label)
             .on_click(move |_: &ClickEvent, window, cx| change(&!on, window, cx))

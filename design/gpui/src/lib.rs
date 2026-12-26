@@ -46,8 +46,10 @@ pub type Change<T> = Rc<dyn Fn(&T, &mut Window, &mut App)>;
 pub fn init(cx: &mut App) -> gpui_kit::Result<()> {
     gpui_kit::init(cx);
     cx.text_system().add_fonts(vec![
-        Cow::Borrowed(include_bytes!("../fonts/Geist-Variable.ttf").as_slice()),
-        Cow::Borrowed(include_bytes!("../fonts/GeistMono-Variable.ttf").as_slice()),
+        Cow::Borrowed(include_bytes!("../fonts/Geist-Regular.ttf").as_slice()),
+        Cow::Borrowed(include_bytes!("../fonts/Geist-Medium.ttf").as_slice()),
+        Cow::Borrowed(include_bytes!("../fonts/Geist-SemiBold.ttf").as_slice()),
+        Cow::Borrowed(include_bytes!("../fonts/GeistMono-Regular.ttf").as_slice()),
     ])?;
     Look::set(Look::default(), cx);
     Ok(())

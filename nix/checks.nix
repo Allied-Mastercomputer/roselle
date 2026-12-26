@@ -72,12 +72,13 @@ in
   taplo = pkgs.runCommand "${name}-check-taplo" { nativeBuildInputs = [ pkgs.taplo ]; } ''
     cd ${src}
     taplo fmt --check
+    taplo fmt --check - < ${../design/gpui/Cargo.toml}
     touch $out
   '';
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../design/tokens} ${../design/ui/src} ${../design/ui/package.json} ${../design/tooling/lint} ${../design/storybook/src} ${../design/storybook/.storybook} ${../design/tooling/workshop} ${../design/flutter/tokens/lib} ${../design/flutter/ui/lib} ${../design/flutter/ui/test} ${../design/flutter/workshop/lib} ${../design/flutter/workshop/test}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../design/tokens} ${../design/ui/src} ${../design/ui/package.json} ${../design/tooling/lint} ${../design/storybook/src} ${../design/storybook/.storybook} ${../design/tooling/workshop} ${../design/flutter/tokens/lib} ${../design/flutter/ui/lib} ${../design/flutter/ui/test} ${../design/flutter/workshop/lib} ${../design/flutter/workshop/test} ${../design/gpui/src} ${../design/gpui/tests}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
@@ -188,6 +189,28 @@ in
   flutter = import ./flutter.nix {
     inherit pkgs name;
     src = lib.fileset.toSource { inherit root; fileset = ../design/flutter; };
+  };
+
+  # the components of a desktop app drawn with GPUI (design/gpui)
+  gpui = import ./gpui.nix {
+    inherit pkgs toolchain name;
+    lockFile = ../design/gpui/Cargo.lock;
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [
+        ../Cargo.toml
+        ../Cargo.lock
+        ../rustfmt.toml
+        ../clippy.toml
+        ../rust-toolchain.toml
+        ../crates
+        ../design/gpui/Cargo.toml
+        ../design/gpui/Cargo.lock
+        ../design/gpui/src
+        ../design/gpui/tests
+        ../design/gpui/fonts
+      ];
+    };
   };
 
   # cargo-deny reads its database from $CARGO_HOME/advisory-dbs/<name derived from the db URL> and wants a git repo

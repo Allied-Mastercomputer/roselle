@@ -5,6 +5,9 @@ use gpui_kit::{
     prelude::FluentBuilder, relative,
 };
 
+use gpui_kit::Pixels;
+
+use super::media::Corner;
 use super::{Act, Button, ButtonSize, Icon, Look, Styling, Tone, shadows};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -112,7 +115,7 @@ impl RenderOnce for ScreenNote {
 /// A card in the corner of the screen, for what was just made.
 #[derive(IntoElement)]
 pub struct FloatingCard {
-    media: Option<AnyElement>,
+    media: Option<Corner>,
     title: SharedString,
     detail: SharedString,
     body: Vec<AnyElement>,
@@ -126,8 +129,9 @@ impl FloatingCard {
         Self { media: None, title, detail, body: Vec::new(), actions: Vec::new(), close: None }
     }
 
-    pub fn media(mut self, media: impl IntoElement) -> Self {
-        self.media = Some(media.into_any_element());
+    /// A picture across the card, drawn with the given radius at its two upper corners.
+    pub fn media(mut self, media: impl FnOnce(Pixels) -> AnyElement + 'static) -> Self {
+        self.media = Some(Box::new(media));
         self
     }
 
@@ -169,9 +173,10 @@ impl RenderOnce for FloatingCard {
             .bg(c.surface_overlay)
             .text_color(c.text_primary)
             .shadow(shadows(look.elevation.modal))
-            .children(
-                self.media.map(|media| div().border_b(look.border.default).border_color(c.line_subtle).child(media)),
-            )
+            .children(self.media.map(|media| {
+                let picture = media(look.radius.overlay);
+                div().border_b(look.border.default).border_color(c.line_subtle).child(picture)
+            }))
             .child(
                 div()
                     .flex()
@@ -221,6 +226,7 @@ impl RenderOnce for Progress {
         let c = &look.color;
         let color = if self.1 == ProgressTone::Warning { c.status_warning_fg } else { c.status_success_fg };
         div()
+            .flex_none()
             .w_full()
             .h(look.density.bar)
             .overflow_hidden()

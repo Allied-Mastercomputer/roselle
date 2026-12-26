@@ -9,11 +9,15 @@ use am_tokens::window::RATIO;
 
 use super::{Act, Badge, Icon, Look, Styling};
 
+/// Draws a picture with corners of the given radius: GPUI cuts what is inside a frame along a straight edge, so the
+/// picture rounds itself, as in `|corner| img(path).size_full().rounded(corner).into_any_element()`.
+pub(crate) type Corner = Box<dyn FnOnce(Pixels) -> AnyElement>;
+
 /// A small picture with its name.
 #[derive(IntoElement)]
 pub struct MediaTile {
     id: ElementId,
-    media: AnyElement,
+    media: Corner,
     tag: Option<SharedString>,
     title: SharedString,
     detail: Option<SharedString>,
@@ -24,11 +28,11 @@ pub struct MediaTile {
 impl MediaTile {
     pub fn new(
         id: impl Into<ElementId>,
-        media: impl IntoElement,
+        media: impl FnOnce(Pixels) -> AnyElement + 'static,
         title: impl Into<SharedString>,
         act: impl Fn(&mut Window, &mut App) + 'static,
     ) -> Self {
-        let media = media.into_any_element();
+        let media = Box::new(media);
         let act = std::rc::Rc::new(act);
         Self { id: id.into(), media, tag: None, title: title.into(), detail: None, selected: false, act }
     }
@@ -80,7 +84,7 @@ impl RenderOnce for MediaTile {
                     .w_full()
                     .overflow_hidden()
                     .rounded(look.radius.control_lg)
-                    .child(div().w_full().aspect_ratio(RATIO.media_ratio).child(self.media))
+                    .child(div().w_full().aspect_ratio(RATIO.media_ratio).child((self.media)(look.radius.control_lg)))
                     .child(
                         div()
                             .absolute()

@@ -8,6 +8,9 @@ use gpui_kit::{
     prelude::FluentBuilder, relative,
 };
 
+use gpui_kit::Pixels;
+
+use super::media::Corner;
 use super::{Change, Look};
 
 /// The frames of a recording with a handle at each end; what falls outside the two is dimmed. The arrow keys move a
@@ -15,22 +18,22 @@ use super::{Change, Look};
 #[derive(IntoElement)]
 pub struct TrimStrip {
     id: SharedString,
-    media: AnyElement,
+    media: Corner,
     max: u32,
     value: (u32, u32),
     change: Change<(u32, u32)>,
 }
 
 impl TrimStrip {
-    /// `max` is the length of the recording in steps, `value` where the kept part starts and ends.
+    /// `media` draws the frames with the given radius at the outer corners of the first and the last. `max` is the length of the recording in steps, `value` where the kept part starts and ends.
     pub fn new(
         id: impl Into<SharedString>,
-        media: impl IntoElement,
+        media: impl FnOnce(Pixels) -> AnyElement + 'static,
         max: u32,
         value: (u32, u32),
         change: impl Fn(&(u32, u32), &mut Window, &mut App) + 'static,
     ) -> Self {
-        Self { id: id.into(), media: media.into_any_element(), max: max.max(1), value, change: Rc::new(change) }
+        Self { id: id.into(), media: Box::new(media), max: max.max(1), value, change: Rc::new(change) }
     }
 }
 
@@ -114,8 +117,6 @@ impl RenderOnce for TrimStrip {
             .id(ElementId::from(self.id.clone()))
             .relative()
             .w_full()
-            .rounded(look.radius.control)
-            .overflow_hidden()
             .on_drag_move(move |event: &DragMoveEvent<Handle>, window, cx| {
                 let grip = event.drag(cx).clone();
                 if grip.strip != strip {
@@ -124,9 +125,9 @@ impl RenderOnce for TrimStrip {
                 let along = (event.event.position.x - event.bounds.origin.x) / event.bounds.size.width;
                 change(&moved(value, grip.end, step(along, max), max), window, cx);
             })
-            .child(self.media)
-            .child(dim().left_0().w(relative(from)))
-            .child(dim().right_0().w(relative(1.0 - to)))
+            .child((self.media)(look.radius.control))
+            .child(dim().left_0().rounded_l(look.radius.control).w(relative(from)))
+            .child(dim().right_0().rounded_r(look.radius.control).w(relative(1.0 - to)))
             .child(
                 div()
                     .absolute()

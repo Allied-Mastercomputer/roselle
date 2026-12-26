@@ -17,5 +17,5 @@ gpui_kit::application().with_assets(allied_gpui::Assets).run(|cx| {
 
 - `Look::set` changes the theme, the ground and the density of every window at once.
 - An app keeps what belongs to it: its mark, the colours of what it exports, and how a screen is put together.
-- `cargo test` draws every component on both grounds without a screen, into `target/pictures`.
+- `cargo test` draws every component on both grounds without a screen, into `pictures`.
 - GPUI has no letter spacing and changes a state at once, so the spacing and the motion tokens are not used yet.

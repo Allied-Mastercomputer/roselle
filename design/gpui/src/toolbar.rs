@@ -5,6 +5,8 @@ use gpui_kit::{
     StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
 };
 
+use gpui_kit::FontFeatures;
+
 use super::{Act, Icon, Look, Styling, shadows};
 
 /// Controls side by side, over whatever is behind.
@@ -51,6 +53,11 @@ impl RenderOnce for ToolbarSeparator {
     }
 }
 
+/// Digits of one width, so a running clock stands still.
+fn even_digits() -> FontFeatures {
+    FontFeatures(std::sync::Arc::new(vec![("tnum".to_owned(), 1)]))
+}
+
 /// What is going on, such as the time of a recording.
 #[derive(IntoElement)]
 pub struct ToolbarStatus {
@@ -74,7 +81,13 @@ impl RenderOnce for ToolbarStatus {
             } else {
                 c.line_input
             }))
-            .child(div().text(&look.text.heading_16).text_color(c.text_primary).child(self.value))
+            .child(
+                div()
+                    .text(&look.text.heading_16)
+                    .text_color(c.text_primary)
+                    .font_features(even_digits())
+                    .child(self.value),
+            )
             .child(div().text(&look.text.copy_13).text_color(c.text_secondary).whitespace_nowrap().child(self.detail))
     }
 }
