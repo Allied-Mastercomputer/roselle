@@ -203,6 +203,59 @@
         "$description": "The app header and the panel tab strip: the shell header's height."
       }
     },
+    "window": {
+      "dialog-width": {
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$description": "A desktop app's first window, which opens like a dialog."
+      },
+      "dialog-height": {
+        "$value": {
+          "value": 702,
+          "unit": "px"
+        },
+        "$description": "The height of that window."
+      },
+      "page-width": {
+        "$value": {
+          "value": 960,
+          "unit": "px"
+        },
+        "$description": "A desktop window to work in."
+      },
+      "page-height": {
+        "$value": {
+          "value": 620,
+          "unit": "px"
+        },
+        "$description": "The height of that window."
+      }
+    },
+    "loupe": {
+      "width": {
+        "$value": {
+          "value": 132,
+          "unit": "px"
+        },
+        "$description": "The magnifier beside the pointer."
+      },
+      "height": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "The height of the magnifier, without its reading."
+      }
+    },
+    "media": {
+      "ratio": {
+        "$type": "number",
+        "$value": 1.6,
+        "$description": "A picture in a tile, its width over its height."
+      }
+    },
     "placeholder": {
       "height": {
         "$value": {

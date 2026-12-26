@@ -313,10 +313,6 @@ pub struct Size<T = f32> {
     pub toast_width: T,
     /// The right panel's narrowest push width; below it the panel closes.
     pub panel_min: T,
-    /// The right panel's first width, as a share of the viewport.
-    pub panel_first_share: T,
-    /// The right panel's widest push width, as a share of the viewport.
-    pub panel_max_share: T,
     /// The main column's narrowest width while the right panel pushes it.
     pub centre_min: T,
     /// A one-pixel rule or bar.
@@ -339,6 +335,18 @@ pub struct Size<T = f32> {
     pub dialog_narrow: T,
     /// The app header and the panel tab strip: the shell header's height.
     pub header_height: T,
+    /// A desktop app's first window, which opens like a dialog.
+    pub window_dialog_width: T,
+    /// The height of that window.
+    pub window_dialog_height: T,
+    /// A desktop window to work in.
+    pub window_page_width: T,
+    /// The height of that window.
+    pub window_page_height: T,
+    /// The magnifier beside the pointer.
+    pub loupe_width: T,
+    /// The height of the magnifier, without its reading.
+    pub loupe_height: T,
     /// A loading placeholder block.
     pub placeholder_height: T,
     /// The smallest a multi-line field gets.
@@ -365,8 +373,6 @@ pub struct Size<T = f32> {
     pub page_wide: T,
     /// The command palette's window; a narrower one keeps the page's side padding.
     pub command_width: T,
-    /// How far from the top the command palette stands, as a share of the window's height.
-    pub command_top_share: T,
 }
 
 impl<T: Copy> Size<T> {
@@ -388,8 +394,6 @@ impl<T: Copy> Size<T> {
             tool_card_padding: f(self.tool_card_padding),
             toast_width: f(self.toast_width),
             panel_min: f(self.panel_min),
-            panel_first_share: f(self.panel_first_share),
-            panel_max_share: f(self.panel_max_share),
             centre_min: f(self.centre_min),
             hairline_width: f(self.hairline_width),
             menu_width: f(self.menu_width),
@@ -401,6 +405,12 @@ impl<T: Copy> Size<T> {
             dialog_width: f(self.dialog_width),
             dialog_narrow: f(self.dialog_narrow),
             header_height: f(self.header_height),
+            window_dialog_width: f(self.window_dialog_width),
+            window_dialog_height: f(self.window_dialog_height),
+            window_page_width: f(self.window_page_width),
+            window_page_height: f(self.window_page_height),
+            loupe_width: f(self.loupe_width),
+            loupe_height: f(self.loupe_height),
             placeholder_height: f(self.placeholder_height),
             textarea_min_height: f(self.textarea_min_height),
             editor_min_height: f(self.editor_min_height),
@@ -414,7 +424,6 @@ impl<T: Copy> Size<T> {
             page_width: f(self.page_width),
             page_wide: f(self.page_wide),
             command_width: f(self.command_width),
-            command_top_share: f(self.command_top_share),
         }
     }
 }
@@ -435,8 +444,6 @@ pub const SIZE: Size = Size {
     tool_card_padding: 12.0,
     toast_width: 360.0,
     panel_min: 300.0,
-    panel_first_share: 0.45,
-    panel_max_share: 0.7,
     centre_min: 400.0,
     hairline_width: 1.0,
     menu_width: 224.0,
@@ -448,6 +455,12 @@ pub const SIZE: Size = Size {
     dialog_width: 512.0,
     dialog_narrow: 448.0,
     header_height: 48.0,
+    window_dialog_width: 440.0,
+    window_dialog_height: 702.0,
+    window_page_width: 960.0,
+    window_page_height: 620.0,
+    loupe_width: 132.0,
+    loupe_height: 96.0,
     placeholder_height: 96.0,
     textarea_min_height: 64.0,
     editor_min_height: 480.0,
@@ -461,6 +474,39 @@ pub const SIZE: Size = Size {
     page_width: 1120.0,
     page_wide: 1320.0,
     command_width: 640.0,
+};
+
+/// The shares and proportions of single components, which have no unit.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Ratio<T = f32> {
+    /// The right panel's first width, as a share of the viewport.
+    pub panel_first_share: T,
+    /// The right panel's widest push width, as a share of the viewport.
+    pub panel_max_share: T,
+    /// A picture in a tile, its width over its height.
+    pub media_ratio: T,
+    /// How far from the top the command palette stands, as a share of the window's height.
+    pub command_top_share: T,
+}
+
+impl<T: Copy> Ratio<T> {
+    /// The same values in another type, such as a library's own length.
+    #[must_use]
+    pub fn map<U>(&self, f: impl Fn(T) -> U) -> Ratio<U> {
+        Ratio {
+            panel_first_share: f(self.panel_first_share),
+            panel_max_share: f(self.panel_max_share),
+            media_ratio: f(self.media_ratio),
+            command_top_share: f(self.command_top_share),
+        }
+    }
+}
+
+/// The shares and proportions of single components, which have no unit.
+pub const RATIO: Ratio = Ratio {
+    panel_first_share: 0.45,
+    panel_max_share: 0.7,
+    media_ratio: 1.6,
     command_top_share: 0.12,
 };
 

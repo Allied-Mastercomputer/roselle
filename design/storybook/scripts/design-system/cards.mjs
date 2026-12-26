@@ -58,6 +58,8 @@ export const cards = {
   FrequencyStrip: { height: 120 },
   HighlightPicker: { height: 208 },
   ActionTile: { height: 112 },
+  CountBadge: { height: 80 },
+  Countdown: { height: 144 },
   FloatingCard: { height: 264 },
   MediaTile: { height: 208 },
   OptionList: { height: 320 },

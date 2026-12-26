@@ -4,8 +4,8 @@
 //! [`theme`] picks a theme by name and [`WindowTheme::on`] its look on a ground; what no theme changes is a constant.
 
 pub use crate::generated::window::{
-    BorderWidth, Density, Elevation, Motion, Opacity, Radius, Size, TextStyles, BORDER_WIDTH, COMFORTABLE, COMPACT,
-    MOTION, OPACITY, RADIUS, SIZE, TEXT_STYLES, THEMES,
+    BorderWidth, Density, Elevation, Motion, Opacity, Radius, Ratio, Size, TextStyles, BORDER_WIDTH, COMFORTABLE,
+    COMPACT, MOTION, OPACITY, RADIUS, RATIO, SIZE, TEXT_STYLES, THEMES,
 };
 use crate::{Roles, Shade};
 

@@ -31,8 +31,8 @@ export function MediaTile({
       onClick={onSelect}
       className={cn(focusRing, "group/tile flex min-w-0 flex-col gap-inline-gap rounded-control-lg text-left")}
     >
-      <span className="relative block w-full overflow-hidden rounded-control-lg [&_img]:block [&_img]:w-full">
-        {media}
+      <span className="relative block w-full overflow-hidden rounded-control-lg [&_img]:object-cover">
+        <span className="block aspect-(--am-component-media-ratio) w-full [&>*]:size-full">{media}</span>
         <span
           aria-hidden
           className="absolute inset-0 rounded-control-lg border border-line-strong transition-colors ease-fade group-hover/tile:border-line-input group-aria-pressed/tile:border-2 group-aria-pressed/tile:border-accent-default"

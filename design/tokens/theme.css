@@ -426,6 +426,12 @@
   --spacing-dialog-width: var(--am-component-dialog-width);
   --spacing-dialog-narrow: var(--am-component-dialog-narrow);
   --spacing-header-height: var(--am-component-header-height);
+  --spacing-window-dialog-width: var(--am-component-window-dialog-width);
+  --spacing-window-dialog-height: var(--am-component-window-dialog-height);
+  --spacing-window-page-width: var(--am-component-window-page-width);
+  --spacing-window-page-height: var(--am-component-window-page-height);
+  --spacing-loupe-width: var(--am-component-loupe-width);
+  --spacing-loupe-height: var(--am-component-loupe-height);
   --spacing-placeholder-height: var(--am-component-placeholder-height);
   --spacing-textarea-min-height: var(--am-component-textarea-min-height);
   --spacing-editor-min-height: var(--am-component-editor-min-height);

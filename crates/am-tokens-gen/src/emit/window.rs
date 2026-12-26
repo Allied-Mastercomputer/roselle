@@ -11,11 +11,12 @@ use crate::{Color, Dimension, DimensionUnit, Error, Shadow, Token, TokenSet, Tra
 const LAYER: &str = "workspace";
 
 /// The groups that become a struct of lengths or numbers with one constant: the group, the type, the constant.
-const GROUPS: [(&str, &str, &str, &str); 4] = [
+const GROUPS: [(&str, &str, &str, &str); 5] = [
     ("radius", "Radius", "RADIUS", "How round corners are, by what they belong to."),
     ("border-width", "BorderWidth", "BORDER_WIDTH", "How thick lines are."),
     ("opacity", "Opacity", "OPACITY", "How much of a colour is left in a state, 0 to 1."),
     ("component", "Size", "SIZE", "The sizes of single components."),
+    ("component", "Ratio", "RATIO", "The shares and proportions of single components, which have no unit."),
 ];
 
 /// The module's file: `base` is the built-in theme, `themes` the shared ones by name.
@@ -77,6 +78,16 @@ fn same_density(base: &Contexts, layer: &TokenSet) -> Result<(), Error> {
     Ok(())
 }
 
+/// Whether `token` belongs to the struct `ty`: lengths and plain numbers of one group go to two structs, so a library
+/// can take the lengths in its own type.
+fn held(token: &Token, ty: &str) -> bool {
+    match ty {
+        "Size" => matches!(token.value, Value::Dimension(_)),
+        "Ratio" => matches!(token.value, Value::Number(_)),
+        _ => true,
+    }
+}
+
 /// The token's name after its group.
 fn name(token: &Token) -> String {
     field(token.path.split_once('.').map_or(token.path.as_str(), |(_, rest)| rest))
@@ -109,14 +120,14 @@ fn plain(token: &Token) -> Result<String, Error> {
 
 fn numbers_type(out: &mut String, ty: &str, about: &str, set: &TokenSet, group: &str) {
     let _ = writeln!(out, "\n/// {about}\n#[derive(Debug, Clone, Copy, PartialEq)]\npub struct {ty}<T = f32> {{");
-    for token in set.under(group) {
+    for token in set.under(group).filter(|t| held(t, ty)) {
         let _ = writeln!(out, "    /// {}\n    pub {}: T,", doc(token), name(token));
     }
     let _ = writeln!(
         out,
         "}}\n\nimpl<T: Copy> {ty}<T> {{\n    /// The same values in another type, such as a library's own length.\n    #[must_use]\n    pub fn map<U>(&self, f: impl Fn(T) -> U) -> {ty}<U> {{\n        {ty} {{"
     );
-    for token in set.under(group) {
+    for token in set.under(group).filter(|t| held(t, ty)) {
         let _ = writeln!(out, "            {0}: f(self.{0}),", name(token));
     }
     out.push_str("        }\n    }\n}\n");
@@ -129,7 +140,7 @@ fn numbers_const(
     group: &str,
 ) -> Result<(), Error> {
     let _ = writeln!(out, "\n/// {about}\npub const {constant}: {ty} = {ty} {{");
-    for token in set.under(group) {
+    for token in set.under(group).filter(|t| held(t, ty)) {
         let _ = writeln!(out, "    {}: {},", name(token), plain(token)?);
     }
     out.push_str("};\n");

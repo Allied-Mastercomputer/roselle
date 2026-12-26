@@ -3141,6 +3141,13 @@
   --am-component-dialog-width: 512px;
   --am-component-dialog-narrow: 448px;
   --am-component-header-height: 48px;
+  --am-component-window-dialog-width: 440px;
+  --am-component-window-dialog-height: 702px;
+  --am-component-window-page-width: 960px;
+  --am-component-window-page-height: 620px;
+  --am-component-loupe-width: 132px;
+  --am-component-loupe-height: 96px;
+  --am-component-media-ratio: 1.6;
   --am-component-placeholder-height: 96px;
   --am-component-textarea-min-height: 64px;
   --am-component-editor-min-height: 480px;

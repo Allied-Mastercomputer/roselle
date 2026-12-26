@@ -24,6 +24,31 @@ export interface ActionTileProps {
 }
 export declare function ActionTile(props: ActionTileProps): React.JSX.Element;
 
+// count-badge
+
+/**
+ * The number of a picture among others, in the `colour` and `ink` the app marks with: the same in every theme.
+ */
+export interface CountBadgeProps {
+  value: number;
+  /**
+   * The ground and the digits, as CSS writes a colour.
+   */
+  colour: string;
+  ink: string;
+}
+export declare function CountBadge(props: CountBadgeProps): React.JSX.Element;
+
+// countdown
+
+/**
+ * The seconds left before something starts, over the middle of what it is about to happen to.
+ */
+export interface CountdownProps {
+  value: number;
+}
+export declare function Countdown(props: CountdownProps): React.JSX.Element;
+
 // floating-card
 
 /**
