@@ -233,7 +233,7 @@ dependencies = [
 
 [[package]]
 name = "allied-gpui"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-tokens",
  "gpui-kit",
@@ -256,7 +256,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-tokens"
-version = "0.17.0"
+version = "0.18.0"
 
 [[package]]
 name = "android_system_properties"
