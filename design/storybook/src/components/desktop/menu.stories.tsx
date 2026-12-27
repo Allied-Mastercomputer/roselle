@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CopyIcon, FolderIcon, Trash2Icon } from "lucide-react";
+import { CopyIcon, FolderIcon, TrashIcon } from "@allied/ui/icons";
 import { Menu, MenuItem, MenuSeparator, MenuTitle } from "@allied/ui/desktop/menu";
 
 const meta: Meta = { title: "Desktop/Menu", component: Menu };
@@ -13,7 +13,7 @@ export const Actions: StoryObj = {
       <MenuItem icon={<FolderIcon aria-hidden />} label="Show in folder" onSelect={() => undefined} />
       <MenuItem label="Send" detail="No network" disabled onSelect={() => undefined} />
       <MenuSeparator />
-      <MenuItem icon={<Trash2Icon aria-hidden />} label="Move to the bin" danger onSelect={() => undefined} />
+      <MenuItem icon={<TrashIcon aria-hidden />} label="Move to the bin" danger onSelect={() => undefined} />
     </Menu>
   ),
 };

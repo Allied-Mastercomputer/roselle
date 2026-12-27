@@ -1,4 +1,4 @@
-import { MinusIcon, XIcon } from "lucide-react";
+import { MinusIcon, XIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { cn } from "../shared/cn";
 

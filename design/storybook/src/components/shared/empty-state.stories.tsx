@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FileTextIcon } from "lucide-react";
+import { FileTextIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { EmptyState } from "@allied/ui/empty-state";
 

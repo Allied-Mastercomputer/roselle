@@ -1,4 +1,4 @@
-import { CircleCheckIcon, CircleDashedIcon, CircleXIcon, LoaderCircleIcon } from "lucide-react";
+import { CircleCheckIcon, CircleDashedIcon, CircleXIcon, LoaderCircleIcon } from "./icons";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 

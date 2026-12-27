@@ -1,4 +1,4 @@
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon } from "./icons";
 import { useState } from "react";
 import { Button } from "./button";
 import { cn } from "./cn";

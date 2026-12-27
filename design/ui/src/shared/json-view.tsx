@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon } from "./icons";
 import { useState, type ReactNode } from "react";
 import { cn } from "./cn";
 import { focusRing } from "./styles";

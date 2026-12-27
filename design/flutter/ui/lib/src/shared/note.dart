@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../theme.dart';
 
@@ -58,31 +59,31 @@ class Note extends StatelessWidget {
         c.surfaceGround,
         c.textSecondary,
         c.lineSubtle,
-        LucideIcons.info,
+        AlliedIcons.info,
       ),
       NoteVariant.info => (
         c.statusInfoBg,
         c.statusInfoFg,
         c.statusInfoBorder,
-        LucideIcons.info,
+        AlliedIcons.info,
       ),
       NoteVariant.success => (
         c.statusSuccessBg,
         c.statusSuccessFg,
         c.statusSuccessBorder,
-        LucideIcons.circleCheck,
+        AlliedIcons.circleCheck,
       ),
       NoteVariant.warning => (
         c.statusWarningBg,
         c.statusWarningFg,
         c.statusWarningBorder,
-        LucideIcons.triangleAlert,
+        AlliedIcons.triangleAlert,
       ),
       NoteVariant.danger => (
         c.statusDangerBg,
         c.statusDangerFg,
         c.statusDangerBorder,
-        LucideIcons.circleAlert,
+        AlliedIcons.circleAlert,
       ),
     };
     final style = (small ? AlliedType.copy13 : AlliedType.copy14).copyWith(

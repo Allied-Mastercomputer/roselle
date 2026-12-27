@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../press.dart';
 import '../theme.dart';
@@ -98,7 +99,7 @@ class ChoiceRow<T> extends TextRow {
             dimension: AlliedMobile.rowIcon,
             child: on
                 ? Icon(
-                    LucideIcons.check,
+                    AlliedIcons.check,
                     size: AlliedMobile.rowIcon,
                     color: context.colors.accentDefault,
                   )

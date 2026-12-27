@@ -34,7 +34,6 @@ export const linkedPeers = [
   "class-variance-authority",
   "clsx",
   "cmdk",
-  "lucide-react",
   "radix-ui",
   "react",
   "react-dom",

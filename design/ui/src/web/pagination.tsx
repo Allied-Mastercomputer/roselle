@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon } from "../shared/icons";
 import type { MouseEvent, ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";

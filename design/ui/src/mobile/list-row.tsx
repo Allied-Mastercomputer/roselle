@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { rowPress } from "./styles";

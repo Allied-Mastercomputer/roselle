@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Avatar } from "@allied/ui/mobile/avatar";
-import { MonitorIcon } from "lucide-react";
+import { MonitorIcon } from "@allied/ui/icons";
 
 const meta: Meta = { title: "Mobile/Avatar", component: Avatar };
 export default meta;

@@ -15,7 +15,7 @@ One node: with `children` it is a folder that opens and closes, without it a lea
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` (required) | `string` |  |  |
-| `icon` | `LucideIcon` |  |  |
+| `icon` | `IconType` |  |  |
 | `active` | `boolean` | `false` |  |
 | `mono` | `boolean` | `false` |  |
 | `defaultOpen` | `boolean` | `false` |  |

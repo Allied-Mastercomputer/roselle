@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../theme.dart';
 
@@ -41,7 +42,7 @@ class ErrorCard extends StatelessWidget {
             spacing: AlliedDensity.inlineGap,
             children: [
               Icon(
-                LucideIcons.circleAlert,
+                AlliedIcons.circleAlert,
                 size: AlliedDensity.iconLg,
                 color: c.statusDangerFg,
               ),

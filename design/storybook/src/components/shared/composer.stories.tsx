@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AtSignIcon, PaperclipIcon } from "lucide-react";
+import { AtSignIcon, PaperclipIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { Button } from "@allied/ui/button";
 import { Composer } from "@allied/ui/composer";

@@ -1,4 +1,4 @@
-import { ChevronDownIcon, ChevronUpIcon, FileCodeIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, FileCodeIcon } from "./icons";
 import { useEffect, useState, type ComponentProps } from "react";
 import { cn } from "./cn";
 import { CopyButton } from "./copy-button";

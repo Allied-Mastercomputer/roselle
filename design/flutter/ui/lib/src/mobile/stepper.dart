@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../shared/button.dart';
 import '../theme.dart';
@@ -57,7 +58,7 @@ class Stepper extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: AlliedDensity.inlineGap,
       children: [
-        _button(LucideIcons.minus, lessLabel, value > min, value - step),
+        _button(AlliedIcons.minus, lessLabel, value > min, value - step),
         ConstrainedBox(
           constraints: const BoxConstraints(minWidth: AlliedMobile.touchTarget),
           child: Semantics(
@@ -72,7 +73,7 @@ class Stepper extends StatelessWidget {
             ),
           ),
         ),
-        _button(LucideIcons.plus, moreLabel, value < max, value + step),
+        _button(AlliedIcons.plus, moreLabel, value < max, value + step),
       ],
     ),
   );

@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import 'button.dart';
 
@@ -52,7 +53,7 @@ class _CopyButtonState extends State<CopyButton> {
 
   @override
   Widget build(BuildContext context) => Button.icon(
-    icon: Icon(_done == null ? LucideIcons.copy : LucideIcons.check),
+    icon: Icon(_done == null ? AlliedIcons.copy : AlliedIcons.check),
     label: _done == null ? widget.label : widget.copiedLabel,
     size: ButtonSize.sm,
     onPressed: _copy,

@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../press.dart';
 import '../theme.dart';
@@ -183,7 +184,7 @@ class ListRow extends TextRow {
     final ends = [
       if (select != null && opens)
         Icon(
-          LucideIcons.chevronRight,
+          AlliedIcons.chevronRight,
           size: AlliedDensity.iconLg,
           color: c.textTertiary,
         ),

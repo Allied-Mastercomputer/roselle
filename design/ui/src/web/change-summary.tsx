@@ -1,4 +1,4 @@
-import { FileCodeIcon } from "lucide-react";
+import { FileCodeIcon } from "../shared/icons";
 import { cn } from "../shared/cn";
 import { LineCounts } from "./diff-view";
 import { FilePath } from "./file-view";

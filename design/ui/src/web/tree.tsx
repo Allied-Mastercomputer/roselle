@@ -1,4 +1,4 @@
-import { ChevronRightIcon, type LucideIcon } from "lucide-react";
+import { ChevronRightIcon, type IconType } from "../shared/icons";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
@@ -26,7 +26,7 @@ export function TreeItem({
   children,
 }: {
   readonly label: string;
-  readonly icon?: LucideIcon;
+  readonly icon?: IconType;
   readonly active?: boolean;
   readonly mono?: boolean;
   readonly defaultOpen?: boolean;

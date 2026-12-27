@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../theme.dart';
 import 'repeating.dart';
@@ -49,7 +50,7 @@ class Spinner extends StatelessWidget {
     liveRegion: true,
     child: Spinning(
       child: Icon(
-        LucideIcons.loaderCircle,
+        AlliedIcons.loaderCircle,
         size: size,
         color: context.colors.textTertiary,
       ),
@@ -109,10 +110,10 @@ class StatusIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = Icon(
       switch (status) {
-        RunStatus.waiting => LucideIcons.circleDashed,
-        RunStatus.running => LucideIcons.loaderCircle,
-        RunStatus.success => LucideIcons.circleCheck,
-        RunStatus.error => LucideIcons.circleX,
+        RunStatus.waiting => AlliedIcons.circleDashed,
+        RunStatus.running => AlliedIcons.loaderCircle,
+        RunStatus.success => AlliedIcons.circleCheck,
+        RunStatus.error => AlliedIcons.circleX,
       },
       size: size,
       color: status.colour(context.colors),

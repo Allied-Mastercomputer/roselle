@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CameraIcon, CameraOffIcon, CircleIcon, FlipHorizontal2Icon, PauseIcon, RectangleHorizontalIcon, SquareIcon, XIcon } from "lucide-react";
+import { CameraIcon, CameraOffIcon, CircleIcon, FlipHorizontalIcon, PauseIcon, RectangleHorizontalIcon, SquareIcon, XIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { CameraBubble } from "@allied/ui/desktop/camera-bubble";
 import { Toolbar, ToolbarSeparator, ToolButton } from "@allied/ui/desktop/toolbar";
@@ -20,7 +20,7 @@ export const Tools: StoryObj = {
           <ToolButton icon={<SquareIcon aria-hidden />} label="Square" pressed={false} />
           <ToolButton icon={<RectangleHorizontalIcon aria-hidden />} label="Wide" pressed={false} />
           <ToolbarSeparator />
-          <ToolButton icon={<FlipHorizontal2Icon aria-hidden />} label="Mirror" />
+          <ToolButton icon={<FlipHorizontalIcon aria-hidden />} label="Mirror" />
           <ToolButton icon={<XIcon aria-hidden />} label="Turn off" />
         </Toolbar>
       }

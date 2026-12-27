@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "@allied/ui/icons";
 import { ScreenNote } from "@allied/ui/desktop/screen-note";
 
 const meta: Meta = { title: "Desktop/ScreenNote", component: ScreenNote };

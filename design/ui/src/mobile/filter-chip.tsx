@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "../shared/icons";
 import type { ComponentProps, ReactNode } from "react";
 import { focusRing } from "../shared/styles";
 

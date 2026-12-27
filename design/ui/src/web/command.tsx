@@ -1,5 +1,5 @@
 import { Command as CommandPrimitive } from "cmdk";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "../shared/icons";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { menuRowBase, overlayGround } from "../shared/styles";

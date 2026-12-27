@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FileIcon, FolderIcon } from "lucide-react";
+import { FileIcon, FolderIcon } from "@allied/ui/icons";
 import { Tree, TreeItem } from "@allied/ui/web/tree";
 
 const meta: Meta = { title: "Web/Workspace/Tree", component: Tree };

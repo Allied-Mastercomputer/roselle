@@ -1,5 +1,5 @@
 import { File, Virtualizer, useVirtualizer } from "@pierre/diffs/react";
-import { FileCodeIcon } from "lucide-react";
+import { FileCodeIcon } from "../shared/icons";
 import { useEffect, useMemo, type ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { languageOfPath, registerCodeViews, viewOptions } from "./code-view";

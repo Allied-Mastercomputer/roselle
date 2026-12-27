@@ -1,6 +1,6 @@
 import { parseDiffFromFile } from "@pierre/diffs";
 import { FileDiff, Virtualizer } from "@pierre/diffs/react";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "../shared/icons";
 import { useMemo } from "react";
 import { cn } from "../shared/cn";
 import { languageOfPath, registerCodeViews, viewOptions } from "./code-view";

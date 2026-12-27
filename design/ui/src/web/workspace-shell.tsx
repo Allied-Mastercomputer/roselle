@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from "../shared/icons";
 import type { HTMLAttributes, MouseEventHandler, ReactNode, Ref } from "react";
 import { buttonVariants } from "../shared/button";
 import { cn } from "../shared/cn";

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PencilIcon } from "lucide-react";
+import { PencilIcon } from "@allied/ui/icons";
 import { Badge } from "@allied/ui/badge";
 import { Button } from "@allied/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@allied/ui/card";

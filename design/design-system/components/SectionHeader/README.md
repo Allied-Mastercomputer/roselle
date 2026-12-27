@@ -9,7 +9,7 @@ A section's heading in the label style, with an optional icon and an action or l
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` (required) | `string` |  |  |
-| `icon` | `LucideIcon` |  |  |
+| `icon` | `IconType` |  |  |
 | `id` | `string` |  | The heading's id, for the section's `aria-labelledby`. |
 | `children` | `React.ReactNode` |  |  |
 

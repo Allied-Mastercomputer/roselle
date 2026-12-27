@@ -1,4 +1,4 @@
-import { ChevronsUpDownIcon } from "lucide-react";
+import { ChevronsUpDownIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { ListRow } from "./list-row";
 

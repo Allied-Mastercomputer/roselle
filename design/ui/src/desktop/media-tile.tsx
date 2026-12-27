@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Badge } from "../shared/badge";
 import { cn } from "../shared/cn";

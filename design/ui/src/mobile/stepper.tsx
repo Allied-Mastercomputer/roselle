@@ -1,4 +1,4 @@
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Button } from "../shared/button";
 

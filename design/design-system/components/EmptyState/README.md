@@ -10,7 +10,7 @@ What a place holds when it holds nothing yet: what is missing and what to do nex
 |---|---|---|---|
 | `title` (required) | `string` |  |  |
 | `hint` (required) | `string` |  |  |
-| `icon` | `LucideIcon` |  |  |
+| `icon` | `IconType` |  |  |
 | `children` | `React.ReactNode` |  |  |
 
 ## Preview

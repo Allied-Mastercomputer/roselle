@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../theme.dart';
 import 'button.dart';
@@ -79,7 +80,7 @@ class RequestCard extends StatelessWidget {
                       ),
                     ),
                     Button.icon(
-                      icon: const Icon(LucideIcons.x),
+                      icon: const Icon(AlliedIcons.x),
                       label: closeLabel,
                       onPressed: onClose,
                     ),

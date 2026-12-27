@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CameraIcon, MicIcon, MonitorIcon, ZoomInIcon } from "lucide-react";
+import { CameraIcon, MicIcon, MonitorIcon, ZoomInIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { Timeline, TimelineBlock, TimelineRow, TimelineWave } from "@allied/ui/desktop/timeline";
 

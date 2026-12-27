@@ -13,6 +13,7 @@ class BottomNavItem<T> {
     required this.value,
     required this.label,
     required this.icon,
+    this.chosenIcon,
     this.count = 0,
     this.countLabel,
   });
@@ -25,6 +26,9 @@ class BottomNavItem<T> {
 
   /// Its icon.
   final IconData icon;
+
+  /// Its icon while it is the place shown, the solid drawing of the same; without one the line stays.
+  final IconData? chosenIcon;
 
   /// How many things wait there; none shows no mark.
   final int count;
@@ -134,7 +138,7 @@ class BottomNav<T> extends StatelessWidget {
                     alignment: Alignment.center,
                     children: [
                       Icon(
-                        item.icon,
+                        on ? item.chosenIcon ?? item.icon : item.icon,
                         size: AlliedMobile.barIcon,
                         color: colour,
                       ),

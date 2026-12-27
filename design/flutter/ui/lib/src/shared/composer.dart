@@ -1,7 +1,8 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../theme.dart';
 import 'button.dart';
@@ -152,7 +153,7 @@ class _ComposerState extends State<Composer> with FieldState<Composer> {
                   final stops = widget.onStop != null && !written;
                   return Button.icon(
                     icon: Icon(
-                      stops ? LucideIcons.square : LucideIcons.arrowUp,
+                      stops ? AlliedIcons.square : AlliedIcons.arrowUp,
                     ),
                     label: stops ? widget.stopLabel! : widget.sendLabel,
                     variant: ButtonVariant.primary,

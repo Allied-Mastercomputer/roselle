@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconType } from "../shared/icons";
 import { Slot } from "radix-ui";
 import { cloneElement, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../shared/cn";
@@ -84,7 +84,7 @@ export function SidebarItem({
   children,
   ...props
 }: ComponentProps<"button"> & {
-  readonly icon?: LucideIcon;
+  readonly icon?: IconType;
   readonly active?: boolean;
   readonly count?: number;
   readonly trailing?: ReactNode;

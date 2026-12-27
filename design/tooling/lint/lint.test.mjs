@@ -70,3 +70,8 @@ test("a finding names its line", () => {
   const [finding] = lintText('ok\n<p className="bg-black" />', "a.tsx");
   assert.deepEqual([finding.file, finding.line, finding.rule], ["a.tsx", 2, "palette-colour"]);
 });
+test("an icon from outside the set is refused", () => {
+  assert.deepEqual(rules('import { XIcon } from "lucide-react";'), ["foreign-icon"]);
+  assert.deepEqual(rules('import { X } from "@phosphor-icons/react";'), ["foreign-icon"]);
+  assert.deepEqual(rules('import { XIcon } from "@allied/ui/icons";'), []);
+});

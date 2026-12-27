@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../mobile/list_row.dart';
 import '../mobile/list_section.dart';
@@ -93,7 +94,7 @@ class ChangeSummary extends StatelessWidget {
         children: [
           for (final file in files)
             ListRow(
-              leading: const Icon(LucideIcons.fileText),
+              leading: const Icon(AlliedIcons.fileText),
               title: Text(
                 file.path.split('/').last,
                 maxLines: 1,

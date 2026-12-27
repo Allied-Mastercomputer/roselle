@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../motion.dart';
 import '../press.dart';
@@ -91,7 +92,7 @@ class CheckMark extends StatelessWidget {
           ),
           child: filled
               ? Icon(
-                  checked == null ? LucideIcons.minus : LucideIcons.check,
+                  checked == null ? AlliedIcons.minus : AlliedIcons.check,
                   size: AlliedDensity.iconSm,
                   color: c.textInverse,
                 )

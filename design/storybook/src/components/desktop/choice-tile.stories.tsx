@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AppWindowIcon, MonitorIcon, ScanIcon, ScissorsIcon, SendIcon } from "lucide-react";
+import { AppWindowIcon, MonitorIcon, ScanIcon, ScissorsIcon, SendIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { ChoiceTile } from "@allied/ui/desktop/choice-tile";
 

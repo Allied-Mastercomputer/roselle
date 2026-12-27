@@ -3,8 +3,8 @@
 library;
 
 export 'package:allied_tokens/allied_tokens.dart';
-export 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
 
+export 'src/icons.g.dart';
 export 'src/mobile/action_bar.dart';
 export 'src/mobile/avatar.dart';
 export 'src/mobile/bottom_nav.dart';

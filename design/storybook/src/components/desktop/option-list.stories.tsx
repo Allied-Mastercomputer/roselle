@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { KeyboardIcon, MicIcon } from "lucide-react";
+import { KeyboardIcon, MicIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { OptionList, OptionRow } from "@allied/ui/desktop/option-list";
 import { Switch } from "@allied/ui/switch";

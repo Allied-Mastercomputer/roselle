@@ -14,7 +14,6 @@ dependencies:
   cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
-  lucide_icons_flutter: ^4.0.5
   markdown: ^7.4.0
   material_ui: ^1.14.0
 
@@ -22,3 +21,9 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+
+flutter:
+  fonts:
+    - family: AlliedIcons
+      fonts:
+        - asset: fonts/AlliedIcons.ttf

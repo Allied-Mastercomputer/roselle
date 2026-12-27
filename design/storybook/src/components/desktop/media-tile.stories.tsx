@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AppWindowIcon, LoaderIcon } from "lucide-react";
+import { AppWindowIcon, LoaderIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { Badge } from "@allied/ui/badge";
 import { MediaPlaceholder, MediaTile } from "@allied/ui/desktop/media-tile";

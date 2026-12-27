@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Kbd } from "../shared/kbd";
 import { focusRing, overlayGround } from "../shared/styles";

@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, XIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CameraIcon, CircleDotIcon } from "lucide-react";
+import { CameraIcon, CircleDotIcon } from "@allied/ui/icons";
 import { ActionTile } from "@allied/ui/desktop/action-tile";
 
 const meta: Meta = { title: "Desktop/ActionTile", component: ActionTile };

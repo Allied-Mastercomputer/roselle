@@ -1,4 +1,4 @@
-import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "../shared/icons";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
 

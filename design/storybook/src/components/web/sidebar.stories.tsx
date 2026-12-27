@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { BookOpenIcon, FolderIcon, HomeIcon, MessageSquareIcon, PlusIcon, SearchIcon, SettingsIcon } from "lucide-react";
+import { BookOpenIcon, FolderIcon, HouseIcon, MessageSquareIcon, PlusIcon, SearchIcon, SettingsIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { TooltipProvider } from "@allied/ui/tooltip";
 import { Sidebar, SidebarFooter, SidebarHeader, SidebarItem, SidebarSection } from "@allied/ui/web/sidebar";
@@ -20,7 +20,7 @@ export const Navigation: StoryObj = {
           </Button>
         </SidebarHeader>
         <SidebarSection>
-          <SidebarItem icon={HomeIcon} active>Home</SidebarItem>
+          <SidebarItem icon={HouseIcon} active>Home</SidebarItem>
           <SidebarItem icon={SearchIcon} trailing="⌘K">Search</SidebarItem>
           <SidebarItem icon={BookOpenIcon}>Documents</SidebarItem>
           <SidebarItem icon={FolderIcon} count={12}>Sources</SidebarItem>
@@ -47,7 +47,7 @@ export const Rail: StoryObj = {
       <div className="h-sidebar-max bg-surface-sunken">
         <Sidebar rail>
           <SidebarSection title="Places">
-            <SidebarItem icon={HomeIcon}>Home</SidebarItem>
+            <SidebarItem icon={HouseIcon}>Home</SidebarItem>
             <SidebarItem icon={BookOpenIcon} active>Documents</SidebarItem>
             <SidebarItem icon={FolderIcon} count={12}>Sources</SidebarItem>
           </SidebarSection>

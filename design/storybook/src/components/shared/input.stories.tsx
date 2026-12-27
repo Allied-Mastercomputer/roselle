@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FileTextIcon } from "lucide-react";
+import { FileTextIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { Input, SearchInput } from "@allied/ui/input";
 import { Kbd } from "@allied/ui/kbd";

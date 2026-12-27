@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconType } from "./icons";
 import type { ReactNode } from "react";
 
 /** A section's heading in the label style, with an optional icon and an action or link at its end. */
@@ -9,7 +9,7 @@ export function SectionHeader({
   children,
 }: {
   readonly title: string;
-  readonly icon?: LucideIcon;
+  readonly icon?: IconType;
   /** The heading's id, for the section's `aria-labelledby`. */
   readonly id?: string;
   readonly children?: ReactNode;

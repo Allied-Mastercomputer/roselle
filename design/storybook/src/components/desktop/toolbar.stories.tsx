@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowUpRightIcon, CheckIcon, DropletIcon, KeyboardIcon, MicIcon, SquareIcon, TypeIcon, UndoIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon, DropletIcon, KeyboardIcon, MicIcon, SquareIcon, TypeIcon, UndoIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { Button } from "@allied/ui/button";
 import { Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, ToolButton } from "@allied/ui/desktop/toolbar";

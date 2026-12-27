@@ -1,7 +1,8 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../theme.dart';
 import 'button.dart';
@@ -256,11 +257,11 @@ class _SearchInputState extends State<SearchInput>
       textInputAction: TextInputAction.search,
       onChanged: widget.onValueChange,
       onSubmitted: widget.onSubmitted,
-      leading: const Icon(LucideIcons.search),
+      leading: const Icon(AlliedIcons.search),
       trailing: value.text.isEmpty
           ? null
           : Button.icon(
-              icon: const Icon(LucideIcons.x),
+              icon: const Icon(AlliedIcons.x),
               label: widget.clearLabel,
               size: ButtonSize.sm,
               round: true,

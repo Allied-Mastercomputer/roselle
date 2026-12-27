@@ -1,4 +1,4 @@
-import { SearchIcon, XIcon } from "lucide-react";
+import { SearchIcon, XIcon } from "./icons";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 import { fieldFrame } from "./styles";

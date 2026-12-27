@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ScreenHeader } from "@allied/ui/mobile/screen-header";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 
 const meta: Meta = { title: "Mobile/ScreenHeader", component: ScreenHeader };

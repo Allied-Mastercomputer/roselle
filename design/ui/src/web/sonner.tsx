@@ -1,4 +1,4 @@
-import { CheckIcon, InfoIcon, LoaderCircleIcon, TriangleAlertIcon, XIcon } from "lucide-react";
+import { CheckIcon, InfoIcon, LoaderCircleIcon, TriangleAlertIcon, XIcon } from "../shared/icons";
 import type { CSSProperties } from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { buttonVariants } from "../shared/button";

@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../motion.dart';
 import '../press.dart';
@@ -76,7 +77,7 @@ class FilterChip extends StatelessWidget {
               children: [
                 if (selected)
                   Icon(
-                    LucideIcons.check,
+                    AlliedIcons.check,
                     size: AlliedDensity.icon,
                     color: colour,
                   ),

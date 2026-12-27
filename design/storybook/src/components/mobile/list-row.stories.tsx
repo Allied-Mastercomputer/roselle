@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ListRow } from "@allied/ui/mobile/list-row";
 import { ListSection } from "@allied/ui/mobile/list-section";
-import { PackageIcon } from "lucide-react";
+import { PackageIcon } from "@allied/ui/icons";
 import { Avatar } from "@allied/ui/mobile/avatar";
 
 const meta: Meta = { title: "Mobile/ListRow", component: ListRow };

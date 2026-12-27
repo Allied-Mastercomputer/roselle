@@ -1,4 +1,4 @@
-import { FileCodeIcon, XIcon } from "lucide-react";
+import { FileCodeIcon, XIcon } from "../shared/icons";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";

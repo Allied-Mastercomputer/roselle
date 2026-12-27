@@ -1,4 +1,4 @@
-import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "lucide-react";
+import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "../shared/icons";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { cn } from "../shared/cn";

@@ -33,7 +33,7 @@ One place in the navigation: `active` marks the one shown, `count` says how many
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `icon` | `LucideIcon` |  |  |
+| `icon` | `IconType` |  |  |
 | `active` | `boolean` | `false` |  |
 | `count` | `number` |  |  |
 | `trailing` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { KeyboardIcon, MousePointer2Icon, TimerIcon } from "lucide-react";
+import { KeyboardIcon, MousePointer2Icon, TimerIcon } from "@allied/ui/icons";
 import { useState } from "react";
 import { Chip, ChipGroup } from "@allied/ui/chip";
 

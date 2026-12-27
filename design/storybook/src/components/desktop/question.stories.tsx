@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MicOffIcon, Trash2Icon } from "lucide-react";
+import { MicOffIcon, TrashIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { Question } from "@allied/ui/desktop/question";
 
@@ -10,7 +10,7 @@ export default meta;
 export const Danger: StoryObj = {
   render: () => (
     <Question
-      icon={<Trash2Icon aria-hidden />}
+      icon={<TrashIcon aria-hidden />}
       tone="danger"
       title="Throw this recording away?"
       detail="The 42 seconds recorded so far cannot be brought back."

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ListSection } from "@allied/ui/mobile/list-section";
 import { SwitchRow } from "@allied/ui/mobile/switch-row";
-import { PackageIcon } from "lucide-react";
+import { PackageIcon } from "@allied/ui/icons";
 
 const meta: Meta = { title: "Mobile/SwitchRow", component: SwitchRow };
 export default meta;

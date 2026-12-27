@@ -1631,7 +1631,7 @@ export declare function CopyButton(props: CopyButtonProps): React.JSX.Element;
 export interface EmptyStateProps {
   title: string;
   hint: string;
-  icon?: LucideIcon;
+  icon?: IconType;
   children?: React.ReactNode;
 }
 export declare function EmptyState(props: EmptyStateProps): React.JSX.Element;
@@ -1851,6 +1851,531 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   label: string;
 }
 export declare function IconButton(props: IconButtonProps): React.JSX.Element;
+
+// icons
+
+/**
+ * An icon of the set: one colour, that of the text around it, 24 pixels unless a class gives it a size.
+ */
+export declare const IconType: any;
+
+export declare const ALargeSmallIcon: IconType;
+
+export declare const AppWindowIcon: IconType;
+
+export declare const AppWindowSolidIcon: IconType;
+
+export declare const ArchiveIcon: IconType;
+
+export declare const ArchiveSolidIcon: IconType;
+
+export declare const ArrowDownIcon: IconType;
+
+export declare const ArrowLeftRightIcon: IconType;
+
+export declare const ArrowLeftIcon: IconType;
+
+export declare const ArrowRightIcon: IconType;
+
+export declare const ArrowUpDownIcon: IconType;
+
+export declare const ArrowUpRightIcon: IconType;
+
+export declare const ArrowUpIcon: IconType;
+
+export declare const AtSignIcon: IconType;
+
+export declare const BellIcon: IconType;
+
+export declare const BellSolidIcon: IconType;
+
+export declare const BellOffIcon: IconType;
+
+export declare const BookOpenIcon: IconType;
+
+export declare const BookOpenSolidIcon: IconType;
+
+export declare const BookmarkIcon: IconType;
+
+export declare const BookmarkSolidIcon: IconType;
+
+export declare const BotIcon: IconType;
+
+export declare const BotSolidIcon: IconType;
+
+export declare const BugIcon: IconType;
+
+export declare const BugSolidIcon: IconType;
+
+export declare const CalendarIcon: IconType;
+
+export declare const CalendarSolidIcon: IconType;
+
+export declare const CameraIcon: IconType;
+
+export declare const CameraSolidIcon: IconType;
+
+export declare const CameraOffIcon: IconType;
+
+export declare const CheckIcon: IconType;
+
+export declare const ChevronDownIcon: IconType;
+
+export declare const ChevronLeftIcon: IconType;
+
+export declare const ChevronRightIcon: IconType;
+
+export declare const ChevronUpIcon: IconType;
+
+export declare const ChevronsUpDownIcon: IconType;
+
+export declare const CircleAlertIcon: IconType;
+
+export declare const CircleAlertSolidIcon: IconType;
+
+export declare const CircleCheckIcon: IconType;
+
+export declare const CircleCheckSolidIcon: IconType;
+
+export declare const CircleDashedIcon: IconType;
+
+export declare const CircleDollarSignIcon: IconType;
+
+export declare const CircleDollarSignSolidIcon: IconType;
+
+export declare const CircleDotIcon: IconType;
+
+export declare const CircleDotSolidIcon: IconType;
+
+export declare const CirclePauseIcon: IconType;
+
+export declare const CirclePauseSolidIcon: IconType;
+
+export declare const CirclePlayIcon: IconType;
+
+export declare const CirclePlaySolidIcon: IconType;
+
+export declare const CircleQuestionMarkIcon: IconType;
+
+export declare const CircleQuestionMarkSolidIcon: IconType;
+
+export declare const CircleStopIcon: IconType;
+
+export declare const CircleStopSolidIcon: IconType;
+
+export declare const CircleXIcon: IconType;
+
+export declare const CircleXSolidIcon: IconType;
+
+export declare const CircleIcon: IconType;
+
+export declare const CircleSolidIcon: IconType;
+
+export declare const ClipboardCheckIcon: IconType;
+
+export declare const ClipboardCheckSolidIcon: IconType;
+
+export declare const ClipboardIcon: IconType;
+
+export declare const ClipboardSolidIcon: IconType;
+
+export declare const ClockIcon: IconType;
+
+export declare const ClockSolidIcon: IconType;
+
+export declare const CloudIcon: IconType;
+
+export declare const CloudSolidIcon: IconType;
+
+export declare const CloudOffIcon: IconType;
+
+export declare const CodeIcon: IconType;
+
+export declare const Columns2Icon: IconType;
+
+export declare const Columns2SolidIcon: IconType;
+
+export declare const CopyIcon: IconType;
+
+export declare const CopySolidIcon: IconType;
+
+export declare const CropIcon: IconType;
+
+export declare const DatabaseIcon: IconType;
+
+export declare const DownloadIcon: IconType;
+
+export declare const DropletIcon: IconType;
+
+export declare const DropletSolidIcon: IconType;
+
+export declare const DropletOffIcon: IconType;
+
+export declare const EllipsisVerticalIcon: IconType;
+
+export declare const EllipsisIcon: IconType;
+
+export declare const EraserIcon: IconType;
+
+export declare const ExternalLinkIcon: IconType;
+
+export declare const EyeIcon: IconType;
+
+export declare const EyeSolidIcon: IconType;
+
+export declare const EyeOffIcon: IconType;
+
+export declare const FastForwardIcon: IconType;
+
+export declare const FastForwardSolidIcon: IconType;
+
+export declare const FileCheckIcon: IconType;
+
+export declare const FileCheckSolidIcon: IconType;
+
+export declare const FileCodeIcon: IconType;
+
+export declare const FileCodeSolidIcon: IconType;
+
+export declare const FileTextIcon: IconType;
+
+export declare const FileTextSolidIcon: IconType;
+
+export declare const FileIcon: IconType;
+
+export declare const FileSolidIcon: IconType;
+
+export declare const FlagIcon: IconType;
+
+export declare const FlagSolidIcon: IconType;
+
+export declare const FlipHorizontalIcon: IconType;
+
+export declare const FolderGitIcon: IconType;
+
+export declare const FolderGitSolidIcon: IconType;
+
+export declare const FolderOpenIcon: IconType;
+
+export declare const FolderIcon: IconType;
+
+export declare const FolderSolidIcon: IconType;
+
+export declare const FunnelIcon: IconType;
+
+export declare const FunnelSolidIcon: IconType;
+
+export declare const GitCommitHorizontalIcon: IconType;
+
+export declare const GlobeIcon: IconType;
+
+export declare const GripVerticalIcon: IconType;
+
+export declare const HardDriveIcon: IconType;
+
+export declare const HardDriveSolidIcon: IconType;
+
+export declare const HashIcon: IconType;
+
+export declare const HeadphonesIcon: IconType;
+
+export declare const HeartIcon: IconType;
+
+export declare const HeartSolidIcon: IconType;
+
+export declare const HighlighterIcon: IconType;
+
+export declare const HistoryIcon: IconType;
+
+export declare const HistorySolidIcon: IconType;
+
+export declare const HouseIcon: IconType;
+
+export declare const HouseSolidIcon: IconType;
+
+export declare const ImageIcon: IconType;
+
+export declare const ImageSolidIcon: IconType;
+
+export declare const ImagesIcon: IconType;
+
+export declare const ImagesSolidIcon: IconType;
+
+export declare const InboxIcon: IconType;
+
+export declare const InboxSolidIcon: IconType;
+
+export declare const InfoIcon: IconType;
+
+export declare const InfoSolidIcon: IconType;
+
+export declare const KeyboardIcon: IconType;
+
+export declare const KeyboardSolidIcon: IconType;
+
+export declare const KeyboardOffIcon: IconType;
+
+export declare const LanguagesIcon: IconType;
+
+export declare const LayersIcon: IconType;
+
+export declare const LayersSolidIcon: IconType;
+
+export declare const LayoutGridIcon: IconType;
+
+export declare const LayoutGridSolidIcon: IconType;
+
+export declare const LibraryIcon: IconType;
+
+export declare const LightbulbIcon: IconType;
+
+export declare const LightbulbSolidIcon: IconType;
+
+export declare const LinkIcon: IconType;
+
+export declare const ListChecksIcon: IconType;
+
+export declare const ListOrderedIcon: IconType;
+
+export declare const ListIcon: IconType;
+
+export declare const LoaderCircleIcon: IconType;
+
+export declare const LoaderIcon: IconType;
+
+export declare const LockOpenIcon: IconType;
+
+export declare const LockOpenSolidIcon: IconType;
+
+export declare const LockIcon: IconType;
+
+export declare const LockSolidIcon: IconType;
+
+export declare const LockOffIcon: IconType;
+
+export declare const LogInIcon: IconType;
+
+export declare const LogOutIcon: IconType;
+
+export declare const Maximize2Icon: IconType;
+
+export declare const MaximizeIcon: IconType;
+
+export declare const MenuIcon: IconType;
+
+export declare const MessageCircleQuestionMarkIcon: IconType;
+
+export declare const MessageCircleQuestionMarkSolidIcon: IconType;
+
+export declare const MessageSquareIcon: IconType;
+
+export declare const MessageSquareSolidIcon: IconType;
+
+export declare const MicIcon: IconType;
+
+export declare const MicSolidIcon: IconType;
+
+export declare const MicOffIcon: IconType;
+
+export declare const MinusIcon: IconType;
+
+export declare const MonitorIcon: IconType;
+
+export declare const MonitorSolidIcon: IconType;
+
+export declare const MoonIcon: IconType;
+
+export declare const MoonSolidIcon: IconType;
+
+export declare const MousePointer2Icon: IconType;
+
+export declare const MousePointer2SolidIcon: IconType;
+
+export declare const MousePointerClickIcon: IconType;
+
+export declare const MousePointerClickOffIcon: IconType;
+
+export declare const MoveUpRightIcon: IconType;
+
+export declare const PackageIcon: IconType;
+
+export declare const PackageSolidIcon: IconType;
+
+export declare const PaletteIcon: IconType;
+
+export declare const PaletteSolidIcon: IconType;
+
+export declare const PanelTopIcon: IconType;
+
+export declare const PanelTopSolidIcon: IconType;
+
+export declare const PaperclipIcon: IconType;
+
+export declare const PauseIcon: IconType;
+
+export declare const PauseSolidIcon: IconType;
+
+export declare const PencilIcon: IconType;
+
+export declare const PencilSolidIcon: IconType;
+
+export declare const PencilOffIcon: IconType;
+
+export declare const PhoneIcon: IconType;
+
+export declare const PhoneSolidIcon: IconType;
+
+export declare const PinIcon: IconType;
+
+export declare const PinSolidIcon: IconType;
+
+export declare const PinOffIcon: IconType;
+
+export declare const PlayIcon: IconType;
+
+export declare const PlaySolidIcon: IconType;
+
+export declare const PlusIcon: IconType;
+
+export declare const RectangleHorizontalIcon: IconType;
+
+export declare const RectangleHorizontalSolidIcon: IconType;
+
+export declare const Redo2Icon: IconType;
+
+export declare const RefreshCwIcon: IconType;
+
+export declare const RotateCcwIcon: IconType;
+
+export declare const SaveIcon: IconType;
+
+export declare const SaveSolidIcon: IconType;
+
+export declare const ScanIcon: IconType;
+
+export declare const ScissorsIcon: IconType;
+
+export declare const SearchIcon: IconType;
+
+export declare const SendIcon: IconType;
+
+export declare const SendSolidIcon: IconType;
+
+export declare const Settings2Icon: IconType;
+
+export declare const SettingsIcon: IconType;
+
+export declare const SettingsSolidIcon: IconType;
+
+export declare const Share2Icon: IconType;
+
+export declare const ShareIcon: IconType;
+
+export declare const ShieldCheckIcon: IconType;
+
+export declare const ShieldCheckSolidIcon: IconType;
+
+export declare const SkipBackIcon: IconType;
+
+export declare const SkipBackSolidIcon: IconType;
+
+export declare const SkipForwardIcon: IconType;
+
+export declare const SkipForwardSolidIcon: IconType;
+
+export declare const SlashIcon: IconType;
+
+export declare const SlidersHorizontalIcon: IconType;
+
+export declare const SparklesIcon: IconType;
+
+export declare const SquarePenIcon: IconType;
+
+export declare const SquarePenSolidIcon: IconType;
+
+export declare const SquareIcon: IconType;
+
+export declare const SquareSolidIcon: IconType;
+
+export declare const StarIcon: IconType;
+
+export declare const StarSolidIcon: IconType;
+
+export declare const SunDimIcon: IconType;
+
+export declare const SunIcon: IconType;
+
+export declare const SunSolidIcon: IconType;
+
+export declare const TagIcon: IconType;
+
+export declare const TagSolidIcon: IconType;
+
+export declare const TerminalIcon: IconType;
+
+export declare const TextCursorInputIcon: IconType;
+
+export declare const TimerIcon: IconType;
+
+export declare const TimerSolidIcon: IconType;
+
+export declare const TrashIcon: IconType;
+
+export declare const TrashSolidIcon: IconType;
+
+export declare const TriangleAlertIcon: IconType;
+
+export declare const TriangleAlertSolidIcon: IconType;
+
+export declare const TypeIcon: IconType;
+
+export declare const Undo2Icon: IconType;
+
+export declare const UndoIcon: IconType;
+
+export declare const UploadIcon: IconType;
+
+export declare const UserIcon: IconType;
+
+export declare const UserSolidIcon: IconType;
+
+export declare const UsersIcon: IconType;
+
+export declare const UsersSolidIcon: IconType;
+
+export declare const VideoIcon: IconType;
+
+export declare const VideoSolidIcon: IconType;
+
+export declare const VideoOffIcon: IconType;
+
+export declare const Volume2Icon: IconType;
+
+export declare const Volume2SolidIcon: IconType;
+
+export declare const Volume2OffIcon: IconType;
+
+export declare const VolumeXIcon: IconType;
+
+export declare const VolumeXSolidIcon: IconType;
+
+export declare const WebcamIcon: IconType;
+
+export declare const WebcamSolidIcon: IconType;
+
+export declare const WebcamOffIcon: IconType;
+
+export declare const WifiIcon: IconType;
+
+export declare const WifiOffIcon: IconType;
+
+export declare const XIcon: IconType;
+
+export declare const ZapIcon: IconType;
+
+export declare const ZapSolidIcon: IconType;
+
+export declare const ZoomInIcon: IconType;
 
 // input
 
@@ -2202,7 +2727,7 @@ export declare function RequestCard(props: RequestCardProps): React.JSX.Element;
  */
 export interface SectionHeaderProps {
   title: string;
-  icon?: LucideIcon;
+  icon?: IconType;
   /**
    * The heading's id, for the section's `aria-labelledby`.
    */
@@ -4346,7 +4871,7 @@ export declare function SidebarSection(props: SidebarSectionProps): React.JSX.El
  * and the count show.
  */
 export interface SidebarItemProps extends React.ComponentPropsWithRef<"button"> {
-  icon?: LucideIcon;
+  icon?: IconType;
   /**
    * @default false
    */
@@ -4470,7 +4995,7 @@ export declare function Tree(props: TreeProps): React.JSX.Element;
  */
 export interface TreeItemProps {
   label: string;
-  icon?: LucideIcon;
+  icon?: IconType;
   /**
    * @default false
    */

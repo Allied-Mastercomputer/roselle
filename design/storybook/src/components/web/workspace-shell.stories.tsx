@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CircleDotIcon, FileTextIcon, LightbulbIcon, MessageSquareIcon, SearchIcon, SettingsIcon } from "lucide-react";
+import { CircleDotIcon, FileTextIcon, LightbulbIcon, MessageSquareIcon, SearchIcon, SettingsIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { Composer } from "@allied/ui/composer";
 import { Sidebar, SidebarFooter, SidebarHeader, SidebarItem, SidebarSection } from "@allied/ui/web/sidebar";

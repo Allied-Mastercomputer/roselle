@@ -36,7 +36,7 @@ void main() {
         page([
           Center(
             child: Button.icon(
-              icon: const Icon(LucideIcons.x),
+              icon: const Icon(AlliedIcons.x),
               label: 'Close',
               size: ButtonSize.sm,
               onPressed: () => taps++,

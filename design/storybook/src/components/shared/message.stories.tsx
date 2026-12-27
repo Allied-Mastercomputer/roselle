@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CopyIcon, RotateCcwIcon } from "lucide-react";
+import { CopyIcon, RotateCcwIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 import { InlineCode } from "@allied/ui/code-block";
 import { Conversation, Message } from "@allied/ui/message";

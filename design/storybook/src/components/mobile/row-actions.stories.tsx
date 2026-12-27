@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ListRow } from "@allied/ui/mobile/list-row";
 import { ListSection } from "@allied/ui/mobile/list-section";
 import { RowActions } from "@allied/ui/mobile/row-actions";
-import { ArchiveIcon, Trash2Icon } from "lucide-react";
+import { ArchiveIcon, TrashIcon } from "@allied/ui/icons";
 
 const meta: Meta = { title: "Mobile/RowActions", component: RowActions };
 export default meta;
@@ -15,7 +15,7 @@ export const Swipe: StoryObj = {
         <RowActions
           actions={[
             { label: "Archive", icon: <ArchiveIcon aria-hidden />, onSelect: () => undefined },
-            { label: "Delete", icon: <Trash2Icon aria-hidden />, tone: "danger", onSelect: () => undefined },
+            { label: "Delete", icon: <TrashIcon aria-hidden />, tone: "danger", onSelect: () => undefined },
           ]}
         >
           <ListRow title="Order 1177" detail="Swipe aside for its actions" onSelect={() => undefined} />

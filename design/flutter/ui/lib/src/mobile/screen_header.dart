@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../motion.dart';
 import '../shared/button.dart';
@@ -103,8 +104,8 @@ class ScreenHeader extends StatelessWidget {
                             child: Button.icon(
                               icon: Icon(
                                 leave == ScreenLeave.close
-                                    ? LucideIcons.x
-                                    : LucideIcons.arrowLeft,
+                                    ? AlliedIcons.x
+                                    : PlatformIcons.back,
                                 color: c.textPrimary,
                               ),
                               label: leaveLabel!,

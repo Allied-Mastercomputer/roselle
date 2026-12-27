@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FolderGitIcon } from "lucide-react";
+import { FolderGitIcon } from "@allied/ui/icons";
 import { Badge } from "@allied/ui/badge";
 import { Entity, EntityList } from "@allied/ui/entity";
 

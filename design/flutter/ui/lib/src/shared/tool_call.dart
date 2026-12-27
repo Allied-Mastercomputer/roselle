@@ -1,6 +1,7 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../icons.g.dart';
 
 import '../motion.dart';
 import '../press.dart';
@@ -140,7 +141,7 @@ class _ToolCallState extends State<ToolCall> {
                 curve: AlliedMotion.expand.curve,
                 turns: _open ? 0.25 : 0,
                 child: Icon(
-                  LucideIcons.chevronRight,
+                  AlliedIcons.chevronRight,
                   size: AlliedDensity.icon,
                   color: c.textTertiary,
                 ),

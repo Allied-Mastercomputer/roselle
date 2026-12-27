@@ -93,17 +93,17 @@ final samples = <Sample>[
       _wrap([
         const Button(onPressed: null, child: Text('Off')),
         Button(
-          icon: const Icon(LucideIcons.play),
+          icon: const Icon(AlliedIcons.play),
           onPressed: _nothing,
           child: const Text('Start'),
         ),
         Button.icon(
-          icon: const Icon(LucideIcons.ellipsis),
+          icon: const Icon(AlliedIcons.ellipsis),
           label: 'More',
           onPressed: _nothing,
         ),
         Button.icon(
-          icon: const Icon(LucideIcons.arrowUp),
+          icon: const Icon(AlliedIcons.arrowUp),
           label: 'Send',
           variant: ButtonVariant.primary,
           size: ButtonSize.sm,
@@ -165,7 +165,7 @@ final samples = <Sample>[
         child: const Text('Two questions hold the run.'),
       ),
       EmptyState(
-        icon: LucideIcons.inbox,
+        icon: AlliedIcons.inbox,
         title: 'Nothing waits',
         hint: 'New questions appear here.',
         action: Button(
@@ -183,7 +183,7 @@ final samples = <Sample>[
         title: 'This computer',
         description: 'Reached over the home network.',
         action: Button.icon(
-          icon: const Icon(LucideIcons.ellipsis),
+          icon: const Icon(AlliedIcons.ellipsis),
           label: 'More',
           onPressed: _nothing,
         ),
@@ -296,7 +296,7 @@ final samples = <Sample>[
       children: [
         ListRow(title: const Text('One line'), onSelect: _nothing),
         ListRow(
-          leading: const Icon(LucideIcons.bookOpen),
+          leading: const Icon(AlliedIcons.bookOpen),
           title: const Text('With an icon and a detail'),
           detail: const Text('Read to page 12'),
           trailing: const Text('62%'),
@@ -387,12 +387,12 @@ final samples = <Sample>[
                 actions: [
                   const RowAction(
                     label: 'Later',
-                    icon: LucideIcons.clock,
+                    icon: AlliedIcons.clock,
                     onSelect: _nothing,
                   ),
                   const RowAction(
                     label: 'Remove',
-                    icon: LucideIcons.trash2,
+                    icon: AlliedIcons.trash,
                     danger: true,
                     onSelect: _nothing,
                   ),
@@ -463,7 +463,7 @@ final samples = <Sample>[
         sender: MessageSender.assistant,
         actions: [
           Button.icon(
-            icon: const Icon(LucideIcons.copy),
+            icon: const Icon(AlliedIcons.copy),
             label: 'Copy',
             size: ButtonSize.sm,
             onPressed: _nothing,
@@ -485,7 +485,7 @@ final samples = <Sample>[
         sendLabel: 'Send',
         tools: [
           Button.icon(
-            icon: const Icon(LucideIcons.paperclip),
+            icon: const Icon(AlliedIcons.paperclip),
             label: 'Attach',
             size: ButtonSize.sm,
             onPressed: _nothing,
@@ -592,7 +592,7 @@ final samples = <Sample>[
         hint: 'The connection to the model was lost.',
         action: Button(
           variant: ButtonVariant.secondary,
-          icon: const Icon(LucideIcons.rotateCcw),
+          icon: const Icon(AlliedIcons.rotateCcw),
           onPressed: _nothing,
           child: const Text('Try again'),
         ),
@@ -650,7 +650,7 @@ class SampleScreen extends StatelessWidget {
       large: true,
       actions: [
         Button.icon(
-          icon: const Icon(LucideIcons.search),
+          icon: const Icon(AlliedIcons.search),
           label: 'Search',
           onPressed: _nothing,
         ),
@@ -658,7 +658,7 @@ class SampleScreen extends StatelessWidget {
     ),
     banner: StatusBanner(
       tone: BannerTone.warning,
-      icon: const Icon(LucideIcons.wifiOff),
+      icon: const Icon(AlliedIcons.wifiOff),
       message: 'No connection to the computer',
       action: Button(
         variant: ButtonVariant.ghost,
@@ -684,16 +684,27 @@ class SampleScreen extends StatelessWidget {
       value: 0,
       onValueChange: (_) {},
       items: const [
-        BottomNavItem(value: 0, label: 'Studio', icon: LucideIcons.house),
+        BottomNavItem(
+          value: 0,
+          label: 'Studio',
+          icon: AlliedIcons.house,
+          chosenIcon: AlliedIcons.houseSolid,
+        ),
         BottomNavItem(
           value: 1,
           label: 'Asks',
-          icon: LucideIcons.messageCircleQuestionMark,
+          icon: AlliedIcons.messageCircleQuestionMark,
+          chosenIcon: AlliedIcons.messageCircleQuestionMarkSolid,
           count: 3,
           countLabel: '3 questions wait',
         ),
-        BottomNavItem(value: 2, label: 'Read', icon: LucideIcons.bookOpen),
-        BottomNavItem(value: 3, label: 'More', icon: LucideIcons.menu),
+        BottomNavItem(
+          value: 2,
+          label: 'Read',
+          icon: AlliedIcons.bookOpen,
+          chosenIcon: AlliedIcons.bookOpenSolid,
+        ),
+        BottomNavItem(value: 3, label: 'More', icon: AlliedIcons.menu),
       ],
     ),
     children: [

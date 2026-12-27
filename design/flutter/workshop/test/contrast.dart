@@ -32,7 +32,7 @@ Future<List<String>> weakTexts(WidgetTester tester) async {
           _onTop(tester, object) &&
           _shows(object, colour, ground, image, data) &&
           text.toPlainText().trim().isNotEmpty &&
-          text.style?.fontFamily != 'packages/lucide_icons_flutter/Lucide') {
+          text.style?.fontFamily != 'packages/allied_ui/AlliedIcons') {
         final ratio = _ratio(Color.alphaBlend(colour, ground), ground);
         final size = object.textScaler.scale(text.style?.fontSize ?? 14);
         final bold = (text.style?.fontWeight ?? FontWeight.w400).value >= 700;

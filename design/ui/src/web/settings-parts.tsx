@@ -1,4 +1,4 @@
-import { RotateCcwIcon } from "lucide-react";
+import { RotateCcwIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Badge } from "../shared/badge";
 import { Button } from "../shared/button";

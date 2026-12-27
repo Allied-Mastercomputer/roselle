@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowUpIcon, PlusIcon } from "lucide-react";
+import { ArrowUpIcon, PlusIcon } from "@allied/ui/icons";
 import { Button } from "@allied/ui/button";
 
 const variants = ["default", "secondary", "outline", "ghost", "accent", "destructive", "danger-solid", "warning", "link"] as const;

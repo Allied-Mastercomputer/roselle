@@ -1,4 +1,4 @@
-import { ChevronRightIcon, RotateCcwIcon } from "lucide-react";
+import { ChevronRightIcon, RotateCcwIcon } from "./icons";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 import { Button } from "./button";
 import { cn } from "./cn";

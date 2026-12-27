@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Settings2Icon, SquareIcon } from "lucide-react";
+import { Settings2Icon, SquareIcon } from "@allied/ui/icons";
 import { Badge } from "@allied/ui/badge";
 import { Button } from "@allied/ui/button";
 import { TitleBar } from "@allied/ui/desktop/title-bar";

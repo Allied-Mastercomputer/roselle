@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconType } from "./icons";
 import type { ReactNode } from "react";
 
 /**
@@ -13,7 +13,7 @@ export function EmptyState({
 }: {
   readonly title: string;
   readonly hint: string;
-  readonly icon?: LucideIcon;
+  readonly icon?: IconType;
   readonly children?: ReactNode;
 }) {
   return (

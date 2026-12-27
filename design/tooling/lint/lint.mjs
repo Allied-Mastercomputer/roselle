@@ -52,6 +52,11 @@ export const RULES = [
     pattern: /--am-primitive-|\bprimitive\.[a-z]/,
   },
   {
+    name: "foreign-icon",
+    what: "an icon from outside the set, which looks different on every platform; use `@allied/ui/icons`, and add what is missing to design/icons",
+    pattern: /from\s+"(?:lucide-react|react-icons|@phosphor-icons\/|@heroicons\/|@tabler\/icons|@radix-ui\/react-icons)/,
+  },
+  {
     name: "unknown-line",
     what: "a line token that does not exist, so nothing sets its colour; use subtle, strong, input or focus",
     pattern: new RegExp(`\\b(?:${PAINT})(?:-[trblxy])?-line-(?!(?:subtle|strong|input|focus)(?![\\w-]))[a-z][\\w-]*`),

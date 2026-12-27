@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "../shared/icons";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { Children, type ReactNode } from "react";
 import { cn } from "../shared/cn";

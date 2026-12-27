@@ -1,4 +1,4 @@
-import { CircleAlertIcon } from "lucide-react";
+import { CircleAlertIcon } from "./icons";
 import type { ReactNode } from "react";
 import { cn } from "./cn";
 

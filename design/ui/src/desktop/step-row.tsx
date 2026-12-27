@@ -1,4 +1,4 @@
-import { XIcon } from "lucide-react";
+import { XIcon } from "../shared/icons";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";

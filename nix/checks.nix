@@ -185,6 +185,22 @@ in
     touch $out
   '';
 
+  # the icons (design/icons): what every platform has is what the lines give
+  icons = pkgs.runCommand "${name}-check-icons" { nativeBuildInputs = [ (import ./icons.nix pkgs) ]; } ''
+    cd ${lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [
+        ../design/icons
+        ../design/ui/src/shared/icons.tsx
+        ../design/flutter/ui/lib/src/icons.g.dart
+        ../design/flutter/ui/fonts/AlliedIcons.ttf
+        ../design/gpui/src/icon_drawings.rs
+      ];
+    }}
+    PYTHONDONTWRITEBYTECODE=1 python3 design/icons/build.py --check
+    touch $out
+  '';
+
   # the Flutter packages (design/flutter)
   flutter = import ./flutter.nix {
     inherit pkgs name;

@@ -35,6 +35,8 @@
         default = pkgs.mkShell {
           packages = [ (toolchainFor pkgs) pkgs.cargo-deny pkgs.cargo-watch pkgs.taplo pkgs.ast-grep ];
         };
+        # design/icons, which makes the icons of every platform
+        icons = pkgs.mkShell { packages = [ (import ./nix/icons.nix pkgs) ]; };
       } // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         # design/gpui, with what GPUI links and loads
         gpui = pkgs.mkShell {
