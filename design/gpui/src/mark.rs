@@ -113,6 +113,12 @@ impl MarkHandles {
         self
     }
 
+    /// One more handle, on the line itself, that bends it; it is counted last.
+    pub fn bending(mut self, at: Point<Pixels>) -> Self {
+        self.handles.push((at, Way::Free));
+        self
+    }
+
     /// How far the mark is turned around its middle, in degrees; the bounds are given as if it were not.
     pub fn turned(mut self, degrees: f32) -> Self {
         self.turned = degrees;

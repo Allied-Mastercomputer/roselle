@@ -391,7 +391,10 @@ impl Render for Asking {
                 MarkHandles::corners("words", place(184.0, 32.0, 104.0, 40.0), |_, _, _| {})
                     .guides([Guide::Level(px(52.0))]),
             )
-            .child(MarkHandles::ends("arrow", point(px(40.0), px(176.0)), point(px(160.0), px(120.0)), |_, _, _| {}));
+            .child(
+                MarkHandles::ends("arrow", point(px(40.0), px(176.0)), point(px(160.0), px(120.0)), |_, _, _| {})
+                    .bending(point(px(90.0), px(132.0))),
+            );
         let sizes = Toolbar::new()
             .child(SizePicker::lines("line", [2.0, 4.0, 7.0, 11.0].map(px), 1, |_, _, _| {}))
             .child(ToolbarSeparator)
