@@ -92,3 +92,49 @@ export function WindowNav<Value extends string>({
     </nav>
   );
 }
+const sides = {
+  start: "w-panel-min border-r overflow-y-auto",
+  end: "w-panel-min border-l overflow-y-auto",
+  bottom: "border-t",
+} as const;
+
+/** The middle of a window: a `WindowStage` with `WindowPanel`s beside it. */
+export function WindowBody({ children }: { readonly children: ReactNode }) {
+  return (
+    <div data-slot="window-body" className="flex min-h-0 flex-1">
+      {children}
+    </div>
+  );
+}
+
+/** What can be set about the thing in the middle of a window, along one of its sides. */
+export function WindowPanel({ side, label, children }: { readonly side: keyof typeof sides; readonly label: string; readonly children: ReactNode }) {
+  return (
+    <section
+      aria-label={label}
+      data-slot="window-panel"
+      className={cn("flex shrink-0 flex-col gap-section-gap border-line-subtle p-panel-padding", sides[side])}
+    >
+      {children}
+    </section>
+  );
+}
+
+/** Where a picture or a video is worked on, on a sunken ground; `tools`, a `Toolbar`, floats over its lower edge. */
+export function WindowStage({ tools, children }: { readonly tools?: ReactNode; readonly children: ReactNode }) {
+  return (
+    <div data-slot="window-stage" className="relative flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center gap-stack-gap bg-surface-sunken p-card-padding">
+      <div className="flex min-h-0 w-full flex-1 items-center justify-center">{children}</div>
+      {tools}
+    </div>
+  );
+}
+
+/** The picture on a `WindowStage`, as large as it gets in the shape of a screen. */
+export function StagePicture({ children }: { readonly children: ReactNode }) {
+  return (
+    <div data-slot="stage-picture" className="relative aspect-(--am-component-screen-ratio) h-full max-w-full overflow-hidden rounded-overlay">
+      {children}
+    </div>
+  );
+}

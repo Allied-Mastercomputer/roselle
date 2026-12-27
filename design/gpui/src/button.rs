@@ -15,6 +15,8 @@ pub enum Tone {
     Secondary,
     Ghost,
     Link,
+    /// The main action of a window whose ground is full of pictures, where it must be found at once.
+    Accent,
     /// Starts or stops a recording, and nothing else.
     Danger,
 }
@@ -25,6 +27,8 @@ pub enum ButtonSize {
     #[default]
     Default,
     Large,
+    /// The one thing a window is opened for.
+    ExtraLarge,
 }
 
 #[derive(IntoElement)]
@@ -104,6 +108,7 @@ fn paint(tone: Tone, look: &Look) -> (Hsla, Hsla, Hsla, Hsla) {
         Tone::Secondary => (c.surface_ground, c.text_primary, c.surface_hover, c.surface_active),
         Tone::Ghost => (clear, c.text_secondary, c.surface_active.opacity(o.wash), c.surface_active),
         Tone::Link => (clear, c.text_link, clear, clear),
+        Tone::Accent => (c.accent_default, c.text_on_accent, c.accent_strong, c.accent_strong.opacity(o.hover)),
         Tone::Danger => (
             c.status_danger_solid,
             c.status_danger_on_solid,
@@ -122,6 +127,9 @@ impl RenderOnce for Button {
             ButtonSize::Small => (d.control_sm, d.control_padding_sm, look.radius.control, &look.text.button_13),
             ButtonSize::Default => (d.control_height, d.control_padding, look.radius.control, &look.text.button_13),
             ButtonSize::Large => (d.control_lg, d.control_padding_lg, look.radius.control_lg, &look.text.button_16),
+            ButtonSize::ExtraLarge => {
+                (look.part.shell_header, d.card_padding, look.radius.control_lg, &look.text.button_16)
+            }
         };
         let label = self.label.unwrap_or_default();
         div()

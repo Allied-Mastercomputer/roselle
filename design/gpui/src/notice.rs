@@ -5,7 +5,7 @@ use gpui_kit::{
     prelude::FluentBuilder, relative,
 };
 
-use gpui_kit::Pixels;
+use gpui_kit::{Hsla, Pixels};
 
 use super::media::Corner;
 use super::{Act, Button, ButtonSize, Icon, Look, Styling, Tone, shadows};
@@ -16,6 +16,8 @@ pub enum BadgeTone {
     Neutral,
     Success,
     Warning,
+    Info,
+    Danger,
 }
 
 /// A few words in a pill.
@@ -56,6 +58,8 @@ impl RenderOnce for Badge {
             BadgeTone::Neutral => (c.surface_active, c.text_primary),
             BadgeTone::Success => (c.status_success_bg, c.status_success_fg),
             BadgeTone::Warning => (c.status_warning_bg, c.status_warning_fg),
+            BadgeTone::Info => (c.status_info_bg, c.status_info_fg),
+            BadgeTone::Danger => (c.status_danger_bg, c.status_danger_fg),
         };
         div()
             .flex()
@@ -77,16 +81,29 @@ impl RenderOnce for Badge {
 #[derive(IntoElement)]
 pub struct ScreenNote {
     text: SharedString,
-    done: bool,
+    detail: Option<SharedString>,
+    mark: Option<(Icon, NoteTone)>,
 }
 
 impl ScreenNote {
     pub fn new(text: impl Into<SharedString>) -> Self {
-        Self { text: text.into(), done: false }
+        Self { text: text.into(), detail: None, mark: None }
     }
 
     pub fn done(text: impl Into<SharedString>) -> Self {
-        Self { done: true, ..Self::new(text) }
+        Self::new(text).mark(Icon::Check, NoteTone::Success)
+    }
+
+    /// An icon in the colour of the news.
+    pub fn mark(mut self, icon: Icon, tone: NoteTone) -> Self {
+        self.mark = Some((icon, tone));
+        self
+    }
+
+    /// What it means for what goes on, under the line, as for a microphone that was lost.
+    pub fn detail(mut self, detail: impl Into<SharedString>) -> Self {
+        self.detail = Some(detail.into());
+        self
     }
 }
 
@@ -99,16 +116,25 @@ impl RenderOnce for ScreenNote {
             .flex_none()
             .items_center()
             .gap(d.row_gap)
-            .h(d.control_sm)
-            .px(d.inset_wide)
-            .rounded(look.radius.pill)
+            .rounded(look.radius.control_lg)
             .bg(c.surface_overlay)
             .shadow(shadows(look.elevation.menu))
-            .text(&look.text.label_12)
             .text_color(c.text_primary)
             .whitespace_nowrap()
-            .when(self.done, |s| s.child(Icon::Check.draw(d.icon_sm, c.status_success_fg)))
-            .child(self.text)
+            .map(|s| {
+                if self.detail.is_some() {
+                    s.px(d.panel_padding).py(d.inset).text(&look.text.label_13_strong)
+                } else {
+                    s.h(d.control_sm).px(d.inset_wide).text(&look.text.label_12)
+                }
+            })
+            .children(self.mark.map(|(icon, tone)| {
+                let (_, _, color) = tone.colors(&look);
+                icon.draw(if self.detail.is_some() { d.icon_lg } else { d.icon_sm }, color)
+            }))
+            .child(div().flex().flex_col().child(self.text).children(
+                self.detail.map(|detail| div().text(&look.text.label_12).text_color(c.text_secondary).child(detail)),
+            ))
     }
 }
 
@@ -123,12 +149,28 @@ pub struct FloatingCard {
     actions: Vec<AnyElement>,
     close: Option<(SharedString, Act)>,
     framed: bool,
+    tone: Option<NoteTone>,
 }
 
 impl FloatingCard {
     pub fn new(title: impl Into<SharedString>, detail: impl Into<SharedString>) -> Self {
         let (title, detail) = (title.into(), detail.into());
-        Self { media: None, title, detail, body: Vec::new(), actions: Vec::new(), close: None, framed: false }
+        Self {
+            media: None,
+            title,
+            detail,
+            body: Vec::new(),
+            actions: Vec::new(),
+            close: None,
+            framed: false,
+            tone: None,
+        }
+    }
+
+    /// The kind of news, with its icon and colours; a card that shows what was just made has none.
+    pub fn tone(mut self, tone: NoteTone) -> Self {
+        self.tone = Some(tone);
+        self
     }
 
     /// A picture across the card, drawn with the given radius at its two upper corners.
@@ -171,6 +213,8 @@ impl RenderOnce for FloatingCard {
                 .size(ButtonSize::Small)
                 .on_click(move |window, cx| act(window, cx))
         });
+        let tone = self.tone.map(|tone| (tone.icon(), tone.colors(&look)));
+        let (ground, line) = tone.map_or((c.surface_overlay, c.line_strong), |(_, (ground, line, _))| (ground, line));
         div()
             .occlude()
             .flex()
@@ -178,15 +222,10 @@ impl RenderOnce for FloatingCard {
             .w(look.part.popover_width)
             .overflow_hidden()
             .rounded(look.radius.overlay)
-            .bg(c.surface_overlay)
+            .bg(ground)
             .text_color(c.text_primary)
-            .map(|s| {
-                if self.framed {
-                    s.border(look.border.default).border_color(c.line_strong)
-                } else {
-                    s.shadow(shadows(look.elevation.modal))
-                }
-            })
+            .when(self.framed || tone.is_some(), |s| s.border(look.border.default).border_color(line))
+            .when(!self.framed, |s| s.shadow(shadows(look.elevation.modal)))
             .children(self.media.map(|media| {
                 let picture = media(look.radius.overlay);
                 div().border_b(look.border.default).border_color(c.line_subtle).child(picture)
@@ -197,6 +236,7 @@ impl RenderOnce for FloatingCard {
                     .items_start()
                     .gap(d.row_gap)
                     .p(d.panel_padding)
+                    .children(tone.map(|(icon, (_, _, mark))| icon.draw(d.icon, mark)))
                     .child(
                         div()
                             .flex()
@@ -278,12 +318,36 @@ impl RenderOnce for EmptyState {
     }
 }
 
+/// What kind of news it is. A note, a toast and a card show the same kind with the same icon and colours.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum NoteTone {
     #[default]
     Info,
+    Success,
     Warning,
     Danger,
+}
+
+impl NoteTone {
+    pub(crate) const fn icon(self) -> Icon {
+        match self {
+            Self::Info => Icon::Info,
+            Self::Success => Icon::Check,
+            Self::Warning => Icon::Alert,
+            Self::Danger => Icon::Fault,
+        }
+    }
+
+    /// The ground, the line around it and what is written on it.
+    pub(crate) const fn colors(self, look: &Look) -> (Hsla, Hsla, Hsla) {
+        let c = &look.color;
+        match self {
+            Self::Info => (c.status_info_bg, c.status_info_border, c.status_info_fg),
+            Self::Success => (c.status_success_bg, c.status_success_border, c.status_success_fg),
+            Self::Warning => (c.status_warning_bg, c.status_warning_border, c.status_warning_fg),
+            Self::Danger => (c.status_danger_bg, c.status_danger_border, c.status_danger_fg),
+        }
+    }
 }
 
 /// A line that stays where it matters until its cause is gone.
@@ -307,12 +371,8 @@ impl Note {
 impl RenderOnce for Note {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
-        let (c, d) = (&look.color, &look.density);
-        let (ground, line, text) = match self.tone {
-            NoteTone::Info => (c.status_info_bg, c.status_info_border, c.status_info_fg),
-            NoteTone::Warning => (c.status_warning_bg, c.status_warning_border, c.status_warning_fg),
-            NoteTone::Danger => (c.status_danger_bg, c.status_danger_border, c.status_danger_fg),
-        };
+        let d = &look.density;
+        let (ground, line, text) = self.tone.colors(&look);
         div()
             .flex()
             .items_center()
@@ -325,7 +385,7 @@ impl RenderOnce for Note {
             .bg(ground)
             .text(&look.text.copy_13)
             .text_color(text)
-            .child(Icon::Alert.draw(d.icon, text))
+            .child(self.tone.icon().draw(d.icon, text))
             .child(div().flex_1().min_w_0().child(self.text))
     }
 }

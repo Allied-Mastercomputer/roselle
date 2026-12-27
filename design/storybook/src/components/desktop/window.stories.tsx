@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@allied/ui/button";
 import { TitleBar } from "@allied/ui/desktop/title-bar";
-import { WindowBar, WindowFrame, WindowNav } from "@allied/ui/desktop/window";
+import { StagePicture, WindowBar, WindowBody, WindowFrame, WindowNav, WindowPanel, WindowStage } from "@allied/ui/desktop/window";
 
 const meta: Meta = { title: "Desktop/WindowFrame", component: WindowFrame };
 export default meta;
@@ -15,7 +15,18 @@ export const WithBars: StoryObj = {
         <WindowBar end={<Button variant="secondary">Add</Button>}>
           <span className="text-copy-13 text-text-secondary">2 pictures</span>
         </WindowBar>
-        <div className="h-placeholder-height bg-surface-sunken" />
+        <div className="flex h-pane-min-height">
+          <WindowBody>
+            <WindowStage>
+              <StagePicture>
+                <span className="block size-full bg-surface-active" />
+              </StagePicture>
+            </WindowStage>
+            <WindowPanel side="end" label="Layout">
+              <span className="text-copy-13 text-text-secondary">Side by side</span>
+            </WindowPanel>
+          </WindowBody>
+        </div>
         <WindowBar
           edge="bottom"
           end={

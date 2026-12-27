@@ -12,7 +12,7 @@ A page inside the shell's panel: its content, a list to pick from on the left (`
 | `listLabel` | `string` |  | The list's name for assistive technology. |
 | `aside` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `asideLabel` | `string` |  | The side column's name for assistive technology. |
-| `width` | `"page" \| "full" \| "narrow" \| "wide" \| "chat" \| "reader"` | `"narrow"` |  |
+| `width` | `"wide" \| "page" \| "full" \| "narrow" \| "chat" \| "reader"` | `"narrow"` |  |
 | `className` | `string` |  |  |
 | `children` (required) | `React.ReactNode` |  |  |
 

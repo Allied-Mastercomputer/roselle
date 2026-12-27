@@ -8,7 +8,7 @@ A route's content column, centred. `width` is a measure of the tokens: `narrow` 
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `width` | `"page" \| "full" \| "narrow" \| "wide" \| "chat" \| "reader"` | `"full"` |  |
+| `width` | `"wide" \| "page" \| "full" \| "narrow" \| "chat" \| "reader"` | `"full"` |  |
 
 ## Parts
 

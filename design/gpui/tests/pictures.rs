@@ -7,10 +7,12 @@ use std::path::Path;
 use std::sync::Arc;
 
 use allied_gpui::{
-    ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, Checkbox, CountBadge, Countdown, EmptyState, Field,
-    FloatingCard, Icon, Look, MediaTile, Note, NoteTone, OptionList, OptionRow, Progress, ProgressTone, ScreenNote,
-    Segmented, Select, SelectionFrame, ShortcutList, ShortcutRow, StepRow, Styling, Swatches, Switch, TitleBar, Tone,
-    ToolButton, Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
+    ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox, Chip,
+    ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Icon, KeyPress, KeySize, Look,
+    MediaPlaceholder, MediaTile, Note, NoteTone, OptionList, OptionRow, PlacePicker, Progress, ProgressTone,
+    ScreenNote, Segmented, Select, SelectionFrame, ShortcutList, ShortcutRow, StepRow, Styling, Swatches, Switch,
+    Timeline, TimelineBlock, TimelineRow, TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip,
+    ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -38,6 +40,11 @@ fn picture(corner: Pixels) -> AnyElement {
 /// The same across the top of a card.
 fn cover(corner: Pixels) -> AnyElement {
     div().w_full().h(px(90.0)).rounded_t(corner).bg(rgb(0x00ee_f0ec)).into_any_element()
+}
+
+/// The same as low as the row it stands in.
+fn frames(corner: Pixels) -> AnyElement {
+    div().size_full().rounded(corner).bg(rgb(0x00ee_f0ec)).into_any_element()
 }
 
 impl Render for Gallery {
@@ -188,8 +195,176 @@ impl Render for Gallery {
     }
 }
 
-#[test]
-fn every_component_draws_on_both_grounds() {
+/// What a recorder is made of: its choices, what stands on the screen, and the editor.
+struct Recorder;
+
+impl Render for Recorder {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (d, part) = (&look.density, &look.part);
+        let column = || div().flex().flex_col().gap(d.section_gap);
+        let choices = column()
+            .w(part.window_dialog_width)
+            .flex_none()
+            .child(
+                div()
+                    .flex()
+                    .gap(d.row_gap)
+                    .child(ChoiceTile::new("screen", Icon::Screen, "Screen", "2 connected", |_, _| {}).selected(true))
+                    .child(ChoiceTile::new("window", Icon::Window, "Window", "6 open", |_, _| {}))
+                    .child(ChoiceTile::new("region", Icon::Region, "Region", "Drag a box", |_, _| {})),
+            )
+            .child(row(
+                cx,
+                vec![
+                    Chip::new("keys", "Keys", true, |_, _, _| {}).icon(Icon::Keys).into_any_element(),
+                    Chip::new("clicks", "Clicks", false, |_, _, _| {}).icon(Icon::Click).into_any_element(),
+                    ChipGroup::new("count", ["None", "3 s", "5 s"], 1, |_, _, _| {}).into_any_element(),
+                ],
+            ))
+            .child(
+                div()
+                    .flex()
+                    .gap(d.row_gap)
+                    .child(
+                        ChoiceTile::new("quick", Icon::Send, "Quick", "Done at Stop", |_, _| {})
+                            .in_a_row()
+                            .selected(true),
+                    )
+                    .child(ChoiceTile::new("edit", Icon::Cut, "Edit first", "Trim and zoom", |_, _| {}).in_a_row()),
+            )
+            .child(
+                div().flex().child(
+                    Button::new("start", "Start recording")
+                        .icon(Icon::Record)
+                        .tone(Tone::Danger)
+                        .size(ButtonSize::ExtraLarge)
+                        .wide(),
+                ),
+            )
+            .child(div().w(part.popover_width).child(PlacePicker::new("place", 6, |_, _, _| {})));
+        let on_screen = column()
+            .items_start()
+            .child(row(
+                cx,
+                vec![
+                    CameraBubble::new(CameraShape::Round, CameraSize::Default).picture(picture).into_any_element(),
+                    CameraBubble::default().state(Icon::Clock, "Starting the camera").into_any_element(),
+                    CameraBubble::new(CameraShape::Round, CameraSize::Default)
+                        .trouble(
+                            Icon::VideoCamera,
+                            "Another app has it",
+                            Some(
+                                Button::new("again", "Try again")
+                                    .tone(Tone::Secondary)
+                                    .size(ButtonSize::Small)
+                                    .into_any_element(),
+                            ),
+                        )
+                        .into_any_element(),
+                ],
+            ))
+            .child(row(
+                cx,
+                vec![
+                    CameraBubble::new(CameraShape::Square, CameraSize::Small).picture(picture).into_any_element(),
+                    CameraBubble::new(CameraShape::Wide, CameraSize::Small)
+                        .picture(picture)
+                        .state(Icon::Pause, "Paused")
+                        .into_any_element(),
+                ],
+            ))
+            .child(row(
+                cx,
+                vec![
+                    KeyPress::keys(["Ctrl", "Shift", "S"]).into_any_element(),
+                    KeyPress::keys(["Tab"]).count(3).size(KeySize::Small).into_any_element(),
+                    KeyPress::typed("xin chào").into_any_element(),
+                    KeyPress::keys(["Ctrl", "Click"]).size(KeySize::Large).into_any_element(),
+                ],
+            ))
+            .child(
+                ScreenNote::new("Microphone lost").mark(Icon::Microphone, NoteTone::Danger).detail("Still recording"),
+            )
+            .child(
+                Toolbar::new()
+                    .child(Button::new("stop", "Stop 0:42").icon(Icon::Stop).tone(Tone::Danger).size(ButtonSize::Large))
+                    .child(ToolButton::new("pause", Icon::Pause, "Pause", |_, _| {}))
+                    .child(ToolbarSeparator)
+                    .child(ToolButton::new("mic", Icon::Microphone, "Microphone", |_, _| {}).switch(true))
+                    .child(ToolButton::new("cam", Icon::VideoCamera, "Camera", |_, _| {}).switch(false))
+                    .child(ToolButton::new("pen", Icon::Pen, "Draw", |_, _| {}).pressed(true))
+                    .child(ToolButton::new("flag", Icon::Flag, "Mark this moment", |_, _| {}))
+                    .child(ToolbarGrip::new(|_, _, _| {})),
+            );
+        let news = [
+            (NoteTone::Success, "Exported", "Press Ctrl + V to send it"),
+            (NoteTone::Info, "Still recording", "Press the keys again to stop"),
+            (NoteTone::Warning, "The disk is nearly full", "About 2 minutes are left"),
+            (NoteTone::Danger, "The export stopped", "The recording is safe"),
+        ];
+        let levels = (0_u8..96).map(|i| (f32::from(i) * 0.9).sin().abs());
+        let timeline = Timeline::new(0.36)
+            .child(
+                TimelineRow::new(Icon::Screen, "Screen")
+                    .tall()
+                    .child(TimelineBlock::new("a", "First part", (0.0, 0.66), |_, _| {}).media(frames).selected(true))
+                    .child(TimelineBlock::new("b", "Second part", (0.67, 1.0), |_, _| {}).media(frames)),
+            )
+            .child(
+                TimelineRow::new(Icon::Zoom, "Zoom")
+                    .child(TimelineBlock::new("z", "2×", (0.14, 0.4), |_, _| {}).tone(NoteTone::Info)),
+            )
+            .child(
+                TimelineRow::new(Icon::VideoCamera, "Camera")
+                    .child(TimelineBlock::new("c", "Lower left", (0.0, 0.5), |_, _| {}).tone(NoteTone::Success)),
+            )
+            .child(TimelineRow::new(Icon::Microphone, "Microphone").child(TimelineWave::new(levels)));
+        let tile = |id: &'static str, badge: Badge| {
+            div()
+                .w(part.field_narrow)
+                .child(MediaTile::new(id, picture, "Slow page", |_, _| {}).badge(badge).tag("0:48"))
+        };
+        column()
+            .size_full()
+            .bg(look.color.surface_ground)
+            .p(d.section_gap)
+            .child(div().flex().gap(d.region_gap).child(choices).child(on_screen))
+            .child(div().flex().gap(d.row_gap).children(
+                news.map(|(tone, title, detail)| {
+                    FloatingCard::new(title, detail).tone(tone).on_close("Close", |_, _| {})
+                }),
+            ))
+            .child(timeline)
+            .child(TrimStrip::new("trim", picture, 144, (12, 130), |_, _, _| {}).marks([58, 101]))
+            .child(
+                div()
+                    .flex()
+                    .gap(d.section_gap)
+                    .child(tile("one", Badge::new("Not exported").tone(BadgeTone::Info)))
+                    .child(tile("two", Badge::new("Rescued").tone(BadgeTone::Warning)))
+                    .child(div().w(part.field_narrow).child(MediaTile::new(
+                        "three",
+                        |_| MediaPlaceholder(Icon::Window).into_any_element(),
+                        "Minimised",
+                        |_, _| {},
+                    )))
+                    .child(
+                        Button::new("copy", "Copy the video")
+                            .icon(Icon::Copy)
+                            .tone(Tone::Accent)
+                            .size(ButtonSize::Large),
+                    ),
+            )
+    }
+}
+
+/// Draws a view on both grounds and leaves the pictures.
+fn draw<V: Render>(
+    size: gpui_kit::Size<Pixels>,
+    suffix: &str,
+    view: impl Fn(&mut Window, &mut App) -> Entity<V> + Copy + 'static,
+) {
     let mut cx = HeadlessAppContext::with_platform(
         gpui_kit::platform::current_platform(true).text_system(),
         Arc::new(Assets),
@@ -201,18 +376,26 @@ fn every_component_draws_on_both_grounds() {
     for (shade, name) in [(Shade::Dark, "dark"), (Shade::Light, "light")] {
         let github = theme("github").expect("the theme");
         cx.update(|cx| Look::set(Look::new(github, shade, &COMFORTABLE), cx));
-        let window = cx
-            .open_window(size(px(1100.0), px(1400.0)), |window, cx| {
-                let name = cx.new(|cx| InputState::new(window, cx).placeholder("Find by name"));
-                let step = cx.new(|cx| InputState::new(window, cx).default_value("Open the Checkout page"));
-                cx.new(|_| Gallery { name, step })
-            })
-            .expect("a window");
+        let window = cx.open_window(size, view).expect("a window");
         cx.run_until_parked();
         let image = cx.capture_screenshot(window.into()).expect("a picture");
-        image.save(folder.join(format!("{name}.png"))).expect("the picture is written");
+        image.save(folder.join(format!("{name}{suffix}.png"))).expect("the picture is written");
         let ground = image.get_pixel(image.width() - 4, image.height() / 2).0;
         let first = image.pixels().filter(|p| p.0 == ground).count();
         assert!(first > 1000 && first < (image.width() * image.height()) as usize, "{name} drew one flat colour");
     }
+}
+
+#[test]
+fn every_component_draws_on_both_grounds() {
+    draw(size(px(1100.0), px(1400.0)), "", |window, cx| {
+        let name = cx.new(|cx| InputState::new(window, cx).placeholder("Find by name"));
+        let step = cx.new(|cx| InputState::new(window, cx).default_value("Open the Checkout page"));
+        cx.new(|_| Gallery { name, step })
+    });
+}
+
+#[test]
+fn what_a_recorder_is_made_of_draws_on_both_grounds() {
+    draw(size(px(1240.0), px(1160.0)), "-recorder", |_, cx| cx.new(|_| Recorder));
 }

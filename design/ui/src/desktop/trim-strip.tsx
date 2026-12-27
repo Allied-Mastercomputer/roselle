@@ -10,6 +10,7 @@ export function TrimStrip({
   media,
   max,
   step = 1,
+  marks = [],
   value,
   startLabel,
   endLabel,
@@ -19,6 +20,8 @@ export function TrimStrip({
   /** The length of the recording, in the unit of `value`. */
   readonly max: number;
   readonly step?: number;
+  /** Moments that were marked while it was recorded, each with its name as a tooltip. */
+  readonly marks?: readonly { readonly at: number; readonly label: string }[];
   /** Where the kept part starts and ends. */
   readonly value: readonly [number, number];
   /** The names of the two handles, for assistive technology. */
@@ -45,6 +48,14 @@ export function TrimStrip({
         <span aria-hidden className="absolute inset-y-0 left-0 bg-surface-scrim" style={{ width: `${String((start / max) * 100)}%` }} />
         <span aria-hidden className="absolute inset-y-0 right-0 bg-surface-scrim" style={{ width: `${String(100 - (end / max) * 100)}%` }} />
         <SliderPrimitive.Range className="absolute h-full border-y-2 border-accent-default" />
+        {marks.map((mark) => (
+          <span
+            key={mark.at}
+            title={mark.label}
+            className="absolute inset-y-0 border-l-2 border-status-warning-fg before:absolute before:top-0 before:-left-inset-tight before:size-inset before:rounded-pill before:bg-status-warning-fg"
+            style={{ left: `${String((mark.at / max) * 100)}%` }}
+          />
+        ))}
       </SliderPrimitive.Track>
       {[startLabel, endLabel].map((label) => (
         <SliderPrimitive.Thumb

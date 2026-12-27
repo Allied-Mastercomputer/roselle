@@ -433,6 +433,12 @@
   --spacing-window-page-height: var(--am-component-window-page-height);
   --spacing-loupe-width: var(--am-component-loupe-width);
   --spacing-loupe-height: var(--am-component-loupe-height);
+  --spacing-camera-small: var(--am-component-camera-small);
+  --spacing-camera-default: var(--am-component-camera-default);
+  --spacing-camera-large: var(--am-component-camera-large);
+  --spacing-timeline-row: var(--am-component-timeline-row);
+  --spacing-timeline-clip: var(--am-component-timeline-clip);
+  --spacing-timeline-label: var(--am-component-timeline-label);
   --spacing-placeholder-height: var(--am-component-placeholder-height);
   --spacing-textarea-min-height: var(--am-component-textarea-min-height);
   --spacing-editor-min-height: var(--am-component-editor-min-height);

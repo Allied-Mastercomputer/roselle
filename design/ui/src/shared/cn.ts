@@ -28,7 +28,7 @@ export const themeScales = {
     "dialog-narrow", "command-width", "header-height", "placeholder-height", "loupe-width", "loupe-height",
     "window-dialog-width", "window-dialog-height", "window-page-width", "window-page-height", "textarea-min-height", "editor-min-height",
     "pane-min-height", "shell-inset", "shell-header", "column-narrow", "column-label", "column-wide", "page-narrow",
-    "page-width", "page-wide",
+    "page-width", "page-wide", "camera-small", "camera-default", "camera-large", "timeline-row", "timeline-clip", "timeline-label",
   ],
   radius: [
     "check", "control", "control-lg", "card", "overlay", "tooltip", "fullscreen", "pill",

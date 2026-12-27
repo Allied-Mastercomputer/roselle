@@ -21,6 +21,7 @@ pub struct TrimStrip {
     media: Corner,
     max: u32,
     value: (u32, u32),
+    marks: Vec<u32>,
     change: Change<(u32, u32)>,
 }
 
@@ -33,7 +34,20 @@ impl TrimStrip {
         value: (u32, u32),
         change: impl Fn(&(u32, u32), &mut Window, &mut App) + 'static,
     ) -> Self {
-        Self { id: id.into(), media: Box::new(media), max: max.max(1), value, change: Rc::new(change) }
+        Self {
+            id: id.into(),
+            media: Box::new(media),
+            max: max.max(1),
+            value,
+            marks: Vec::new(),
+            change: Rc::new(change),
+        }
+    }
+
+    /// Moments that were marked while it was recorded, in steps from its start.
+    pub fn marks(mut self, marks: impl IntoIterator<Item = u32>) -> Self {
+        self.marks = marks.into_iter().collect();
+        self
     }
 }
 
@@ -140,6 +154,23 @@ impl RenderOnce for TrimStrip {
                     .border_b(look.border.focus)
                     .border_color(c.accent_default),
             )
+            .children(self.marks.into_iter().map(|at| {
+                div()
+                    .absolute()
+                    .top_0()
+                    .h_full()
+                    .left(relative(share(at, max)))
+                    .child(div().h_full().w(look.border.focus).bg(c.status_warning_fg))
+                    .child(
+                        div()
+                            .absolute()
+                            .top_0()
+                            .left(-d.inset_tight)
+                            .size(d.inset)
+                            .rounded(look.radius.pill)
+                            .bg(c.status_warning_fg),
+                    )
+            }))
             .child(handle(false))
             .child(handle(true))
     }

@@ -27,6 +27,7 @@ export const buttonVariants = cva(
         sm: "h-control-sm px-control-padding-sm",
         default: "h-control-height px-control-padding",
         lg: "h-control-lg rounded-control-lg px-control-padding-lg text-button-16",
+        xl: "h-shell-header rounded-control-lg px-card-padding text-button-16",
         icon: "size-control-height",
         "icon-sm": "size-control-sm",
         "icon-xs": "size-control-xs rounded-control",

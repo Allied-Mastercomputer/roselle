@@ -35,6 +35,41 @@ The places of a window, one under the other along its side. `WindowNav` takes th
 | `value` (required) | `Value` |  |  |
 | `onValueChange` (required) | `(value: Value) => void` |  |  |
 
+### WindowBody
+
+The middle of a window: a `WindowStage` with `WindowPanel`s beside it. `WindowBody` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` (required) | `React.ReactNode` |  |  |
+
+### WindowPanel
+
+What can be set about the thing in the middle of a window, along one of its sides. `WindowPanel` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` (required) | `"bottom" \| "start" \| "end"` |  |  |
+| `label` (required) | `string` |  |  |
+| `children` (required) | `React.ReactNode` |  |  |
+
+### WindowStage
+
+Where a picture or a video is worked on, on a sunken ground; `tools`, a `Toolbar`, floats over its lower edge. `WindowStage` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `tools` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `children` (required) | `React.ReactNode` |  |  |
+
+### StagePicture
+
+The picture on a `WindowStage`, as large as it gets in the shape of a screen. `StagePicture` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` (required) | `React.ReactNode` |  |  |
+
 ## Preview
 
 - **With Bars**: A window with its title, a bar of controls, its content and what is done with it.
@@ -43,5 +78,5 @@ The places of a window, one under the other along its side. `WindowNav` takes th
 ## In a design
 
 ```js
-const { WindowFrame, WindowBar, WindowNav } = window.Allied;
+const { WindowFrame, WindowBar, WindowNav, WindowBody, WindowPanel, WindowStage, StagePicture } = window.Allied;
 ```

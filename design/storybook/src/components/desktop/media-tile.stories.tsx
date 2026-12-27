@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AppWindowIcon, LoaderIcon } from "lucide-react";
 import { useState } from "react";
-import { MediaTile } from "@allied/ui/desktop/media-tile";
+import { Badge } from "@allied/ui/badge";
+import { MediaPlaceholder, MediaTile } from "@allied/ui/desktop/media-tile";
 
 const meta: Meta = { title: "Desktop/MediaTile", component: MediaTile };
 export default meta;
@@ -31,3 +33,24 @@ function Grid() {
 
 /** Two of a grid, one picked. */
 export const Picked: StoryObj = { render: () => <Grid /> };
+
+/** No picture yet, no picture to have, and a state to know about. */
+export const States: StoryObj = {
+  render: () => (
+    <div className="grid max-w-dialog-width grid-cols-3 gap-section-gap">
+      <MediaTile title="Files" detail="Loading" media={<MediaPlaceholder icon={<LoaderIcon aria-hidden />} busy />} onSelect={() => undefined} />
+      <MediaTile title="Inbox" detail="Minimised" media={<MediaPlaceholder icon={<AppWindowIcon aria-hidden />} />} onSelect={() => undefined} />
+      <MediaTile
+        title="Slow page"
+        tag="0:48"
+        badge={
+          <Badge size="sm" variant="info">
+            Not exported
+          </Badge>
+        }
+        media={<span className="block bg-surface-active" />}
+        onSelect={() => undefined}
+      />
+    </div>
+  ),
+};

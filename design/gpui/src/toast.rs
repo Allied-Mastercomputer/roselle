@@ -1,159 +1,171 @@
-//! The answer to an act that leaves nothing else to see: one line at the lower edge of the window it was done in.
+//! The answer to an act that leaves nothing else to see, over the window it was done in.
 
-use std::collections::HashMap;
-use std::time::Duration;
+use std::rc::Rc;
 
-use am_tokens::window::RATIO;
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::{ActiveTheme, Theme, WindowExt};
 use gpui_kit::{
-    AnyWindowHandle, App, Global, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
-    StatefulInteractiveElement, Styled, Window, WindowId, div, prelude::FluentBuilder,
+    Anchor, App, IntoElement, ParentElement, Pixels, SharedString, Styled, Window, div, prelude::FluentBuilder,
 };
 
-use super::{Act, Button, ButtonSize, Icon, Look, Styling, Tone, shadows};
+use super::{Act, Button, ButtonSize, Icon, Look, NoteTone, Styling, Tone};
 
-/// Says in the window that something is done, and leaves by itself; it stays while the pointer is on it. A new one takes
-/// the place of the one before. `WindowFrame` draws it, so `show` is all an app calls. What went wrong is no toast: it
-/// is a `Note` where it matters, or a card, which stays longer.
+/// Says in the window what came of an act, in the colours of its tone. It is the library's notification with the tokens
+/// on it: the library places it, stacks several, and lets it leave by itself unless it is pointed at. The window is one
+/// of `gpui_kit::open_window`. What happens while no window is open is a `FloatingCard` with the same tone.
 #[derive(Clone)]
 pub struct Toast {
     text: SharedString,
+    detail: Option<SharedString>,
     icon: Icon,
-    done: bool,
+    tone: NoteTone,
+    place: Option<Anchor>,
+    width: Option<Pixels>,
+    stays: bool,
     action: Option<(SharedString, Act)>,
 }
 
 impl Toast {
+    fn toned(tone: NoteTone, text: impl Into<SharedString>) -> Self {
+        let (text, icon) = (text.into(), tone.icon());
+        Self { text, detail: None, icon, tone, place: None, width: None, stays: false, action: None }
+    }
+
     /// Something is done.
     pub fn done(text: impl Into<SharedString>) -> Self {
-        Self { text: text.into(), icon: Icon::Check, done: true, action: None }
+        Self::toned(NoteTone::Success, text)
+    }
+
+    /// Something asked for did not work.
+    pub fn failed(text: impl Into<SharedString>) -> Self {
+        Self::toned(NoteTone::Danger, text)
+    }
+
+    /// Something is about to be lost, or needs a second look.
+    pub fn warning(text: impl Into<SharedString>) -> Self {
+        Self::toned(NoteTone::Warning, text)
+    }
+
+    /// Something to know.
+    pub fn info(text: impl Into<SharedString>) -> Self {
+        Self::toned(NoteTone::Info, text)
     }
 
     /// Something is on, off or different now, shown by `icon`.
     pub fn new(icon: Icon, text: impl Into<SharedString>) -> Self {
-        Self { text: text.into(), icon, done: false, action: None }
+        Self::info(text).icon(icon)
     }
 
-    /// One thing to do about it, such as undoing it. The toast leaves with the press, and stays longer without one.
-    pub fn action(mut self, label: impl Into<SharedString>, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
-        self.action = Some((label.into(), std::rc::Rc::new(act)));
+    /// Another icon than the one of its tone.
+    pub fn icon(mut self, icon: Icon) -> Self {
+        self.icon = icon;
         self
     }
 
-    /// Shows it in `window`.
+    /// A second line, under the first.
+    pub fn detail(mut self, detail: impl Into<SharedString>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    /// One thing to do about it, such as undoing it. The toast leaves with the press.
+    pub fn action(mut self, label: impl Into<SharedString>, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.action = Some((label.into(), Rc::new(act)));
+        self
+    }
+
+    /// Another corner or edge of the window than the app's own.
+    pub fn place(mut self, place: Anchor) -> Self {
+        self.place = Some(place);
+        self
+    }
+
+    /// Narrower than the width of the token.
+    pub fn width(mut self, width: Pixels) -> Self {
+        self.width = Some(width);
+        self
+    }
+
+    /// It stays until it is closed.
+    pub fn stays(mut self) -> Self {
+        self.stays = true;
+        self
+    }
+
+    /// Where the toasts of the app appear; the upper right corner until this is called.
+    pub fn place_all(place: Anchor, cx: &mut App) {
+        Theme::global_mut(cx).notification.placement = place;
+    }
+
+    /// Shows it in `window`. The same words again take the place of the first.
     pub fn show(self, window: &mut Window, cx: &mut App) {
-        let stay = self.stay();
-        let turn = Toasts::next(cx);
-        let handle = window.window_handle();
-        cx.default_global::<Toasts>().shown.insert(handle.window_id(), Shown { turn, toast: self });
-        leave_after(stay, turn, handle, cx);
-        window.refresh();
-    }
-
-    fn stay(&self) -> Duration {
-        let time = if self.action.is_some() { RATIO.toast_time_action } else { RATIO.toast_time };
-        Duration::from_secs_f32(time / 1000.0)
-    }
-}
-
-struct Shown {
-    /// Which wait it leaves with; a wait of another turn is over.
-    turn: u64,
-    toast: Toast,
-}
-
-#[derive(Default)]
-struct Toasts {
-    turns: u64,
-    shown: HashMap<WindowId, Shown>,
-}
-
-impl Global for Toasts {}
-
-impl Toasts {
-    fn next(cx: &mut App) -> u64 {
-        let toasts = cx.default_global::<Self>();
-        toasts.turns += 1;
-        toasts.turns
-    }
-}
-
-fn leave_after(stay: Duration, turn: u64, window: AnyWindowHandle, cx: &App) {
-    cx.spawn(async move |cx| {
-        cx.background_executor().timer(stay).await;
-        cx.update(|cx| {
-            let shown = &mut cx.default_global::<Toasts>().shown;
-            if shown.get(&window.window_id()).is_some_and(|toast| toast.turn == turn) {
-                shown.remove(&window.window_id());
-                // A window that is closed by now has nothing left to draw.
-                window.update(cx, |_, window, _| window.refresh()).ok();
-            }
-        });
-    })
-    .detach();
-}
-
-/// The toast of the window, over its lower edge and clear of its bar.
-#[derive(IntoElement)]
-pub(crate) struct ToastLayer;
-
-impl RenderOnce for ToastLayer {
-    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
-        let (c, d) = (&look.color, &look.density);
-        let id = window.window_handle().window_id();
-        let toast = cx.try_global::<Toasts>().and_then(|toasts| toasts.shown.get(&id)).map(|shown| shown.toast.clone());
-        let bar = d.control_height + d.inset_wide + d.inset_wide;
-        div()
-            .absolute()
-            .left_0()
-            .right_0()
-            .bottom(bar + d.stack_gap)
-            .flex()
-            .justify_center()
+        let d = &look.density;
+        let (ground, line, mark) = self.tone.colors(&look);
+        let place = self.place.unwrap_or(cx.theme().notification.placement);
+        let notification = Notification::new()
+            .id1::<Self>(self.text.clone())
+            .placement(place)
+            .autohide(!self.stays)
+            .rounded(look.radius.overlay)
+            .border(look.border.default)
+            .border_color(line)
+            .bg(ground)
             .px(d.panel_padding)
-            .when_some(toast, |layer, toast| {
-                let stay = toast.stay();
-                let color = if toast.done { c.status_success_fg } else { c.text_link };
-                let action = toast.action.map(|(label, act)| {
-                    Button::new("toast-action", label).tone(Tone::Secondary).size(ButtonSize::Small).on_click(
-                        move |window, cx| {
-                            cx.default_global::<Toasts>().shown.remove(&id);
-                            window.refresh();
-                            act(window, cx);
-                        },
-                    )
-                });
-                layer.child(
-                    div()
-                        .id("toast")
-                        .debug_selector(|| "toast".to_owned())
-                        .occlude()
-                        .flex()
-                        .items_center()
-                        .gap(d.row_gap)
-                        .min_h(d.control_lg)
-                        .max_w_full()
-                        .px(d.inset_wide)
-                        .py(d.inset_tight)
-                        .rounded(look.radius.overlay)
-                        .bg(c.surface_overlay)
-                        .shadow(shadows(look.elevation.menu))
-                        .text(&look.text.label_13)
-                        .text_color(c.text_primary)
-                        .child(toast.icon.draw(d.icon, color))
-                        .child(div().min_w_0().child(toast.text))
-                        .children(action)
-                        .on_hover(move |on, window, cx| {
-                            // While the pointer is on it no wait is its own; once it is off, a whole new one starts.
-                            let turn = Toasts::next(cx);
-                            if let Some(shown) = cx.default_global::<Toasts>().shown.get_mut(&id) {
-                                shown.turn = turn;
-                                if !on {
-                                    leave_after(stay, turn, window.window_handle(), cx);
-                                }
-                            }
-                        }),
-                )
+            .py(d.inset_wide)
+            .gap(d.row_gap)
+            .when_some(self.width, |s, width| {
+                // It stands at the edge the wider ones stand at.
+                let s = s.w(width);
+                match place {
+                    Anchor::TopRight | Anchor::BottomRight | Anchor::RightCenter => s.ml_auto(),
+                    Anchor::TopCenter | Anchor::BottomCenter => s.mx_auto(),
+                    _ => s,
+                }
             })
+            .content(move |_, _, cx| {
+                let look = Look::of(cx);
+                let (c, d) = (&look.color, &look.density);
+                let action = self.action.clone().map(|(label, act)| {
+                    let toast = cx.entity().downgrade();
+                    let press = move |window: &mut Window, cx: &mut App| {
+                        toast.update(cx, |toast, cx| toast.dismiss(window, cx)).ok();
+                        act(window, cx);
+                    };
+                    let button = Button::new("toast-action", label).tone(Tone::Secondary).size(ButtonSize::Small);
+                    div().flex().pt(d.inset_tight).child(button.on_click(press))
+                });
+                let one_line = self.detail.is_none() && action.is_none();
+                let badge = div()
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .justify_center()
+                    .size(d.control_sm)
+                    .rounded(look.radius.pill)
+                    .bg(mark)
+                    .child(self.icon.draw(d.icon, ground));
+                let words = div()
+                    .flex()
+                    .flex_col()
+                    .flex_1()
+                    .min_w_0()
+                    .text_color(c.text_primary)
+                    .child(div().text(&look.text.label_13_strong).child(self.text.clone()))
+                    .children(
+                        self.detail
+                            .clone()
+                            .map(|detail| div().text(&look.text.copy_13).text_color(c.text_secondary).child(detail)),
+                    )
+                    .children(action);
+                div()
+                    .flex()
+                    .map(|s| if one_line { s.items_center() } else { s.items_start() })
+                    .gap(d.row_gap)
+                    .child(badge)
+                    .child(words)
+                    .into_any_element()
+            });
+        window.push_notification(notification, cx);
     }
 }

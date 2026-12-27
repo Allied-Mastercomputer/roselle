@@ -7,11 +7,12 @@ import { focusRing } from "../shared/styles";
 /**
  * A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`.
  * With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once.
- * `onOpen` is the double click of a tile that is picked by a click, as in a folder.
+ * `MediaPlaceholder` is its `media` while there is no picture. `onOpen` is the double click of a tile that is picked by a click, as in a folder.
  */
 export function MediaTile({
   media,
   tag,
+  badge,
   title,
   detail,
   selected,
@@ -20,6 +21,8 @@ export function MediaTile({
 }: {
   readonly media: ReactNode;
   readonly tag?: string;
+  /** Its state, a small `Badge`, when there is something to know before it is opened. */
+  readonly badge?: ReactNode;
   readonly title: string;
   readonly detail?: string;
   readonly selected?: boolean;
@@ -36,7 +39,7 @@ export function MediaTile({
       className={cn(focusRing, "group/tile flex min-w-0 flex-col gap-inline-gap rounded-control-lg text-left")}
     >
       <span className="relative block w-full overflow-hidden rounded-control-lg [&_img]:object-cover">
-        <span className="block aspect-(--am-component-media-ratio) w-full [&>*]:size-full">{media}</span>
+        <span className="block aspect-(--am-component-media-ratio) w-full bg-surface-sunken text-text-tertiary [&>*]:size-full">{media}</span>
         <span
           aria-hidden
           className="absolute inset-0 rounded-control-lg border border-line-strong transition-colors ease-fade group-hover/tile:border-line-input group-aria-pressed/tile:border-2 group-aria-pressed/tile:border-accent-default"
@@ -46,6 +49,7 @@ export function MediaTile({
             {tag}
           </Badge>
         )}
+        {badge !== undefined && <span className="absolute top-inset left-inset flex">{badge}</span>}
         {selected === true && (
           <span
             aria-hidden
@@ -58,5 +62,13 @@ export function MediaTile({
       <span className="w-full truncate text-label-13-strong text-text-primary">{title}</span>
       {detail !== undefined && <span className="w-full truncate text-copy-13 text-text-secondary">{detail}</span>}
     </button>
+  );
+}
+/** Stands where a picture is not there yet, or cannot be: an icon in the middle, and `busy` while it is on its way. */
+export function MediaPlaceholder({ icon, busy = false }: { readonly icon: ReactNode; readonly busy?: boolean }) {
+  return (
+    <span data-slot="media-placeholder" aria-busy={busy} className={cn("flex size-full items-center justify-center text-text-tertiary [&_svg]:size-icon-xl", busy && "animate-pulse")}>
+      {icon}
+    </span>
   );
 }

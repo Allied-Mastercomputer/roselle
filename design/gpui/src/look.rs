@@ -66,6 +66,15 @@ impl Look {
         theme.muted_foreground = muted;
         theme.caret = caret;
         theme.selection = selection;
+        // A toast keeps clear of the title bar and of the bar of controls at the lower edge.
+        let (d, part) = (&look.density, &look.part);
+        let bar = d.control_height + d.inset_wide + d.inset_wide;
+        theme.notification.width = part.toast_width;
+        let margins = &mut theme.notification.margins;
+        margins.top = part.shell_header + d.stack_gap;
+        margins.right = d.panel_padding;
+        margins.bottom = bar + d.stack_gap;
+        margins.left = d.panel_padding;
         theme.background = gpui_kit::transparent_black();
         theme.tokens.background = gpui_kit::transparent_black().into();
         cx.set_global(Current(Arc::new(look)));

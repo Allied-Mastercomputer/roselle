@@ -3149,6 +3149,13 @@
   --am-component-window-page-height: 620px;
   --am-component-loupe-width: 132px;
   --am-component-loupe-height: 96px;
+  --am-component-camera-small: 144px;
+  --am-component-camera-default: 208px;
+  --am-component-camera-large: 320px;
+  --am-component-screen-ratio: 1.7778;
+  --am-component-timeline-row: 32px;
+  --am-component-timeline-clip: 48px;
+  --am-component-timeline-label: 112px;
   --am-component-media-ratio: 1.6;
   --am-component-placeholder-height: 96px;
   --am-component-textarea-min-height: 64px;

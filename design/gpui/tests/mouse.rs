@@ -9,6 +9,8 @@ use std::time::Duration;
 use allied_gpui::{Assets, Button, Look, MediaTile, Select, Toast, WindowFrame};
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
+use gpui_kit::base::Root;
+use gpui_kit::component::WindowExt;
 use gpui_kit::{
     AnyWindowHandle, AppContext, Context, Empty, HeadlessAppContext, IntoElement, Modifiers, MouseButton,
     MouseDownEvent, MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, PlatformInput, Point, Render, Styled, Window,
@@ -42,7 +44,13 @@ impl Screen {
         );
         cx.update(allied_gpui::init).expect("the typefaces load");
         cx.update(|cx| Look::set(Look::new(theme, shade, &COMFORTABLE), cx));
-        let window = cx.open_window(size(px(400.0), px(300.0)), |_, cx| cx.new(|_| view)).expect("a window").into();
+        let window = cx
+            .open_window(size(px(400.0), px(300.0)), |window, cx| {
+                let view = cx.new(|_| view);
+                cx.new(|cx| Root::new(view, window, cx))
+            })
+            .expect("a window")
+            .into();
         cx.run_until_parked();
         Self { cx, window }
     }
@@ -82,9 +90,17 @@ impl Screen {
         self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count }));
     }
 
-    fn wait(&mut self, seconds: u64) {
-        self.cx.advance_clock(Duration::from_secs(seconds));
-        self.cx.run_until_parked();
+    /// Lets time pass in short steps, since what waits looks at the clock again and again.
+    fn wait(&mut self, seconds: u32) {
+        for _ in 0..seconds * 20 {
+            self.cx.advance_clock(Duration::from_millis(50));
+            self.cx.run_until_parked();
+        }
+    }
+
+    /// How many toasts are shown.
+    fn toasts(&mut self) -> usize {
+        self.cx.update_window(self.window, |_, window, cx| window.notifications(cx).len()).expect("the window is open")
     }
 
     /// The colour of the picture at `position`.
@@ -147,27 +163,26 @@ impl Render for Answers {
     }
 }
 
-/// On the button, on the toast and beside both.
+/// On the button, on the toast in the upper right corner and beside both.
 const BUTTON: Point<Pixels> = Point { x: px(30.0), y: px(15.0) };
-const TOAST: Point<Pixels> = Point { x: px(200.0), y: px(210.0) };
-const BESIDE: Point<Pixels> = Point { x: px(10.0), y: px(150.0) };
+const TOAST: Point<Pixels> = Point { x: px(200.0), y: px(80.0) };
+const BESIDE: Point<Pixels> = Point { x: px(10.0), y: px(250.0) };
 
 #[test]
 fn a_toast_leaves_by_itself_but_not_under_the_pointer() {
     let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Answers);
-    let empty = screen.color(TOAST);
+    assert_eq!(screen.toasts(), 0);
     screen.click(BUTTON);
-    let shown = screen.color(TOAST);
-    assert_ne!(shown, empty, "the press is answered");
-    screen.wait(4);
+    assert_eq!(screen.toasts(), 1, "the press is answered");
+    screen.click(BUTTON);
+    assert_eq!(screen.toasts(), 1, "the same answer takes the place of the first");
+    screen.wait(3);
     screen.point_at(TOAST);
     screen.wait(20);
-    assert_eq!(screen.color(TOAST), shown, "it stays while it is pointed at");
+    assert_eq!(screen.toasts(), 1, "it stays while it is pointed at");
     screen.point_at(BESIDE);
-    screen.wait(4);
-    assert_eq!(screen.color(TOAST), shown, "and has its whole time again after that");
-    screen.wait(2);
-    assert_eq!(screen.color(TOAST), empty, "then it leaves");
+    screen.wait(7);
+    assert_eq!(screen.toasts(), 0, "then it leaves");
 }
 
 /// One tile over the whole window, which counts how often it is picked and opened.

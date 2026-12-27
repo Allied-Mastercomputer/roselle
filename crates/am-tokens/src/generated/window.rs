@@ -347,6 +347,18 @@ pub struct Size<T = f32> {
     pub loupe_width: T,
     /// The height of the magnifier, without its reading.
     pub loupe_height: T,
+    /// The side of a small camera picture that floats over the screen.
+    pub camera_small: T,
+    /// The side of that picture until its size is changed.
+    pub camera_default: T,
+    /// The side of a large one.
+    pub camera_large: T,
+    /// The height of a row of a timeline.
+    pub timeline_row: T,
+    /// The height of the row that shows the recording itself.
+    pub timeline_clip: T,
+    /// The names of the rows, at the start of a timeline.
+    pub timeline_label: T,
     /// A loading placeholder block.
     pub placeholder_height: T,
     /// The smallest a multi-line field gets.
@@ -411,6 +423,12 @@ impl<T: Copy> Size<T> {
             window_page_height: f(self.window_page_height),
             loupe_width: f(self.loupe_width),
             loupe_height: f(self.loupe_height),
+            camera_small: f(self.camera_small),
+            camera_default: f(self.camera_default),
+            camera_large: f(self.camera_large),
+            timeline_row: f(self.timeline_row),
+            timeline_clip: f(self.timeline_clip),
+            timeline_label: f(self.timeline_label),
             placeholder_height: f(self.placeholder_height),
             textarea_min_height: f(self.textarea_min_height),
             editor_min_height: f(self.editor_min_height),
@@ -461,6 +479,12 @@ pub const SIZE: Size = Size {
     window_page_height: 620.0,
     loupe_width: 132.0,
     loupe_height: 96.0,
+    camera_small: 144.0,
+    camera_default: 208.0,
+    camera_large: 320.0,
+    timeline_row: 32.0,
+    timeline_clip: 48.0,
+    timeline_label: 112.0,
     placeholder_height: 96.0,
     textarea_min_height: 64.0,
     editor_min_height: 480.0,
@@ -487,6 +511,8 @@ pub struct Ratio<T = f32> {
     pub panel_first_share: T,
     /// The right panel's widest push width, as a share of the viewport.
     pub panel_max_share: T,
+    /// A screen drawn small, its width over its height.
+    pub screen_ratio: T,
     /// A picture in a tile, its width over its height.
     pub media_ratio: T,
     /// How far from the top the command palette stands, as a share of the window's height.
@@ -502,6 +528,7 @@ impl<T: Copy> Ratio<T> {
             toast_time_action: f(self.toast_time_action),
             panel_first_share: f(self.panel_first_share),
             panel_max_share: f(self.panel_max_share),
+            screen_ratio: f(self.screen_ratio),
             media_ratio: f(self.media_ratio),
             command_top_share: f(self.command_top_share),
         }
@@ -514,6 +541,7 @@ pub const RATIO: Ratio = Ratio {
     toast_time_action: 10000.0,
     panel_first_share: 0.45,
     panel_max_share: 0.7,
+    screen_ratio: 1.7778,
     media_ratio: 1.6,
     command_top_share: 0.12,
 };

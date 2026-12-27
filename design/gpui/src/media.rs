@@ -19,6 +19,7 @@ pub struct MediaTile {
     id: ElementId,
     media: Corner,
     tag: Option<SharedString>,
+    badge: Option<Badge>,
     title: SharedString,
     detail: Option<SharedString>,
     selected: bool,
@@ -35,11 +36,27 @@ impl MediaTile {
     ) -> Self {
         let media = Box::new(media);
         let act = std::rc::Rc::new(act);
-        Self { id: id.into(), media, tag: None, title: title.into(), detail: None, selected: false, open: None, act }
+        Self {
+            id: id.into(),
+            media,
+            tag: None,
+            badge: None,
+            title: title.into(),
+            detail: None,
+            selected: false,
+            open: None,
+            act,
+        }
     }
 
     pub fn tag(mut self, tag: impl Into<SharedString>) -> Self {
         self.tag = Some(tag.into());
+        self
+    }
+
+    /// Its state, when there is something to know before it is opened.
+    pub fn badge(mut self, badge: Badge) -> Self {
+        self.badge = Some(badge.small());
         self
     }
 
@@ -107,6 +124,7 @@ impl RenderOnce for MediaTile {
                         self.tag
                             .map(|tag| div().absolute().bottom(d.inset).left(d.inset).child(Badge::new(tag).small())),
                     )
+                    .children(self.badge.map(|badge| div().absolute().top(d.inset).left(d.inset).child(badge)))
                     .when(self.selected, |s| s.child(tick)),
             )
             .child(
@@ -119,6 +137,24 @@ impl RenderOnce for MediaTile {
                 Some(open) if event.click_count() > 1 => open(window, cx),
                 _ => act(window, cx),
             })
+    }
+}
+
+/// Stands in a tile where a picture is not there yet, or cannot be, as for a window that is minimised.
+#[derive(IntoElement)]
+pub struct MediaPlaceholder(pub Icon);
+
+impl RenderOnce for MediaPlaceholder {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        div()
+            .flex()
+            .items_center()
+            .justify_center()
+            .size_full()
+            .rounded(look.radius.control_lg)
+            .bg(look.color.surface_sunken)
+            .child(self.0.draw(look.density.icon_xl, look.color.text_tertiary))
     }
 }
 

@@ -259,6 +259,59 @@
         "$description": "The height of the magnifier, without its reading."
       }
     },
+    "camera": {
+      "small": {
+        "$value": {
+          "value": 144,
+          "unit": "px"
+        },
+        "$description": "The side of a small camera picture that floats over the screen."
+      },
+      "default": {
+        "$value": {
+          "value": 208,
+          "unit": "px"
+        },
+        "$description": "The side of that picture until its size is changed."
+      },
+      "large": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
+        "$description": "The side of a large one."
+      }
+    },
+    "screen": {
+      "ratio": {
+        "$type": "number",
+        "$value": 1.7778,
+        "$description": "A screen drawn small, its width over its height."
+      }
+    },
+    "timeline": {
+      "row": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "The height of a row of a timeline."
+      },
+      "clip": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "The height of the row that shows the recording itself."
+      },
+      "label": {
+        "$value": {
+          "value": 112,
+          "unit": "px"
+        },
+        "$description": "The names of the rows, at the start of a timeline."
+      }
+    },
     "media": {
       "ratio": {
         "$type": "number",

@@ -1,6 +1,6 @@
 # Toaster
 
-Where toasts appear, on the menu material: `toast.success`, `toast.error`, `toast.warning` and `toast.info` show their state's icon, and an `action` shows as a small button; `theme` is the app's colour mode.
+Where toasts appear: `toast.success`, `toast.error`, `toast.warning` and `toast.info` take the ground, the line and a filled mark in the colour of their kind, a plain `toast` the menu material. `position` is any corner or edge, and an `action` shows as a small button; `theme` is the app's colour mode.
 
 ## Props
 

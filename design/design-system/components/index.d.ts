@@ -24,6 +24,51 @@ export interface ActionTileProps {
 }
 export declare function ActionTile(props: ActionTileProps): React.JSX.Element;
 
+// camera-bubble
+
+/**
+ * The person's own camera over the screen, from the moment it is switched on until the recording ends: what is seen here
+ * is what the video shows. `state` stands in for the picture while there is none, or over it while the recording is
+ * paused. `tools`, a `Toolbar`, stands above it while it is pointed at. The app moves it with the pointer.
+ */
+export interface CameraBubbleProps {
+  /**
+   * @default "round"
+   */
+  shape?: "round" | "square" | "wide";
+  /**
+   * @default "default"
+   */
+  size?: "small" | "default" | "large";
+  picture?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  state?: { readonly icon: ReactNode; readonly label: string; readonly tone?: "neutral" | "warning"; readonly action?: ReactNode; };
+  tools?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function CameraBubble(props: CameraBubbleProps): React.JSX.Element;
+
+// choice-tile
+
+/**
+ * One of two or three answers to the first question of a window, large enough to be read at a glance: an icon, a name
+ * and a `detail`. `wide` puts the icon before the words, for a second question that weighs less.
+ */
+export interface ChoiceTileProps {
+  icon: ReactNode;
+  label: string;
+  detail?: string;
+  selected: boolean;
+  /**
+   * @default false
+   */
+  wide?: boolean;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  onSelect: () => void;
+}
+export declare function ChoiceTile(props: ChoiceTileProps): React.JSX.Element;
+
 // count-badge
 
 /**
@@ -78,16 +123,59 @@ export interface FloatingCardProps {
 }
 export declare function FloatingCard(props: FloatingCardProps): React.JSX.Element;
 
+// key-press
+
+/**
+ * What was just pressed, over the screen and in the video: `keys` held together, the last one marked, or `text` that was
+ * typed. `count` says how often the same was pressed. It has no ground of its own beyond its look and takes no pointer.
+ */
+export interface KeyPressProps {
+  /**
+   * @default []
+   */
+  keys?: readonly string[];
+  text?: string;
+  /**
+   * @default 1
+   */
+  count?: number;
+  /**
+   * @default "filled"
+   */
+  look?: "caps" | "plate" | "filled";
+  /**
+   * @default "medium"
+   */
+  size?: "small" | "large" | "medium";
+}
+export declare function KeyPress(props: KeyPressProps): React.JSX.Element;
+
+// loupe
+
+/**
+ * The magnifier beside the pointer while a region is picked: the screen around the pointer in `media`, with a cross on
+ * the very point, and its `reading` under it, such as the place or the colour.
+ */
+export interface LoupeProps {
+  media: ReactNode;
+  reading: string;
+}
+export declare function Loupe(props: LoupeProps): React.JSX.Element;
+
 // media-tile
 
 /**
  * A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`.
  * With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once.
- * `onOpen` is the double click of a tile that is picked by a click, as in a folder.
+ * `MediaPlaceholder` is its `media` while there is no picture. `onOpen` is the double click of a tile that is picked by a click, as in a folder.
  */
 export interface MediaTileProps {
   media: ReactNode;
   tag?: string;
+  /**
+   * Its state, a small `Badge`, when there is something to know before it is opened.
+   */
+  badge?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   title: string;
   detail?: string;
   selected?: boolean;
@@ -95,6 +183,71 @@ export interface MediaTileProps {
   onOpen?: () => void;
 }
 export declare function MediaTile(props: MediaTileProps): React.JSX.Element;
+
+/**
+ * Stands where a picture is not there yet, or cannot be: an icon in the middle, and `busy` while it is on its way.
+ */
+export interface MediaPlaceholderProps {
+  icon: ReactNode;
+  /**
+   * @default false
+   */
+  busy?: boolean;
+}
+export declare function MediaPlaceholder(props: MediaPlaceholderProps): React.JSX.Element;
+
+// menu
+
+/**
+ * What can be done here, one `MenuItem` under the other: the menu of a right click, of the app's mark in the tray, or
+ * of a tool that holds more. The app opens it at the pointer or beside the tool, and shuts it.
+ */
+export interface MenuProps {
+  label: string;
+  children: React.ReactNode;
+}
+export declare function Menu(props: MenuProps): React.JSX.Element;
+
+/**
+ * The name of the items under it.
+ */
+export interface MenuTitleProps {
+  children: React.ReactNode;
+}
+export declare function MenuTitle(props: MenuTitleProps): React.JSX.Element;
+
+/**
+ * The line between two groups of a menu.
+ */
+export interface MenuSeparatorProps {}
+export declare function MenuSeparator(props: MenuSeparatorProps): React.JSX.Element;
+
+/**
+ * One line of a `Menu`. `checked` makes it a choice that is on or off; `danger` marks one that takes something away.
+ */
+export interface MenuItemProps {
+  icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  label: string;
+  /**
+   * What it is set to, or why it cannot be used now.
+   */
+  detail?: string;
+  /**
+   * @default []
+   */
+  keys?: readonly string[];
+  checked?: boolean;
+  /**
+   * @default false
+   */
+  danger?: boolean;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  onSelect: () => void;
+}
+export declare function MenuItem(props: MenuItemProps): React.JSX.Element;
 
 // option-list
 
@@ -127,6 +280,52 @@ export interface OptionRowProps {
 }
 export declare function OptionRow(props: OptionRowProps): React.JSX.Element;
 
+// place-picker
+
+/**
+ * One of the nine places of a picture.
+ */
+export declare const Place: any;
+
+/**
+ * Where something stands in the picture, picked on a small screen of nine places.
+ */
+export interface PlacePickerProps {
+  /**
+   * What is being placed, for assistive technology.
+   */
+  label: string;
+  /**
+   * The places by name, for assistive technology and the tooltips.
+   */
+  names: Readonly<Record<"top-left" | "top" | "top-right" | "left" | "middle" | "right" | "bottom-left" | "bottom" | "bottom-right", string>>;
+  value: "top-left" | "top" | "top-right" | "left" | "middle" | "right" | "bottom-left" | "bottom" | "bottom-right";
+  onValueChange: (value: Place) => void;
+}
+export declare function PlacePicker(props: PlacePickerProps): React.JSX.Element;
+
+// question
+
+/**
+ * A question that has to be answered before anything goes on, as a small window of its own or over the one it is about:
+ * what would happen, in `detail`, and the answers, the safe one first and the act last.
+ */
+export interface QuestionProps {
+  icon: ReactNode;
+  /**
+   * @default "neutral"
+   */
+  tone?: "neutral" | "warning" | "danger";
+  title: string;
+  detail: string;
+  /**
+   * Something to set with the answer, such as a `Checkbox` that stops the question from being asked again.
+   */
+  children?: React.ReactNode;
+  actions: ReactNode;
+}
+export declare function Question(props: QuestionProps): React.JSX.Element;
+
 // screen-note
 
 /**
@@ -138,7 +337,11 @@ export interface ScreenNoteProps {
    * The colour of the icon.
    * @default "neutral"
    */
-  tone?: "neutral" | "success" | "warning";
+  tone?: "neutral" | "warning" | "danger" | "success";
+  /**
+   * What it means for what goes on, under the line, as for a microphone that was lost.
+   */
+  detail?: string;
   children: React.ReactNode;
 }
 export declare function ScreenNote(props: ScreenNoteProps): React.JSX.Element;
@@ -199,6 +402,34 @@ export interface ShortcutRowProps {
 }
 export declare function ShortcutRow(props: ShortcutRowProps): React.JSX.Element;
 
+// slider-row
+
+/**
+ * A value picked along a track, with its name before it and what it is now after it.
+ */
+export interface SliderRowProps {
+  label: string;
+  value: number;
+  /**
+   * @default 0
+   */
+  min?: number;
+  /**
+   * @default 100
+   */
+  max?: number;
+  /**
+   * @default 1
+   */
+  step?: number;
+  /**
+   * The value in words, as in "38 %".
+   */
+  shown: string;
+  onValueChange: (value: number) => void;
+}
+export declare function SliderRow(props: SliderRowProps): React.JSX.Element;
+
 // step-row
 
 /**
@@ -246,6 +477,67 @@ export interface SwatchPickerProps {
   className?: string;
 }
 export declare function SwatchPicker(props: SwatchPickerProps): React.JSX.Element;
+
+// timeline
+
+/**
+ * A recording laid out over its `length`, one `TimelineRow` per part of it, with the line of the moment that is shown
+ * at `position`. Both are in the same unit, as are the blocks.
+ */
+export interface TimelineProps {
+  label: string;
+  length: number;
+  position: number;
+  children: React.ReactNode;
+}
+export declare function Timeline(props: TimelineProps): React.JSX.Element;
+
+/**
+ * One part of the recording: its icon and name, then what happens in it. `tall` is for the recording itself.
+ */
+export interface TimelineRowProps {
+  icon: ReactNode;
+  label: string;
+  /**
+   * @default false
+   */
+  tall?: boolean;
+  children?: React.ReactNode;
+}
+export declare function TimelineRow(props: TimelineRowProps): React.JSX.Element;
+
+/**
+ * A stretch of a row, from `start` to `end` of the `length`: a clip with its frames in `media`, or a block with its words.
+ */
+export interface TimelineBlockProps {
+  start: number;
+  end: number;
+  length: number;
+  label: string;
+  /**
+   * @default "accent"
+   */
+  tone?: "warning" | "success" | "accent" | "info";
+  media?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default false
+   */
+  selected?: boolean;
+  onSelect: () => void;
+}
+export declare function TimelineBlock(props: TimelineBlockProps): React.JSX.Element;
+
+/**
+ * The loudness of a sound over a row, each of `levels` from 0 to 1; it dims where the sound is `muted`.
+ */
+export interface TimelineWaveProps {
+  levels: readonly number[];
+  /**
+   * @default false
+   */
+  muted?: boolean;
+}
+export declare function TimelineWave(props: TimelineWaveProps): React.JSX.Element;
 
 // title-bar
 
@@ -359,6 +651,11 @@ export interface TrimStripProps {
    */
   step?: number;
   /**
+   * Moments that were marked while it was recorded, each with its name as a tooltip.
+   * @default []
+   */
+  marks?: readonly { readonly at: number; readonly label: string; }[];
+  /**
    * Where the kept part starts and ends.
    */
   value: readonly [number, number];
@@ -414,6 +711,41 @@ export interface WindowNavProps {
   onValueChange: (value: Value) => void;
 }
 export declare function WindowNav(props: WindowNavProps): React.JSX.Element;
+
+/**
+ * The middle of a window: a `WindowStage` with `WindowPanel`s beside it.
+ */
+export interface WindowBodyProps {
+  children: React.ReactNode;
+}
+export declare function WindowBody(props: WindowBodyProps): React.JSX.Element;
+
+/**
+ * What can be set about the thing in the middle of a window, along one of its sides.
+ */
+export interface WindowPanelProps {
+  side: "bottom" | "start" | "end";
+  label: string;
+  children: React.ReactNode;
+}
+export declare function WindowPanel(props: WindowPanelProps): React.JSX.Element;
+
+/**
+ * Where a picture or a video is worked on, on a sunken ground; `tools`, a `Toolbar`, floats over its lower edge.
+ */
+export interface WindowStageProps {
+  tools?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  children: React.ReactNode;
+}
+export declare function WindowStage(props: WindowStageProps): React.JSX.Element;
+
+/**
+ * The picture on a `WindowStage`, as large as it gets in the shape of a screen.
+ */
+export interface StagePictureProps {
+  children: React.ReactNode;
+}
+export declare function StagePicture(props: StagePictureProps): React.JSX.Element;
 
 // action-bar
 
@@ -903,7 +1235,7 @@ export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
   /**
    * @default "default"
    */
-  variant?: "success" | "warning" | "accent" | "waiting" | "running" | "default" | "secondary" | "outline" | "destructive" | "danger" | "info";
+  variant?: "default" | "warning" | "danger" | "success" | "accent" | "info" | "waiting" | "running" | "secondary" | "outline" | "destructive";
   /**
    * @default "default"
    */
@@ -936,7 +1268,7 @@ export declare function Banner(props: BannerProps): React.JSX.Element;
 /**
  * The classes of a button by variant and size, for elements that look like one.
  */
-export declare const buttonVariants: (props?: (ConfigVariants<{ variant: { default: string; secondary: string; outline: string; ghost: string; destructive: string; warning: string; "danger-solid": string; accent: string; link: string; }; size: { sm: string; default: string; lg: string; icon: string; "icon-sm": string; "icon-xs": string; }; }> & ClassProp) | undefined) => string;
+export declare const buttonVariants: (props?: (ConfigVariants<{ variant: { default: string; secondary: string; outline: string; ghost: string; destructive: string; warning: string; "danger-solid": string; accent: string; link: string; }; size: { sm: string; default: string; lg: string; xl: string; icon: string; "icon-sm": string; "icon-xs": string; }; }> & ClassProp) | undefined) => string;
 
 /**
  * A button; `asChild` renders its single child (a link, say) with the button's look.
@@ -945,11 +1277,11 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "default"
    */
-  variant?: "warning" | "accent" | "link" | "default" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
+  variant?: "default" | "warning" | "accent" | "link" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
   /**
    * @default "default"
    */
-  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-xs";
+  size?: "default" | "sm" | "lg" | "xl" | "icon" | "icon-sm" | "icon-xs";
   /**
    * @default false
    */
@@ -1014,6 +1346,45 @@ export interface CheckboxProps extends React.ComponentPropsWithRef<"button"> {
   asChild?: boolean;
 }
 export declare function Checkbox(props: CheckboxProps): React.JSX.Element;
+
+// chip
+
+/**
+ * A small choice that is on or off by itself, such as what a recording takes with it; several stand in one row. Its icon
+ * comes first. For one choice of a few use `ChipGroup`, for one setting of a list a `Switch`.
+ */
+export interface ChipProps extends React.ComponentPropsWithRef<"button"> {
+  /**
+   * The controlled state of the toggle.
+   */
+  pressed?: boolean;
+  /**
+   * The state of the toggle when initially rendered. Use `defaultPressed`
+   * if you do not need to control the state of the toggle.
+   */
+  defaultPressed?: boolean;
+  /**
+   * The callback that fires when the state of the toggle changes.
+   */
+  onPressedChange?: (pressed: boolean) => void;
+  asChild?: boolean;
+}
+export declare function Chip(props: ChipProps): React.JSX.Element;
+
+/**
+ * One choice of a few, each a chip, for sets that are too uneven or too long for a `Segmented`.
+ */
+export interface ChipGroupProps {
+  /**
+   * The group's name for screen readers.
+   */
+  label: string;
+  value: Value;
+  options: readonly { readonly value: Value; readonly label: string; }[];
+  onValueChange: (value: Value) => void;
+  className?: string;
+}
+export declare function ChipGroup(props: ChipGroupProps): React.JSX.Element;
 
 // citation
 
@@ -1395,7 +1766,7 @@ export interface GaugeProps {
   /**
    * @default "auto"
    */
-  tone?: "success" | "warning" | "accent" | "auto" | "danger";
+  tone?: "warning" | "danger" | "success" | "accent" | "auto";
   /**
    * @default false
    */
@@ -1472,11 +1843,11 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "ghost"
    */
-  variant?: "warning" | "accent" | "link" | "default" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
+  variant?: "default" | "warning" | "accent" | "link" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
   /**
    * @default "icon"
    */
-  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-xs";
+  size?: "default" | "sm" | "lg" | "xl" | "icon" | "icon-sm" | "icon-xs";
   label: string;
 }
 export declare function IconButton(props: IconButtonProps): React.JSX.Element;
@@ -1662,7 +2033,7 @@ export interface NoteProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "default"
    */
-  variant?: "success" | "warning" | "default" | "danger" | "info";
+  variant?: "default" | "warning" | "danger" | "success" | "info";
   /**
    * @default "default"
    */
@@ -1685,7 +2056,7 @@ export interface ProgressProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "accent"
    */
-  tone?: "success" | "warning" | "accent" | "danger";
+  tone?: "warning" | "danger" | "success" | "accent";
 }
 export declare function Progress(props: ProgressProps): React.JSX.Element;
 
@@ -1970,14 +2341,14 @@ export interface SelectContentProps extends React.ComponentPropsWithRef<"div"> {
    */
   position?: Position;
   asChild?: boolean;
-  side?: "top" | "bottom" | "right" | "left";
+  side?: "top" | "left" | "right" | "bottom";
   sideOffset?: number;
-  align?: "center" | "end" | "start";
+  align?: "center" | "start" | "end";
   alignOffset?: number;
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "bottom" | "right" | "left", number>>;
+  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -2435,17 +2806,17 @@ export interface TooltipContentProps extends React.ComponentPropsWithRef<"div"> 
    */
   onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
   asChild?: boolean;
-  side?: "top" | "bottom" | "right" | "left";
+  side?: "top" | "left" | "right" | "bottom";
   /**
    * @default 6
    */
   sideOffset?: number;
-  align?: "center" | "end" | "start";
+  align?: "center" | "start" | "end";
   alignOffset?: number;
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "bottom" | "right" | "left", number>>;
+  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -3206,17 +3577,17 @@ export interface DropdownMenuContentProps extends React.ComponentPropsWithRef<"d
    * Whether keyboard navigation should loop around
    */
   loop?: boolean;
-  side?: "top" | "bottom" | "right" | "left";
+  side?: "top" | "left" | "right" | "bottom";
   /**
    * @default 4
    */
   sideOffset?: number;
-  align?: "center" | "end" | "start";
+  align?: "center" | "start" | "end";
   alignOffset?: number;
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "bottom" | "right" | "left", number>>;
+  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -3360,7 +3731,7 @@ export interface DropdownMenuSubContentProps extends React.ComponentPropsWithRef
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "bottom" | "right" | "left", number>>;
+  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -3467,7 +3838,7 @@ export interface PageLayoutProps {
   /**
    * @default "narrow"
    */
-  width?: "page" | "full" | "narrow" | "wide" | "chat" | "reader";
+  width?: "wide" | "page" | "full" | "narrow" | "chat" | "reader";
   className?: string;
   children: React.ReactNode;
 }
@@ -3519,7 +3890,7 @@ export interface PageProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "full"
    */
-  width?: "page" | "full" | "narrow" | "wide" | "chat" | "reader";
+  width?: "wide" | "page" | "full" | "narrow" | "chat" | "reader";
 }
 export declare function Page(props: PageProps): React.JSX.Element;
 
@@ -3595,7 +3966,7 @@ export interface PopoverContentProps extends React.ComponentPropsWithRef<"div"> 
    */
   forceMount?: true;
   asChild?: boolean;
-  side?: "top" | "bottom" | "right" | "left";
+  side?: "top" | "left" | "right" | "bottom";
   /**
    * @default 4
    */
@@ -3603,12 +3974,12 @@ export interface PopoverContentProps extends React.ComponentPropsWithRef<"div"> 
   /**
    * @default "center"
    */
-  align?: "center" | "end" | "start";
+  align?: "center" | "start" | "end";
   alignOffset?: number;
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "bottom" | "right" | "left", number>>;
+  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -3903,7 +4274,7 @@ export interface SheetContentProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "right"
    */
-  side?: "top" | "bottom" | "right" | "left";
+  side?: "top" | "left" | "right" | "bottom";
   closeLabel: string;
 }
 export declare function SheetContent(props: SheetContentProps): React.JSX.Element;
@@ -3999,8 +4370,8 @@ export declare function SidebarFooter(props: SidebarFooterProps): React.JSX.Elem
 // sonner
 
 /**
- * Where toasts appear, on the menu material: `toast.success`, `toast.error`, `toast.warning` and `toast.info` show
- * their state's icon, and an `action` shows as a small button; `theme` is the app's colour mode.
+ * Where toasts appear: `toast.success`, `toast.error`, `toast.warning` and `toast.info` take the ground, the line and a
+ * filled mark in the colour of their kind, a plain `toast` the menu material. `position` is any corner or edge, and an `action` shows as a small button; `theme` is the app's colour mode.
  */
 export interface ToasterProps {
   id?: string;
