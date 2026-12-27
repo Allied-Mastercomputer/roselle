@@ -9,16 +9,23 @@ use gpui_kit::FontFeatures;
 
 use super::{Act, Change, Icon, Look, Styling, found_by, shadows};
 
-/// Controls side by side, over whatever is behind.
+/// Controls side by side, or one below the other, over whatever is behind.
 #[derive(IntoElement, Default)]
 pub struct Toolbar {
     children: Vec<AnyElement>,
     framed: bool,
+    upright: bool,
 }
 
 impl Toolbar {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// In one column; its groups are parted by a `ToolbarRule`.
+    pub fn upright(mut self) -> Self {
+        self.upright = true;
+        self
     }
 
     /// With a line around it instead of its shadow, for a window that is just as large as the bar.
@@ -41,6 +48,7 @@ impl RenderOnce for Toolbar {
         div()
             .occlude()
             .flex()
+            .when(self.upright, Styled::flex_col)
             .items_center()
             .gap(d.inline_gap)
             .p(d.inset)
@@ -92,6 +100,18 @@ impl RenderOnce for ToolbarSeparator {
         let look = Look::of(cx);
         let d = &look.density;
         div().flex_none().mx(d.inline_gap).w(look.border.default).h(d.icon_xl).bg(look.color.line_subtle)
+    }
+}
+
+/// The line between two groups of an upright toolbar.
+#[derive(IntoElement)]
+pub struct ToolbarRule;
+
+impl RenderOnce for ToolbarRule {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        div().flex_none().my(d.inline_gap).h(look.border.default).w(d.icon_xl).bg(look.color.line_subtle)
     }
 }
 

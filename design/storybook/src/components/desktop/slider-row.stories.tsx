@@ -16,3 +16,24 @@ function Volume() {
 
 /** A sound level. */
 export const Default: StoryObj = { render: () => <Volume /> };
+function Brightness() {
+  const [value, setValue] = useState(52);
+  const [on, setOn] = useState(true);
+  return (
+    <div className="w-popover-width">
+      <SliderRow
+        label="Brightness"
+        value={value}
+        shown={on ? "" : String(value)}
+        automatic={{ label: "Automatic", on, onChange: setOn }}
+        onValueChange={(next) => {
+          setValue(next);
+          setOn(false);
+        }}
+      />
+    </div>
+  );
+}
+
+/** A value the device sets by itself until the slider is moved. */
+export const Automatic: StoryObj = { render: () => <Brightness /> };

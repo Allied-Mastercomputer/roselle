@@ -1,6 +1,6 @@
 # TitleBar
 
-The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the window's own `actions`, then minimise and close, up against the corner. An empty stretch of it moves the window.
+The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the window's own `actions`, then minimise, maximise and close, up against the corner. An empty stretch of it moves the window.
 
 ## Props
 
@@ -14,6 +14,8 @@ The top of a window that draws its own frame: the app's mark, the window's name 
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `minimizeLabel` | `string` |  | The name of the button that minimises, for assistive technology. |
 | `onMinimize` | `() => void` |  | Minimises the window; without it there is no such button, as in a dialog. |
+| `maximizeLabel` | `string` |  |  |
+| `onMaximize` | `() => void` |  | Fills the screen with the window, or takes it back; without it there is no such button. |
 | `closeLabel` (required) | `string` |  |  |
 | `onClose` (required) | `() => void` |  |  |
 

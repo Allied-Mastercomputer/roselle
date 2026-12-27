@@ -36,7 +36,7 @@ export function SwatchPicker({
       value={value}
       onValueChange={onValueChange}
       disabled={disabled}
-      className={cn("inline-flex items-center gap-inline-gap", className)}
+      className={cn("inline-flex items-center gap-inline-gap group-data-[orientation=vertical]/toolbar:flex-col", className)}
     >
       {swatches.map((swatch) => (
         <RadioGroupPrimitive.Item

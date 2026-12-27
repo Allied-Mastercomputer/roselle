@@ -8,12 +8,13 @@ use std::sync::Arc;
 
 use allied_gpui::{
     ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox, Chip,
-    ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Icon, KeyPress, KeySize, Look,
-    Loupe, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, OptionList,
-    OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question, ScreenNote, Segmented, Select, SelectionFrame,
-    ShortcutList, ShortcutRow, SliderRow, StepRow, Styling, Swatches, Switch, Timeline, TimelineBlock, TimelineRow,
-    TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip,
-    WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage,
+    ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Guide, Icon, KeyPress, KeySize,
+    LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator,
+    MenuTitle, Note, NoteTone, OptionList, OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question,
+    ScreenNote, Segmented, Select, SelectionFrame, ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling,
+    Swatches, Switch, Timeline, TimelineBlock, TimelineRow, TimelineWave, TitleBar, Tone, ToolButton, Toolbar,
+    ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel,
+    WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -379,10 +380,40 @@ impl Render for Asking {
             .tone(NoteTone::Danger)
             .answer(Button::new("keep", "Keep recording").tone(Tone::Secondary))
             .answer(Button::new("throw", "Throw away").tone(Tone::Danger));
-        let stage = WindowStage::new(div().w(look.part.camera_large).h(look.part.camera_default).child(picture(gap)))
-            .tools(Toolbar::new().child(ToolButton::new("play", Icon::Play, "Play", |_, _| {})));
+        let place = |x: f32, y: f32, w: f32, h: f32| Bounds { origin: point(px(x), px(y)), size: size(px(w), px(h)) };
+        let marks = div()
+            .relative()
+            .w(look.part.camera_large)
+            .h(look.part.camera_default)
+            .child(picture(gap))
+            .child(MarkHandles::sides("box", place(24.0, 24.0, 120.0, 64.0), |_, _, _| {}).turning().turned(8.0))
+            .child(
+                MarkHandles::corners("words", place(184.0, 32.0, 104.0, 40.0), |_, _, _| {})
+                    .guides([Guide::Level(px(52.0))]),
+            )
+            .child(MarkHandles::ends("arrow", point(px(40.0), px(176.0)), point(px(160.0), px(120.0)), |_, _, _| {}));
+        let sizes = Toolbar::new()
+            .child(SizePicker::lines("line", [2.0, 4.0, 7.0, 11.0].map(px), 1, |_, _, _| {}))
+            .child(ToolbarSeparator)
+            .child(SizePicker::words("words", 4, 2, |_, _, _| {}));
+        let stage = WindowStage::new(marks).tools(sizes);
         let side = WindowPanel::new(PanelSide::End)
-            .child(SliderRow::new("volume", "Microphone", "80 %", 0.8, |_, _, _| {}))
+            .child(SliderRow::new("volume", "Brightness", "80", 0.8, |_, _, _| {}).automatic(Chip::new(
+                "auto",
+                "Automatic",
+                true,
+                |_, _, _| {},
+            )))
+            .child(LayoutPicker::new(
+                "layout",
+                [
+                    ("Side by side", vec![[0.06, 0.25, 0.28, 0.5], [0.36, 0.25, 0.28, 0.5], [0.66, 0.25, 0.28, 0.5]]),
+                    ("One large", vec![[0.06, 0.1, 0.56, 0.8], [0.65, 0.1, 0.29, 0.38], [0.65, 0.52, 0.29, 0.38]]),
+                ]
+                .map(|(label, cells)| LayoutOption { label: label.into(), cells }),
+                1,
+                |_, _, _| {},
+            ))
             .child(SliderRow::new("silent", "System sound", "0 %", 0.0, |_, _, _| {}));
         WindowFrame::new()
             .child(TitleBar::new("Edit", |_, _| {}))

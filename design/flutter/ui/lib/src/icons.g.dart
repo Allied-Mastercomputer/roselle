@@ -11,6 +11,48 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `align-center-horizontal`.
+  static const IconData alignCenterHorizontal = IconData(
+    0xe106,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `align-center-vertical`.
+  static const IconData alignCenterVertical = IconData(
+    0xe107,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `align-end-horizontal`.
+  static const IconData alignEndHorizontal = IconData(
+    0xe108,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `align-end-vertical`.
+  static const IconData alignEndVertical = IconData(
+    0xe109,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `align-start-horizontal`.
+  static const IconData alignStartHorizontal = IconData(
+    0xe10a,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `align-start-vertical`.
+  static const IconData alignStartVertical = IconData(
+    0xe10b,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `app-window`.
   static const IconData appWindow = IconData(
     0xe001,
@@ -154,6 +196,13 @@ abstract final class AlliedIcons {
   /// `bot`, solid.
   static const IconData botSolid = IconData(
     0xe015,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `bring-to-front`.
+  static const IconData bringToFront = IconData(
+    0xe103,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );
@@ -480,6 +529,13 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `copy-plus`.
+  static const IconData copyPlus = IconData(
+    0xe104,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `copy`.
   static const IconData copy = IconData(
     0xe044,
@@ -676,6 +732,13 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `flip-vertical`.
+  static const IconData flipVertical = IconData(
+    0xe114,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `folder-git`.
   static const IconData folderGit = IconData(
     0xe060,
@@ -742,6 +805,13 @@ abstract final class AlliedIcons {
   /// `grip-vertical`.
   static const IconData gripVertical = IconData(
     0xe069,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `hand`.
+  static const IconData hand = IconData(
+    0xe10f,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );
@@ -1201,6 +1271,13 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `paint-bucket`.
+  static const IconData paintBucket = IconData(
+    0xe110,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `palette`.
   static const IconData palette = IconData(
     0xe0ab,
@@ -1211,6 +1288,13 @@ abstract final class AlliedIcons {
   /// `palette`, solid.
   static const IconData paletteSolid = IconData(
     0xe0ac,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `panel-right`.
+  static const IconData panelRight = IconData(
+    0xe111,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );
@@ -1306,6 +1390,13 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `pipette`.
+  static const IconData pipette = IconData(
+    0xe10d,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `play`.
   static const IconData play = IconData(
     0xe0ba,
@@ -1362,6 +1453,13 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `rotate-cw`.
+  static const IconData rotateCw = IconData(
+    0xe10c,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `save`.
   static const IconData save = IconData(
     0xe0c2,
@@ -1393,6 +1491,13 @@ abstract final class AlliedIcons {
   /// `search`.
   static const IconData search = IconData(
     0xe0c6,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `send-to-back`.
+  static const IconData sendToBack = IconData(
+    0xe105,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );
@@ -1456,6 +1561,13 @@ abstract final class AlliedIcons {
   /// `shield-check`, solid.
   static const IconData shieldCheckSolid = IconData(
     0xe0cf,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `shrink`.
+  static const IconData shrink = IconData(
+    0xe112,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );
@@ -1813,6 +1925,13 @@ abstract final class AlliedIcons {
   /// `zoom-in`.
   static const IconData zoomIn = IconData(
     0xe102,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `zoom-out`.
+  static const IconData zoomOut = IconData(
+    0xe10e,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );

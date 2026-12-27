@@ -1,6 +1,6 @@
 # Toolbar
 
-Tools that float over what they work on, in one row: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at the end, with a `ToolbarSeparator` between groups. Tab enters and leaves it, the arrow keys move inside.
+Tools that float over what they work on, in one row, or with `orientation="vertical"` in one column: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at the end, with a `ToolbarSeparator` between groups. Tab enters and leaves it, the arrow keys move inside.
 
 ## Props
 
@@ -52,6 +52,7 @@ One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for
 - **Labelled**: With the label under each icon.
 - **Recording**: While something is being recorded.
 - **Switches**: What a recording takes with it; the icon of one that is off is struck through.
+- **Upright**: In one column, beside what is worked on.
 
 ## In a design
 

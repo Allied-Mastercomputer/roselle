@@ -5,7 +5,7 @@ import { cn } from "../shared/cn";
 import { focusRing, overlayGround } from "../shared/styles";
 
 /**
- * Tools that float over what they work on, in one row: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
+ * Tools that float over what they work on, in one row, or with `orientation="vertical"` in one column: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
  * the end, with a `ToolbarSeparator` between groups. Tab enters and leaves it, the arrow keys move inside.
  */
 export function Toolbar({
@@ -20,7 +20,7 @@ export function Toolbar({
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       aria-label={label}
-      className={cn(`inline-flex items-center gap-inline-gap rounded-overlay ${overlayGround} p-inset shadow-menu`, className)}
+      className={cn(`group/toolbar inline-flex items-center gap-inline-gap rounded-overlay data-[orientation=vertical]:flex-col ${overlayGround} p-inset shadow-menu`, className)}
       {...props}
     />
   );
@@ -65,7 +65,7 @@ export function ToolbarGrip({ label, ...props }: Omit<ComponentProps<"span">, "t
 
 /** The line between two groups of tools. */
 export function ToolbarSeparator() {
-  return <ToolbarPrimitive.Separator data-slot="toolbar-separator" className="mx-inline-gap h-icon-xl w-hairline-width shrink-0 bg-line-subtle" />;
+  return <ToolbarPrimitive.Separator data-slot="toolbar-separator" className="shrink-0 bg-line-subtle data-[orientation=horizontal]:my-inline-gap data-[orientation=horizontal]:h-hairline-width data-[orientation=horizontal]:w-icon-xl data-[orientation=vertical]:mx-inline-gap data-[orientation=vertical]:h-icon-xl data-[orientation=vertical]:w-hairline-width" />;
 }
 
 /**

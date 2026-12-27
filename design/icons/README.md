@@ -62,11 +62,17 @@ One act has one icon in every app.
 | more | `ellipsis` | `ellipsis-vertical` |
 | share | `share` | `share-2` |
 
-## The set (158)
+## The set (175)
 
 | Icon | Solid | Off |
 |---|---|---|
 | `a-large-small` |  |  |
+| `align-center-horizontal` |  |  |
+| `align-center-vertical` |  |  |
+| `align-end-horizontal` |  |  |
+| `align-end-vertical` |  |  |
+| `align-start-horizontal` |  |  |
+| `align-start-vertical` |  |  |
 | `app-window` | yes |  |
 | `archive` | yes |  |
 | `arrow-down` |  |  |
@@ -81,6 +87,7 @@ One act has one icon in every app.
 | `book-open` | yes |  |
 | `bookmark` | yes |  |
 | `bot` | yes |  |
+| `bring-to-front` |  |  |
 | `bug` | yes |  |
 | `calendar` | yes |  |
 | `camera` | yes | yes |
@@ -107,6 +114,7 @@ One act has one icon in every app.
 | `cloud` | yes | yes |
 | `code` |  |  |
 | `columns-2` | yes |  |
+| `copy-plus` |  |  |
 | `copy` | yes |  |
 | `crop` |  |  |
 | `database` |  |  |
@@ -124,6 +132,7 @@ One act has one icon in every app.
 | `file` | yes |  |
 | `flag` | yes |  |
 | `flip-horizontal` |  |  |
+| `flip-vertical` |  |  |
 | `folder-git` | yes |  |
 | `folder-open` |  |  |
 | `folder` | yes |  |
@@ -131,6 +140,7 @@ One act has one icon in every app.
 | `git-commit-horizontal` |  |  |
 | `globe` |  |  |
 | `grip-vertical` |  |  |
+| `hand` |  |  |
 | `hard-drive` | yes |  |
 | `hash` |  |  |
 | `headphones` |  |  |
@@ -171,29 +181,35 @@ One act has one icon in every app.
 | `mouse-pointer-click` |  | yes |
 | `move-up-right` |  |  |
 | `package` | yes |  |
+| `paint-bucket` |  |  |
 | `palette` | yes |  |
+| `panel-right` |  |  |
 | `panel-top` | yes |  |
 | `paperclip` |  |  |
 | `pause` | yes |  |
 | `pencil` | yes | yes |
 | `phone` | yes |  |
 | `pin` | yes | yes |
+| `pipette` |  |  |
 | `play` | yes |  |
 | `plus` |  |  |
 | `rectangle-horizontal` | yes |  |
 | `redo-2` |  |  |
 | `refresh-cw` |  |  |
 | `rotate-ccw` |  |  |
+| `rotate-cw` |  |  |
 | `save` | yes |  |
 | `scan` |  |  |
 | `scissors` |  |  |
 | `search` |  |  |
+| `send-to-back` |  |  |
 | `send` | yes |  |
 | `settings-2` |  |  |
 | `settings` | yes |  |
 | `share-2` |  |  |
 | `share` |  |  |
 | `shield-check` | yes |  |
+| `shrink` |  |  |
 | `skip-back` | yes |  |
 | `skip-forward` | yes |  |
 | `slash` |  |  |
@@ -224,3 +240,4 @@ One act has one icon in every app.
 | `x` |  |  |
 | `zap` | yes |  |
 | `zoom-in` |  |  |
+| `zoom-out` |  |  |

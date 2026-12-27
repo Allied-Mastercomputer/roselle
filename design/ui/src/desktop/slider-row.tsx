@@ -1,6 +1,10 @@
+import { Chip } from "../shared/chip";
 import { Slider } from "../shared/slider";
 
-/** A value picked along a track, with its name before it and what it is now after it. */
+/**
+ * A value picked along a track, with its name before it and what it is now after it. With `automatic` the device can set
+ * it by itself; moving the slider takes it over.
+ */
 export function SliderRow({
   label,
   value,
@@ -8,6 +12,7 @@ export function SliderRow({
   max = 100,
   step = 1,
   shown,
+  automatic,
   onValueChange,
 }: {
   readonly label: string;
@@ -17,13 +22,19 @@ export function SliderRow({
   readonly step?: number;
   /** The value in words, as in "38 %". */
   readonly shown: string;
+  readonly automatic?: { readonly label: string; readonly on: boolean; readonly onChange: (on: boolean) => void };
   readonly onValueChange: (value: number) => void;
 }) {
   return (
     <div data-slot="slider-row" className="flex flex-col gap-row-gap">
-      <div className="flex items-center justify-between gap-row-gap">
-        <span className="text-label-13-strong text-text-primary">{label}</span>
+      <div className="flex min-h-control-sm items-center gap-row-gap">
+        <span className="min-w-0 flex-1 truncate text-label-13-strong text-text-primary">{label}</span>
         <span className="text-label-13 text-text-secondary tabular-nums">{shown}</span>
+        {automatic && (
+          <Chip pressed={automatic.on} onPressedChange={automatic.onChange}>
+            {automatic.label}
+          </Chip>
+        )}
       </div>
       <Slider
         aria-label={label}

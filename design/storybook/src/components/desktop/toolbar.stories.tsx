@@ -70,3 +70,15 @@ export const Switches: StoryObj = {
     </Toolbar>
   ),
 };
+/** In one column, beside what is worked on. */
+export const Upright: StoryObj = {
+  render: () => (
+    <Toolbar label="Draw" orientation="vertical">
+      <ToolButton icon={<SquareIcon aria-hidden />} label="Box" pressed />
+      <ToolButton icon={<ArrowUpRightIcon aria-hidden />} label="Arrow" pressed={false} />
+      <ToolButton icon={<TypeIcon aria-hidden />} label="Text" pressed={false} />
+      <ToolbarSeparator />
+      <ToolButton icon={<UndoIcon aria-hidden />} label="Undo" />
+    </Toolbar>
+  ),
+};

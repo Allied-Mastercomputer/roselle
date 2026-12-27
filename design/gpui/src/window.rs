@@ -47,13 +47,22 @@ pub struct TitleBar {
     status: Option<AnyElement>,
     actions: Vec<AnyElement>,
     minimize: Option<Act>,
+    maximize: Option<Act>,
     close: Act,
 }
 
 impl TitleBar {
     pub fn new(title: impl Into<SharedString>, close: impl Fn(&mut Window, &mut App) + 'static) -> Self {
         let close = std::rc::Rc::new(close);
-        Self { icon: None, title: title.into(), status: None, actions: Vec::new(), minimize: None, close }
+        Self {
+            icon: None,
+            title: title.into(),
+            status: None,
+            actions: Vec::new(),
+            minimize: None,
+            maximize: None,
+            close,
+        }
     }
 
     /// The app's mark, before the title.
@@ -75,6 +84,12 @@ impl TitleBar {
 
     pub fn minimize(mut self, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
         self.minimize = Some(std::rc::Rc::new(act));
+        self
+    }
+
+    /// Fills the screen with the window, or takes it back.
+    pub fn maximize(mut self, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.maximize = Some(std::rc::Rc::new(act));
         self
     }
 }
@@ -143,6 +158,7 @@ impl RenderOnce for TitleBar {
                         )
                     })
                     .children(self.minimize.map(|act| caption("minimize", Icon::Minus, false, act)))
+                    .children(self.maximize.map(|act| caption("maximize", Icon::Square, false, act)))
                     .child(caption("close", Icon::Close, true, self.close)),
             )
     }

@@ -1,4 +1,4 @@
-import { MinusIcon, XIcon } from "../shared/icons";
+import { MinusIcon, SquareIcon, XIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { cn } from "../shared/cn";
 
@@ -8,7 +8,7 @@ const caption =
 
 /**
  * The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the
- * window's own `actions`, then minimise and close, up against the corner. An empty stretch of it moves the window.
+ * window's own `actions`, then minimise, maximise and close, up against the corner. An empty stretch of it moves the window.
  */
 export function TitleBar({
   icon,
@@ -17,6 +17,8 @@ export function TitleBar({
   actions,
   minimizeLabel,
   onMinimize,
+  maximizeLabel,
+  onMaximize,
   closeLabel,
   onClose,
 }: {
@@ -29,6 +31,9 @@ export function TitleBar({
   readonly minimizeLabel?: string;
   /** Minimises the window; without it there is no such button, as in a dialog. */
   readonly onMinimize?: () => void;
+  readonly maximizeLabel?: string;
+  /** Fills the screen with the window, or takes it back; without it there is no such button. */
+  readonly onMaximize?: () => void;
   readonly closeLabel: string;
   readonly onClose: () => void;
 }) {
@@ -49,6 +54,11 @@ export function TitleBar({
         {onMinimize && (
           <button type="button" aria-label={minimizeLabel} title={minimizeLabel} onClick={onMinimize} className={caption}>
             <MinusIcon aria-hidden />
+          </button>
+        )}
+        {onMaximize && (
+          <button type="button" aria-label={maximizeLabel} title={maximizeLabel} onClick={onMaximize} className={caption}>
+            <SquareIcon aria-hidden />
           </button>
         )}
         <button

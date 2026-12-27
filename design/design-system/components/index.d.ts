@@ -150,6 +150,27 @@ export interface KeyPressProps {
 }
 export declare function KeyPress(props: KeyPressProps): React.JSX.Element;
 
+// layout-picker
+
+/**
+ * One way several things stand on a sheet.
+ */
+export declare const LayoutOption: any;
+
+/**
+ * One way of a few to arrange things, each shown as a small sheet of what it does.
+ */
+export interface LayoutPickerProps {
+  /**
+   * What is arranged, for assistive technology.
+   */
+  label: string;
+  options: readonly LayoutOption[];
+  value: string;
+  onValueChange: (value: string) => void;
+}
+export declare function LayoutPicker(props: LayoutPickerProps): React.JSX.Element;
+
 // loupe
 
 /**
@@ -161,6 +182,57 @@ export interface LoupeProps {
   reading: string;
 }
 export declare function Loupe(props: LoupeProps): React.JSX.Element;
+
+// mark-handles
+
+/**
+ * One place a mark is taken hold of, in the pixels of the picture it stands on.
+ */
+export declare const MarkHandle: any;
+
+export declare const MarkBounds: any;
+
+/**
+ * The four corners, for a mark whose size changes as a whole, such as words.
+ */
+export declare const cornerHandles: ({ x, y, width, height }: MarkBounds) => readonly MarkHandle[];
+
+/**
+ * The four corners and then the middle of each side, for a box.
+ */
+export declare const boxHandles: (bounds: MarkBounds) => readonly MarkHandle[];
+
+/**
+ * The handle that turns a mark, above the middle of it; it comes after the others.
+ */
+export declare const turnHandle: ({ x, y, width }: MarkBounds) => MarkHandle;
+
+/**
+ * The two ends of a line or an arrow.
+ */
+export declare const lineHandles: (from: { readonly x: number; readonly y: number; }, to: { readonly x: number; readonly y: number; }) => readonly MarkHandle[];
+
+/**
+ * Around the mark that is chosen on a picture: an `outline` for one with a body, and its handles. The app draws the mark,
+ * and is told which handle was taken hold of; the mark itself is moved by its body. Each handle is easier to hit than it
+ * looks. The keyboard has ways of its own, so a screen reader hears nothing of them.
+ */
+export interface MarkHandlesProps {
+  outline?: MarkBounds;
+  handles: readonly MarkHandle[];
+  /**
+   * How far the mark is turned around its middle, in degrees; the handles are given as if it were not.
+   * @default 0
+   */
+  turned?: number;
+  /**
+   * Lines shown while the mark is dragged and stands in line with another one.
+   * @default []
+   */
+  guides?: readonly { readonly axis: "x" | "y"; readonly at: number; }[];
+  onGrab: (index: number, event: PointerEvent<HTMLSpanElement>) => void;
+}
+export declare function MarkHandles(props: MarkHandlesProps): React.JSX.Element;
 
 // media-tile
 
@@ -402,10 +474,32 @@ export interface ShortcutRowProps {
 }
 export declare function ShortcutRow(props: ShortcutRowProps): React.JSX.Element;
 
+// size-picker
+
+/**
+ * One thickness of a line, or one size of words.
+ */
+export declare const SizeOption: any;
+
+/**
+ * One size of a few, each shown as it is: a line as thick as it draws, or a letter that grows. It stands in a `Toolbar`.
+ */
+export interface SizePickerProps {
+  /**
+   * What the size is of, for assistive technology.
+   */
+  label: string;
+  options: readonly SizeOption[];
+  value: string;
+  onValueChange: (value: string) => void;
+}
+export declare function SizePicker(props: SizePickerProps): React.JSX.Element;
+
 // slider-row
 
 /**
- * A value picked along a track, with its name before it and what it is now after it.
+ * A value picked along a track, with its name before it and what it is now after it. With `automatic` the device can set
+ * it by itself; moving the slider takes it over.
  */
 export interface SliderRowProps {
   label: string;
@@ -426,6 +520,7 @@ export interface SliderRowProps {
    * The value in words, as in "38 %".
    */
   shown: string;
+  automatic?: { readonly label: string; readonly on: boolean; readonly onChange: (on: boolean) => void; };
   onValueChange: (value: number) => void;
 }
 export declare function SliderRow(props: SliderRowProps): React.JSX.Element;
@@ -543,7 +638,7 @@ export declare function TimelineWave(props: TimelineWaveProps): React.JSX.Elemen
 
 /**
  * The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the
- * window's own `actions`, then minimise and close, up against the corner. An empty stretch of it moves the window.
+ * window's own `actions`, then minimise, maximise and close, up against the corner. An empty stretch of it moves the window.
  */
 export interface TitleBarProps {
   icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
@@ -561,6 +656,11 @@ export interface TitleBarProps {
    * Minimises the window; without it there is no such button, as in a dialog.
    */
   onMinimize?: () => void;
+  maximizeLabel?: string;
+  /**
+   * Fills the screen with the window, or takes it back; without it there is no such button.
+   */
+  onMaximize?: () => void;
   closeLabel: string;
   onClose: () => void;
 }
@@ -569,7 +669,7 @@ export declare function TitleBar(props: TitleBarProps): React.JSX.Element;
 // toolbar
 
 /**
- * Tools that float over what they work on, in one row: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
+ * Tools that float over what they work on, in one row, or with `orientation="vertical"` in one column: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
  * the end, with a `ToolbarSeparator` between groups. Tab enters and leaves it, the arrow keys move inside.
  */
 export interface ToolbarProps extends React.ComponentPropsWithRef<"div"> {
@@ -1861,6 +1961,18 @@ export declare const IconType: any;
 
 export declare const ALargeSmallIcon: IconType;
 
+export declare const AlignCenterHorizontalIcon: IconType;
+
+export declare const AlignCenterVerticalIcon: IconType;
+
+export declare const AlignEndHorizontalIcon: IconType;
+
+export declare const AlignEndVerticalIcon: IconType;
+
+export declare const AlignStartHorizontalIcon: IconType;
+
+export declare const AlignStartVerticalIcon: IconType;
+
 export declare const AppWindowIcon: IconType;
 
 export declare const AppWindowSolidIcon: IconType;
@@ -1902,6 +2014,8 @@ export declare const BookmarkSolidIcon: IconType;
 export declare const BotIcon: IconType;
 
 export declare const BotSolidIcon: IconType;
+
+export declare const BringToFrontIcon: IconType;
 
 export declare const BugIcon: IconType;
 
@@ -1995,6 +2109,8 @@ export declare const Columns2Icon: IconType;
 
 export declare const Columns2SolidIcon: IconType;
 
+export declare const CopyPlusIcon: IconType;
+
 export declare const CopyIcon: IconType;
 
 export declare const CopySolidIcon: IconType;
@@ -2051,6 +2167,8 @@ export declare const FlagSolidIcon: IconType;
 
 export declare const FlipHorizontalIcon: IconType;
 
+export declare const FlipVerticalIcon: IconType;
+
 export declare const FolderGitIcon: IconType;
 
 export declare const FolderGitSolidIcon: IconType;
@@ -2070,6 +2188,8 @@ export declare const GitCommitHorizontalIcon: IconType;
 export declare const GlobeIcon: IconType;
 
 export declare const GripVerticalIcon: IconType;
+
+export declare const HandIcon: IconType;
 
 export declare const HardDriveIcon: IconType;
 
@@ -2201,9 +2321,13 @@ export declare const PackageIcon: IconType;
 
 export declare const PackageSolidIcon: IconType;
 
+export declare const PaintBucketIcon: IconType;
+
 export declare const PaletteIcon: IconType;
 
 export declare const PaletteSolidIcon: IconType;
+
+export declare const PanelRightIcon: IconType;
 
 export declare const PanelTopIcon: IconType;
 
@@ -2231,6 +2355,8 @@ export declare const PinSolidIcon: IconType;
 
 export declare const PinOffIcon: IconType;
 
+export declare const PipetteIcon: IconType;
+
 export declare const PlayIcon: IconType;
 
 export declare const PlaySolidIcon: IconType;
@@ -2247,6 +2373,8 @@ export declare const RefreshCwIcon: IconType;
 
 export declare const RotateCcwIcon: IconType;
 
+export declare const RotateCwIcon: IconType;
+
 export declare const SaveIcon: IconType;
 
 export declare const SaveSolidIcon: IconType;
@@ -2256,6 +2384,8 @@ export declare const ScanIcon: IconType;
 export declare const ScissorsIcon: IconType;
 
 export declare const SearchIcon: IconType;
+
+export declare const SendToBackIcon: IconType;
 
 export declare const SendIcon: IconType;
 
@@ -2274,6 +2404,8 @@ export declare const ShareIcon: IconType;
 export declare const ShieldCheckIcon: IconType;
 
 export declare const ShieldCheckSolidIcon: IconType;
+
+export declare const ShrinkIcon: IconType;
 
 export declare const SkipBackIcon: IconType;
 
@@ -2376,6 +2508,8 @@ export declare const ZapIcon: IconType;
 export declare const ZapSolidIcon: IconType;
 
 export declare const ZoomInIcon: IconType;
+
+export declare const ZoomOutIcon: IconType;
 
 // input
 

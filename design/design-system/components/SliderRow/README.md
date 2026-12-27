@@ -1,6 +1,6 @@
 # SliderRow
 
-A value picked along a track, with its name before it and what it is now after it.
+A value picked along a track, with its name before it and what it is now after it. With `automatic` the device can set it by itself; moving the slider takes it over.
 
 ## Props
 
@@ -14,11 +14,13 @@ A value picked along a track, with its name before it and what it is now after i
 | `max` | `number` | `100` |  |
 | `step` | `number` | `1` |  |
 | `shown` (required) | `string` |  | The value in words, as in "38 %". |
+| `automatic` | `{ readonly label: string; readonly on: boolean; readonly onChange: (on: boolean) => void; }` |  |  |
 | `onValueChange` (required) | `(value: number) => void` |  |  |
 
 ## Preview
 
 - **Default**: A sound level.
+- **Automatic**: A value the device sets by itself until the slider is moved.
 
 ## In a design
 

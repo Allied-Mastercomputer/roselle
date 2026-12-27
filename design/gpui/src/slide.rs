@@ -7,7 +7,7 @@ use gpui_kit::{
     ParentElement, Render, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div, relative,
 };
 
-use super::{Change, Look, Styling};
+use super::{Change, Chip, Look, Styling};
 
 /// A value from 0 to 1 with its name before it and what it is now after it. The arrow keys move it by a small step.
 #[derive(IntoElement)]
@@ -16,6 +16,7 @@ pub struct SliderRow {
     label: SharedString,
     shown: SharedString,
     value: f32,
+    automatic: Option<Chip>,
     change: Change<f32>,
 }
 
@@ -29,7 +30,13 @@ impl SliderRow {
         change: impl Fn(&f32, &mut Window, &mut App) + 'static,
     ) -> Self {
         let (id, label, shown) = (id.into(), label.into(), shown.into());
-        Self { id, label, shown, value: value.clamp(0.0, 1.0), change: Rc::new(change) }
+        Self { id, label, shown, value: value.clamp(0.0, 1.0), automatic: None, change: Rc::new(change) }
+    }
+
+    /// The device can also set it by itself; the app switches that off when the slider is moved.
+    pub fn automatic(mut self, chip: Chip) -> Self {
+        self.automatic = Some(chip);
+        self
     }
 }
 
@@ -85,10 +92,20 @@ impl RenderOnce for SliderRow {
             .child(
                 div()
                     .flex()
-                    .justify_between()
+                    .items_center()
+                    .min_h(d.control_sm)
                     .gap(d.row_gap)
-                    .child(div().text(&look.text.label_13_strong).text_color(c.text_primary).child(self.label))
-                    .child(div().text(&look.text.label_13).text_color(c.text_secondary).child(self.shown)),
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .truncate()
+                            .text(&look.text.label_13_strong)
+                            .text_color(c.text_primary)
+                            .child(self.label),
+                    )
+                    .child(div().text(&look.text.label_13).text_color(c.text_secondary).child(self.shown))
+                    .children(self.automatic),
             )
             .child(
                 div()
