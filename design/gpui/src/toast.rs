@@ -5,7 +5,8 @@ use std::rc::Rc;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Theme, WindowExt};
 use gpui_kit::{
-    Anchor, App, IntoElement, ParentElement, Pixels, SharedString, Styled, Window, div, prelude::FluentBuilder,
+    Anchor, App, InteractiveElement, IntoElement, ParentElement, Pixels, SharedString, Styled, Window, div,
+    prelude::FluentBuilder,
 };
 
 use super::{Act, Button, ButtonSize, Icon, Look, NoteTone, Styling, Tone};
@@ -159,6 +160,7 @@ impl Toast {
                     )
                     .children(action);
                 div()
+                    .debug_selector(|| "toast".to_owned())
                     .flex()
                     .map(|s| if one_line { s.items_center() } else { s.items_start() })
                     .gap(d.row_gap)

@@ -6,7 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use allied_gpui::{Assets, Button, Look, MarkHandles, MediaTile, Select, SliderRow, Toast, WindowFrame};
+use allied_gpui::{Assets, Button, Look, MarkHandles, MediaTile, Select, SliderRow, TitleBar, Toast, WindowFrame};
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
 use gpui_kit::base::Root;
@@ -161,6 +161,31 @@ impl Render for Answers {
             Toast::done("Copied 2 files; press Ctrl + V to send").show(window, cx);
         }))
     }
+}
+
+/// A window with a title bar, which counts how often it is closed while an answer is up.
+struct Closing(Rc<Cell<u32>>);
+
+impl Render for Closing {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let closed = self.0.clone();
+        WindowFrame::new()
+            .child(TitleBar::new("Edit", move |_, _| closed.set(closed.get() + 1)))
+            .child(Button::new("copy", "Copy").on_click(|window, cx| Toast::done("Copied").show(window, cx)))
+    }
+}
+
+#[test]
+fn a_toast_leaves_the_title_bar_free() {
+    let closed = Rc::new(Cell::new(0));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Closing(closed.clone()));
+    let still = screen.color(point(px(300.0), px(44.0)));
+    screen.click(point(px(30.0), px(63.0)));
+    assert_eq!(screen.toasts(), 1);
+    screen.wait(1);
+    assert_eq!(screen.color(point(px(300.0), px(44.0))), still, "nothing of it is over the title bar");
+    screen.click(point(px(376.0), px(24.0)));
+    assert_eq!(closed.get(), 1, "the window closes while the toast is up");
 }
 
 /// On the button, on the toast in the upper right corner and beside both.
