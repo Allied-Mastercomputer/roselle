@@ -40,7 +40,7 @@ fn picture(corner: Pixels) -> AnyElement {
 
 /// The same across the top of a card.
 fn cover(corner: Pixels) -> AnyElement {
-    div().w_full().h(px(90.0)).rounded_t(corner).bg(rgb(0x00ee_f0ec)).into_any_element()
+    div().w_full().h(px(96.0)).rounded_t(corner).bg(rgb(0x00ee_f0ec)).into_any_element()
 }
 
 /// The same as low as the row it stands in.
@@ -387,17 +387,9 @@ impl Render for Asking {
         WindowFrame::new()
             .child(TitleBar::new("Edit", |_, _| {}))
             .child(div().flex().flex_1().min_h_0().child(stage).child(side))
-            .child(
-                WindowPanel::new(PanelSide::Bottom).child(
-                    div()
-                        .flex()
-                        .items_start()
-                        .gap(gap)
-                        .child(menu)
-                        .child(question)
-                        .child(Loupe::new(picture(px(0.0)), "884, 330")),
-                ),
-            )
+            .child(WindowPanel::new(PanelSide::Bottom).child(
+                div().flex().items_start().gap(gap).child(menu).child(question).child(Loupe::new(cover, "884, 330")),
+            ))
     }
 }
 

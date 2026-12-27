@@ -240,13 +240,14 @@ impl RenderOnce for SelectionFrame {
 /// point, and a reading under it, such as the place or the colour.
 #[derive(IntoElement)]
 pub struct Loupe {
-    media: AnyElement,
+    media: Corner,
     reading: SharedString,
 }
 
 impl Loupe {
-    pub fn new(media: impl IntoElement, reading: impl Into<SharedString>) -> Self {
-        Self { media: media.into_any_element(), reading: reading.into() }
+    /// `media` is drawn with the given radius at its two upper corners.
+    pub fn new(media: impl FnOnce(Pixels) -> AnyElement + 'static, reading: impl Into<SharedString>) -> Self {
+        Self { media: Box::new(media), reading: reading.into() }
     }
 }
 
@@ -269,7 +270,7 @@ impl RenderOnce for Loupe {
                     .w_full()
                     .h(part.loupe_height)
                     .overflow_hidden()
-                    .child(self.media)
+                    .child((self.media)(look.radius.card))
                     .child(div().absolute().top_0().h_full().left(relative(0.5)).w(line).bg(c.accent_default))
                     .child(div().absolute().left_0().w_full().top(relative(0.5)).h(line).bg(c.accent_default)),
             )
