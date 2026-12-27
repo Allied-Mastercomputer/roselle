@@ -6,7 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use allied_gpui::{Assets, Button, Look, MediaTile, Select, Toast, WindowFrame};
+use allied_gpui::{Assets, Button, Look, MediaTile, Select, SliderRow, Toast, WindowFrame};
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
 use gpui_kit::base::Root;
@@ -209,4 +209,34 @@ fn a_click_picks_a_tile_and_a_double_click_opens_it() {
     assert_eq!((picked.get(), opened.get()), (1, 0));
     screen.press(middle, 2);
     assert_eq!((picked.get(), opened.get()), (1, 1));
+}
+/// A slider at half its way, which keeps what it is dragged to.
+struct Volume(Rc<Cell<f32>>);
+
+impl Render for Volume {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let value = self.0.clone();
+        div().w(px(400.0)).child(SliderRow::new("volume", "Volume", "", 0.5, move |to, _, _| value.set(*to)))
+    }
+}
+
+#[test]
+fn a_dragged_thumb_tells_how_far_along_it_is() {
+    let value = Rc::new(Cell::new(0.5));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Volume(value.clone()));
+    let (from, to) = (point(px(200.0), px(32.0)), point(px(300.0), px(32.0)));
+    let (button, modifiers) = (MouseButton::Left, Modifiers::default());
+    screen.point_at(from);
+    screen.send(PlatformInput::MouseDown(MouseDownEvent {
+        button,
+        position: from,
+        modifiers,
+        click_count: 1,
+        first_mouse: false,
+    }));
+    for position in [point(px(230.0), px(32.0)), to] {
+        screen.send(PlatformInput::MouseMove(MouseMoveEvent { position, pressed_button: Some(button), modifiers }));
+    }
+    screen.send(PlatformInput::MouseUp(MouseUpEvent { button, position: to, modifiers, click_count: 1 }));
+    assert!((value.get() - 0.75).abs() < 0.01, "three quarters of the way, not {}", value.get());
 }

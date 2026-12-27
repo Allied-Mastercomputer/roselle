@@ -248,3 +248,92 @@ impl RenderOnce for WindowNav {
             }))
     }
 }
+/// The side of a window a panel stands on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PanelSide {
+    Start,
+    End,
+    Bottom,
+}
+
+/// What can be set about the thing in the middle of a window, along one of its sides.
+#[derive(IntoElement)]
+pub struct WindowPanel {
+    side: PanelSide,
+    children: Vec<AnyElement>,
+}
+
+impl WindowPanel {
+    pub fn new(side: PanelSide) -> Self {
+        Self { side, children: Vec::new() }
+    }
+}
+
+impl ParentElement for WindowPanel {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.children.extend(elements);
+    }
+}
+
+impl RenderOnce for WindowPanel {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (d, line, wide) = (&look.density, look.border.default, look.part.panel_min);
+        div()
+            .id(match self.side {
+                PanelSide::Start => "panel-start",
+                PanelSide::End => "panel-end",
+                PanelSide::Bottom => "panel-bottom",
+            })
+            .flex()
+            .flex_none()
+            .flex_col()
+            .gap(d.section_gap)
+            .p(d.panel_padding)
+            .border_color(look.color.line_subtle)
+            .map(|s| match self.side {
+                PanelSide::Start => s.w(wide).h_full().overflow_y_scroll().border_r(line),
+                PanelSide::End => s.w(wide).h_full().overflow_y_scroll().border_l(line),
+                PanelSide::Bottom => s.w_full().border_t(line),
+            })
+            .children(self.children)
+    }
+}
+
+/// Where a picture or a video is worked on, on a sunken ground, with its tools under it.
+#[derive(IntoElement)]
+pub struct WindowStage {
+    content: AnyElement,
+    tools: Option<AnyElement>,
+}
+
+impl WindowStage {
+    pub fn new(content: impl IntoElement) -> Self {
+        Self { content: content.into_any_element(), tools: None }
+    }
+
+    /// A `Toolbar`.
+    pub fn tools(mut self, tools: impl IntoElement) -> Self {
+        self.tools = Some(tools.into_any_element());
+        self
+    }
+}
+
+impl RenderOnce for WindowStage {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        div()
+            .flex()
+            .flex_1()
+            .flex_col()
+            .items_center()
+            .min_w_0()
+            .min_h_0()
+            .gap(d.stack_gap)
+            .p(d.card_padding)
+            .bg(look.color.surface_sunken)
+            .child(div().flex().flex_1().w_full().min_h_0().items_center().justify_center().child(self.content))
+            .children(self.tools)
+    }
+}

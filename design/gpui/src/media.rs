@@ -236,3 +236,50 @@ impl RenderOnce for SelectionFrame {
             })
     }
 }
+/// The magnifier beside the pointer while a region is picked: the screen around the pointer, with a cross on the very
+/// point, and a reading under it, such as the place or the colour.
+#[derive(IntoElement)]
+pub struct Loupe {
+    media: AnyElement,
+    reading: SharedString,
+}
+
+impl Loupe {
+    pub fn new(media: impl IntoElement, reading: impl Into<SharedString>) -> Self {
+        Self { media: media.into_any_element(), reading: reading.into() }
+    }
+}
+
+impl RenderOnce for Loupe {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, part, line) = (&look.color, &look.part, look.border.default);
+        div()
+            .flex()
+            .flex_col()
+            .w(part.loupe_width)
+            .overflow_hidden()
+            .rounded(look.radius.card)
+            .border(line)
+            .border_color(c.line_strong)
+            .bg(c.surface_overlay)
+            .child(
+                div()
+                    .relative()
+                    .w_full()
+                    .h(part.loupe_height)
+                    .overflow_hidden()
+                    .child(self.media)
+                    .child(div().absolute().top_0().h_full().left(relative(0.5)).w(line).bg(c.accent_default))
+                    .child(div().absolute().left_0().w_full().top(relative(0.5)).h(line).bg(c.accent_default)),
+            )
+            .child(
+                div()
+                    .py(look.density.inset_tight)
+                    .text_center()
+                    .text(&look.text.label_12_mono)
+                    .text_color(c.text_primary)
+                    .child(self.reading),
+            )
+    }
+}

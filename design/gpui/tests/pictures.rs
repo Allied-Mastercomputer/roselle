@@ -9,10 +9,11 @@ use std::sync::Arc;
 use allied_gpui::{
     ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox, Chip,
     ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Icon, KeyPress, KeySize, Look,
-    MediaPlaceholder, MediaTile, Note, NoteTone, OptionList, OptionRow, PlacePicker, Progress, ProgressTone,
-    ScreenNote, Segmented, Select, SelectionFrame, ShortcutList, ShortcutRow, StepRow, Styling, Swatches, Switch,
-    Timeline, TimelineBlock, TimelineRow, TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip,
-    ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav,
+    Loupe, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, OptionList,
+    OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question, ScreenNote, Segmented, Select, SelectionFrame,
+    ShortcutList, ShortcutRow, SliderRow, StepRow, Styling, Swatches, Switch, Timeline, TimelineBlock, TimelineRow,
+    TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip,
+    WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -359,6 +360,47 @@ impl Render for Recorder {
     }
 }
 
+/// What stands over a window or beside its picture.
+struct Asking;
+
+impl Render for Asking {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = Look::of(cx);
+        let gap = look.density.section_gap;
+        let menu = Menu::new()
+            .child(MenuTitle("Microphone".into()))
+            .child(MenuItem::new("usb", "USB headset", |_, _| {}).icon(Icon::Microphone).checked(true))
+            .child(MenuItem::new("built-in", "Built-in", |_, _| {}).icon(Icon::Microphone).detail("Short gap"))
+            .child(MenuSeparator)
+            .child(MenuItem::new("copy", "Copy", |_, _| {}).icon(Icon::Copy).keys(["Ctrl", "C"]))
+            .child(MenuItem::new("edit", "Edit", |_, _| {}).icon(Icon::Cut).detail("Recorded as Quick").disabled())
+            .child(MenuItem::new("bin", "Throw away", |_, _| {}).icon(Icon::Bin).danger());
+        let question = Question::new(Icon::Bin, "Throw this recording away?", "The 42 seconds cannot be brought back.")
+            .tone(NoteTone::Danger)
+            .answer(Button::new("keep", "Keep recording").tone(Tone::Secondary))
+            .answer(Button::new("throw", "Throw away").tone(Tone::Danger));
+        let stage = WindowStage::new(div().w(look.part.camera_large).h(look.part.camera_default).child(picture(gap)))
+            .tools(Toolbar::new().child(ToolButton::new("play", Icon::Play, "Play", |_, _| {})));
+        let side = WindowPanel::new(PanelSide::End)
+            .child(SliderRow::new("volume", "Microphone", "80 %", 0.8, |_, _, _| {}))
+            .child(SliderRow::new("silent", "System sound", "0 %", 0.0, |_, _, _| {}));
+        WindowFrame::new()
+            .child(TitleBar::new("Edit", |_, _| {}))
+            .child(div().flex().flex_1().min_h_0().child(stage).child(side))
+            .child(
+                WindowPanel::new(PanelSide::Bottom).child(
+                    div()
+                        .flex()
+                        .items_start()
+                        .gap(gap)
+                        .child(menu)
+                        .child(question)
+                        .child(Loupe::new(picture(px(0.0)), "884, 330")),
+                ),
+            )
+    }
+}
+
 /// Draws a view on both grounds and leaves the pictures.
 fn draw<V: Render>(
     size: gpui_kit::Size<Pixels>,
@@ -398,4 +440,8 @@ fn every_component_draws_on_both_grounds() {
 #[test]
 fn what_a_recorder_is_made_of_draws_on_both_grounds() {
     draw(size(px(1240.0), px(1160.0)), "-recorder", |_, cx| cx.new(|_| Recorder));
+}
+#[test]
+fn what_stands_over_a_window_draws_on_both_grounds() {
+    draw(size(px(1000.0), px(760.0)), "-asking", |_, cx| cx.new(|_| Asking));
 }
