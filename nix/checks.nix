@@ -103,7 +103,7 @@ in
         fileset = lib.fileset.unions [ ../design/ui/package.json ../design/ui/pnpm-lock.yaml ];
       };
       fetcherVersion = 5;
-      hash = "sha256-FvbtPMB5qNUT9+bwTU45YDsMlomBx5uwSYc4b5frjo4=";
+      hash = "sha256-9maVMu8QgwoMlkC8l/3o76MsrtJ8O1DzJxuyMvFrjbw=";
     };
     nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
     buildPhase = ''
@@ -148,7 +148,7 @@ in
       root = ../design;
       workspace = "storybook";
       files = [ ../design/tooling/config/package.json ];
-      hash = "sha256-Woza7seEdDfhTtoICOtIrD7b5GSrMCUq5eFt80Q93Cg=";
+      hash = "sha256-66b2WIyAQhOgFrXzFJ2pTpYXt9bry7P+oNJ6z4l3W6M=";
     };
   };
 
