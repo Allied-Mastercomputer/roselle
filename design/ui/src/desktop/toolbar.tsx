@@ -63,6 +63,15 @@ export function ToolbarGrip({ label, ...props }: Omit<ComponentProps<"span">, "t
   );
 }
 
+/** A few words between the tools, as high as they are: what is in hand, or what to press next. */
+export function ToolbarNote({ children }: { readonly children: ReactNode }) {
+  return (
+    <span data-slot="toolbar-note" className="flex h-control-lg shrink-0 items-center px-inset text-label-13 whitespace-nowrap text-text-secondary">
+      {children}
+    </span>
+  );
+}
+
 /** The line between two groups of tools. */
 export function ToolbarSeparator() {
   return <ToolbarPrimitive.Separator data-slot="toolbar-separator" className="shrink-0 bg-line-subtle data-[orientation=horizontal]:my-inline-gap data-[orientation=horizontal]:h-hairline-width data-[orientation=horizontal]:w-icon-xl data-[orientation=vertical]:mx-inline-gap data-[orientation=vertical]:h-icon-xl data-[orientation=vertical]:w-hairline-width" />;

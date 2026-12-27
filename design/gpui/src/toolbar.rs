@@ -103,6 +103,33 @@ impl RenderOnce for ToolbarSeparator {
     }
 }
 
+/// A few words between the tools, as high as they are: what is in hand, or what to press next.
+#[derive(IntoElement)]
+pub struct ToolbarNote(SharedString);
+
+impl ToolbarNote {
+    pub fn new(words: impl Into<SharedString>) -> Self {
+        Self(words.into())
+    }
+}
+
+impl RenderOnce for ToolbarNote {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .h(d.control_lg)
+            .px(d.inset)
+            .text(&look.text.label_13)
+            .text_color(look.color.text_secondary)
+            .whitespace_nowrap()
+            .child(self.0)
+    }
+}
+
 /// The line between two groups of an upright toolbar.
 #[derive(IntoElement)]
 pub struct ToolbarRule;

@@ -9,12 +9,12 @@ use std::sync::Arc;
 use allied_gpui::{
     ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox, Chip,
     ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Guide, Icon, KeyPress, KeySize,
-    LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator,
-    MenuTitle, Note, NoteTone, OptionList, OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question,
-    ScreenNote, Segmented, Select, SelectionFrame, ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling,
-    Swatches, Switch, Timeline, TimelineBlock, TimelineRow, TimelineWave, TitleBar, Tone, ToolButton, Toolbar,
-    ToolbarGrip, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel,
-    WindowStage,
+    LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem,
+    MenuSeparator, MenuTitle, Note, NoteTone, OptionList, OptionRow, PanelSide, PlacePicker, Progress, ProgressTone,
+    Question, Ruler, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid, ShortcutList, ShortcutRow,
+    SizePicker, SliderRow, StepRow, Styling, Swatches, Switch, Timeline, TimelineBlock, TimelineRow, TimelineWave,
+    TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarSeparator, ToolbarStatus, TrimStrip,
+    WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -385,7 +385,8 @@ impl Render for Asking {
             .relative()
             .w(look.part.camera_large)
             .h(look.part.camera_default)
-            .child(picture(gap))
+            .child(SheetClear)
+            .child(SheetGrid::new(px(20.0)))
             .child(MarkHandles::sides("box", place(24.0, 24.0, 120.0, 64.0), |_, _, _| {}).turning().turned(8.0))
             .child(
                 MarkHandles::corners("words", place(184.0, 32.0, 104.0, 40.0), |_, _, _| {})
@@ -396,6 +397,7 @@ impl Render for Asking {
                     .bending(point(px(90.0), px(132.0))),
             );
         let sizes = Toolbar::new()
+            .child(ToolbarNote::new("Arrow"))
             .child(SizePicker::lines("line", [2.0, 4.0, 7.0, 11.0].map(px), 1, |_, _, _| {}))
             .child(ToolbarSeparator)
             .child(SizePicker::words("words", 4, 2, |_, _, _| {}));
@@ -416,6 +418,18 @@ impl Render for Asking {
                 .map(|(label, cells)| LayoutOption { label: label.into(), cells }),
                 1,
                 |_, _, _| {},
+            ))
+            .child(Ruler::level(px(256.0), px(24.0), 0.5).reach(100.0, 260.0))
+            .child(
+                LayerRow::new("words", Icon::Type, "Button out of its card", |_, _| {})
+                    .selected(true)
+                    .shown(true, "Show", |_, _| {})
+                    .locked(false, "Hold fast", |_, _| {}),
+            )
+            .child(LayerRow::new("one", Icon::Images, "Picture 1", |_, _| {}).shown(false, "Show", |_, _| {}).locked(
+                true,
+                "Hold fast",
+                |_, _| {},
             ))
             .child(SliderRow::new("silent", "System sound", "0 %", 0.0, |_, _, _| {}));
         WindowFrame::new()

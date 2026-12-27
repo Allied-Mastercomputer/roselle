@@ -62,7 +62,7 @@ One act has one icon in every app.
 | more | `ellipsis` | `ellipsis-vertical` |
 | share | `share` | `share-2` |
 
-## The set (175)
+## The set (176)
 
 | Icon | Solid | Off |
 |---|---|---|
@@ -198,6 +198,7 @@ One act has one icon in every app.
 | `refresh-cw` |  |  |
 | `rotate-ccw` |  |  |
 | `rotate-cw` |  |  |
+| `ruler` |  |  |
 | `save` | yes |  |
 | `scan` |  |  |
 | `scissors` |  |  |

@@ -1,8 +1,8 @@
 //! Buttons. In one place only one button has a filled ground: the main one.
 
 use gpui_kit::{
-    App, ClickEvent, ElementId, Hsla, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
-    StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+    App, ClickEvent, ElementId, Hsla, InteractiveElement, IntoElement, ParentElement, Pixels, RenderOnce, SharedString,
+    StatefulInteractiveElement, Styled, Svg, Window, div, prelude::FluentBuilder,
 };
 
 use super::{Act, Icon, Look, Styling, found_by};
@@ -40,6 +40,7 @@ pub struct Button {
     size: ButtonSize,
     /// Shows only the icon; the label is told to screen readers and on hover.
     icon_only: bool,
+    draw: fn(Icon, Pixels, Hsla) -> Svg,
     disabled: bool,
     wide: bool,
     act: Option<Act>,
@@ -54,6 +55,7 @@ impl Button {
             tone: Tone::default(),
             size: ButtonSize::default(),
             icon_only: false,
+            draw: Icon::draw,
             disabled: false,
             wide: false,
             act: None,
@@ -62,6 +64,12 @@ impl Button {
 
     pub fn icon(mut self, icon: Icon) -> Self {
         self.icon = Some(icon);
+        self
+    }
+
+    /// Its icon struck through: what it turns on and off is off.
+    pub fn off(mut self, off: bool) -> Self {
+        self.draw = if off { Icon::draw_off } else { Icon::draw };
         self
     }
 
@@ -156,7 +164,7 @@ impl RenderOnce for Button {
             })
             .focus_visible(|s| s.border(look.border.focus).border_color(look.color.line_focus))
             .tab_index(0)
-            .children(self.icon.map(|icon| icon.draw(d.icon, text)))
+            .children(self.icon.map(|icon| (self.draw)(icon, d.icon, text)))
             .when(!self.icon_only, |b| b.child(label))
             .when_some(self.act.filter(|_| !self.disabled), |b, act| {
                 b.on_click(move |_: &ClickEvent, window, cx| act(window, cx))

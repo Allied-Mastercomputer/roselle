@@ -18,6 +18,7 @@ mod notice;
 mod onscreen;
 mod pick;
 mod row;
+mod sheet;
 mod shortcut;
 mod slide;
 mod step;
@@ -46,12 +47,13 @@ pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Pro
 pub use onscreen::{CameraBubble, CameraShape, CameraSize, KeyPress, KeySize};
 pub use pick::{Chip, ChipGroup, ChoiceTile, PlacePicker};
 pub use row::{OptionList, OptionRow};
+pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
 pub use shortcut::{Kbd, ShortcutList, ShortcutRow};
 pub use slide::SliderRow;
 pub use step::StepRow;
 pub use timeline::{Timeline, TimelineBlock, TimelineRow, TimelineWave};
 pub use toast::Toast;
-pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarRule, ToolbarSeparator, ToolbarStatus};
+pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus};
 pub use trim::TrimStrip;
 pub use window::{PanelSide, TitleBar, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage};
 

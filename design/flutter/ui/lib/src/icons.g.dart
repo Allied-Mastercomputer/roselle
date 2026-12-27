@@ -1460,6 +1460,13 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `ruler`.
+  static const IconData ruler = IconData(
+    0xe115,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `save`.
   static const IconData save = IconData(
     0xe0c2,

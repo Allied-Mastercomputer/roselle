@@ -150,6 +150,31 @@ export interface KeyPressProps {
 }
 export declare function KeyPress(props: KeyPressProps): React.JSX.Element;
 
+// layer-row
+
+/**
+ * One thing on a sheet, in the order they lie on each other: its name picks it, and it can be hidden and held fast.
+ */
+export interface LayerRowProps {
+  icon: ReactNode;
+  name: string;
+  selected: boolean;
+  shown: boolean;
+  /**
+   * It is seen, but cannot be moved or changed by accident.
+   */
+  locked: boolean;
+  /**
+   * The names of the two buttons, for assistive technology.
+   */
+  shownLabel: string;
+  lockedLabel: string;
+  onSelect: () => void;
+  onShownChange: (shown: boolean) => void;
+  onLockedChange: (locked: boolean) => void;
+}
+export declare function LayerRow(props: LayerRowProps): React.JSX.Element;
+
 // layout-picker
 
 /**
@@ -444,6 +469,45 @@ export interface SelectionFrameProps {
 }
 export declare function SelectionFrame(props: SelectionFrameProps): React.JSX.Element;
 
+// sheet
+
+/**
+ * Lines to hold things to, over the sheet they stand on; never a part of the picture itself.
+ */
+export interface SheetGridProps {
+  step: number;
+}
+export declare function SheetGrid(props: SheetGridProps): React.JSX.Element;
+
+/**
+ * What shows through a sheet without a ground: small squares, as every picture editor draws nothing.
+ */
+export interface SheetClearProps {}
+export declare function SheetClear(props: SheetClearProps): React.JSX.Element;
+
+/**
+ * Numbers along one edge of a view, which count the pixels of the sheet in it. The app tells where the sheet begins and
+ * how much it is enlarged; `from` and `to` mark how far what is chosen reaches.
+ */
+export interface RulerProps {
+  axis: "x" | "y";
+  /**
+   * How long the ruler is on the screen, in pixels.
+   */
+  length: number;
+  /**
+   * Where the sheet begins on it.
+   */
+  start: number;
+  /**
+   * Pixels on the screen for one of the sheet.
+   */
+  scale: number;
+  from?: number;
+  to?: number;
+}
+export declare function Ruler(props: RulerProps): React.JSX.Element;
+
 // shortcut-list
 
 /**
@@ -705,6 +769,14 @@ export interface ToolbarGripProps extends React.ComponentPropsWithRef<"span"> {
   label: string;
 }
 export declare function ToolbarGrip(props: ToolbarGripProps): React.JSX.Element;
+
+/**
+ * A few words between the tools, as high as they are: what is in hand, or what to press next.
+ */
+export interface ToolbarNoteProps {
+  children: React.ReactNode;
+}
+export declare function ToolbarNote(props: ToolbarNoteProps): React.JSX.Element;
 
 /**
  * The line between two groups of tools.
@@ -2374,6 +2446,8 @@ export declare const RefreshCwIcon: IconType;
 export declare const RotateCcwIcon: IconType;
 
 export declare const RotateCwIcon: IconType;
+
+export declare const RulerIcon: IconType;
 
 export declare const SaveIcon: IconType;
 

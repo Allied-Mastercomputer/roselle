@@ -72,6 +72,8 @@ export const cards = {
   Question: { height: 480 },
   Menu: { height: 340 },
   Loupe: { height: 160 },
+  LayerRow: { height: 170 },
+  Ruler: { height: 270 },
   LayoutPicker: { height: 140 },
   MarkHandles: { height: 280 },
   SizePicker: { height: 176 },

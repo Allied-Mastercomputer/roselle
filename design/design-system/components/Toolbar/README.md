@@ -30,6 +30,14 @@ Where a `Toolbar` is taken hold of to move it off what it covers; it stands firs
 |---|---|---|---|
 | `label` (required) | `string` |  |  |
 
+### ToolbarNote
+
+A few words between the tools, as high as they are: what is in hand, or what to press next. `ToolbarNote` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` (required) | `React.ReactNode` |  |  |
+
 ### ToolbarSeparator
 
 The line between two groups of tools. `ToolbarSeparator` takes no props.
@@ -57,5 +65,5 @@ One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for
 ## In a design
 
 ```js
-const { Toolbar, ToolbarStatus, ToolbarGrip, ToolbarSeparator, ToolButton } = window.Allied;
+const { Toolbar, ToolbarStatus, ToolbarGrip, ToolbarNote, ToolbarSeparator, ToolButton } = window.Allied;
 ```
