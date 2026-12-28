@@ -22,6 +22,8 @@ pub struct Look {
     pub part: Size<Pixels>,
     pub opacity: Opacity,
     pub text: TextStyles,
+    /// The windows have a `TitleBar` of ours inside, which toasts keep clear of.
+    pub own_title_bar: bool,
 }
 
 struct Current(Arc<Look>);
@@ -47,7 +49,15 @@ impl Look {
             part: SIZE.map(px),
             opacity: OPACITY,
             text: TEXT_STYLES,
+            own_title_bar: true,
         }
+    }
+
+    /// The system draws the title bar outside of what is ours, so the windows have no `TitleBar`.
+    #[must_use]
+    pub fn with_system_title_bar(mut self) -> Self {
+        self.own_title_bar = false;
+        self
     }
 
     /// The look in use.
@@ -71,7 +81,7 @@ impl Look {
         let bar = d.control_height + d.inset_wide + d.inset_wide;
         theme.notification.width = part.toast_width;
         let margins = &mut theme.notification.margins;
-        margins.top = part.shell_header + d.stack_gap;
+        margins.top = if look.own_title_bar { part.shell_header + d.stack_gap } else { d.panel_padding };
         margins.right = d.panel_padding;
         margins.bottom = bar + d.stack_gap;
         margins.left = d.panel_padding;

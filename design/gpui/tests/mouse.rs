@@ -196,6 +196,19 @@ fn a_toast_leaves_the_title_bar_free() {
     assert_eq!(closed.get(), 1, "the window closes while the toast is up");
 }
 
+#[test]
+fn under_the_bar_of_the_system_a_toast_stands_at_the_top() {
+    let closed = Rc::new(Cell::new(0));
+    let github = theme("github").expect("the theme");
+    let mut screen = Screen::new(github, Shade::Dark, Closing(closed));
+    screen.cx.update(|cx| Look::set(Look::new(github, Shade::Dark, &COMFORTABLE).with_system_title_bar(), cx));
+    let high = point(px(300.0), px(32.0));
+    let still = screen.color(high);
+    screen.click(point(px(30.0), px(63.0)));
+    screen.wait(1);
+    assert_ne!(screen.color(high), still);
+}
+
 /// On the button, on the toast in the upper right corner and beside both.
 const BUTTON: Point<Pixels> = Point { x: px(30.0), y: px(15.0) };
 const TOAST: Point<Pixels> = Point { x: px(200.0), y: px(80.0) };
