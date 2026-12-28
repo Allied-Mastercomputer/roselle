@@ -49,6 +49,7 @@ pub fn module(base: &Contexts, themes: &[(String, Contexts)]) -> Result<String, 
     }
     text_styles(&mut out, layer)?;
     motion(&mut out, layer);
+    ink(&mut out, layer)?;
     elevation_type(&mut out, &base.light);
     let mut names = Vec::new();
     for (name, contexts) in std::iter::once(("neutral", base)).chain(themes.iter().map(|(n, c)| (n.as_str(), c))) {
@@ -206,6 +207,36 @@ fn motion(out: &mut String, set: &TokenSet) {
     out.push_str("};\n");
 }
 
+/// What is drawn into a picture: colours, shares, lengths, a time and a shadow in one struct, and the pens in their order.
+fn ink(out: &mut String, set: &TokenSet) -> Result<(), Error> {
+    let (mut fields, mut values, mut pens) = (String::new(), String::new(), Vec::new());
+    for token in set.under("ink") {
+        let (ty, value) = match &token.value {
+            Value::Color(c) => ("Rgba", rgba(c)),
+            Value::Duration(d) => ("f32", float(d.ms)),
+            Value::Shadow(layers) => ("&'static [Shadow]", shadow(layers)),
+            _ => ("f32", plain(token)?),
+        };
+        if let Some(pen) = token.path.strip_prefix("ink.pen.") {
+            pens.push(format!("({pen:?}, {value})"));
+        }
+        let _ = writeln!(fields, "    /// {}\n    pub {}: {ty},", doc(token), name(token));
+        let _ = writeln!(values, "    {}: {value},", name(token));
+    }
+    let about = "What is drawn into a picture or a video: the same in every theme, since it is seen without the app.";
+    let _ = write!(
+        out,
+        "\n/// {about}\n#[derive(Debug, Clone, Copy, PartialEq)]\npub struct Ink {{\n{fields}}}\n\n/// {about}\npub const INK: Ink = Ink {{\n{values}}};\n"
+    );
+    let _ = writeln!(
+        out,
+        "\n/// The colours of a pen in the order they are offered, each with its name.\npub const PENS: [(&str, Rgba); {}] = [{}];",
+        pens.len(),
+        pens.join(", ")
+    );
+    Ok(())
+}
+
 fn shadows_of(set: &TokenSet) -> impl Iterator<Item = (&Token, &Vec<Shadow>)> {
     set.under("elevation").filter_map(|token| {
         if let Value::Shadow(layers) = &token.value {
@@ -232,6 +263,24 @@ fn rgba(c: &Color) -> String {
     format!("Rgba::hex(0x{r:02X}{g:02X}_{b:02X}{alpha:02X})")
 }
 
+/// The layers of a shadow as a slice.
+fn shadow(layers: &[Shadow]) -> String {
+    let layers: Vec<String> = layers
+        .iter()
+        .map(|s| {
+            format!(
+                "Shadow {{ x: {}, y: {}, blur: {}, spread: {}, color: {} }}",
+                float(s.offset_x.value),
+                float(s.offset_y.value),
+                float(s.blur.value),
+                float(s.spread.value),
+                rgba(&s.color)
+            )
+        })
+        .collect();
+    format!("&[{}]", layers.join(", "))
+}
+
 fn look(out: &mut String, set: &TokenSet) {
     out.push_str("        colors: Roles {\n");
     for token in set.under("color") {
@@ -241,20 +290,7 @@ fn look(out: &mut String, set: &TokenSet) {
     }
     out.push_str("        },\n        elevation: Elevation {\n");
     for (token, layers) in shadows_of(set) {
-        let layers: Vec<String> = layers
-            .iter()
-            .map(|s| {
-                format!(
-                    "Shadow {{ x: {}, y: {}, blur: {}, spread: {}, color: {} }}",
-                    float(s.offset_x.value),
-                    float(s.offset_y.value),
-                    float(s.blur.value),
-                    float(s.spread.value),
-                    rgba(&s.color)
-                )
-            })
-            .collect();
-        let _ = writeln!(out, "            {}: &[{}],", name(token), layers.join(", "));
+        let _ = writeln!(out, "            {}: {},", name(token), shadow(layers));
     }
     out.push_str("        },\n");
 }

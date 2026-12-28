@@ -285,6 +285,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
     let colours = set
         .under("color")
         .chain(set.under("reading"))
+        .chain(set.under("ink"))
         .filter(|t| matches!(t.value, Value::Color(_)))
         .map(|t| {
             let values = per_theme(&sets, &t.path, |v| match v {
@@ -296,6 +297,7 @@ pub fn document(base: &Contexts, shared: &[(String, Contexts)]) -> Result<Docume
         .collect::<Result<Vec<_>, Error>>()?;
     let shadows = set
         .under("elevation")
+        .chain(set.under("ink").filter(|t| matches!(t.value, Value::Shadow(_))))
         .map(|t| {
             let values = per_theme(&sets, &t.path, |v| match v {
                 Value::Shadow(s) => Some(shadow_value(s)),
@@ -356,6 +358,11 @@ fn listed_families(base: &Contexts) -> Vec<Family> {
         Family { key: "radius", note: None, tokens: single(set, "radius") },
         Family { key: "borderWidth", note: None, tokens: single(set, "border-width") },
         Family { key: "opacity", note: None, tokens: single(set, "opacity") },
+        Family {
+            key: "ink",
+            note: Some("What is drawn into a picture or a video, beside its colours; the same in every theme."),
+            tokens: single(set, "ink"),
+        },
         Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
         Family {
             key: "duration",

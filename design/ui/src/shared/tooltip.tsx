@@ -1,6 +1,7 @@
 import { Tooltip as TooltipPrimitive } from "radix-ui";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { cn } from "./cn";
+import { Kbd } from "./kbd";
 
 /** Shares the open delay among the tooltips below it. */
 export function TooltipProvider({
@@ -47,5 +48,45 @@ export function TooltipContent({
         {children}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
+  );
+}
+
+/** The name of a control that shows only its icon, and the `keys` that do the same, held together. */
+export function Hint({
+  name,
+  keys = [],
+  side,
+  offset,
+  open,
+  children,
+}: {
+  readonly name: ReactNode;
+  readonly keys?: readonly string[];
+  readonly side?: ComponentProps<typeof TooltipContent>["side"];
+  /** How far from the control it stands, in pixels, such as clear of the bar the control is in. */
+  readonly offset?: number;
+  /** Keeps it in sight, as in a picture of it. */
+  readonly open?: boolean;
+  /** The one control it is about. */
+  readonly children: ReactElement;
+}) {
+  return (
+    <TooltipProvider>
+      <Tooltip {...(open === undefined ? {} : { open })}>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent {...(side === undefined ? {} : { side })} {...(offset === undefined ? {} : { sideOffset: offset })}>
+          <span className="flex items-center gap-row-gap text-label-12">
+            {name}
+            {keys.length > 0 && (
+              <span className="flex gap-inset-tight">
+                {keys.map((key) => (
+                  <Kbd key={key}>{key}</Kbd>
+                ))}
+              </span>
+            )}
+          </span>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }

@@ -687,6 +687,84 @@ pub const MOTION: Motion = Motion {
     travel: Transition { duration_ms: 450, delay_ms: 0, curve: [0.65, 0.0, 0.35, 1.0] },
 };
 
+/// What is drawn into a picture or a video: the same in every theme, since it is seen without the app.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Ink {
+    /// Red; where a pen starts.
+    pub pen_red: Rgba,
+    /// Yellow, also for a highlighter.
+    pub pen_yellow: Rgba,
+    /// Green.
+    pub pen_green: Rgba,
+    /// Blue.
+    pub pen_blue: Rgba,
+    /// White, and the words on a dark ground.
+    pub pen_white: Rgba,
+    /// Black, and the words on a light ground.
+    pub pen_black: Rgba,
+    /// Orange.
+    pub pen_orange: Rgba,
+    /// Violet.
+    pub pen_violet: Rgba,
+    /// Teal.
+    pub pen_teal: Rgba,
+    /// The ring around the pointer, and the one a click leaves.
+    pub pointer_fill: Rgba,
+    /// The line of that ring.
+    pub pointer_line: Rgba,
+    /// How much of its fill the ring around the pointer has.
+    pub pointer_halo: f32,
+    /// How much of it the ring of a click has.
+    pub pointer_click: f32,
+    /// How long the ring of a click stays, in milliseconds.
+    pub pointer_stay: f32,
+    /// Laid over all that is not pointed out.
+    pub dim_color: Rgba,
+    /// How much of it.
+    pub dim_strength: f32,
+    /// How much of its colour a highlighter leaves.
+    pub highlight: f32,
+    /// Over what is private, when it is blacked out.
+    pub cover: Rgba,
+    /// The dark ground of a sheet that pictures are put on.
+    pub ground: Rgba,
+    /// The fine line around a picture put on a sheet.
+    pub edge: Rgba,
+    /// The white line around the face of the camera.
+    pub face_line: f32,
+    /// The shadow under it.
+    pub face_shadow: &'static [Shadow],
+}
+
+/// What is drawn into a picture or a video: the same in every theme, since it is seen without the app.
+pub const INK: Ink = Ink {
+    pen_red: Rgba::hex(0xF056_56FF),
+    pen_yellow: Rgba::hex(0xFFD2_3FFF),
+    pen_green: Rgba::hex(0x3ECF_6EFF),
+    pen_blue: Rgba::hex(0x4785_FFFF),
+    pen_white: Rgba::hex(0xFFFF_FFFF),
+    pen_black: Rgba::hex(0x1519_1CFF),
+    pen_orange: Rgba::hex(0xFF8A_3DFF),
+    pen_violet: Rgba::hex(0x9B6B_FFFF),
+    pen_teal: Rgba::hex(0x22B8_B0FF),
+    pointer_fill: Rgba::hex(0xF5BE_28FF),
+    pointer_line: Rgba::hex(0xF5A3_00FF),
+    pointer_halo: 0.25,
+    pointer_click: 0.5,
+    pointer_stay: 350.0,
+    dim_color: Rgba::hex(0x0B0E_12FF),
+    dim_strength: 0.61,
+    highlight: 0.45,
+    cover: Rgba::hex(0x1111_11FF),
+    ground: Rgba::hex(0x1D23_29FF),
+    edge: Rgba::hex(0x7D87_94FF),
+    face_line: 3.0,
+    face_shadow: &[Shadow { x: 0.0, y: 6.0, blur: 8.0, spread: 0.0, color: Rgba::hex(0x0000_0029) }, Shadow { x: 0.0, y: 6.0, blur: 18.0, spread: 0.0, color: Rgba::hex(0x0000_001A) }, Shadow { x: 0.0, y: 6.0, blur: 28.0, spread: 0.0, color: Rgba::hex(0x0000_0012) }],
+};
+
+/// The colours of a pen in the order they are offered, each with its name.
+pub const PENS: [(&str, Rgba); 9] = [("red", Rgba::hex(0xF056_56FF)), ("yellow", Rgba::hex(0xFFD2_3FFF)), ("green", Rgba::hex(0x3ECF_6EFF)), ("blue", Rgba::hex(0x4785_FFFF)), ("white", Rgba::hex(0xFFFF_FFFF)), ("black", Rgba::hex(0x1519_1CFF)), ("orange", Rgba::hex(0xFF8A_3DFF)), ("violet", Rgba::hex(0x9B6B_FFFF)), ("teal", Rgba::hex(0x22B8_B0FF))];
+
 /// The shadows by what they lift, each a list of layers with the topmost first.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Elevation {

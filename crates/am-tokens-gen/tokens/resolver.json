@@ -54,6 +54,9 @@
         },
         {
           "$ref": "semantic/mobile.tokens.json"
+        },
+        {
+          "$ref": "semantic/ink.tokens.json"
         }
       ]
     },

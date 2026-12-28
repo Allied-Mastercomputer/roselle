@@ -20,12 +20,26 @@ The element the hint describes. `TooltipTrigger` takes the props of radix-ui's `
 
 The hint's bubble. `TooltipContent` takes the props of radix-ui's `Tooltip.Content`: `forceMount`, `aria-label`, `onEscapeKeyDown`, `onPointerDownOutside`, `asChild`, `side`, `sideOffset`, `align`, `alignOffset`, `arrowPadding`, `avoidCollisions`, `collisionBoundary`, `collisionPadding`, `sticky`, `hideWhenDetached`, `updatePositionStrategy`.
 
+### Hint
+
+The name of a control that shows only its icon, and the `keys` that do the same, held together. `Hint` takes the props below.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` (required) | `ReactNode` |  |  |
+| `keys` | `readonly string[]` | `[]` |  |
+| `side` | `"top" \| "left" \| "right" \| "bottom"` |  |  |
+| `offset` | `number` |  | How far from the control it stands, in pixels, such as clear of the bar the control is in. |
+| `open` | `boolean` |  | Keeps it in sight, as in a picture of it. |
+| `children` (required) | `React.ReactNode` |  | The one control it is about. |
+
 ## Preview
 
 - **Open**
+- **Keys**: The name of a control that shows only its icon, with its keys.
 
 ## In a design
 
 ```js
-const { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } = window.Allied;
+const { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent, Hint } = window.Allied;
 ```

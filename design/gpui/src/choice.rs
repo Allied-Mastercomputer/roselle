@@ -14,21 +14,22 @@ use super::{Change, Icon, Look, Styling, found_by, shadows};
 pub struct Segmented {
     id: SharedString,
     options: Vec<SharedString>,
-    chosen: usize,
+    chosen: Option<usize>,
     fill: bool,
     disabled: bool,
     change: Change<usize>,
 }
 
 impl Segmented {
+    /// `chosen` is a place, or `None` while none of them is.
     pub fn new(
         id: impl Into<SharedString>,
         options: impl IntoIterator<Item = impl Into<SharedString>>,
-        chosen: usize,
+        chosen: impl Into<Option<usize>>,
         change: impl Fn(&usize, &mut Window, &mut App) + 'static,
     ) -> Self {
         let options = options.into_iter().map(Into::into).collect();
-        Self { id: id.into(), options, chosen, fill: false, disabled: false, change: Rc::new(change) }
+        Self { id: id.into(), options, chosen: chosen.into(), fill: false, disabled: false, change: Rc::new(change) }
     }
 
     /// Takes the whole width, in equal parts.
@@ -58,7 +59,7 @@ impl RenderOnce for Segmented {
             .when(self.fill, Styled::w_full)
             .when(self.disabled, |s| s.opacity(look.opacity.disabled))
             .children(self.options.into_iter().enumerate().map(|(i, label)| {
-                let (on, change) = (i == self.chosen, self.change.clone());
+                let (on, change) = (self.chosen == Some(i), self.change.clone());
                 div()
                     .id(ElementId::from(SharedString::from(format!("{}-{i}", self.id))))
                     .debug_selector(|| found_by(&label, self.disabled))

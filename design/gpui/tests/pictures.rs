@@ -7,14 +7,15 @@ use std::path::Path;
 use std::sync::Arc;
 
 use allied_gpui::{
-    ActionTile, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox, Chip,
-    ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Guide, Icon, KeyPress, KeySize,
-    LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem,
-    MenuSeparator, MenuTitle, Note, NoteTone, OptionList, OptionRow, PanelSide, PlacePicker, Progress, ProgressTone,
-    Question, Ruler, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid, ShortcutList, ShortcutRow,
-    SizePicker, SliderRow, StepRow, Styling, Swatches, Switch, Timeline, TimelineBlock, TimelineRow, TimelineWave,
-    TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarSeparator, ToolbarStatus, TrimStrip,
-    WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage,
+    ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox,
+    Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Guide, Icon, KeyPress,
+    KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu,
+    MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, OptionList, OptionRow, PanelSide, PlacePicker, Progress,
+    ProgressTone, Question, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid,
+    ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling, Swatches, Switch, ThemeSample, Timeline,
+    TimelineBlock, TimelineRow, TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote,
+    ToolbarRule, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel,
+    WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -484,4 +485,62 @@ fn what_a_recorder_is_made_of_draws_on_both_grounds() {
 #[test]
 fn what_stands_over_a_window_draws_on_both_grounds() {
     draw(size(px(1000.0), px(760.0)), "-asking", |_, cx| cx.new(|_| Asking));
+}
+
+/// Parts of the screen with their bars around them, and every theme by its own colours.
+struct Placed;
+
+impl Render for Placed {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = Look::of(cx);
+        let screen = |part: Bounds<Pixels>| {
+            let tool = |id: &'static str, icon, label: &'static str| ToolButton::new(id, icon, label, |_, _| {});
+            let kit = Toolbar::new()
+                .upright()
+                .child(tool("choose", Icon::MousePointer2, "Choose").pressed(true))
+                .child(ToolbarRule)
+                .child(tool("box", Icon::Square, "Box").keys(["B"]))
+                .child(tool("arrow", Icon::MoveUpRight, "Arrow").keys(["A"]))
+                .child(tool("text", Icon::Type, "Text").keys(["T"]));
+            let ends = Toolbar::new()
+                .child(Button::new("copy", "Copy").icon(Icon::Copy).size(ButtonSize::Large).tone(Tone::Accent))
+                .child(Button::new("save", "Save").icon(Icon::Download).size(ButtonSize::Large).tone(Tone::Secondary));
+            let words = format!("{:.0} × {:.0}", f32::from(part.size.width), f32::from(part.size.height));
+            div()
+                .relative()
+                .w(px(480.0))
+                .h(px(340.0))
+                .overflow_hidden()
+                .bg(look.color.surface_sunken)
+                .child(SelectionFrame::new(part).handles(true))
+                .child(Around::new(part).beside(kit).below(ends).above(ScreenNote::new(words)))
+        };
+        let part = |x: f32, y: f32, w: f32, h: f32| Bounds { origin: point(px(x), px(y)), size: size(px(w), px(h)) };
+        let themes = am_tokens::window::THEMES.iter().map(|theme| {
+            let words = SampleWords {
+                title: "Record".into(),
+                detail: "HD webcam".into(),
+                on: "On".into(),
+                live: "0:42".into(),
+            };
+            div().w(px(180.0)).h(px(112.0)).child(ThemeSample::new(theme, Shade::Dark, words, look.radius.card))
+        });
+        WindowFrame::new().child(
+            div()
+                .flex()
+                .flex_wrap()
+                .gap(px(16.0))
+                .p(px(16.0))
+                .child(screen(part(100.0, 60.0, 240.0, 180.0)))
+                .child(screen(part(380.0, 40.0, 100.0, 140.0)))
+                .child(screen(part(0.0, 290.0, 50.0, 50.0)))
+                .child(screen(part(0.0, 0.0, 480.0, 340.0)))
+                .children(themes),
+        )
+    }
+}
+
+#[test]
+fn bars_stand_around_a_part_wherever_there_is_room() {
+    draw(size(px(1010.0), px(990.0)), "-placed", |_, cx| cx.new(|_| Placed));
 }

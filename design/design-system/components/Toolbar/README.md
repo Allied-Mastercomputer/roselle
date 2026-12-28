@@ -44,7 +44,7 @@ The line between two groups of tools. `ToolbarSeparator` takes no props.
 
 ### ToolButton
 
-One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it the label is the tooltip. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill is the main act's alone. Leave it out for a tool that acts once. `ToolButton` takes the props below and the props of radix-ui's `Toolbar.Button` (except `aria-pressed`, `aria-label`, `title`, `children`): `asChild`.
+One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it the label is the tooltip, with the `keys` that do the same. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill is the main act's alone. Leave it out for a tool that acts once. `ToolButton` takes the props below and the props of radix-ui's `Toolbar.Button` (except `aria-pressed`, `aria-label`, `title`, `children`): `asChild`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -53,6 +53,8 @@ One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for
 | `showLabel` | `boolean` | `false` |  |
 | `pressed` | `boolean` |  |  |
 | `off` | `boolean` | `false` | What it turns on and off is off: its icon is struck through. It goes with `pressed={false}`. |
+| `keys` | `readonly string[]` | `[]` | The keys that do the same, held together. |
+| `hint` | `{ readonly side?: "top" \| "right" \| "bottom" \| "left"; readonly open?: boolean; }` |  | Where the tooltip stands, and whether it is kept in sight, as in a picture of it. |
 
 ## Preview
 

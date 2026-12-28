@@ -165,19 +165,20 @@ impl RenderOnce for Chip {
 pub struct ChipGroup {
     id: SharedString,
     options: Vec<SharedString>,
-    chosen: usize,
+    chosen: Option<usize>,
     change: Change<usize>,
 }
 
 impl ChipGroup {
+    /// `chosen` is a place, or `None` while none of them is.
     pub fn new(
         id: impl Into<SharedString>,
         options: impl IntoIterator<Item = impl Into<SharedString>>,
-        chosen: usize,
+        chosen: impl Into<Option<usize>>,
         change: impl Fn(&usize, &mut Window, &mut App) + 'static,
     ) -> Self {
         let options = options.into_iter().map(Into::into).collect();
-        Self { id: id.into(), options, chosen, change: Rc::new(change) }
+        Self { id: id.into(), options, chosen: chosen.into(), change: Rc::new(change) }
     }
 }
 
@@ -187,7 +188,7 @@ impl RenderOnce for ChipGroup {
         div().flex().flex_wrap().items_center().gap(gap).children(self.options.into_iter().enumerate().map(
             |(i, label)| {
                 let (id, change) = (SharedString::from(format!("{}-{i}", self.id)), self.change.clone());
-                Chip::new(id, label, i == self.chosen, move |_, window, cx| change(&i, window, cx))
+                Chip::new(id, label, self.chosen == Some(i), move |_, window, cx| change(&i, window, cx))
             },
         ))
     }

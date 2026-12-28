@@ -2,11 +2,13 @@
 
 use gpui_kit::{
     AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, MouseButton, MouseDownEvent,
-    ParentElement, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
+    ParentElement, Pixels, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div,
+    prelude::FluentBuilder,
 };
 
 use gpui_kit::FontFeatures;
 
+use super::hint::hint;
 use super::{Act, Change, Icon, Look, Styling, found_by, shadows};
 
 /// Controls side by side, or one below the other, over whatever is behind.
@@ -20,6 +22,16 @@ pub struct Toolbar {
 impl Toolbar {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// How long a bar of nothing but tools is, with `rules` between its groups, to know beforehand whether it fits.
+    pub fn length(tools: u16, rules: u16, look: &Look) -> Pixels {
+        let d = &look.density;
+        let (tools, rules) = (f32::from(tools), f32::from(rules));
+        d.inset * 2.0
+            + d.control_lg * tools
+            + (look.border.default + d.inline_gap * 2.0) * rules
+            + d.inline_gap * (tools + rules - 1.0).max(0.0)
     }
 
     /// In one column; its groups are parted by a `ToolbarRule`.
@@ -199,6 +211,7 @@ pub struct ToolButton {
     show_label: bool,
     state: ToolState,
     disabled: bool,
+    keys: Vec<SharedString>,
     act: Act,
 }
 
@@ -217,6 +230,7 @@ impl ToolButton {
             show_label: false,
             state: ToolState::Plain,
             disabled: false,
+            keys: Vec::new(),
             act,
         }
     }
@@ -228,6 +242,12 @@ impl ToolButton {
 
     pub fn pressed(mut self, pressed: bool) -> Self {
         self.state = if pressed { ToolState::On } else { ToolState::Plain };
+        self
+    }
+
+    /// The keys that do the same, held together. They are told with its name while it is pointed at.
+    pub fn keys(mut self, keys: impl IntoIterator<Item = impl Into<SharedString>>) -> Self {
+        self.keys = keys.into_iter().map(Into::into).collect();
         self
     }
 
@@ -253,9 +273,11 @@ impl RenderOnce for ToolButton {
             ToolState::Off => self.icon.draw_off(d.icon, c.text_secondary),
             ToolState::Plain => self.icon.draw(d.icon, c.text_primary),
         };
+        let told = (!self.show_label || !self.keys.is_empty()).then(|| hint(self.label.clone(), self.keys));
         div()
             .id(self.id)
             .debug_selector(|| found_by(&self.label, self.disabled))
+            .when_some(told, StatefulInteractiveElement::tooltip)
             .flex()
             .flex_none()
             .items_center()

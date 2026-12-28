@@ -6,7 +6,10 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use allied_gpui::{Assets, Button, Look, MarkHandles, MediaTile, Select, SliderRow, TitleBar, Toast, WindowFrame};
+use allied_gpui::{
+    Assets, Button, Icon, Look, MarkHandles, MediaTile, Select, SliderRow, TitleBar, Toast, ToolButton, Toolbar,
+    WindowFrame,
+};
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
 use gpui_kit::base::Root;
@@ -101,6 +104,11 @@ impl Screen {
     /// How many toasts are shown.
     fn toasts(&mut self) -> usize {
         self.cx.update_window(self.window, |_, window, cx| window.notifications(cx).len()).expect("the window is open")
+    }
+
+    /// Every pixel of the window.
+    fn picture(&mut self) -> Vec<u8> {
+        self.cx.capture_screenshot(self.window).expect("a picture").into_raw()
     }
 
     /// The colour of the picture at `position`.
@@ -288,4 +296,29 @@ fn a_handle_is_taken_hold_of_a_little_beside_it_and_the_mark_is_left_free() {
     taken.set(None);
     screen.click(point(px(150.0), px(100.0)));
     assert_eq!(taken.get(), None, "the middle belongs to the mark");
+}
+
+/// One tool that shows only its icon.
+struct Told;
+
+impl Render for Told {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let tool = ToolButton::new("undo", Icon::Undo2, "Undo", |_, _| {}).keys(["Ctrl", "Z"]);
+        WindowFrame::new().child(div().p(px(20.0)).flex().child(Toolbar::new().child(tool)))
+    }
+}
+
+#[test]
+fn a_tool_tells_its_name_and_keys_while_it_is_pointed_at() {
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Told);
+    let tool = point(px(46.0), px(46.0));
+    let before = screen.picture();
+    screen.point_at(tool);
+    screen.wait(2);
+    let told = screen.picture();
+    let changed = before.iter().zip(&told).filter(|(a, b)| a != b).count();
+    assert!(changed > 4_000, "more than the ground of the tool: {changed}");
+    screen.point_at(point(px(390.0), px(290.0)));
+    screen.wait(2);
+    assert_eq!(screen.picture(), before, "it leaves with the pointer");
 }

@@ -24,6 +24,30 @@ export interface ActionTileProps {
 }
 export declare function ActionTile(props: ActionTileProps): React.JSX.Element;
 
+// around
+
+/**
+ * Puts bars around `part` of what it fills. Each is measured first, so nothing leaves the screen: the tools stand at the
+ * right, or else at the left, or else inside at the right; the bar of the last acts stands below, or else above, or else
+ * inside at the bottom, and never over the tools.
+ */
+export interface AroundProps {
+  part: Box;
+  /**
+   * The tools, an upright bar.
+   */
+  beside?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * What ends the work, and under it what is in hand.
+   */
+  below?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * A few words at the upper left corner, such as how large the part is.
+   */
+  above?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+}
+export declare function Around(props: AroundProps): React.JSX.Element;
+
 // camera-bubble
 
 /**
@@ -786,7 +810,7 @@ export declare function ToolbarSeparator(props: ToolbarSeparatorProps): React.JS
 
 /**
  * One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it
- * the label is the tooltip. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill
+ * the label is the tooltip, with the `keys` that do the same. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill
  * is the main act's alone. Leave it out for a tool that acts once.
  */
 export interface ToolButtonProps extends React.ComponentPropsWithRef<"button"> {
@@ -803,6 +827,15 @@ export interface ToolButtonProps extends React.ComponentPropsWithRef<"button"> {
    * @default false
    */
   off?: boolean;
+  /**
+   * The keys that do the same, held together.
+   * @default []
+   */
+  keys?: readonly string[];
+  /**
+   * Where the tooltip stands, and whether it is kept in sight, as in a picture of it.
+   */
+  hint?: { readonly side?: "top" | "right" | "bottom" | "left"; readonly open?: boolean; };
 }
 export declare function ToolButton(props: ToolButtonProps): React.JSX.Element;
 
@@ -3555,6 +3588,31 @@ export interface TooltipContentProps extends React.ComponentPropsWithRef<"div"> 
   updatePositionStrategy?: UpdatePositionStrategy;
 }
 export declare function TooltipContent(props: TooltipContentProps): React.JSX.Element;
+
+/**
+ * The name of a control that shows only its icon, and the `keys` that do the same, held together.
+ */
+export interface HintProps {
+  name: ReactNode;
+  /**
+   * @default []
+   */
+  keys?: readonly string[];
+  side?: "top" | "left" | "right" | "bottom";
+  /**
+   * How far from the control it stands, in pixels, such as clear of the bar the control is in.
+   */
+  offset?: number;
+  /**
+   * Keeps it in sight, as in a picture of it.
+   */
+  open?: boolean;
+  /**
+   * The one control it is about.
+   */
+  children: React.ReactNode;
+}
+export declare function Hint(props: HintProps): React.JSX.Element;
 
 // unit-map
 

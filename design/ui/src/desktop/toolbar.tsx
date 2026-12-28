@@ -3,6 +3,7 @@ import { Toolbar as ToolbarPrimitive } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { focusRing, overlayGround } from "../shared/styles";
+import { Hint } from "../shared/tooltip";
 
 /**
  * Tools that float over what they work on, in one row, or with `orientation="vertical"` in one column: `ToolButton`s, a `SwatchPicker`, the main act as a `Button` at
@@ -79,7 +80,7 @@ export function ToolbarSeparator() {
 
 /**
  * One tool of a `Toolbar`. Its `label` stands under the icon with `showLabel`, for tools people meet rarely; without it
- * the label is the tooltip. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill
+ * the label is the tooltip, with the `keys` that do the same. `pressed` marks the tool in use, or one that is on, by a quiet ground and an icon in the accent; the solid fill
  * is the main act's alone. Leave it out for a tool that acts once.
  */
 export function ToolButton({
@@ -88,6 +89,8 @@ export function ToolButton({
   showLabel = false,
   pressed,
   off = false,
+  keys = [],
+  hint,
   className,
   ...props
 }: Omit<ComponentProps<typeof ToolbarPrimitive.Button>, "aria-pressed" | "aria-label" | "title" | "children"> & {
@@ -97,12 +100,16 @@ export function ToolButton({
   readonly pressed?: boolean;
   /** What it turns on and off is off: its icon is struck through. It goes with `pressed={false}`. */
   readonly off?: boolean;
+  /** The keys that do the same, held together. */
+  readonly keys?: readonly string[];
+  /** Where the tooltip stands, and whether it is kept in sight, as in a picture of it. */
+  readonly hint?: { readonly side?: "top" | "right" | "bottom" | "left"; readonly open?: boolean };
 }) {
-  return (
+  const tool = (
     <ToolbarPrimitive.Button
       data-slot="tool-button"
       aria-pressed={pressed}
-      {...(showLabel ? {} : { "aria-label": label, title: label })}
+      {...(showLabel ? {} : { "aria-label": label })}
       className={cn(
         focusRing,
         "inline-flex shrink-0 items-center justify-center rounded-control text-text-primary transition-colors ease-fade hover:bg-surface-active/wash active:bg-surface-active disabled:pointer-events-none disabled:opacity-disabled aria-pressed:bg-surface-active [&_svg]:size-icon [&[aria-pressed=true]_svg]:text-text-link [&_svg]:shrink-0",
@@ -125,5 +132,11 @@ export function ToolButton({
       )}
       {showLabel && <span className={cn("whitespace-nowrap", off && "text-text-secondary")}>{label}</span>}
     </ToolbarPrimitive.Button>
+  );
+  if (showLabel && keys.length === 0) return tool;
+  return (
+    <Hint name={label} keys={keys} offset={14} {...hint}>
+      {tool}
+    </Hint>
   );
 }

@@ -4,10 +4,12 @@
 //!
 //! An app calls [`init`] once, gives GPUI the icons with [`Assets`], and sets the theme with [`Look::set`].
 
+mod around;
 mod button;
 mod choice;
 mod count;
 mod field;
+mod hint;
 mod icon;
 mod layout;
 mod look;
@@ -18,6 +20,7 @@ mod notice;
 mod onscreen;
 mod pick;
 mod row;
+mod sample;
 mod sheet;
 mod shortcut;
 mod slide;
@@ -27,16 +30,19 @@ mod toast;
 mod toolbar;
 mod trim;
 mod window;
+mod write;
 
 use std::borrow::Cow;
 use std::rc::Rc;
 
 use gpui_kit::{App, Window};
 
+pub use around::Around;
 pub use button::{ActionTile, Button, ButtonSize, Tone};
 pub use choice::{Checkbox, Segmented, Select, Swatches, Switch};
 pub use count::{CountBadge, Countdown};
 pub use field::Field;
+pub use hint::Hint;
 pub use icon::{Assets, Icon};
 pub use layout::{LayoutOption, LayoutPicker};
 pub use look::{Look, Styling, shadows};
@@ -47,6 +53,7 @@ pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Pro
 pub use onscreen::{CameraBubble, CameraShape, CameraSize, KeyPress, KeySize};
 pub use pick::{Chip, ChipGroup, ChoiceTile, PlacePicker};
 pub use row::{OptionList, OptionRow};
+pub use sample::{SampleWords, ThemeSample};
 pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
 pub use shortcut::{Kbd, ShortcutList, ShortcutRow};
 pub use slide::SliderRow;
@@ -56,6 +63,7 @@ pub use toast::Toast;
 pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus};
 pub use trim::TrimStrip;
 pub use window::{PanelSide, TitleBar, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage};
+pub use write::WordsField;
 
 /// What a press does.
 pub type Act = Rc<dyn Fn(&mut Window, &mut App)>;
