@@ -10,6 +10,31 @@ use gpui_kit::{
 
 use super::{Change, Chip, Look, Styling};
 
+/// A value from 0 to 1 picked along a track, without words, as among the tools of a bar. The arrow keys move it by a small
+/// step.
+#[derive(IntoElement)]
+pub struct Slider {
+    id: SharedString,
+    value: f32,
+    disabled: bool,
+    change: Change<f32>,
+}
+
+impl Slider {
+    pub fn new(
+        id: impl Into<SharedString>,
+        value: f32,
+        change: impl Fn(&f32, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        Self { id: id.into(), value: value.clamp(0.0, 1.0), disabled: false, change: Rc::new(change) }
+    }
+
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+}
+
 /// A value from 0 to 1 with its name before it and what it is now after it. The arrow keys move it by a small step.
 #[derive(IntoElement)]
 pub struct SliderRow {
@@ -72,12 +97,11 @@ impl Render for Unseen {
     }
 }
 
-impl RenderOnce for SliderRow {
+impl RenderOnce for Slider {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
         let (c, d, value) = (&look.color, &look.density, self.value);
         let (id, dragged, typed) = (self.id.clone(), self.change.clone(), self.change);
-        let track = div().relative().w_full().h(d.bar).rounded(look.radius.pill).bg(c.surface_active);
         let thumb = div()
             .id(ElementId::from(SharedString::from(format!("{}-thumb", self.id))))
             .debug_selector(|| format!("{}-thumb", self.id))
@@ -103,47 +127,54 @@ impl RenderOnce for SliderRow {
                     })
             });
         div()
-            .when(self.disabled, |s| s.opacity(look.opacity.disabled))
+            .id(ElementId::from(self.id))
+            .relative()
             .flex()
-            .flex_col()
+            .items_center()
             .w_full()
-            .gap(d.row_gap)
+            .h(d.icon)
+            .when(self.disabled, |s| s.opacity(look.opacity.disabled))
+            .on_drag_move(move |event: &DragMoveEvent<Thumb>, window, cx| {
+                if event.drag(cx).0 == id {
+                    let along = (event.event.position.x - event.bounds.origin.x) / event.bounds.size.width;
+                    dragged(&along.clamp(0.0, 1.0), window, cx);
+                }
+            })
             .child(
                 div()
-                    .flex()
-                    .items_center()
-                    .min_h(d.control_sm)
-                    .gap(d.row_gap)
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .truncate()
-                            .text(&look.text.label_13_strong)
-                            .text_color(c.text_primary)
-                            .child(self.label),
-                    )
-                    .child(div().text(&look.text.label_13).text_color(c.text_secondary).child(self.shown))
-                    .children(self.automatic),
-            )
-            .child(
-                div()
-                    .id(ElementId::from(self.id))
                     .relative()
-                    .flex()
-                    .items_center()
                     .w_full()
-                    .h(d.icon)
-                    .on_drag_move(move |event: &DragMoveEvent<Thumb>, window, cx| {
-                        if event.drag(cx).0 == id {
-                            let along = (event.event.position.x - event.bounds.origin.x) / event.bounds.size.width;
-                            dragged(&along.clamp(0.0, 1.0), window, cx);
-                        }
-                    })
-                    .child(
-                        track.child(div().h_full().w(relative(value)).rounded(look.radius.pill).bg(c.accent_default)),
-                    )
-                    .child(thumb),
+                    .h(d.bar)
+                    .rounded(look.radius.pill)
+                    .bg(c.surface_active)
+                    .child(div().h_full().w(relative(value)).rounded(look.radius.pill).bg(c.accent_default)),
             )
+            .child(thumb)
+    }
+}
+
+impl RenderOnce for SliderRow {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d, disabled) = (&look.color, &look.density, self.disabled);
+        let words = div()
+            .flex()
+            .items_center()
+            .min_h(d.control_sm)
+            .gap(d.row_gap)
+            .when(disabled, |s| s.opacity(look.opacity.disabled))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .text(&look.text.label_13_strong)
+                    .text_color(c.text_primary)
+                    .child(self.label),
+            )
+            .child(div().text(&look.text.label_13).text_color(c.text_secondary).child(self.shown))
+            .children(self.automatic);
+        let slider = Slider { id: self.id, value: self.value, disabled, change: self.change };
+        div().flex().flex_col().w_full().gap(d.row_gap).child(words).child(slider)
     }
 }

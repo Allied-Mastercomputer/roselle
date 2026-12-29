@@ -1,6 +1,6 @@
 //! What stands on the screen while it is recorded: the person's own camera and the keys that are pressed.
 
-use am_tokens::window::RATIO;
+use am_tokens::window::{RATIO, TextStyle};
 use gpui_kit::{
     AnyElement, App, IntoElement, ParentElement, Pixels, RenderOnce, SharedString, Styled, Window, div,
     prelude::FluentBuilder,
@@ -139,16 +139,17 @@ pub struct KeyPress {
     text: Option<SharedString>,
     count: u32,
     size: KeySize,
+    scale: f32,
 }
 
 impl KeyPress {
     pub fn keys(keys: impl IntoIterator<Item = impl Into<SharedString>>) -> Self {
         let keys = keys.into_iter().map(Into::into).collect();
-        Self { keys, text: None, count: 1, size: KeySize::default() }
+        Self { keys, text: None, count: 1, size: KeySize::default(), scale: 1.0 }
     }
 
     pub fn typed(text: impl Into<SharedString>) -> Self {
-        Self { keys: Vec::new(), text: Some(text.into()), count: 1, size: KeySize::default() }
+        Self { keys: Vec::new(), text: Some(text.into()), count: 1, size: KeySize::default(), scale: 1.0 }
     }
 
     /// How often the same was pressed.
@@ -159,6 +160,12 @@ impl KeyPress {
 
     pub fn size(mut self, size: KeySize) -> Self {
         self.size = size;
+        self
+    }
+
+    /// How many times as large as its size says, for one that is made larger or smaller by hand.
+    pub fn scale(mut self, scale: f32) -> Self {
+        self.scale = scale;
         self
     }
 }
@@ -172,6 +179,8 @@ impl RenderOnce for KeyPress {
             KeySize::Medium => (&look.text.heading_20, d.control_lg, d.inset_wide, d.inset_tight),
             KeySize::Large => (&look.text.heading_32, look.part.shell_header, d.panel_padding, d.inset),
         };
+        let by = self.scale;
+        let words = TextStyle { size: words.size * by, line_height: words.line_height * by, ..*words };
         let last = self.keys.len().saturating_sub(1);
         let cap = || {
             div()
@@ -179,26 +188,26 @@ impl RenderOnce for KeyPress {
                 .flex_none()
                 .items_center()
                 .justify_center()
-                .min_w(narrowest)
-                .px(side)
-                .py(edge)
+                .min_w(narrowest * by)
+                .px(side * by)
+                .py(edge * by)
                 .whitespace_nowrap()
         };
         div()
             .flex()
             .flex_none()
             .items_center()
-            .gap(d.inline_gap)
-            .p(d.inset)
-            .rounded(look.radius.overlay)
+            .gap(d.inline_gap * by)
+            .p(d.inset * by)
+            .rounded(look.radius.overlay * by)
             .bg(c.surface_overlay)
             .shadow(shadows(look.elevation.menu))
-            .text(words)
+            .text(&words)
             .text_color(c.text_primary)
             .children(self.keys.into_iter().enumerate().map(|(i, key)| {
                 let (ground, color) =
                     if i == last { (c.text_primary, c.text_inverse) } else { (c.surface_active, c.text_primary) };
-                cap().rounded(look.radius.control).bg(ground).text_color(color).child(key)
+                cap().rounded(look.radius.control * by).bg(ground).text_color(color).child(key)
             }))
             .children(self.text.map(|text| cap().child(text)))
             .when(self.count > 1, |s| s.child(cap().child(format!("× {}", self.count))))

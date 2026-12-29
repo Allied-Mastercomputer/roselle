@@ -171,6 +171,11 @@ export interface KeyPressProps {
    * @default "medium"
    */
   size?: "small" | "large" | "medium";
+  /**
+   * How many times as large as its size says, for one that is made larger or smaller by hand.
+   * @default 1
+   */
+  scale?: number;
 }
 export declare function KeyPress(props: KeyPressProps): React.JSX.Element;
 

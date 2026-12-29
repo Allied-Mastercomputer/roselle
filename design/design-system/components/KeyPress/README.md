@@ -13,6 +13,7 @@ What was just pressed, over the screen and in the video: `keys` held together, t
 | `count` | `number` | `1` |  |
 | `look` | `"caps" \| "plate" \| "filled"` | `"filled"` |  |
 | `size` | `"small" \| "large" \| "medium"` | `"medium"` |  |
+| `scale` | `number` | `1` | How many times as large as its size says, for one that is made larger or smaller by hand. |
 
 ## Preview
 

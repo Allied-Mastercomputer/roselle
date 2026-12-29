@@ -32,18 +32,21 @@ export function KeyPress({
   count = 1,
   look = "filled",
   size = "medium",
+  scale = 1,
 }: {
   readonly keys?: readonly string[];
   readonly text?: string;
   readonly count?: number;
   readonly look?: keyof typeof looks;
   readonly size?: keyof typeof sizes;
+  /** How many times as large as its size says, for one that is made larger or smaller by hand. */
+  readonly scale?: number;
 }) {
   const { frame, key, last } = looks[look];
   const [words, room] = sizes[size];
   const cap = cn("inline-flex items-center justify-center whitespace-nowrap text-text-primary", room);
   return (
-    <div role="status" data-slot="key-press" className={cn("pointer-events-none inline-flex w-fit items-center", frame, words)}>
+    <div role="status" data-slot="key-press" style={{ zoom: scale }} className={cn("pointer-events-none inline-flex w-fit items-center", frame, words)}>
       {keys.map((name, index) => (
         <kbd key={name} className={cn("font-sans", cap, key, index === keys.length - 1 && last)}>
           {name}

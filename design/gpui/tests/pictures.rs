@@ -12,10 +12,10 @@ use allied_gpui::{
     KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu,
     MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField, OptionList, OptionRow, PanelSide, PlacePicker,
     Progress, ProgressTone, Question, Radio, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame,
-    SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling, Swatches, Switch,
-    ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave,
-    TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus,
-    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
+    SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, Slider, SliderRow, StepRow, Styling, Swatches,
+    Switch, ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler,
+    TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator,
+    ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -121,6 +121,7 @@ impl Render for Gallery {
                                 .plain(),
                         )
                         .into_any_element(),
+                    div().w(look.part.column_narrow).child(Slider::new("near", 0.4, |_, _, _| {})).into_any_element(),
                     Radio::new("one", true, |_, _| {}).into_any_element(),
                     Radio::new("two", false, |_, _| {}).into_any_element(),
                     Radio::new("off", false, |_, _| {}).disabled(true).into_any_element(),
@@ -328,6 +329,7 @@ impl Render for Recorder {
                     KeyPress::keys(["Ctrl", "Shift", "S"]).into_any_element(),
                     KeyPress::keys(["Tab"]).count(3).size(KeySize::Small).into_any_element(),
                     KeyPress::typed("xin chào").into_any_element(),
+                    KeyPress::keys(["Alt", "F4"]).scale(0.7).into_any_element(),
                     KeyPress::keys(["Ctrl", "Click"]).size(KeySize::Large).into_any_element(),
                 ],
             ))

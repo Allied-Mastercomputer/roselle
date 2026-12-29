@@ -241,6 +241,34 @@
           "unit": "px"
         },
         "$description": "The height of that window."
+      },
+      "home-width": {
+        "$value": {
+          "value": 820,
+          "unit": "px"
+        },
+        "$description": "An app's one window, with its places at the side."
+      },
+      "home-height": {
+        "$value": {
+          "value": 690,
+          "unit": "px"
+        },
+        "$description": "The height of that window."
+      },
+      "stage-width": {
+        "$value": {
+          "value": 900,
+          "unit": "px"
+        },
+        "$description": "The same with a picture over every place."
+      },
+      "stage-height": {
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        },
+        "$description": "The height of that window."
       }
     },
     "loupe": {

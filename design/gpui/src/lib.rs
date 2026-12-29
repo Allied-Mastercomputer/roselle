@@ -58,7 +58,7 @@ pub use row::{OptionList, OptionRow};
 pub use sample::{SampleWords, ThemeSample};
 pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
 pub use shortcut::{Kbd, ShortcutList, ShortcutRow};
-pub use slide::SliderRow;
+pub use slide::{Slider, SliderRow};
 pub use step::StepRow;
 pub use timeline::{
     Timeline, TimelineBlock, TimelineGrip, TimelineGuide, TimelineMark, TimelineMove, TimelineRow, TimelineRuler,

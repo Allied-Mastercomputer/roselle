@@ -343,6 +343,14 @@ pub struct Size<T = f32> {
     pub window_page_width: T,
     /// The height of that window.
     pub window_page_height: T,
+    /// An app's one window, with its places at the side.
+    pub window_home_width: T,
+    /// The height of that window.
+    pub window_home_height: T,
+    /// The same with a picture over every place.
+    pub window_stage_width: T,
+    /// The height of that window.
+    pub window_stage_height: T,
     /// The magnifier beside the pointer.
     pub loupe_width: T,
     /// The height of the magnifier, without its reading.
@@ -421,6 +429,10 @@ impl<T: Copy> Size<T> {
             window_dialog_height: f(self.window_dialog_height),
             window_page_width: f(self.window_page_width),
             window_page_height: f(self.window_page_height),
+            window_home_width: f(self.window_home_width),
+            window_home_height: f(self.window_home_height),
+            window_stage_width: f(self.window_stage_width),
+            window_stage_height: f(self.window_stage_height),
             loupe_width: f(self.loupe_width),
             loupe_height: f(self.loupe_height),
             camera_small: f(self.camera_small),
@@ -477,6 +489,10 @@ pub const SIZE: Size = Size {
     window_dialog_height: 702.0,
     window_page_width: 960.0,
     window_page_height: 620.0,
+    window_home_width: 820.0,
+    window_home_height: 690.0,
+    window_stage_width: 900.0,
+    window_stage_height: 720.0,
     loupe_width: 132.0,
     loupe_height: 96.0,
     camera_small: 144.0,

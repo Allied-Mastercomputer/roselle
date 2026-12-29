@@ -797,6 +797,10 @@
   --am-component-window-dialog-height: 702px;
   --am-component-window-page-width: 960px;
   --am-component-window-page-height: 620px;
+  --am-component-window-home-width: 820px;
+  --am-component-window-home-height: 690px;
+  --am-component-window-stage-width: 900px;
+  --am-component-window-stage-height: 720px;
   --am-component-loupe-width: 132px;
   --am-component-loupe-height: 96px;
   --am-component-camera-small: 144px;

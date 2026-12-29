@@ -3229,10 +3229,6 @@
   --am-component-dialog-width: 512px;
   --am-component-dialog-narrow: 448px;
   --am-component-header-height: 48px;
-  --am-component-window-dialog-width: 440px;
-  --am-component-window-dialog-height: 702px;
-  --am-component-window-page-width: 960px;
-  --am-component-window-page-height: 620px;
   --am-component-loupe-width: 132px;
   --am-component-loupe-height: 96px;
   --am-component-camera-small: 144px;
@@ -3257,6 +3253,14 @@
   --am-component-page-wide: 1320px;
   --am-component-command-width: 640px;
   --am-component-command-top-share: 0.12;
+  --am-component-window-dialog-width: 440px;
+  --am-component-window-dialog-height: 702px;
+  --am-component-window-page-width: 960px;
+  --am-component-window-page-height: 620px;
+  --am-component-window-home-width: 820px;
+  --am-component-window-home-height: 690px;
+  --am-component-window-stage-width: 900px;
+  --am-component-window-stage-height: 720px;
   --am-motion-fade-duration: 100ms;
   --am-motion-fade-delay: 0ms;
   --am-motion-slide-duration: 250ms;

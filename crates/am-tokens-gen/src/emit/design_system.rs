@@ -349,6 +349,7 @@ fn listed_families(base: &Contexts) -> Vec<Family> {
         })
         .collect();
     let (durations, easings) = motion(set);
+    let (windows, layout) = single(set, "component").into_iter().partition(|t: &Listed| t.name.contains("window-"));
     vec![
         Family {
             key: "spacing",
@@ -363,7 +364,8 @@ fn listed_families(base: &Contexts) -> Vec<Family> {
             note: Some("What is drawn into a picture or a video, beside its colours; the same in every theme."),
             tokens: single(set, "ink"),
         },
-        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: single(set, "component") },
+        Family { key: "layout", note: Some("Fixed sizes of shared app chrome."), tokens: layout },
+        Family { key: "window", note: Some("The first size of a desktop window, by what it is for."), tokens: windows },
         Family {
             key: "duration",
             note: Some("Every duration is 0ms under prefers-reduced-motion."),
