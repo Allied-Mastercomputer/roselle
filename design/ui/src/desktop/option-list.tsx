@@ -17,7 +17,8 @@ export function OptionList({ label, children }: { readonly label: string; readon
 
 /**
  * One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end.
- * Pressing anywhere on the row works the control. `warning` says the detail needs a look.
+ * Pressing anywhere on the row works the control. `warning` says the detail needs a look. A `disabled` one cannot be
+ * chosen now, and its detail says why; the control is disabled with it.
  */
 export function OptionRow({
   icon,
@@ -25,6 +26,7 @@ export function OptionRow({
   detail,
   value,
   warning = false,
+  disabled = false,
   control,
 }: {
   readonly icon?: ReactNode;
@@ -32,13 +34,17 @@ export function OptionRow({
   readonly detail?: string;
   readonly value?: string;
   readonly warning?: boolean;
+  readonly disabled?: boolean;
   /** A `Switch`, a `Select` or a `Button`. */
   readonly control: ReactNode;
 }) {
   return (
     <label
       data-slot="option-row"
-      className="flex min-h-control-lg cursor-pointer items-center gap-stack-gap border-t border-line-subtle px-inset-wide py-inset transition-colors ease-fade hover:bg-surface-hover"
+      className={cn(
+        "flex min-h-control-lg items-center gap-stack-gap border-t border-line-subtle px-inset-wide py-inset transition-colors ease-fade",
+        disabled ? "cursor-default" : "cursor-pointer hover:bg-surface-hover",
+      )}
     >
       {icon !== undefined && (
         <span aria-hidden className="flex shrink-0 text-text-secondary [&_svg]:size-icon">
@@ -46,7 +52,7 @@ export function OptionRow({
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-label-13-strong text-text-primary">{label}</span>
+        <span className={cn("truncate text-label-13-strong", disabled ? "text-text-tertiary" : "text-text-primary")}>{label}</span>
         {detail !== undefined && (
           <span className={cn("text-copy-13", warning ? "text-status-warning-fg" : "text-text-secondary")}>{detail}</span>
         )}

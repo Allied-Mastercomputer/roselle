@@ -446,7 +446,8 @@ export declare function OptionList(props: OptionListProps): React.JSX.Element;
 
 /**
  * One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end.
- * Pressing anywhere on the row works the control. `warning` says the detail needs a look.
+ * Pressing anywhere on the row works the control. `warning` says the detail needs a look. A `disabled` one cannot be
+ * chosen now, and its detail says why; the control is disabled with it.
  */
 export interface OptionRowProps {
   icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
@@ -457,6 +458,10 @@ export interface OptionRowProps {
    * @default false
    */
   warning?: boolean;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
   /**
    * A `Switch`, a `Select` or a `Button`.
    */

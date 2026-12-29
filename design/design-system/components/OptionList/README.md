@@ -15,7 +15,7 @@ Settings that belong together, one `OptionRow` each, in one frame.
 
 ### OptionRow
 
-One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end. Pressing anywhere on the row works the control. `warning` says the detail needs a look. `OptionRow` takes the props below.
+One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end. Pressing anywhere on the row works the control. `warning` says the detail needs a look. A `disabled` one cannot be chosen now, and its detail says why; the control is disabled with it. `OptionRow` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -24,6 +24,7 @@ One setting: its icon and name, a `detail` under it, what it is set to in `value
 | `detail` | `string` |  |  |
 | `value` | `string` |  |  |
 | `warning` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` |  |
 | `control` (required) | `ReactNode` |  | A `Switch`, a `Select` or a `Button`. |
 
 ## Preview

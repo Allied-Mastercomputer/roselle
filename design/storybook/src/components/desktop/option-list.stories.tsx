@@ -25,6 +25,7 @@ export const Values: StoryObj = {
     <div className="max-w-dialog-width">
       <OptionList label="Shortcuts">
         <OptionRow label="Capture" detail="An area, a window or a screen" control={<Button variant="secondary">Ctrl + Shift + 1</Button>} />
+        <OptionRow disabled label="Record a tab" detail="No browser is open" control={<Button variant="secondary" disabled>None</Button>} />
         <OptionRow warning label="Hide keys" detail="Another app uses it" control={<Button variant="secondary">Ctrl + Shift + K</Button>} />
       </OptionList>
     </div>
