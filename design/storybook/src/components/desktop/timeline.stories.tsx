@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CameraIcon, MicIcon, MonitorIcon, ZoomInIcon } from "@allied/ui/icons";
 import { useState } from "react";
-import { Timeline, TimelineBlock, TimelineRow, TimelineWave } from "@allied/ui/desktop/timeline";
+import { Timeline, TimelineBlock, TimelineRow, TimelineRuler, TimelineWave } from "@allied/ui/desktop/timeline";
 
 const meta: Meta = { title: "Desktop/Timeline", component: Timeline };
 export default meta;
@@ -11,7 +11,9 @@ const levels = Array.from({ length: 96 }, (_, index) => Math.abs(Math.sin(index 
 const frames = [0, 1, 2, 3, 4, 5].map((frame) => <span key={frame} className="border-r border-line-subtle bg-surface-active" />);
 
 function Recording() {
-  const [picked, setPicked] = useState("First part");
+  const [picked, setPicked] = useState("2×");
+  const [position, setPosition] = useState(52);
+  const [zoom, setZoom] = useState<[number, number]>([20, 43]);
   const block = (label: string, start: number, end: number) => ({
     label,
     start,
@@ -23,13 +25,21 @@ function Recording() {
     },
   });
   return (
-    <Timeline label="Recording" length={length} position={52}>
+    <Timeline label="Recording" length={length} position={position}>
+      <TimelineRuler
+        label="Moment shown"
+        length={length}
+        position={position}
+        ticks={[0, 30, 60, 90, 120].map((at) => ({ at, label: `${String(Math.floor(at / 60))}:${String(at % 60).padStart(2, "0")}` }))}
+        marks={[{ at: 58, label: "Error shows" }]}
+        onSeek={setPosition}
+      />
       <TimelineRow icon={<MonitorIcon aria-hidden />} label="Screen" tall>
         <TimelineBlock {...block("First part", 0, 95)} media={frames} />
         <TimelineBlock {...block("Second part", 96, 144)} media={frames} />
       </TimelineRow>
       <TimelineRow icon={<ZoomInIcon aria-hidden />} label="Zoom">
-        <TimelineBlock {...block("2×", 20, 43)} tone="info" />
+        <TimelineBlock {...block("2×", ...zoom)} tone="info" onRangeChange={setZoom} />
       </TimelineRow>
       <TimelineRow icon={<CameraIcon aria-hidden />} label="Camera">
         <TimelineBlock {...block("Lower left", 0, 58)} tone="success" />
@@ -41,5 +51,5 @@ function Recording() {
   );
 }
 
-/** A recording in two parts, with a zoom, the camera and a voice. */
+/** A recording in two parts, with a zoom to drag, the camera and a voice. */
 export const Default: StoryObj = { render: () => <Recording /> };
