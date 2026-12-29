@@ -26,12 +26,14 @@ A row of controls along an edge of a window: under the title for what changes th
 
 ### WindowNav
 
-The places of a window, one under the other along its side. `WindowNav` takes the props below.
+The places of a window, one under the other along its side, in groups if some have a `heading`. `start` stands above them, such as the sign of the app, and `end` holds the places that belong at the bottom, such as the settings. `WindowNav` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` (required) | `string` |  | What the places are, for assistive technology. |
-| `items` (required) | `readonly { readonly value: Value; readonly label: string; }[]` |  |  |
+| `items` (required) | `readonly WindowPlace<Value>[]` |  |  |
+| `start` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `end` | `readonly WindowPlace<Value>[]` | `[]` |  |
 | `value` (required) | `Value` |  |  |
 | `onValueChange` (required) | `(value: Value) => void` |  |  |
 
@@ -69,6 +71,10 @@ The picture on a `WindowStage`, as large as it gets in the shape of a screen. `S
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `children` (required) | `React.ReactNode` |  |  |
+
+## Helpers
+
+- `WindowPlace`: 
 
 ## Preview
 

@@ -15,7 +15,7 @@ use allied_gpui::{
     SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling, Swatches, Switch,
     ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave,
     TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus,
-    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage,
+    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -228,7 +228,15 @@ impl Render for Gallery {
                     .flex()
                     .flex_1()
                     .min_h_0()
-                    .child(WindowNav::new(["Hotkeys", "Files", "General"], 0, |_, _, _| {}))
+                    .child(WindowNav::new(
+                        [
+                            WindowPlace::new("Hotkeys").icon(Icon::Keys).heading("Work"),
+                            WindowPlace::new("Files").icon(Icon::Folder),
+                            WindowPlace::new("General").icon(Icon::Settings2).at_end(),
+                        ],
+                        0,
+                        |_, _, _| {},
+                    ))
                     .child(body),
             )
             .child(WindowBar::bottom().child("2 selected").end(Button::new("copy", "Copy").icon(Icon::Copy)))

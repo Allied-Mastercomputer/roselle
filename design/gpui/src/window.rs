@@ -211,21 +211,70 @@ impl RenderOnce for WindowBar {
     }
 }
 
-/// The places of a window, one under the other.
+/// One place of a `WindowNav`. A name alone makes one, too.
+pub struct WindowPlace {
+    label: SharedString,
+    icon: Option<Icon>,
+    heading: Option<SharedString>,
+    at_end: bool,
+}
+
+impl WindowPlace {
+    pub fn new(label: impl Into<SharedString>) -> Self {
+        Self { label: label.into(), icon: None, heading: None, at_end: false }
+    }
+
+    pub fn icon(mut self, icon: Icon) -> Self {
+        self.icon = Some(icon);
+        self
+    }
+
+    /// Starts a group of places, under this title.
+    pub fn heading(mut self, heading: impl Into<SharedString>) -> Self {
+        self.heading = Some(heading.into());
+        self
+    }
+
+    /// From here on the places stand at the bottom, as the settings do.
+    pub fn at_end(mut self) -> Self {
+        self.at_end = true;
+        self
+    }
+}
+
+impl<T: Into<SharedString>> From<T> for WindowPlace {
+    fn from(label: T) -> Self {
+        Self::new(label)
+    }
+}
+
+/// The places of a window, one under the other along its side.
 #[derive(IntoElement)]
 pub struct WindowNav {
-    items: Vec<SharedString>,
+    items: Vec<WindowPlace>,
+    start: Option<AnyElement>,
     chosen: usize,
     change: Change<usize>,
 }
 
 impl WindowNav {
     pub fn new(
-        items: impl IntoIterator<Item = impl Into<SharedString>>,
+        items: impl IntoIterator<Item = impl Into<WindowPlace>>,
         chosen: usize,
         change: impl Fn(&usize, &mut Window, &mut App) + 'static,
     ) -> Self {
-        Self { items: items.into_iter().map(Into::into).collect(), chosen, change: std::rc::Rc::new(change) }
+        Self {
+            items: items.into_iter().map(Into::into).collect(),
+            start: None,
+            chosen,
+            change: std::rc::Rc::new(change),
+        }
+    }
+
+    /// Stands above the places, such as the sign of the app.
+    pub fn start(mut self, start: impl IntoElement) -> Self {
+        self.start = Some(start.into_any_element());
+        self
     }
 }
 
@@ -233,6 +282,47 @@ impl RenderOnce for WindowNav {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
         let (c, d) = (&look.color, &look.density);
+        let title = |text| {
+            div()
+                .px(d.control_padding)
+                .pt(d.inset_wide)
+                .pb(d.inset_tight)
+                .text(&look.text.label_12)
+                .text_color(c.text_tertiary)
+                .child(text)
+        };
+        let mut rows = Vec::new();
+        for (i, place) in self.items.into_iter().enumerate() {
+            let (on, change, label) = (i == self.chosen, self.change.clone(), place.label);
+            let words = if on { c.text_primary } else { c.text_secondary };
+            if place.at_end {
+                rows.push(div().flex_1().into_any_element());
+            }
+            rows.extend(place.heading.map(|text: SharedString| title(text).into_any_element()));
+            rows.push(
+                div()
+                    .id(ElementId::from(("place", i)))
+                    .debug_selector(|| label.to_string())
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .gap(d.row_gap)
+                    .h(d.control_height)
+                    .px(d.control_padding)
+                    .rounded(look.radius.control)
+                    .text(&look.text.label_13)
+                    .text_color(words)
+                    .when(on, |s| s.bg(c.surface_active))
+                    .when(!on, |s| s.hover(|s| s.bg(c.surface_hover).text_color(c.text_primary)))
+                    .cursor_pointer()
+                    .tab_index(0)
+                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+                    .children(place.icon.map(|icon| icon.draw(d.icon, words)))
+                    .child(div().min_w_0().truncate().child(label))
+                    .on_click(move |_: &ClickEvent, window, cx| change(&i, window, cx))
+                    .into_any_element(),
+            );
+        }
         div()
             .flex()
             .flex_col()
@@ -242,28 +332,11 @@ impl RenderOnce for WindowNav {
             .p(d.inset_wide)
             .border_r(look.border.default)
             .border_color(c.line_subtle)
-            .children(self.items.into_iter().enumerate().map(|(i, item)| {
-                let (on, change) = (i == self.chosen, self.change.clone());
-                div()
-                    .id(ElementId::from(("place", i)))
-                    .debug_selector(|| item.to_string())
-                    .flex()
-                    .items_center()
-                    .h(d.control_height)
-                    .px(d.control_padding)
-                    .rounded(look.radius.control)
-                    .text(&look.text.label_13)
-                    .text_color(if on { c.text_primary } else { c.text_secondary })
-                    .when(on, |s| s.bg(c.surface_active))
-                    .when(!on, |s| s.hover(|s| s.bg(c.surface_hover).text_color(c.text_primary)))
-                    .cursor_pointer()
-                    .tab_index(0)
-                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
-                    .child(item)
-                    .on_click(move |_: &ClickEvent, window, cx| change(&i, window, cx))
-            }))
+            .children(self.start)
+            .children(rows)
     }
 }
+
 /// The side of a window a panel stands on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PanelSide {

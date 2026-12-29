@@ -10,8 +10,8 @@ export default meta;
 export const WithBars: StoryObj = {
   render: () => (
     <div className="max-w-page-narrow">
-      <WindowFrame label="Join pictures">
-        <TitleBar title="Join pictures" closeLabel="Close" onClose={() => undefined} />
+      <WindowFrame label="Two pictures">
+        <TitleBar title="Two pictures" closeLabel="Close" onClose={() => undefined} />
         <WindowBar end={<Button variant="secondary">Add</Button>}>
           <span className="text-copy-13 text-text-secondary">2 pictures</span>
         </WindowBar>

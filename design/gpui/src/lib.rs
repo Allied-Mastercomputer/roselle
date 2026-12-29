@@ -67,7 +67,7 @@ pub use timeline::{
 pub use toast::Toast;
 pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus};
 pub use trim::{TrimMove, TrimStrip};
-pub use window::{PanelSide, TitleBar, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage};
+pub use window::{PanelSide, TitleBar, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage};
 pub use write::WordsField;
 
 /// What a press does.

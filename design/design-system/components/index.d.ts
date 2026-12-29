@@ -1081,15 +1081,23 @@ export interface WindowBarProps {
 }
 export declare function WindowBar(props: WindowBarProps): React.JSX.Element;
 
+export declare const WindowPlace: any;
+
 /**
- * The places of a window, one under the other along its side.
+ * The places of a window, one under the other along its side, in groups if some have a `heading`. `start` stands above
+ * them, such as the sign of the app, and `end` holds the places that belong at the bottom, such as the settings.
  */
 export interface WindowNavProps {
   /**
    * What the places are, for assistive technology.
    */
   label: string;
-  items: readonly { readonly value: Value; readonly label: string; }[];
+  items: readonly WindowPlace<Value>[];
+  start?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * @default []
+   */
+  end?: readonly WindowPlace<Value>[];
   value: Value;
   onValueChange: (value: Value) => void;
 }

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";
 
@@ -54,41 +54,63 @@ export function WindowBar({
   );
 }
 
-/** The places of a window, one under the other along its side. */
+export interface WindowPlace<Value extends string> {
+  readonly value: Value;
+  readonly label: string;
+  readonly icon?: ReactNode;
+  /** Starts a group of places, under this title. */
+  readonly heading?: string;
+}
+
+/**
+ * The places of a window, one under the other along its side, in groups if some have a `heading`. `start` stands above
+ * them, such as the sign of the app, and `end` holds the places that belong at the bottom, such as the settings.
+ */
 export function WindowNav<Value extends string>({
   label,
   items,
+  start,
+  end = [],
   value,
   onValueChange,
 }: {
   /** What the places are, for assistive technology. */
   readonly label: string;
-  readonly items: readonly { readonly value: Value; readonly label: string }[];
+  readonly items: readonly WindowPlace<Value>[];
+  readonly start?: ReactNode;
+  readonly end?: readonly WindowPlace<Value>[];
   readonly value: Value;
   readonly onValueChange: (value: Value) => void;
 }) {
+  const place = (item: WindowPlace<Value>) => (
+    <Fragment key={item.value}>
+      {item.heading !== undefined && <span className="px-control-padding pt-inset-wide pb-inset-tight text-label-12 text-text-tertiary">{item.heading}</span>}
+      <button
+        type="button"
+        aria-current={item.value === value ? "page" : undefined}
+        onClick={() => {
+          onValueChange(item.value);
+        }}
+        className={cn(
+          focusRing,
+          "flex h-control-height shrink-0 items-center gap-row-gap rounded-control px-control-padding text-left text-label-13 text-text-secondary transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary aria-[current=page]:bg-surface-active aria-[current=page]:text-text-primary [&_svg]:size-icon [&_svg]:shrink-0",
+        )}
+      >
+        {item.icon}
+        <span className="truncate">{item.label}</span>
+      </button>
+    </Fragment>
+  );
   return (
     <nav
       aria-label={label}
       data-slot="window-nav"
-      className="flex w-column-wide shrink-0 flex-col gap-inline-gap border-r border-line-subtle p-inset-wide"
+      className="flex w-column-wide shrink-0 flex-col gap-inline-gap overflow-y-auto border-r border-line-subtle p-inset-wide"
     >
-      {items.map((item) => (
-        <button
-          key={item.value}
-          type="button"
-          aria-current={item.value === value ? "page" : undefined}
-          onClick={() => {
-            onValueChange(item.value);
-          }}
-          className={cn(
-            focusRing,
-            "flex h-control-height items-center rounded-control px-control-padding text-left text-label-13 text-text-secondary transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary aria-[current=page]:bg-surface-active aria-[current=page]:text-text-primary",
-          )}
-        >
-          {item.label}
-        </button>
-      ))}
+      {start}
+      {items.map(place)}
+      {end.length > 0 && <span className="flex-1" />}
+      {end.map(place)}
     </nav>
   );
 }
