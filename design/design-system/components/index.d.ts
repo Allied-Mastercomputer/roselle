@@ -683,19 +683,22 @@ export declare function SwatchPicker(props: SwatchPickerProps): React.JSX.Elemen
 
 /**
  * A recording laid out over its `length`, one `TimelineRow` per part of it, with the line of the moment that is shown
- * at `position`. Both are in the same unit, as are the blocks.
+ * at `position`. Both are in the same unit, as are the blocks. `over` holds what goes through all rows: `TimelineMark`s
+ * and a `TimelineGuide`. To show a stretch of a long recording, take its start away from every place and give its length.
  */
 export interface TimelineProps {
   label: string;
   length: number;
   position: number;
+  over?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   children: React.ReactNode;
 }
 export declare function Timeline(props: TimelineProps): React.JSX.Element;
 
 /**
  * The times over the rows, first in a `Timeline`: pressing or dragging along it shows that moment, and so do the arrow
- * keys, one `step` at a time. A mark is a moment to come back to, with its name as a tooltip.
+ * keys, one `step` at a time, or ten with Shift. It tells where the pointer is and whether Alt is held (`free`); the app
+ * answers with the `position`, which may hold at something near. `aside` stands before the times.
  */
 export interface TimelineRulerProps {
   /**
@@ -709,13 +712,45 @@ export interface TimelineRulerProps {
    */
   step?: number;
   ticks: readonly { readonly at: number; readonly label: string; }[];
-  /**
-   * @default []
-   */
-  marks?: readonly { readonly at: number; readonly label: string; }[];
-  onSeek: (position: number) => void;
+  aside?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onSeek: (position: number, free: boolean) => void;
 }
 export declare function TimelineRuler(props: TimelineRulerProps): React.JSX.Element;
+
+/**
+ * One moment to come back to, in `over`: a small flag on the times and a thin line through all rows. Its name is the
+ * tooltip, and stands beside the flag while it is `selected`. Marks too near to be told apart are one, with their `count`.
+ */
+export interface TimelineMarkProps {
+  at: number;
+  length: number;
+  label: string;
+  /**
+   * @default 1
+   */
+  count?: number;
+  /**
+   * @default false
+   */
+  selected?: boolean;
+  onSelect: () => void;
+}
+export declare function TimelineMark(props: TimelineMarkProps): React.JSX.Element;
+
+/**
+ * Where something stands while it is dragged, in `over`: a line through all rows with the time in `label`. It is thin
+ * and quiet while the thing moves freely, and in the accent once it is `caught` by something near.
+ */
+export interface TimelineGuideProps {
+  at: number;
+  length: number;
+  label: string;
+  /**
+   * @default false
+   */
+  caught?: boolean;
+}
+export declare function TimelineGuide(props: TimelineGuideProps): React.JSX.Element;
 
 /**
  * One part of the recording: its icon and name, then what happens in it. `tall` is for the recording itself.
@@ -732,14 +767,25 @@ export interface TimelineRowProps {
 export declare function TimelineRow(props: TimelineRowProps): React.JSX.Element;
 
 /**
+ * What of a block is moved, and whether it should not hold at anything near (`free`, while Alt is held).
+ */
+export declare const TimelineMove: any;
+
+/**
  * A stretch of a row, from `start` to `end` of the `length`: a clip with its frames in `media`, or a block with its
- * words. With `onRangeChange` it is dragged to another time, and by its ends made longer or shorter; the
- * arrow keys do the same, with Shift for its end. A `fixed` one, such as a clip, moves only at its ends.
+ * words. With `onRangeChange` it is dragged to another time, and by its ends made longer or shorter; the arrow keys move
+ * the block or the end that has the focus by one `step`, or ten with Shift. It tells where the pointer has it, and the
+ * app answers with the place it takes. Only what is inside the timeline is drawn, and an end outside it has no handle.
+ * A `fixed` one, such as a clip, moves only at its ends.
  */
 export interface TimelineBlockProps {
   start: number;
   end: number;
   length: number;
+  /**
+   * @default 1
+   */
+  step?: number;
   label: string;
   /**
    * What kind of block it is, before its words.
@@ -762,8 +808,21 @@ export interface TimelineBlockProps {
    * @default false
    */
   fixed?: boolean;
+  /**
+   * The names of the two ends, for assistive technology.
+   * @default "Start"
+   */
+  startLabel?: string;
+  /**
+   * @default "End"
+   */
+  endLabel?: string;
   onSelect: () => void;
-  onRangeChange?: (range: [number, number]) => void;
+  onRangeChange?: (range: [number, number], move: TimelineMove) => void;
+  /**
+   * It was let go, by the pointer or the keys.
+   */
+  onRangeEnd?: () => void;
 }
 export declare function TimelineBlock(props: TimelineBlockProps): React.JSX.Element;
 
@@ -900,7 +959,9 @@ export declare function ToolButton(props: ToolButtonProps): React.JSX.Element;
 
 /**
  * A recording laid out as a strip of its frames (`media`), with a handle at each end that cuts it: what falls outside
- * the two is dimmed. The arrow keys move a handle by one `step`.
+ * the two is dimmed. The arrow keys move a handle by one `step`, or ten with Shift. It tells where the pointer has a
+ * handle and whether Alt is held (`free`); the app answers with the `value`, which may hold at something near, and with
+ * the `guide`: the time where the handle is, and whether it is `caught`.
  */
 export interface TrimStripProps {
   media: ReactNode;
@@ -921,12 +982,17 @@ export interface TrimStripProps {
    * Where the kept part starts and ends.
    */
   value: readonly [number, number];
+  guide?: { readonly at: number; readonly label: string; readonly caught?: boolean; };
   /**
    * The names of the two handles, for assistive technology.
    */
   startLabel: string;
   endLabel: string;
-  onValueChange: (value: [number, number]) => void;
+  onValueChange: (value: [number, number], free: boolean) => void;
+  /**
+   * The handle was let go.
+   */
+  onValueEnd?: () => void;
 }
 export declare function TrimStrip(props: TrimStripProps): React.JSX.Element;
 

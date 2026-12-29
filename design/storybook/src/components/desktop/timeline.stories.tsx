@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CameraIcon, MicIcon, MonitorIcon, ZoomInIcon } from "@allied/ui/icons";
 import { useState } from "react";
-import { Timeline, TimelineBlock, TimelineRow, TimelineRuler, TimelineWave } from "@allied/ui/desktop/timeline";
+import { Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave } from "@allied/ui/desktop/timeline";
 
 const meta: Meta = { title: "Desktop/Timeline", component: Timeline };
 export default meta;
@@ -14,6 +14,8 @@ function Recording() {
   const [picked, setPicked] = useState("2×");
   const [position, setPosition] = useState(52);
   const [zoom, setZoom] = useState<[number, number]>([20, 43]);
+  const [guide, setGuide] = useState<number>();
+  const near = (at: number, free: boolean) => (!free && Math.abs(at - 58) < 1.5 ? 58 : at);
   const block = (label: string, start: number, end: number) => ({
     label,
     start,
@@ -25,13 +27,12 @@ function Recording() {
     },
   });
   return (
-    <Timeline label="Recording" length={length} position={position}>
+    <Timeline label="Recording" length={length} position={position} over={<><TimelineMark at={58} length={length} label="Error shows" onSelect={() => undefined} /><TimelineMark at={101} length={length} label="Three marks" count={3} onSelect={() => undefined} />{guide !== undefined && <TimelineGuide at={guide} length={length} label={guide.toFixed(1)} caught={guide === 58} />}</>}>
       <TimelineRuler
         label="Moment shown"
         length={length}
         position={position}
         ticks={[0, 30, 60, 90, 120].map((at) => ({ at, label: `${String(Math.floor(at / 60))}:${String(at % 60).padStart(2, "0")}` }))}
-        marks={[{ at: 58, label: "Error shows" }]}
         onSeek={setPosition}
       />
       <TimelineRow icon={<MonitorIcon aria-hidden />} label="Screen" tall>
@@ -39,7 +40,15 @@ function Recording() {
         <TimelineBlock {...block("Second part", 96, 144)} media={frames} />
       </TimelineRow>
       <TimelineRow icon={<ZoomInIcon aria-hidden />} label="Zoom">
-        <TimelineBlock {...block("2×", ...zoom)} tone="info" onRangeChange={setZoom} />
+        <TimelineBlock {...block("2×", ...zoom)} tone="info" onRangeChange={([from, to], { grip, free }) => {
+            const end = grip === "start" ? to : near(to, free);
+            setZoom([grip === "all" ? from + end - to : from, end]);
+            setGuide(grip === "start" ? from : end);
+          }}
+          onRangeEnd={() => {
+            setGuide(undefined);
+          }}
+        />
       </TimelineRow>
       <TimelineRow icon={<CameraIcon aria-hidden />} label="Camera">
         <TimelineBlock {...block("Lower left", 0, 58)} tone="success" />
