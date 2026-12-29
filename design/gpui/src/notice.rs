@@ -355,15 +355,22 @@ impl NoteTone {
 pub struct Note {
     text: SharedString,
     tone: NoteTone,
+    action: Option<AnyElement>,
 }
 
 impl Note {
     pub fn new(text: impl Into<SharedString>) -> Self {
-        Self { text: text.into(), tone: NoteTone::default() }
+        Self { text: text.into(), tone: NoteTone::default(), action: None }
     }
 
     pub fn tone(mut self, tone: NoteTone) -> Self {
         self.tone = tone;
+        self
+    }
+
+    /// What can be done about it, at its end.
+    pub fn action(mut self, action: impl IntoElement) -> Self {
+        self.action = Some(action.into_any_element());
         self
     }
 }
@@ -387,5 +394,6 @@ impl RenderOnce for Note {
             .text_color(text)
             .child(self.tone.icon().draw(d.icon, text))
             .child(div().flex_1().min_w_0().child(self.text))
+            .children(self.action)
     }
 }

@@ -7,7 +7,7 @@ use gpui_kit::{
 
 use am_tokens::window::RATIO;
 
-use super::{Act, Badge, Icon, Look, Styling};
+use super::{Act, Badge, Change, Icon, Look, Styling};
 
 /// Draws a picture with corners of the given radius: GPUI cuts what is inside a frame along a straight edge, so the
 /// picture rounds itself, as in `|corner| img(path).size_full().rounded(corner).into_any_element()`.
@@ -22,9 +22,19 @@ pub struct MediaTile {
     badge: Option<Badge>,
     title: SharedString,
     detail: Option<SharedString>,
-    selected: bool,
+    state: TileState,
+    pale: bool,
     open: Option<Act>,
+    point: Option<Change<bool>>,
     act: Act,
+}
+
+/// How a tile stands.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum TileState {
+    Plain,
+    Selected,
+    Disabled,
 }
 
 impl MediaTile {
@@ -43,8 +53,10 @@ impl MediaTile {
             badge: None,
             title: title.into(),
             detail: None,
-            selected: false,
+            state: TileState::Plain,
+            pale: false,
             open: None,
+            point: None,
             act,
         }
     }
@@ -66,7 +78,24 @@ impl MediaTile {
     }
 
     pub fn selected(mut self, selected: bool) -> Self {
-        self.selected = selected;
+        self.state = if selected { TileState::Selected } else { TileState::Plain };
+        self
+    }
+
+    /// What it shows is switched off: the picture steps back, and it can still be pressed.
+    pub fn pale(mut self, pale: bool) -> Self {
+        self.pale = pale;
+        self
+    }
+
+    pub fn disabled(mut self) -> Self {
+        self.state = TileState::Disabled;
+        self
+    }
+
+    /// Told when the pointer comes and goes, as for a picture that moves only then.
+    pub fn on_point(mut self, change: impl Fn(&bool, &mut Window, &mut App) + 'static) -> Self {
+        self.point = Some(std::rc::Rc::new(change));
         self
     }
 
@@ -81,8 +110,11 @@ impl RenderOnce for MediaTile {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
         let (c, d, act, open) = (&look.color, &look.density, self.act, self.open);
-        let (line, color) =
-            if self.selected { (look.border.focus, c.accent_default) } else { (look.border.default, c.line_strong) };
+        let (line, color) = if self.state == TileState::Selected {
+            (look.border.focus, c.accent_default)
+        } else {
+            (look.border.default, c.line_strong)
+        };
         let tick = div()
             .absolute()
             .top(d.inset)
@@ -101,15 +133,21 @@ impl RenderOnce for MediaTile {
             .flex_col()
             .min_w_0()
             .gap(d.inline_gap)
-            .cursor_pointer()
-            .tab_index(0)
+            .rounded(look.radius.control_lg)
             .child(
                 div()
                     .relative()
                     .w_full()
                     .overflow_hidden()
                     .rounded(look.radius.control_lg)
-                    .child(div().w_full().aspect_ratio(RATIO.media_ratio).child((self.media)(look.radius.control_lg)))
+                    .bg(c.surface_sunken)
+                    .child(
+                        div()
+                            .w_full()
+                            .aspect_ratio(RATIO.media_ratio)
+                            .when(self.pale, |s| s.opacity(look.opacity.disabled))
+                            .child((self.media)(look.radius.control_lg)),
+                    )
                     .child(
                         div()
                             .absolute()
@@ -125,7 +163,7 @@ impl RenderOnce for MediaTile {
                             .map(|tag| div().absolute().bottom(d.inset).left(d.inset).child(Badge::new(tag).small())),
                     )
                     .children(self.badge.map(|badge| div().absolute().top(d.inset).left(d.inset).child(badge)))
-                    .when(self.selected, |s| s.child(tick)),
+                    .when(self.state == TileState::Selected, |s| s.child(tick)),
             )
             .child(
                 div().w_full().truncate().text(&look.text.label_13_strong).text_color(c.text_primary).child(self.title),
@@ -133,9 +171,18 @@ impl RenderOnce for MediaTile {
             .children(self.detail.map(|text| {
                 div().w_full().truncate().text(&look.text.copy_13).text_color(c.text_secondary).child(text)
             }))
-            .on_click(move |event: &ClickEvent, window, cx| match &open {
-                Some(open) if event.click_count() > 1 => open(window, cx),
-                _ => act(window, cx),
+            .map(|s| {
+                if self.state == TileState::Disabled {
+                    return s.opacity(look.opacity.disabled);
+                }
+                s.cursor_pointer()
+                    .tab_index(0)
+                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+                    .when_some(self.point, |s, point| s.on_hover(move |over, window, cx| point(over, window, cx)))
+                    .on_click(move |event: &ClickEvent, window, cx| match &open {
+                        Some(open) if event.click_count() > 1 => open(window, cx),
+                        _ => act(window, cx),
+                    })
             })
     }
 }

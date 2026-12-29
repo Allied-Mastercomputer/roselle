@@ -62,7 +62,7 @@ One act has one icon in every app.
 | more | `ellipsis` | `ellipsis-vertical` |
 | share | `share` | `share-2` |
 
-## The set (176)
+## The set (178)
 
 | Icon | Solid | Off |
 |---|---|---|
@@ -91,6 +91,7 @@ One act has one icon in every app.
 | `bug` | yes |  |
 | `calendar` | yes |  |
 | `camera` | yes | yes |
+| `cat` | yes |  |
 | `check` |  |  |
 | `chevron-down` |  |  |
 | `chevron-left` |  |  |
@@ -187,6 +188,7 @@ One act has one icon in every app.
 | `panel-top` | yes |  |
 | `paperclip` |  |  |
 | `pause` | yes |  |
+| `paw-print` |  |  |
 | `pencil` | yes | yes |
 | `phone` | yes |  |
 | `pin` | yes | yes |

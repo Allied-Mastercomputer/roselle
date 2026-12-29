@@ -276,5 +276,8 @@
   "shrink.line": 57618,
   "square-axis-dashed-horizontal.line": 57619,
   "flip-vertical.line": 57620,
-  "ruler.line": 57621
+  "ruler.line": 57621,
+  "cat.line": 57622,
+  "cat.solid": 57623,
+  "paw-print.line": 57624
 }

@@ -1,4 +1,5 @@
 import { Chip } from "../shared/chip";
+import { cn } from "../shared/cn";
 import { Slider } from "../shared/slider";
 
 /**
@@ -13,6 +14,7 @@ export function SliderRow({
   step = 1,
   shown,
   automatic,
+  disabled = false,
   onValueChange,
 }: {
   readonly label: string;
@@ -23,11 +25,13 @@ export function SliderRow({
   /** The value in words, as in "38 %". */
   readonly shown: string;
   readonly automatic?: { readonly label: string; readonly on: boolean; readonly onChange: (on: boolean) => void };
+  /** It has no effect now, such as while what it belongs to is off. */
+  readonly disabled?: boolean;
   readonly onValueChange: (value: number) => void;
 }) {
   return (
     <div data-slot="slider-row" className="flex flex-col gap-row-gap">
-      <div className="flex min-h-control-sm items-center gap-row-gap">
+      <div className={cn("flex min-h-control-sm items-center gap-row-gap", disabled && "opacity-disabled")}>
         <span className="min-w-0 flex-1 truncate text-label-13-strong text-text-primary">{label}</span>
         <span className="text-label-13 text-text-secondary tabular-nums">{shown}</span>
         {automatic && (
@@ -42,6 +46,7 @@ export function SliderRow({
         max={max}
         step={step}
         value={[value]}
+        disabled={disabled}
         onValueChange={([next = value]) => {
           onValueChange(next);
         }}

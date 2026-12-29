@@ -2,7 +2,7 @@
 
 /** The keyboard focus ring of a control. */
 export const focusRing =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-line-focus";
 
 /**
  * The border and focus of a text field: a hairline like every other, stronger under the pointer, that turns to

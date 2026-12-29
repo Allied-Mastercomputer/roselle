@@ -300,8 +300,21 @@ export interface MediaTileProps {
   title: string;
   detail?: string;
   selected?: boolean;
+  /**
+   * What it shows is switched off: the picture steps back, and it can still be pressed.
+   * @default false
+   */
+  pale?: boolean;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
   onSelect: () => void;
   onOpen?: () => void;
+  /**
+   * Pointed at or reached by the keyboard, and left again, as for a picture that moves only then.
+   */
+  onPoint?: (over: boolean) => void;
 }
 export declare function MediaTile(props: MediaTileProps): React.JSX.Element;
 
@@ -609,6 +622,11 @@ export interface SliderRowProps {
    */
   shown: string;
   automatic?: { readonly label: string; readonly on: boolean; readonly onChange: (on: boolean) => void; };
+  /**
+   * It has no effect now, such as while what it belongs to is off.
+   * @default false
+   */
+  disabled?: boolean;
   onValueChange: (value: number) => void;
 }
 export declare function SliderRow(props: SliderRowProps): React.JSX.Element;
@@ -1407,7 +1425,7 @@ export declare const rowHolder: "relative [--rule-start:var(--am-mobile-margin-c
 /**
  * What a row that answers a tap adds: the pressed colour and the focus ring inside its edges.
  */
-export declare const rowPress: "cursor-pointer outline-none transition-colors ease-fade active:bg-surface-active focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-disabled has-disabled:pointer-events-none";
+export declare const rowPress: "cursor-pointer outline-none transition-colors ease-fade active:bg-surface-active focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-line-focus has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:-outline-offset-2 has-focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-disabled has-disabled:pointer-events-none";
 
 // switch-row
 
@@ -2136,6 +2154,10 @@ export declare const CameraSolidIcon: IconType;
 
 export declare const CameraOffIcon: IconType;
 
+export declare const CatIcon: IconType;
+
+export declare const CatSolidIcon: IconType;
+
 export declare const CheckIcon: IconType;
 
 export declare const ChevronDownIcon: IconType;
@@ -2443,6 +2465,8 @@ export declare const PaperclipIcon: IconType;
 export declare const PauseIcon: IconType;
 
 export declare const PauseSolidIcon: IconType;
+
+export declare const PawPrintIcon: IconType;
 
 export declare const PencilIcon: IconType;
 
@@ -3282,7 +3306,7 @@ export declare function StatusIcon(props: StatusIconProps): React.JSX.Element;
 /**
  * The keyboard focus ring of a control.
  */
-export declare const focusRing: "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
+export declare const focusRing: "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-line-focus";
 
 /**
  * The border and focus of a text field: a hairline like every other, stronger under the pointer, that turns to

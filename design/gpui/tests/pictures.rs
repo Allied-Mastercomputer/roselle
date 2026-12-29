@@ -149,15 +149,24 @@ impl Render for Gallery {
             ))
             .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}))
             .child(Progress(0.95, ProgressTone::Success))
-            .child(Note::new("Over 20 MB; it will be refused").tone(NoteTone::Warning))
+            .child(
+                Note::new("Over 20 MB; it will be refused")
+                    .tone(NoteTone::Warning)
+                    .action(Button::new("smaller", "Make it smaller").tone(Tone::Secondary).size(ButtonSize::Small)),
+            )
             .child(StepRow::new(1, &self.step, "What was done", "Remove").selected(true).on_remove(|_, _| {}))
             .child(
                 div()
                     .flex()
                     .gap(d.section_gap)
-                    .child(div().w(look.part.field_narrow).child(
-                        MediaTile::new("one", picture, "Empty cart", |_, _| {}).tag("PNG").detail("Today, 11:15"),
-                    ))
+                    .child(
+                        div().w(look.part.field_narrow).child(
+                            MediaTile::new("one", picture, "Empty cart", |_, _| {})
+                                .pale(true)
+                                .tag("PNG")
+                                .detail("Today, 11:15"),
+                        ),
+                    )
                     .child(div().w(look.part.field_narrow).child(
                         MediaTile::new("two", picture, "Error on ordering", |_, _| {}).tag("2:24").selected(true),
                     ))

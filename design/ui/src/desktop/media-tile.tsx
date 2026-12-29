@@ -16,8 +16,11 @@ export function MediaTile({
   title,
   detail,
   selected,
+  pale = false,
+  disabled = false,
   onSelect,
   onOpen,
+  onPoint,
 }: {
   readonly media: ReactNode;
   readonly tag?: string;
@@ -26,8 +29,13 @@ export function MediaTile({
   readonly title: string;
   readonly detail?: string;
   readonly selected?: boolean;
+  /** What it shows is switched off: the picture steps back, and it can still be pressed. */
+  readonly pale?: boolean;
+  readonly disabled?: boolean;
   readonly onSelect: () => void;
   readonly onOpen?: () => void;
+  /** Pointed at or reached by the keyboard, and left again, as for a picture that moves only then. */
+  readonly onPoint?: (over: boolean) => void;
 }) {
   return (
     <button
@@ -36,10 +44,30 @@ export function MediaTile({
       aria-pressed={selected}
       onClick={onSelect}
       onDoubleClick={onOpen}
-      className={cn(focusRing, "group/tile flex min-w-0 flex-col gap-inline-gap rounded-control-lg text-left")}
+      disabled={disabled}
+      {...(onPoint && {
+        onPointerEnter: () => {
+          onPoint(true);
+        },
+        onPointerLeave: () => {
+          onPoint(false);
+        },
+        onFocus: () => {
+          onPoint(true);
+        },
+        onBlur: () => {
+          onPoint(false);
+        },
+      })}
+      className={cn(
+        focusRing,
+        "group/tile flex min-w-0 flex-col gap-inline-gap rounded-control-lg text-left disabled:pointer-events-none disabled:opacity-disabled",
+      )}
     >
       <span className="relative block w-full overflow-hidden rounded-control-lg [&_img]:object-cover">
-        <span className="block aspect-(--am-component-media-ratio) w-full bg-surface-sunken text-text-tertiary [&>*]:size-full">{media}</span>
+        <span className="block aspect-(--am-component-media-ratio) w-full bg-surface-sunken text-text-tertiary [&>*]:size-full">
+          {pale ? <span className="block opacity-disabled">{media}</span> : media}
+        </span>
         <span
           aria-hidden
           className="absolute inset-0 rounded-control-lg border border-line-strong transition-colors ease-fade group-hover/tile:border-line-input group-aria-pressed/tile:border-2 group-aria-pressed/tile:border-accent-default"

@@ -4,7 +4,8 @@ use std::rc::Rc;
 
 use gpui_kit::{
     App, AppContext, Context, DragMoveEvent, ElementId, Empty, InteractiveElement, IntoElement, KeyDownEvent,
-    ParentElement, Render, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div, relative,
+    ParentElement, Render, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div,
+    prelude::FluentBuilder, relative,
 };
 
 use super::{Change, Chip, Look, Styling};
@@ -17,6 +18,7 @@ pub struct SliderRow {
     shown: SharedString,
     value: f32,
     automatic: Option<Chip>,
+    disabled: bool,
     change: Change<f32>,
 }
 
@@ -30,12 +32,26 @@ impl SliderRow {
         change: impl Fn(&f32, &mut Window, &mut App) + 'static,
     ) -> Self {
         let (id, label, shown) = (id.into(), label.into(), shown.into());
-        Self { id, label, shown, value: value.clamp(0.0, 1.0), automatic: None, change: Rc::new(change) }
+        Self {
+            id,
+            label,
+            shown,
+            value: value.clamp(0.0, 1.0),
+            automatic: None,
+            disabled: false,
+            change: Rc::new(change),
+        }
     }
 
     /// The device can also set it by itself; the app switches that off when the slider is moved.
     pub fn automatic(mut self, chip: Chip) -> Self {
         self.automatic = Some(chip);
+        self
+    }
+
+    /// It has no effect now, such as while what it belongs to is off.
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
         self
     }
 }
@@ -72,19 +88,22 @@ impl RenderOnce for SliderRow {
             .h(d.icon)
             .rounded(look.radius.check)
             .bg(c.text_primary)
-            .cursor_ew_resize()
-            .tab_index(0)
-            .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
-            .on_drag(Thumb(self.id.clone()), |_, _, _, cx| cx.new(|_| Unseen))
-            .on_key_down(move |event: &KeyDownEvent, window, cx| {
-                let to = match event.keystroke.key.as_str() {
-                    "left" => value - STEP,
-                    "right" => value + STEP,
-                    _ => return,
-                };
-                typed(&to.clamp(0.0, 1.0), window, cx);
+            .when(!self.disabled, |s| {
+                s.cursor_ew_resize()
+                    .tab_index(0)
+                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+                    .on_drag(Thumb(self.id.clone()), |_, _, _, cx| cx.new(|_| Unseen))
+                    .on_key_down(move |event: &KeyDownEvent, window, cx| {
+                        let to = match event.keystroke.key.as_str() {
+                            "left" => value - STEP,
+                            "right" => value + STEP,
+                            _ => return,
+                        };
+                        typed(&to.clamp(0.0, 1.0), window, cx);
+                    })
             });
         div()
+            .when(self.disabled, |s| s.opacity(look.opacity.disabled))
             .flex()
             .flex_col()
             .w_full()

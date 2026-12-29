@@ -4,7 +4,7 @@ import { cn } from "../shared/cn";
 
 /** A caption button: the bar's full height, so the corner of the window itself can be hit. */
 const caption =
-  "flex h-full w-shell-header shrink-0 items-center justify-center text-text-secondary outline-none transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus active:bg-surface-active [&_svg]:size-icon";
+  "flex h-full w-shell-header shrink-0 items-center justify-center text-text-secondary outline-none transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-line-focus active:bg-surface-active [&_svg]:size-icon";
 
 /**
  * The top of a window that draws its own frame: the app's mark, the window's name with a `status` after it, the

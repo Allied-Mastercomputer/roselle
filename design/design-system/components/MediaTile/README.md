@@ -14,8 +14,11 @@ A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the le
 | `title` (required) | `string` |  |  |
 | `detail` | `string` |  |  |
 | `selected` | `boolean` |  |  |
+| `pale` | `boolean` | `false` | What it shows is switched off: the picture steps back, and it can still be pressed. |
+| `disabled` | `boolean` | `false` |  |
 | `onSelect` (required) | `() => void` |  |  |
 | `onOpen` | `() => void` |  |  |
+| `onPoint` | `(over: boolean) => void` |  | Pointed at or reached by the keyboard, and left again, as for a picture that moves only then. |
 
 ## Parts
 
@@ -32,6 +35,7 @@ Stands where a picture is not there yet, or cannot be: an icon in the middle, an
 
 - **Picked**: Two of a grid, one picked.
 - **States**: No picture yet, no picture to have, and a state to know about.
+- **Switches**: Habits to switch on and off: what is off steps back, and one cannot be used now.
 
 ## In a design
 

@@ -335,3 +335,36 @@ fn a_tool_tells_its_name_and_keys_while_it_is_pointed_at() {
     screen.wait(2);
     assert_eq!(screen.picture(), before, "it leaves with the pointer");
 }
+
+/// A tile that tells when it is pointed at, and one that cannot be used now.
+struct Pointed {
+    over: Rc<Cell<bool>>,
+    pressed: Rc<Cell<u32>>,
+}
+
+impl Render for Pointed {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let (over, pressed, again) = (self.over.clone(), self.pressed.clone(), self.pressed.clone());
+        let tile = |id, act: Rc<Cell<u32>>| {
+            MediaTile::new(id, |_| Empty.into_any_element(), "A cat", move |_, _| act.set(act.get() + 1))
+        };
+        div()
+            .flex()
+            .child(div().w(px(200.0)).child(tile("one", pressed).pale(true).on_point(move |on, _, _| over.set(*on))))
+            .child(div().w(px(200.0)).child(tile("two", again).disabled()))
+    }
+}
+
+#[test]
+fn a_tile_tells_that_it_is_pointed_at_and_a_disabled_one_is_not_pressed() {
+    let (over, pressed) = (Rc::new(Cell::new(false)), Rc::new(Cell::new(0)));
+    let view = Pointed { over: over.clone(), pressed: pressed.clone() };
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, view);
+    screen.point_at(point(px(100.0), px(60.0)));
+    assert!(over.get(), "the pointer came");
+    screen.click(point(px(100.0), px(60.0)));
+    assert_eq!(pressed.get(), 1, "a pale one can be pressed");
+    screen.click(point(px(300.0), px(60.0)));
+    assert_eq!(pressed.get(), 1, "a disabled one cannot");
+    assert!(!over.get(), "the pointer left");
+}

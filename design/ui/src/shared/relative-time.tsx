@@ -53,7 +53,7 @@ export function RelativeTime({
             dateTime={new Date(at).toISOString()}
             tabIndex={0}
             data-slot="relative-time"
-            className={cn("rounded-check underline decoration-line-subtle decoration-dotted underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-line-focus", className)}
+            className={cn("rounded-check underline decoration-line-subtle decoration-dotted underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-line-focus", className)}
           >
             {relativeTime(at, now ?? Date.now(), locale)}
           </time>

@@ -54,3 +54,14 @@ export const States: StoryObj = {
     </div>
   ),
 };
+
+/** Habits to switch on and off: what is off steps back, and one cannot be used now. */
+export const Switches: StoryObj = {
+  render: () => (
+    <div className="grid max-w-dialog-width grid-cols-3 gap-section-gap">
+      <MediaTile title="On" selected media={<span className="block bg-accent-subtle" />} onSelect={() => undefined} />
+      <MediaTile title="Off" selected={false} pale media={<span className="block bg-accent-subtle" />} onSelect={() => undefined} />
+      <MediaTile title="Not now" disabled media={<span className="block bg-accent-subtle" />} onSelect={() => undefined} />
+    </div>
+  ),
+};

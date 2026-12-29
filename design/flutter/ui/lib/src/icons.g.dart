@@ -256,6 +256,20 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `cat`.
+  static const IconData cat = IconData(
+    0xe116,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `cat`, solid.
+  static const IconData catSolid = IconData(
+    0xe117,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `check`.
   static const IconData check = IconData(
     0xe01d,
@@ -1330,6 +1344,13 @@ abstract final class AlliedIcons {
   /// `pause`, solid.
   static const IconData pauseSolid = IconData(
     0xe0b1,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `paw-print`.
+  static const IconData pawPrint = IconData(
+    0xe118,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );

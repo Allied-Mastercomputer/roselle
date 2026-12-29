@@ -15,6 +15,7 @@ A value picked along a track, with its name before it and what it is now after i
 | `step` | `number` | `1` |  |
 | `shown` (required) | `string` |  | The value in words, as in "38 %". |
 | `automatic` | `{ readonly label: string; readonly on: boolean; readonly onChange: (on: boolean) => void; }` |  |  |
+| `disabled` | `boolean` | `false` | It has no effect now, such as while what it belongs to is off. |
 | `onValueChange` (required) | `(value: number) => void` |  |  |
 
 ## Preview
