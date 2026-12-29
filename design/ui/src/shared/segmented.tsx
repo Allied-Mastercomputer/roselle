@@ -18,7 +18,8 @@ export function Segmented<Value extends string>({
   /** The group's name for screen readers. */
   readonly label: string;
   readonly value: Value;
-  readonly options: readonly { readonly value: Value; readonly label: ReactNode }[];
+  /** With an `icon` only that is seen, and the label is its tooltip and its name for screen readers. */
+  readonly options: readonly { readonly value: Value; readonly label: ReactNode; readonly icon?: ReactNode }[];
   readonly onValueChange: (value: Value) => void;
   readonly disabled?: boolean;
   readonly fill?: boolean;
@@ -35,6 +36,7 @@ export function Segmented<Value extends string>({
       {options.map((option) => (
         <label
           key={option.value}
+          {...(option.icon !== undefined && typeof option.label === "string" && { title: option.label })}
           className={cn(
             "inline-flex h-control-sm cursor-pointer items-center justify-center gap-inline-gap rounded-control px-control-padding text-copy-14 whitespace-nowrap text-text-secondary transition-colors ease-fade hover:text-text-primary has-checked:bg-surface-ground has-checked:text-text-primary has-checked:shadow-small has-focus-visible:outline-2 has-focus-visible:outline-line-focus has-disabled:pointer-events-none has-disabled:opacity-disabled mobile:min-w-0 mobile:flex-1 mobile:px-inset",
             fill && "min-w-0 flex-1 px-inset",
@@ -51,7 +53,12 @@ export function Segmented<Value extends string>({
             }}
             className="sr-only"
           />
-          {option.label}
+          {option.icon !== undefined && (
+            <span aria-hidden className="flex [&_svg]:size-icon">
+              {option.icon}
+            </span>
+          )}
+          {option.icon === undefined ? option.label : <span className="sr-only">{option.label}</span>}
         </label>
       ))}
     </div>

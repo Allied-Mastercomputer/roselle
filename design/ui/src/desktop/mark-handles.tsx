@@ -1,4 +1,6 @@
 import type { PointerEvent } from "react";
+import { cn } from "../shared/cn";
+import { RotateCwIcon } from "../shared/icons";
 
 /** One place a mark is taken hold of, in the pixels of the picture it stands on. */
 export interface MarkHandle {
@@ -46,9 +48,9 @@ export function boxHandles(bounds: MarkBounds): readonly MarkHandle[] {
   ];
 }
 
-/** The handle that turns a mark, above the middle of it; it comes after the others. */
+/** The handle that turns a mark, outside its upper right corner, where it covers nothing of it; it comes after the others. */
 export function turnHandle({ x, y, width }: MarkBounds): MarkHandle {
-  return { x: x + width / 2, y: y - 28, way: "turn" };
+  return { x: x + width + 16, y: y - 16, way: "turn" };
 }
 
 /** The two ends of a line or an arrow. */
@@ -59,15 +61,34 @@ export function lineHandles(from: { readonly x: number; readonly y: number }, to
   ];
 }
 
+/** The sides of a mark that still have room for a handle in their middle, and for one at each corner, in pixels. */
+const middleRoom = 48;
+const cornerRoom = 24;
+
+/**
+ * How a handle stands on a mark of this size: how far it can be hit, at most a third of the shorter side, so that the
+ * middle of the mark always moves it; or nothing where there is no room. A very small mark keeps its last corner alone,
+ * which then stands outside of it.
+ */
+function reach(handle: MarkHandle, index: number, outline: MarkBounds | undefined): { readonly size: number; readonly out: number } | undefined {
+  if (outline === undefined || handle.way === "turn" || handle.way === "free") return { size: 24, out: 0 };
+  const { width, height } = outline;
+  if (Math.min(width, height) < cornerRoom) return index === 3 ? { size: 16, out: 8 } : undefined;
+  if (handle.way === "ns" && width < middleRoom) return undefined;
+  if (handle.way === "ew" && height < middleRoom) return undefined;
+  return { size: Math.min(24, Math.min(width, height) / 3), out: 0 };
+}
+
 /**
  * Around the mark that is chosen on a picture: an `outline` for one with a body, and its handles. The app draws the mark,
  * and is told which handle was taken hold of; the mark itself is moved by its body. Each handle is easier to hit than it
- * looks. The keyboard has ways of its own, so a screen reader hears nothing of them.
+ * looks. While it is `moving` only the outline is left. The keyboard has ways of its own, so a screen reader hears nothing of them.
  */
 export function MarkHandles({
   outline,
   handles,
   turned = 0,
+  moving = false,
   guides = [],
   onGrab,
 }: {
@@ -75,6 +96,8 @@ export function MarkHandles({
   readonly handles: readonly MarkHandle[];
   /** How far the mark is turned around its middle, in degrees; the handles are given as if it were not. */
   readonly turned?: number;
+  /** It is being drawn, moved or resized: nothing stands in the way of seeing it. */
+  readonly moving?: boolean;
   /** Lines shown while the mark is dragged and stands in line with another one. */
   readonly guides?: readonly { readonly axis: "x" | "y"; readonly at: number }[];
   readonly onGrab: (index: number, event: PointerEvent<HTMLSpanElement>) => void;
@@ -87,18 +110,28 @@ export function MarkHandles({
       ))}
       <div className="absolute inset-0" style={{ transform: `rotate(${turned}deg)`, transformOrigin: middle }}>
       {outline && <span className="absolute border border-accent-default" style={{ left: outline.x, top: outline.y, width: outline.width, height: outline.height }} />}
-      {handles.map((handle, index) => (
-        <span
-          key={index}
-          style={{ left: handle.x, top: handle.y }}
-          onPointerDown={(event) => {
-            onGrab(index, event);
-          }}
-          className={`group/handle pointer-events-auto absolute flex size-control-xs -translate-1/2 touch-none items-center justify-center ${cursors[handle.way]}`}
-        >
-          <span className="size-inset-wide rounded-pill border-2 border-accent-default bg-surface-ground transition-colors ease-fade group-hover/handle:bg-accent-default" />
-        </span>
-      ))}
+      {handles.map((handle, index) => {
+        const stands = moving ? undefined : reach(handle, index, outline);
+        if (stands === undefined) return null;
+        return (
+          <span
+            key={index}
+            style={{ left: handle.x + stands.out, top: handle.y + stands.out, width: stands.size, height: stands.size }}
+            onPointerDown={(event) => {
+              onGrab(index, event);
+            }}
+            className={cn("group/handle pointer-events-auto absolute flex -translate-1/2 touch-none items-center justify-center", cursors[handle.way])}
+          >
+            {handle.way === "turn" ? (
+              <span className="flex size-icon items-center justify-center rounded-pill border border-accent-default bg-surface-ground text-text-link transition-colors ease-fade group-hover/handle:bg-accent-default group-hover/handle:text-text-on-accent [&_svg]:size-indicator">
+                <RotateCwIcon />
+              </span>
+            ) : (
+              <span className="size-inset shrink-0 rounded-pill border border-accent-default bg-surface-ground transition-colors ease-fade group-hover/handle:bg-accent-default" />
+            )}
+          </span>
+        );
+      })}
       </div>
     </div>
   );

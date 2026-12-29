@@ -77,6 +77,7 @@ export const cards = {
   Ruler: { height: 270 },
   LayoutPicker: { height: 140 },
   MarkHandles: { height: 280 },
+  NumberField: { height: 176 },
   SizePicker: { height: 176 },
   SliderRow: { height: 200 },
   CameraBubble: { height: 720 },

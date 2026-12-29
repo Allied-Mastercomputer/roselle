@@ -46,7 +46,7 @@ export function SelectionFrame({
           <span
             key={left + top}
             style={{ left, top, transform: "translate(-50%, -50%)" }}
-            className="absolute size-inset-wide rounded-pill bg-accent-default"
+            className="absolute size-inset rounded-pill bg-accent-default"
           />
         ))}
     </div>

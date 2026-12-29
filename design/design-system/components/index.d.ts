@@ -252,7 +252,7 @@ export declare const cornerHandles: ({ x, y, width, height }: MarkBounds) => rea
 export declare const boxHandles: (bounds: MarkBounds) => readonly MarkHandle[];
 
 /**
- * The handle that turns a mark, above the middle of it; it comes after the others.
+ * The handle that turns a mark, outside its upper right corner, where it covers nothing of it; it comes after the others.
  */
 export declare const turnHandle: ({ x, y, width }: MarkBounds) => MarkHandle;
 
@@ -264,7 +264,7 @@ export declare const lineHandles: (from: { readonly x: number; readonly y: numbe
 /**
  * Around the mark that is chosen on a picture: an `outline` for one with a body, and its handles. The app draws the mark,
  * and is told which handle was taken hold of; the mark itself is moved by its body. Each handle is easier to hit than it
- * looks. The keyboard has ways of its own, so a screen reader hears nothing of them.
+ * looks. While it is `moving` only the outline is left. The keyboard has ways of its own, so a screen reader hears nothing of them.
  */
 export interface MarkHandlesProps {
   outline?: MarkBounds;
@@ -274,6 +274,11 @@ export interface MarkHandlesProps {
    * @default 0
    */
   turned?: number;
+  /**
+   * It is being drawn, moved or resized: nothing stands in the way of seeing it.
+   * @default false
+   */
+  moving?: boolean;
   /**
    * Lines shown while the mark is dragged and stands in line with another one.
    * @default []
@@ -382,6 +387,51 @@ export interface MenuItemProps {
   onSelect: () => void;
 }
 export declare function MenuItem(props: MenuItemProps): React.JSX.Element;
+
+// number-field
+
+/**
+ * A number that is typed, moved by one `step` at its sides, or picked from the usual ones in `presets`. What is typed
+ * counts on Enter or when the field is left, brought inside the range; what is no number is taken back. The arrow keys up
+ * and down move it by a step, or ten with Shift.
+ */
+export interface NumberFieldProps {
+  /**
+   * What the number is, for assistive technology and its tooltip.
+   */
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  /**
+   * @default 1
+   */
+  step?: number;
+  unit?: string;
+  /**
+   * @default []
+   */
+  presets?: readonly number[];
+  /**
+   * Only the number, without the buttons at its sides, where several stand together.
+   * @default false
+   */
+  plain?: boolean;
+  /**
+   * @default "Less"
+   */
+  lessLabel?: string;
+  /**
+   * @default "More"
+   */
+  moreLabel?: string;
+  /**
+   * @default "Usual ones"
+   */
+  presetsLabel?: string;
+  onValueChange: (value: number) => void;
+}
+export declare function NumberField(props: NumberFieldProps): React.JSX.Element;
 
 // option-list
 
@@ -2231,6 +2281,10 @@ export declare const BellSolidIcon: IconType;
 
 export declare const BellOffIcon: IconType;
 
+export declare const BoldIcon: IconType;
+
+export declare const BoldSolidIcon: IconType;
+
 export declare const BookOpenIcon: IconType;
 
 export declare const BookOpenSolidIcon: IconType;
@@ -2461,6 +2515,10 @@ export declare const InfoIcon: IconType;
 
 export declare const InfoSolidIcon: IconType;
 
+export declare const ItalicIcon: IconType;
+
+export declare const ItalicSolidIcon: IconType;
+
 export declare const KeyboardIcon: IconType;
 
 export declare const KeyboardSolidIcon: IconType;
@@ -2508,6 +2566,10 @@ export declare const LockOffIcon: IconType;
 export declare const LogInIcon: IconType;
 
 export declare const LogOutIcon: IconType;
+
+export declare const MagnetIcon: IconType;
+
+export declare const MagnetSolidIcon: IconType;
 
 export declare const Maximize2Icon: IconType;
 
@@ -2680,6 +2742,18 @@ export declare const TagIcon: IconType;
 export declare const TagSolidIcon: IconType;
 
 export declare const TerminalIcon: IconType;
+
+export declare const TextAlignCenterIcon: IconType;
+
+export declare const TextAlignCenterSolidIcon: IconType;
+
+export declare const TextAlignEndIcon: IconType;
+
+export declare const TextAlignEndSolidIcon: IconType;
+
+export declare const TextAlignStartIcon: IconType;
+
+export declare const TextAlignStartSolidIcon: IconType;
 
 export declare const TextCursorInputIcon: IconType;
 
@@ -3129,7 +3203,10 @@ export interface SegmentedProps {
    */
   label: string;
   value: Value;
-  options: readonly { readonly value: Value; readonly label: ReactNode; }[];
+  /**
+   * With an `icon` only that is seen, and the label is its tooltip and its name for screen readers.
+   */
+  options: readonly { readonly value: Value; readonly label: ReactNode; readonly icon?: ReactNode; }[];
   onValueChange: (value: Value) => void;
   /**
    * @default false

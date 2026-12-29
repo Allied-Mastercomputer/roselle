@@ -62,7 +62,7 @@ One act has one icon in every app.
 | more | `ellipsis` | `ellipsis-vertical` |
 | share | `share` | `share-2` |
 
-## The set (178)
+## The set (184)
 
 | Icon | Solid | Off |
 |---|---|---|
@@ -84,6 +84,7 @@ One act has one icon in every app.
 | `arrow-up` |  |  |
 | `at-sign` |  |  |
 | `bell` | yes | yes |
+| `bold` | yes |  |
 | `book-open` | yes |  |
 | `bookmark` | yes |  |
 | `bot` | yes |  |
@@ -153,6 +154,7 @@ One act has one icon in every app.
 | `images` | yes |  |
 | `inbox` | yes |  |
 | `info` | yes |  |
+| `italic` | yes |  |
 | `keyboard` | yes | yes |
 | `languages` |  |  |
 | `layers` | yes |  |
@@ -169,6 +171,7 @@ One act has one icon in every app.
 | `lock` | yes | yes |
 | `log-in` |  |  |
 | `log-out` |  |  |
+| `magnet` | yes |  |
 | `maximize-2` |  |  |
 | `maximize` |  |  |
 | `menu` |  |  |
@@ -225,6 +228,9 @@ One act has one icon in every app.
 | `sun` | yes |  |
 | `tag` | yes |  |
 | `terminal` |  |  |
+| `text-align-center` | yes |  |
+| `text-align-end` | yes |  |
+| `text-align-start` | yes |  |
 | `text-cursor-input` |  |  |
 | `timer` | yes |  |
 | `trash` | yes |  |

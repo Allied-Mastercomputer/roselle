@@ -17,3 +17,19 @@ export const Kinds: StoryObj = {
     </div>
   ),
 };
+
+/** The smaller the mark, the fewer: no middles, then one corner outside; and none while it is moved. */
+export const Sizes: StoryObj = {
+  render: () => (
+    <div className="relative h-pane-min-height bg-surface-sunken">
+      {[
+        { x: 32, y: 48, width: 120, height: 72 },
+        { x: 208, y: 48, width: 96, height: 32 },
+        { x: 360, y: 48, width: 40, height: 16 },
+      ].map((bounds) => (
+        <MarkHandles key={bounds.x} outline={bounds} handles={boxHandles(bounds)} onGrab={() => undefined} />
+      ))}
+      <MarkHandles moving outline={{ x: 456, y: 48, width: 120, height: 72 }} handles={boxHandles({ x: 456, y: 48, width: 120, height: 72 })} onGrab={() => undefined} />
+    </div>
+  ),
+};

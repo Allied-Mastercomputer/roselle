@@ -10,7 +10,7 @@ One choice of a few, all in sight, in a sunken track with the chosen one raised:
 |---|---|---|---|
 | `label` (required) | `string` |  | The group's name for screen readers. |
 | `value` (required) | `Value` |  |  |
-| `options` (required) | `readonly { readonly value: Value; readonly label: ReactNode; }[]` |  |  |
+| `options` (required) | `readonly { readonly value: Value; readonly label: ReactNode; readonly icon?: ReactNode; }[]` |  | With an `icon` only that is seen, and the label is its tooltip and its name for screen readers. |
 | `onValueChange` (required) | `(value: Value) => void` |  |  |
 | `disabled` | `boolean` | `false` |  |
 | `fill` | `boolean` | `false` |  |

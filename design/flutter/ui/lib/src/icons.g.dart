@@ -158,6 +158,20 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `bold`.
+  static const IconData bold = IconData(
+    0xe119,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `bold`, solid.
+  static const IconData boldSolid = IconData(
+    0xe11a,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `book-open`.
   static const IconData bookOpen = IconData(
     0xe010,
@@ -963,6 +977,20 @@ abstract final class AlliedIcons {
     fontPackage: 'allied_ui',
   );
 
+  /// `italic`.
+  static const IconData italic = IconData(
+    0xe11b,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `italic`, solid.
+  static const IconData italicSolid = IconData(
+    0xe11c,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
   /// `keyboard`.
   static const IconData keyboard = IconData(
     0xe07d,
@@ -1127,6 +1155,20 @@ abstract final class AlliedIcons {
   /// `log-out`.
   static const IconData logOut = IconData(
     0xe094,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `magnet`.
+  static const IconData magnet = IconData(
+    0xe11d,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `magnet`, solid.
+  static const IconData magnetSolid = IconData(
+    0xe11e,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );
@@ -1729,6 +1771,48 @@ abstract final class AlliedIcons {
   /// `terminal`.
   static const IconData terminal = IconData(
     0xe0e2,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `text-align-center`.
+  static const IconData textAlignCenter = IconData(
+    0xe11f,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `text-align-center`, solid.
+  static const IconData textAlignCenterSolid = IconData(
+    0xe120,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `text-align-end`.
+  static const IconData textAlignEnd = IconData(
+    0xe121,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `text-align-end`, solid.
+  static const IconData textAlignEndSolid = IconData(
+    0xe122,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `text-align-start`.
+  static const IconData textAlignStart = IconData(
+    0xe123,
+    fontFamily: 'AlliedIcons',
+    fontPackage: 'allied_ui',
+  );
+
+  /// `text-align-start`, solid.
+  static const IconData textAlignStartSolid = IconData(
+    0xe124,
     fontFamily: 'AlliedIcons',
     fontPackage: 'allied_ui',
   );

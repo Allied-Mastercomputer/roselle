@@ -279,5 +279,17 @@
   "ruler.line": 57621,
   "cat.line": 57622,
   "cat.solid": 57623,
-  "paw-print.line": 57624
+  "paw-print.line": 57624,
+  "bold.line": 57625,
+  "bold.solid": 57626,
+  "italic.line": 57627,
+  "italic.solid": 57628,
+  "magnet.line": 57629,
+  "magnet.solid": 57630,
+  "text-align-center.line": 57631,
+  "text-align-center.solid": 57632,
+  "text-align-end.line": 57633,
+  "text-align-end.solid": 57634,
+  "text-align-start.line": 57635,
+  "text-align-start.solid": 57636
 }
