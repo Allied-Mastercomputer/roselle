@@ -10,12 +10,12 @@ use allied_gpui::{
     ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox,
     Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Guide, Icon, KeyPress,
     KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu,
-    MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, OptionList, OptionRow, PanelSide, PlacePicker, Progress,
-    ProgressTone, Question, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid,
-    ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling, Swatches, Switch, ThemeSample, Timeline,
-    TimelineBlock, TimelineRow, TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote,
-    ToolbarRule, ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel,
-    WindowStage,
+    MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField, OptionList, OptionRow, PanelSide, PlacePicker,
+    Progress, ProgressTone, Question, Radio, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame,
+    SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, SliderRow, StepRow, Styling, Swatches, Switch,
+    ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave,
+    TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus,
+    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -98,6 +98,34 @@ impl Render for Gallery {
                         .into_any_element(),
                     div().w(look.part.field_width).child(Field::new(&self.name, "Name")).into_any_element(),
                     Checkbox::new("machine", "Add details", true, |_, _, _| {}).into_any_element(),
+                ],
+            ))
+            .child(row(
+                cx,
+                vec![
+                    Segmented::icons(
+                        "align",
+                        [(Icon::TextAlignStart, "Left"), (Icon::TextAlignEnd, "Right")],
+                        0,
+                        |_, _, _| {},
+                    )
+                    .into_any_element(),
+                    NumberField::new("size", "Size of the text", 18.0, (6.0, 200.0), |_, _, _| {})
+                        .presets([12.0, 18.0, 24.0])
+                        .into_any_element(),
+                    div()
+                        .w(look.part.column_narrow)
+                        .child(
+                            NumberField::new("x", "From the left", 378.0, (0.0, 9999.0), |_, _, _| {})
+                                .unit("X")
+                                .plain(),
+                        )
+                        .into_any_element(),
+                    Radio::new("one", true, |_, _| {}).into_any_element(),
+                    Radio::new("two", false, |_, _| {}).into_any_element(),
+                    Radio::new("off", false, |_, _| {}).disabled(true).into_any_element(),
+                    Button::new("folder", "Folder").tone(Tone::Secondary).size(ButtonSize::Large).into_any_element(),
+                    Button::new("copy", "Copy the video").tone(Tone::Accent).size(ButtonSize::Large).into_any_element(),
                 ],
             ))
             .child(row(
@@ -317,6 +345,18 @@ impl Render for Recorder {
         ];
         let levels = (0_u8..96).map(|i| (f32::from(i) * 0.9).sin().abs());
         let timeline = Timeline::new(0.36)
+            .child(TimelineRuler::new(
+                "times",
+                0.36,
+                0.01,
+                [(0.0, "0:00"), (0.2, "0:30"), (0.4, "1:00"), (0.6, "1:30"), (0.8, "2:00")],
+                |_, _, _| {},
+            ))
+            .over([
+                TimelineMark::new("m", "Error shows", 0.7, |_, _| {}).selected(true).into_any_element(),
+                TimelineMark::new("n", "Three marks", 0.62, |_, _| {}).count(3).into_any_element(),
+                TimelineGuide::new(0.4, "0:58.00").caught(true).into_any_element(),
+            ])
             .child(
                 TimelineRow::new(Icon::Screen, "Screen")
                     .tall()
@@ -324,8 +364,13 @@ impl Render for Recorder {
                     .child(TimelineBlock::new("b", "Second part", (0.67, 1.0), |_, _| {}).media(frames)),
             )
             .child(
-                TimelineRow::new(Icon::Zoom, "Zoom")
-                    .child(TimelineBlock::new("z", "2×", (0.14, 0.4), |_, _| {}).tone(NoteTone::Info)),
+                TimelineRow::new(Icon::Zoom, "Zoom").child(
+                    TimelineBlock::new("z", "2×", (0.14, 0.4), |_, _| {})
+                        .tone(NoteTone::Info)
+                        .icon(Icon::ZoomIn)
+                        .detail("36 s")
+                        .on_move(0.01, |_, _, _| {}),
+                ),
             )
             .child(
                 TimelineRow::new(Icon::VideoCamera, "Camera")
@@ -348,7 +393,11 @@ impl Render for Recorder {
                 }),
             ))
             .child(timeline)
-            .child(TrimStrip::new("trim", picture, 144, (12, 130), |_, _, _| {}).marks([58, 101]))
+            .child(
+                TrimStrip::new("trim", picture, 144, (12, 130), |_, _, _| {})
+                    .marks([58, 101])
+                    .guide(130, "2:10.00", true),
+            )
             .child(
                 div()
                     .flex()

@@ -1,11 +1,13 @@
 //! Rows of settings and switches.
 
+use std::rc::Rc;
+
 use gpui_kit::{
-    AnyElement, App, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div,
-    prelude::FluentBuilder,
+    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
+    StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder,
 };
 
-use super::{Icon, Look, Styling};
+use super::{Act, Icon, Look, Styling, found_by};
 
 /// Rows in one rounded frame, with a hairline between them.
 #[derive(IntoElement)]
@@ -42,12 +44,24 @@ pub struct OptionRow {
     value: Option<SharedString>,
     control: AnyElement,
     first: bool,
+    disabled: bool,
+    act: Option<Act>,
 }
 
 impl OptionRow {
     pub fn new(label: impl Into<SharedString>, control: impl IntoElement) -> Self {
         let control = control.into_any_element();
-        Self { icon: None, label: label.into(), detail: None, warning: false, value: None, control, first: false }
+        Self {
+            icon: None,
+            label: label.into(),
+            detail: None,
+            warning: false,
+            value: None,
+            control,
+            first: false,
+            disabled: false,
+            act: None,
+        }
     }
 
     pub fn icon(mut self, icon: Icon) -> Self {
@@ -70,6 +84,18 @@ impl OptionRow {
         self.value = Some(value.into());
         self
     }
+
+    /// It cannot be chosen now, and its detail says why. The control is disabled by the app.
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+
+    /// Pressing anywhere on the row does this, which is what its control does.
+    pub fn on_press(mut self, act: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.act = Some(Rc::new(act));
+        self
+    }
 }
 
 impl RenderOnce for OptionRow {
@@ -77,7 +103,11 @@ impl RenderOnce for OptionRow {
         let look = Look::of(cx);
         let (c, d) = (&look.color, &look.density);
         let detail_color = if self.warning { c.status_warning_fg } else { c.text_secondary };
+        let name = if self.disabled { c.text_tertiary } else { c.text_primary };
+        let id = ElementId::from(SharedString::from(format!("row {}", self.label)));
         div()
+            .id(id)
+            .debug_selector(|| found_by(&format!("row {}", self.label), self.disabled))
             .flex()
             .items_center()
             .gap(d.stack_gap)
@@ -85,7 +115,11 @@ impl RenderOnce for OptionRow {
             .px(d.inset_wide)
             .py(d.inset)
             .when(!self.first, |s| s.border_t(look.border.default).border_color(c.line_subtle))
-            .hover(|s| s.bg(c.surface_hover))
+            .when(!self.disabled, |s| {
+                s.hover(|s| s.bg(c.surface_hover)).when_some(self.act, |s, act| {
+                    s.cursor_pointer().on_click(move |_: &ClickEvent, window, cx| act(window, cx))
+                })
+            })
             .children(self.icon.map(|icon| icon.draw(d.icon, c.text_secondary)))
             .child(
                 div()
@@ -93,9 +127,7 @@ impl RenderOnce for OptionRow {
                     .flex_col()
                     .flex_1()
                     .min_w_0()
-                    .child(
-                        div().truncate().text(&look.text.label_13_strong).text_color(c.text_primary).child(self.label),
-                    )
+                    .child(div().truncate().text(&look.text.label_13_strong).text_color(name).child(self.label))
                     .children(
                         self.detail.map(|text| div().text(&look.text.copy_13).text_color(detail_color).child(text)),
                     ),

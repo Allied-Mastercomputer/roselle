@@ -38,7 +38,7 @@ export function Segmented<Value extends string>({
           key={option.value}
           {...(option.icon !== undefined && typeof option.label === "string" && { title: option.label })}
           className={cn(
-            "inline-flex h-control-sm cursor-pointer items-center justify-center gap-inline-gap rounded-control px-control-padding text-copy-14 whitespace-nowrap text-text-secondary transition-colors ease-fade hover:text-text-primary has-checked:bg-surface-ground has-checked:text-text-primary has-checked:shadow-small has-focus-visible:outline-2 has-focus-visible:outline-line-focus has-disabled:pointer-events-none has-disabled:opacity-disabled mobile:min-w-0 mobile:flex-1 mobile:px-inset",
+            "inline-flex h-control-sm cursor-pointer items-center justify-center gap-inline-gap rounded-control px-control-padding text-label-13 whitespace-nowrap text-text-secondary transition-colors ease-fade hover:text-text-primary has-checked:bg-surface-ground has-checked:text-text-primary has-checked:shadow-small has-focus-visible:outline-2 has-focus-visible:outline-line-focus has-disabled:pointer-events-none has-disabled:opacity-disabled mobile:min-w-0 mobile:flex-1 mobile:px-inset",
             fill && "min-w-0 flex-1 px-inset",
           )}
         >

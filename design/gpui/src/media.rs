@@ -239,7 +239,7 @@ impl SelectionFrame {
 impl RenderOnce for SelectionFrame {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
-        let (c, side) = (&look.color, look.density.inset_wide);
+        let (c, side) = (&look.color, look.density.inset);
         let (left, top) = (self.bounds.origin.x, self.bounds.origin.y);
         let (width, height) = (self.bounds.size.width, self.bounds.size.height);
         let (right, bottom) = (left + width, top + height);

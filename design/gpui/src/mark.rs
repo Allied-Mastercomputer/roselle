@@ -8,7 +8,7 @@ use gpui_kit::{
     point, prelude::FluentBuilder, px,
 };
 
-use super::{Change, Look, Styling};
+use super::{Change, Icon, Look, Styling};
 
 /// Where a drag of a handle goes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,8 +23,13 @@ enum Way {
     Free,
 }
 
-/// How far above a mark the handle that turns it stands.
-const TURN_REACH: Pixels = px(28.0);
+/// How far outside the corner of a mark the handle that turns it stands, across and up.
+const TURN_REACH: Pixels = px(16.0);
+/// The sides of a mark that still have room for a handle in their middle, and for one at each corner.
+const MIDDLE_ROOM: Pixels = px(48.0);
+const CORNER_ROOM: Pixels = px(24.0);
+/// Counted among the handles, the corner that a very small mark keeps.
+const LAST_CORNER: usize = 3;
 
 /// Which handle was taken hold of, and the press that did it.
 pub struct Grab {
@@ -43,13 +48,15 @@ pub enum Guide {
 }
 
 /// Around the mark that is chosen on a picture, in the pixels of its container. The app draws the mark and follows the
-/// mouse until it is let go; the mark itself is moved by its body. Each handle is easier to hit than it looks.
+/// mouse until it is let go; the mark itself is moved by its body. Each handle is easier to hit than it looks, but takes
+/// at most a third of the shorter side, and a small mark has fewer of them.
 #[derive(IntoElement)]
 pub struct MarkHandles {
     id: SharedString,
     outline: Option<Bounds<Pixels>>,
     handles: Vec<(Point<Pixels>, Way)>,
     turned: f32,
+    moving: bool,
     guides: Vec<Guide>,
     grab: Change<Grab>,
 }
@@ -71,6 +78,7 @@ impl MarkHandles {
             outline: Some(bounds),
             handles: corners(bounds),
             turned: 0.0,
+            moving: false,
             guides: Vec::new(),
             grab: Rc::new(grab),
         }
@@ -89,7 +97,15 @@ impl MarkHandles {
             (point(bounds.right(), middle.y), Way::Sideways),
             (point(middle.x, bounds.bottom()), Way::Vertical),
         ]);
-        Self { id: id.into(), outline: Some(bounds), handles, turned: 0.0, guides: Vec::new(), grab: Rc::new(grab) }
+        Self {
+            id: id.into(),
+            outline: Some(bounds),
+            handles,
+            turned: 0.0,
+            moving: false,
+            guides: Vec::new(),
+            grab: Rc::new(grab),
+        }
     }
 
     /// The two ends of a line or an arrow.
@@ -100,15 +116,24 @@ impl MarkHandles {
         grab: impl Fn(&Grab, &mut Window, &mut App) + 'static,
     ) -> Self {
         let handles = vec![(from, Way::Free), (to, Way::Free)];
-        Self { id: id.into(), outline: None, handles, turned: 0.0, guides: Vec::new(), grab: Rc::new(grab) }
+        Self {
+            id: id.into(),
+            outline: None,
+            handles,
+            turned: 0.0,
+            moving: false,
+            guides: Vec::new(),
+            grab: Rc::new(grab),
+        }
     }
 }
 
 impl MarkHandles {
-    /// One more handle, above the middle, that turns the mark; it is counted last.
+    /// One more handle, outside the upper right corner, that turns the mark; it is counted last. The app turns by how far
+    /// the pointer went around the middle since the press.
     pub fn turning(mut self) -> Self {
         if let Some(b) = self.outline {
-            self.handles.push((point(b.center().x, b.top() - TURN_REACH), Way::Turn));
+            self.handles.push((point(b.right() + TURN_REACH, b.top() - TURN_REACH), Way::Turn));
         }
         self
     }
@@ -125,10 +150,30 @@ impl MarkHandles {
         self
     }
 
+    /// It is being drawn, moved or resized: only its outline is left, and nothing stands in the way of seeing it.
+    pub fn moving(mut self, moving: bool) -> Self {
+        self.moving = moving;
+        self
+    }
+
     pub fn guides(mut self, guides: impl IntoIterator<Item = Guide>) -> Self {
         self.guides = guides.into_iter().collect();
         self
     }
+}
+
+/// How far around it a handle is hit, and how far outside of its place it stands; nothing where there is no room.
+fn stands(way: Way, index: usize, outline: Option<Bounds<Pixels>>, most: Pixels) -> Option<(Pixels, Pixels)> {
+    let Some(size) = outline.map(|b| b.size).filter(|_| !matches!(way, Way::Turn | Way::Free)) else {
+        return Some((most, Pixels::ZERO));
+    };
+    let short = size.width.min(size.height);
+    if short < CORNER_ROOM {
+        return (index == LAST_CORNER).then_some((TURN_REACH, TURN_REACH / 2.0));
+    }
+    let crowded =
+        (way == Way::Vertical && size.width < MIDDLE_ROOM) || (way == Way::Sideways && size.height < MIDDLE_ROOM);
+    (!crowded).then_some((most.min(short / 3.0), Pixels::ZERO))
 }
 
 /// `at`, turned around `middle`.
@@ -141,7 +186,7 @@ fn turn(at: Point<Pixels>, middle: Point<Pixels>, degrees: f32) -> Point<Pixels>
 impl RenderOnce for MarkHandles {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
-        let (c, d, reach) = (&look.color, &look.density, look.density.control_xs);
+        let (c, d, outline) = (&look.color, &look.density, self.outline);
         let (turned, middle) = (self.turned, self.outline.map_or_else(Point::default, |b| b.center()));
         div()
             .absolute()
@@ -177,13 +222,24 @@ impl RenderOnce for MarkHandles {
                 .left_0()
                 .size_full()
             }))
-            .children(self.handles.into_iter().enumerate().map(|(i, (at, way))| {
-                let at = turn(at, middle, turned);
+            .children(self.handles.into_iter().enumerate().filter(|_| !self.moving).filter_map(|(i, (at, way))| {
+                let (reach, out) = stands(way, i, outline, d.control_xs)?;
+                let at = turn(point(at.x + out, at.y + out), middle, turned);
                 let (grab, name) = (self.grab.clone(), SharedString::from(format!("{}-{i}", self.id)));
-                div()
+                let dot = div()
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .justify_center()
+                    .rounded(look.radius.pill)
+                    .border(look.border.default)
+                    .border_color(c.accent_default)
+                    .bg(c.surface_ground)
+                    .group_hover(name.clone(), |s| s.bg(c.accent_default));
+                let handle = div()
                     .id(ElementId::from(name.clone()))
                     .debug_selector(|| name.to_string())
-                    .group(name.clone())
+                    .group(name)
                     .absolute()
                     .left(at.x - reach / 2.0)
                     .top(at.y - reach / 2.0)
@@ -200,19 +256,16 @@ impl RenderOnce for MarkHandles {
                         Way::Turn => s.cursor_grab(),
                         Way::Free => s.cursor_crosshair(),
                     })
-                    .child(
-                        div()
-                            .size(d.inset_wide)
-                            .rounded(look.radius.pill)
-                            .border(look.border.focus)
-                            .border_color(c.accent_default)
-                            .bg(c.surface_ground)
-                            .group_hover(name, |s| s.bg(c.accent_default)),
-                    )
+                    .child(if way == Way::Turn {
+                        dot.size(d.icon).child(Icon::RotateCw.draw(d.inset, c.text_link))
+                    } else {
+                        dot.size(d.inset)
+                    })
                     .on_mouse_down(MouseButton::Left, move |press, window, cx| {
                         cx.stop_propagation();
                         grab(&Grab { handle: i, press: press.clone() }, window, cx);
-                    })
+                    });
+                Some(handle)
             }))
     }
 }

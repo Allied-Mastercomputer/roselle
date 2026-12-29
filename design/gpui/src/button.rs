@@ -143,10 +143,16 @@ impl RenderOnce for Button {
         let (height, padding, radius, words) = match self.size {
             ButtonSize::Small => (d.control_sm, d.control_padding_sm, look.radius.control, &look.text.button_13),
             ButtonSize::Default => (d.control_height, d.control_padding, look.radius.control, &look.text.button_13),
-            ButtonSize::Large => (d.control_lg, d.control_padding_lg, look.radius.control_lg, &look.text.button_16),
+            ButtonSize::Large => (d.control_lg, d.control_padding_lg, look.radius.control_lg, &look.text.button_14),
             ButtonSize::ExtraLarge => {
                 (look.part.shell_header, d.card_padding, look.radius.control_lg, &look.text.button_16)
             }
+        };
+        // what is only there when it is needed speaks a little lower
+        let words = match (self.tone, self.size) {
+            (Tone::Ghost, ButtonSize::Small | ButtonSize::Default) => &look.text.label_13,
+            (Tone::Ghost, ButtonSize::Large) => &look.text.label_14,
+            _ => words,
         };
         let label = self.label.unwrap_or_default();
         let told = (self.icon_only || !self.keys.is_empty()).then(|| hint(label.clone(), self.keys));

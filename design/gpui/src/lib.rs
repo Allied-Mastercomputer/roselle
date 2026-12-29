@@ -17,6 +17,7 @@ mod mark;
 mod media;
 mod menu;
 mod notice;
+mod number;
 mod onscreen;
 mod pick;
 mod row;
@@ -39,7 +40,7 @@ use gpui_kit::{App, Window};
 
 pub use around::Around;
 pub use button::{ActionTile, Button, ButtonSize, Tone};
-pub use choice::{Checkbox, Segmented, Select, Swatches, Switch};
+pub use choice::{Checkbox, Radio, Segmented, Select, Swatches, Switch};
 pub use count::{CountBadge, Countdown};
 pub use field::Field;
 pub use hint::Hint;
@@ -50,6 +51,7 @@ pub use mark::{Grab, Guide, MarkHandles, SizePicker};
 pub use media::{Loupe, MediaPlaceholder, MediaTile, SelectionFrame};
 pub use menu::{Menu, MenuItem, MenuSeparator, MenuTitle, Question};
 pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Progress, ProgressTone, ScreenNote};
+pub use number::NumberField;
 pub use onscreen::{CameraBubble, CameraShape, CameraSize, KeyPress, KeySize};
 pub use pick::{Chip, ChipGroup, ChoiceTile, PlacePicker};
 pub use row::{OptionList, OptionRow};
@@ -58,10 +60,13 @@ pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
 pub use shortcut::{Kbd, ShortcutList, ShortcutRow};
 pub use slide::SliderRow;
 pub use step::StepRow;
-pub use timeline::{Timeline, TimelineBlock, TimelineRow, TimelineWave};
+pub use timeline::{
+    Timeline, TimelineBlock, TimelineGrip, TimelineGuide, TimelineMark, TimelineMove, TimelineRow, TimelineRuler,
+    TimelineSeek, TimelineWave,
+};
 pub use toast::Toast;
 pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus};
-pub use trim::TrimStrip;
+pub use trim::{TrimMove, TrimStrip};
 pub use window::{PanelSide, TitleBar, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowStage};
 pub use write::WordsField;
 

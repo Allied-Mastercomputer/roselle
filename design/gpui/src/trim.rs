@@ -3,18 +3,28 @@
 use std::rc::Rc;
 
 use gpui_kit::{
-    AnyElement, App, AppContext, Context, DragMoveEvent, ElementId, Empty, InteractiveElement, IntoElement,
-    KeyDownEvent, ParentElement, Render, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div,
-    prelude::FluentBuilder, relative,
+    AnyElement, App, AppContext, Context, Div, DragMoveEvent, ElementId, Empty, InteractiveElement, IntoElement,
+    KeyDownEvent, MouseButton, ParentElement, Render, RenderOnce, SharedString, StatefulInteractiveElement, Styled,
+    Window, div, prelude::FluentBuilder, relative,
 };
 
 use gpui_kit::Pixels;
 
 use super::media::Corner;
-use super::{Change, Look};
+use super::timeline::guide_label;
+use super::{Act, Change, Look};
+
+/// Where the pointer or the keys have the ends of a `TrimStrip`, in steps. The app answers with the ends they take,
+/// which may hold at something near.
+#[derive(Debug, Clone, Copy)]
+pub struct TrimMove {
+    pub value: (u32, u32),
+    /// It should not hold at anything: Alt is held, or the keys move it.
+    pub free: bool,
+}
 
 /// The frames of a recording with a handle at each end; what falls outside the two is dimmed. The arrow keys move a
-/// handle by one step.
+/// handle by one step, or ten with Shift.
 #[derive(IntoElement)]
 pub struct TrimStrip {
     id: SharedString,
@@ -22,7 +32,9 @@ pub struct TrimStrip {
     max: u32,
     value: (u32, u32),
     marks: Vec<u32>,
-    change: Change<(u32, u32)>,
+    guide: Option<(u32, SharedString, bool)>,
+    change: Change<TrimMove>,
+    end: Option<Act>,
 }
 
 impl TrimStrip {
@@ -32,7 +44,7 @@ impl TrimStrip {
         media: impl FnOnce(Pixels) -> AnyElement + 'static,
         max: u32,
         value: (u32, u32),
-        change: impl Fn(&(u32, u32), &mut Window, &mut App) + 'static,
+        change: impl Fn(&TrimMove, &mut Window, &mut App) + 'static,
     ) -> Self {
         Self {
             id: id.into(),
@@ -40,13 +52,27 @@ impl TrimStrip {
             max: max.max(1),
             value,
             marks: Vec::new(),
+            guide: None,
             change: Rc::new(change),
+            end: None,
         }
     }
 
     /// Moments that were marked while it was recorded, in steps from its start.
     pub fn marks(mut self, marks: impl IntoIterator<Item = u32>) -> Self {
         self.marks = marks.into_iter().collect();
+        self
+    }
+
+    /// While a handle is moved: where it is, the time there, and whether something near holds it.
+    pub fn guide(mut self, at: u32, label: impl Into<SharedString>, caught: bool) -> Self {
+        self.guide = Some((at, label.into(), caught));
+        self
+    }
+
+    /// The handle was let go, by the pointer or the keys.
+    pub fn on_end(mut self, end: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.end = Some(Rc::new(end));
         self
     }
 }
@@ -59,7 +85,7 @@ struct Handle {
 }
 
 /// What follows the pointer while a handle is dragged: nothing, the handle itself moves.
-struct Unseen;
+pub(super) struct Unseen;
 
 impl Render for Unseen {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
@@ -89,14 +115,30 @@ fn step(share: f32, max: u32) -> u32 {
     (share.clamp(0.0, 1.0) * max as f32).round() as u32
 }
 
+/// A marked moment: a thin line with a small flag at its top.
+fn flag(at: f32, look: &Look) -> Div {
+    let color = look.color.status_warning_fg;
+    div().absolute().top_0().h_full().left(relative(at)).child(div().h_full().w(look.border.default).bg(color)).child(
+        div()
+            .absolute()
+            .top_0()
+            .left_0()
+            .w(look.density.inset_wide)
+            .h(look.density.inset)
+            .rounded_r(look.radius.check)
+            .bg(color),
+    )
+}
+
 impl RenderOnce for TrimStrip {
-    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
         let (c, d) = (&look.color, &look.density);
         let (max, value) = (self.max, self.value);
         let (from, to) = (share(value.0, max), share(value.1, max));
+        let done = self.end.unwrap_or_else(|| Rc::new(|_, _| {}));
         let handle = |end: bool| {
-            let change = self.change.clone();
+            let (change, done) = (self.change.clone(), done.clone());
             let grip = Handle { strip: self.id.clone(), end };
             div()
                 .id(ElementId::from(SharedString::from(format!("{}-{}", self.id, if end { "end" } else { "start" }))))
@@ -118,15 +160,28 @@ impl RenderOnce for TrimStrip {
                 .on_drag(grip, |_, _, _, cx| cx.new(|_| Unseen))
                 .on_key_down(move |event: &KeyDownEvent, window, cx| {
                     let at = if end { value.1 } else { value.0 };
+                    let by = if event.keystroke.modifiers.shift { 10 } else { 1 };
                     let to = match event.keystroke.key.as_str() {
-                        "left" => at.saturating_sub(1),
-                        "right" => at + 1,
+                        "left" => at.saturating_sub(by),
+                        "right" => at + by,
                         _ => return,
                     };
-                    change(&moved(value, end, to, max), window, cx);
+                    change(&TrimMove { value: moved(value, end, to, max), free: true }, window, cx);
+                    done(window, cx);
                 })
         };
         let (strip, change) = (self.id.clone(), self.change.clone());
+        let held =
+            window.use_keyed_state(ElementId::from(SharedString::from(format!("{}-held", self.id))), cx, |_, _| false);
+        let let_go = || {
+            let (held, done) = (held.clone(), done.clone());
+            move |window: &mut Window, cx: &mut App| {
+                if held.update(cx, |held, _| std::mem::take(held)) {
+                    done(window, cx);
+                }
+            }
+        };
+        let (up, away) = (let_go(), let_go());
         let dim = || div().absolute().top_0().h_full().bg(c.surface_scrim);
         div()
             .id(ElementId::from(self.id.clone()))
@@ -137,8 +192,10 @@ impl RenderOnce for TrimStrip {
                 if grip.strip != strip {
                     return;
                 }
+                held.update(cx, |held, _| *held = true);
                 let along = (event.event.position.x - event.bounds.origin.x) / event.bounds.size.width;
-                change(&moved(value, grip.end, step(along, max), max), window, cx);
+                let to = moved(value, grip.end, step(along, max), max);
+                change(&TrimMove { value: to, free: event.event.modifiers.alt }, window, cx);
             })
             .child((self.media)(look.radius.control))
             .child(dim().left_0().rounded_l(look.radius.control).w(relative(from)))
@@ -154,25 +211,25 @@ impl RenderOnce for TrimStrip {
                     .border_b(look.border.focus)
                     .border_color(c.accent_default),
             )
-            .children(self.marks.into_iter().map(|at| {
+            .children(self.marks.into_iter().map(|at| flag(share(at, max), &look)))
+            .child(handle(false))
+            .child(handle(true))
+            .children(self.guide.map(|(at, label, caught)| {
+                let line = div().absolute().top_0().left_0().h_full().border_color(c.text_primary);
                 div()
                     .absolute()
                     .top_0()
                     .h_full()
                     .left(relative(share(at, max)))
-                    .child(div().h_full().w(look.border.focus).bg(c.status_warning_fg))
-                    .child(
-                        div()
-                            .absolute()
-                            .top_0()
-                            .left(-d.inset_tight)
-                            .size(d.inset)
-                            .rounded(look.radius.pill)
-                            .bg(c.status_warning_fg),
-                    )
+                    .child(if caught {
+                        line.border_l(look.border.focus)
+                    } else {
+                        line.border_l(look.border.default).border_dashed()
+                    })
+                    .child(guide_label(label, caught, &look).bottom_full().mb(d.inset_tight))
             }))
-            .child(handle(false))
-            .child(handle(true))
+            .on_mouse_up(MouseButton::Left, move |_, window, cx| up(window, cx))
+            .on_mouse_up_out(MouseButton::Left, move |_, window, cx| away(window, cx))
     }
 }
 

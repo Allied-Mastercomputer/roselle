@@ -7,17 +7,18 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use allied_gpui::{
-    Assets, Button, Icon, Look, MarkHandles, MediaTile, Select, SliderRow, TitleBar, Toast, ToolButton, Toolbar,
-    WindowFrame,
+    Assets, Button, Icon, Look, MarkHandles, MediaTile, NumberField, OptionList, OptionRow, Radio, Select, SliderRow,
+    Timeline, TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton,
+    Toolbar, TrimStrip, WindowFrame,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
 use gpui_kit::base::Root;
 use gpui_kit::component::WindowExt;
 use gpui_kit::{
-    AnyWindowHandle, AppContext, Bounds, Context, Empty, HeadlessAppContext, IntoElement, Modifiers, MouseButton,
-    MouseDownEvent, MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, PlatformInput, Point, Render, Styled, Window,
-    div, point, px, size,
+    AnyWindowHandle, App, AppContext, Bounds, Context, Empty, HeadlessAppContext, IntoElement, Keystroke, Modifiers,
+    MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, PlatformInput, Point, Render,
+    Styled, Window, div, point, px, size,
 };
 
 struct One;
@@ -91,6 +92,43 @@ impl Screen {
             first_mouse: false,
         }));
         self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count }));
+    }
+
+    /// Takes hold at `from` and goes over `to`, one after the other, without letting go.
+    fn drag(&mut self, from: Point<Pixels>, to: &[Point<Pixels>], modifiers: Modifiers) {
+        let button = MouseButton::Left;
+        self.point_at(from);
+        self.send(PlatformInput::MouseDown(MouseDownEvent {
+            button,
+            position: from,
+            modifiers,
+            click_count: 1,
+            first_mouse: false,
+        }));
+        for position in to {
+            self.send(PlatformInput::MouseMove(MouseMoveEvent {
+                position: *position,
+                pressed_button: Some(button),
+                modifiers,
+            }));
+        }
+    }
+
+    fn let_go(&mut self, position: Point<Pixels>) {
+        let (button, modifiers) = (MouseButton::Left, Modifiers::default());
+        self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count: 1 }));
+    }
+
+    fn keys(&mut self, keys: &'static str) {
+        for key in keys.split(' ') {
+            let key = Keystroke::parse(key).expect("a key");
+            self.cx
+                .update_window(self.window, |_, window, cx| {
+                    window.dispatch_keystroke(key, cx);
+                })
+                .expect("the window is open");
+            self.cx.run_until_parked();
+        }
     }
 
     /// Lets time pass in short steps, since what waits looks at the clock again and again.
@@ -301,7 +339,7 @@ impl Render for Marked {
 fn a_handle_is_taken_hold_of_a_little_beside_it_and_the_mark_is_left_free() {
     let taken = Rc::new(Cell::new(None));
     let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Marked(taken.clone()));
-    for (place, handle) in [((50.0, 50.0), 0), ((258.0, 142.0), 3), ((150.0, 50.0), 4), ((250.0, 100.0), 6)] {
+    for (place, handle) in [((50.0, 50.0), 0), ((256.0, 144.0), 3), ((150.0, 50.0), 4), ((250.0, 100.0), 6)] {
         taken.set(None);
         screen.click(point(px(place.0), px(place.1)));
         assert_eq!(taken.get(), Some(handle));
@@ -367,4 +405,175 @@ fn a_tile_tells_that_it_is_pointed_at_and_a_disabled_one_is_not_pressed() {
     screen.click(point(px(300.0), px(60.0)));
     assert_eq!(pressed.get(), 1, "a disabled one cannot");
     assert!(!over.get(), "the pointer left");
+}
+
+/// The handles of a box this large, and whether it is being moved.
+struct Sized(Rc<Cell<Option<usize>>>, f32, bool);
+
+impl Render for Sized {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let taken = self.0.clone();
+        let bounds = Bounds { origin: point(px(100.0), px(100.0)), size: size(px(self.1), px(self.1)) };
+        let handles = MarkHandles::sides("box", bounds, move |grab, _, _| taken.set(Some(grab.handle)));
+        div().size_full().child(handles.turning().moving(self.2))
+    }
+}
+
+#[test]
+fn a_small_mark_has_fewer_handles_and_its_middle_stays_free() {
+    let grabbed = |side: f32, moving: bool, place: (f32, f32)| {
+        let taken = Rc::new(Cell::new(None));
+        let mut screen =
+            Screen::new(theme("github").expect("the theme"), Shade::Dark, Sized(taken.clone(), side, moving));
+        screen.click(point(px(place.0), px(place.1)));
+        taken.get()
+    };
+    assert_eq!(grabbed(60.0, false, (130.0, 100.0)), Some(4), "there is room for the middle of a side");
+    assert_eq!(grabbed(30.0, false, (115.0, 100.0)), None, "here there is not");
+    assert_eq!(grabbed(30.0, false, (130.0, 130.0)), Some(3), "but its corners are there");
+    assert_eq!(grabbed(30.0, false, (115.0, 115.0)), None, "and the middle moves it");
+    assert_eq!(grabbed(16.0, false, (100.0, 100.0)), None, "a very small one");
+    assert_eq!(grabbed(16.0, false, (124.0, 124.0)), Some(3), "keeps one, outside of it");
+    assert_eq!(grabbed(60.0, false, (176.0, 84.0)), Some(8), "it is turned from outside its corner");
+    assert_eq!(grabbed(60.0, true, (130.0, 100.0)), None, "nothing stands in the way while it moves");
+}
+
+/// What the app was told of a block, and how often it was let go.
+#[derive(Default)]
+struct Heard {
+    moved: Cell<Option<TimelineMove>>,
+    sought: Cell<f32>,
+    let_go: Cell<u32>,
+}
+
+/// One row with one block from a quarter to a half of it, under its times.
+struct Cut(Rc<Heard>);
+
+impl Render for Cut {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let (moved, gone, sought) = (self.0.clone(), self.0.clone(), self.0.clone());
+        let block = TimelineBlock::new("zoom", "2×", (0.25, 0.5), |_, _| {})
+            .selected(true)
+            .on_move(0.01, move |to, _, _| moved.moved.set(Some(*to)))
+            .on_end(move |_, _| gone.let_go.set(gone.let_go.get() + 1));
+        let ruler = TimelineRuler::new("times", 0.1, 0.01, [(0.0, "0:00")], move |to, _, _| sought.sought.set(to.at));
+        div()
+            .w(px(400.0))
+            .child(Timeline::new(0.1).child(ruler).child(TimelineRow::new(Icon::ZoomIn, "Zoom").child(block)))
+    }
+}
+
+#[test]
+fn a_block_tells_where_its_end_is_dragged_to_and_that_it_was_let_go() {
+    let heard = Rc::new(Heard::default());
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Cut(heard.clone()));
+    // the names take 112 of the 400, the times 36 and the gap 4
+    let at = |share: f32| point(px(112.0 + 288.0 * share), px(56.0));
+    let near =
+        |span: (f32, f32), (start, end): (f32, f32)| (span.0 - start).abs() < 0.01 && (span.1 - end).abs() < 0.01;
+    let end = point(at(0.5).x - px(4.0), at(0.5).y);
+    let to = point(at(0.75).x - px(4.0), at(0.75).y);
+    screen.drag(end, &[at(0.6), to], Modifiers::default());
+    let moved = heard.moved.get().expect("it was moved");
+    assert!(moved.grip == TimelineGrip::End && !moved.free && near(moved.span, (0.25, 0.75)), "{moved:?}");
+    assert_eq!(heard.let_go.get(), 0, "it is still held");
+    screen.let_go(to);
+    assert_eq!(heard.let_go.get(), 1);
+    screen.drag(at(0.4), &[at(0.5), at(0.6)], Modifiers { alt: true, ..Modifiers::default() });
+    screen.let_go(at(0.6));
+    let moved = heard.moved.get().expect("it was moved");
+    assert!(moved.grip == TimelineGrip::Whole && moved.free && near(moved.span, (0.45, 0.7)), "{moved:?}");
+    screen.keys("right shift-left");
+    let moved = heard.moved.get().expect("it was moved");
+    assert!(moved.free && near(moved.span, (0.15, 0.4)), "ten steps back: {moved:?}");
+    screen.click(point(at(0.8).x, px(8.0)));
+    assert!((heard.sought.get() - 0.8).abs() < 0.01, "the times lead there: {}", heard.sought.get());
+}
+
+/// A strip whose end is dragged.
+struct Trimmed(Rc<Cell<(u32, u32)>>, Rc<Cell<u32>>);
+
+impl Render for Trimmed {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let (value, gone) = (self.0.clone(), self.1.clone());
+        let frames = |_| div().h(px(48.0)).into_any_element();
+        div().w(px(400.0)).child(
+            TrimStrip::new("trim", frames, 100, (0, 100), move |to, _, _| value.set(to.value))
+                .marks([40])
+                .on_end(move |_, _| gone.set(gone.get() + 1)),
+        )
+    }
+}
+
+#[test]
+fn an_end_of_the_strip_is_dragged_and_let_go() {
+    let (value, gone) = (Rc::new(Cell::new((0, 100))), Rc::new(Cell::new(0)));
+    let mut screen =
+        Screen::new(theme("github").expect("the theme"), Shade::Dark, Trimmed(value.clone(), gone.clone()));
+    let to = point(px(300.0), px(24.0));
+    screen.drag(point(px(394.0), px(24.0)), &[point(px(350.0), px(24.0)), to], Modifiers::default());
+    assert_eq!((value.get(), gone.get()), ((0, 75), 0));
+    screen.let_go(to);
+    assert_eq!(gone.get(), 1);
+}
+
+/// The size of words, which the app keeps.
+struct Number(Rc<Cell<f32>>);
+
+impl Render for Number {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let value = self.0.clone();
+        let change = move |to: &f32, window: &mut Window, _: &mut App| {
+            value.set(*to);
+            window.refresh();
+        };
+        let field = NumberField::new("size", "Size", self.0.get(), (6.0, 200.0), change).presets([12.0, 24.0]);
+        div().flex().child(field)
+    }
+}
+
+#[test]
+fn a_number_is_stepped_typed_and_picked() {
+    let value = Rc::new(Cell::new(18.0));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Number(value.clone()));
+    let is = |expected: f32| (value.get() - expected).abs() < f32::EPSILON;
+    screen.click(point(px(12.0), px(14.0)));
+    assert!(is(17.0), "one less: {}", value.get());
+    screen.click(point(px(42.0), px(14.0)));
+    screen.keys("up shift-up");
+    assert!(is(28.0), "one and ten more: {}", value.get());
+    screen.keys("ctrl-a 4 1 enter");
+    assert!(is(41.0), "typed: {}", value.get());
+    screen.keys("ctrl-a 9 9 9 enter");
+    assert!(is(200.0), "no more than the largest: {}", value.get());
+    screen.keys("ctrl-a x enter");
+    assert!(is(200.0), "no number: {}", value.get());
+    screen.click(point(px(98.0), px(14.0)));
+    screen.click(point(px(98.0), px(56.0)));
+    assert!(is(12.0), "picked: {}", value.get());
+}
+
+/// Two rows, the second of which cannot be chosen now.
+struct Rows(Rc<Cell<u32>>);
+
+impl Render for Rows {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let count = self.0.clone();
+        let row = |label: &'static str, off: bool| {
+            let pressed = count.clone();
+            let act = move |_: &mut Window, _: &mut App| pressed.set(pressed.get() + 1);
+            OptionRow::new(label, Radio::new(label, !off, |_, _| {}).disabled(off)).disabled(off).on_press(act)
+        };
+        div().w(px(400.0)).child(OptionList::new([row("Quick video", false), row("Edit first", true)]))
+    }
+}
+
+#[test]
+fn a_row_is_pressed_anywhere_unless_it_is_disabled() {
+    let pressed = Rc::new(Cell::new(0));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Rows(pressed.clone()));
+    screen.click(point(px(100.0), px(18.0)));
+    assert_eq!(pressed.get(), 1);
+    screen.click(point(px(100.0), px(56.0)));
+    assert_eq!(pressed.get(), 1);
 }
