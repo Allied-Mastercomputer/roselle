@@ -32,7 +32,7 @@ export const cards = {
   ErrorText: { height: 160 },
   Field: { height: 320 },
   Fieldset: { height: 640 },
-  FileTabs: { height: 288 },
+  FileTabs: { height: 440 },
   FileView: { height: 2368 },
   Gauge: { height: 320 },
   IconButton: { height: 96 },

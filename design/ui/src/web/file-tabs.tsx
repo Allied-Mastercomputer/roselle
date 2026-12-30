@@ -1,15 +1,27 @@
 import { FileCodeIcon, XIcon } from "../shared/icons";
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";
 
-/** One open file: `id` keys it, `path` names it, `changed` marks a file the agent changed since it was opened. */
+/**
+ * One open file: `id` keys it, `path` names it, `changed` marks one that is not as it was opened. `icon` says what kind of
+ * file it is, and `note` what goes on with it, in a word or two, such as how far it is made.
+ */
 export interface FileTab {
   readonly id: string;
   readonly path: string;
   readonly changed?: boolean;
+  readonly icon?: ReactNode;
+  readonly note?: string;
+  readonly tone?: keyof typeof tones;
 }
+
+const tones = {
+  neutral: "text-text-secondary",
+  success: "text-status-success-fg",
+  danger: "text-status-danger-fg",
+};
 
 const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 
@@ -17,7 +29,9 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
  * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
  * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along
  * the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs.
- * `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ * `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words
+ * what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, and `onMenu` tells where
+ * a tab was pressed for its menu.
  */
 export function FileTabs({
   tabs,
@@ -26,6 +40,9 @@ export function FileTabs({
   onClose,
   label,
   closeLabel = "Close {name}",
+  changedLabel,
+  end,
+  onMenu,
   className,
 }: {
   readonly tabs: readonly FileTab[];
@@ -34,6 +51,9 @@ export function FileTabs({
   readonly onClose?: (id: string) => void;
   readonly label: string;
   readonly closeLabel?: string;
+  readonly changedLabel?: string;
+  readonly end?: ReactNode;
+  readonly onMenu?: (id: string, at: { readonly x: number; readonly y: number }) => void;
   readonly className?: string;
 }) {
   const row = useRef<HTMLDivElement>(null);
@@ -59,13 +79,13 @@ export function FileTabs({
     onSelect(tab.id);
     row.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[to ?? 0]?.focus();
   };
-  return (
+  const strip = (
     <div
       ref={row}
       role="tablist"
       aria-label={label}
       data-slot="file-tabs"
-      className={cn("flex h-control-lg items-stretch overflow-x-auto overflow-y-hidden border-b border-line-subtle bg-surface-sunken", className)}
+      className={cn("flex h-control-lg items-stretch overflow-x-auto overflow-y-hidden border-b border-line-subtle bg-surface-sunken", end === undefined ? className : "min-w-0 flex-1")}
     >
       {tabs.map((tab, index) => {
         const chosen = tab.id === active;
@@ -74,6 +94,13 @@ export function FileTabs({
           <div
             key={tab.id}
             data-active={chosen ? "" : undefined}
+            onContextMenu={
+              onMenu &&
+              ((event) => {
+                event.preventDefault();
+                onMenu(tab.id, { x: event.clientX, y: event.clientY });
+              })
+            }
             className={cn(
               "group/tab -mb-hairline-width flex max-w-column-wide shrink-0 items-center gap-inline-gap border-r border-b border-line-subtle pr-inset-tight pl-inset-wide transition-colors ease-fade",
               chosen
@@ -95,9 +122,17 @@ export function FileTabs({
               }}
               className={cn(focusRing, "flex h-full min-w-0 items-center gap-inline-gap rounded-control text-label-13")}
             >
-              <FileCodeIcon aria-hidden className="size-icon-sm shrink-0 text-text-tertiary" />
+              {tab.icon === undefined ? (
+                <FileCodeIcon aria-hidden className="size-icon-sm shrink-0 text-text-tertiary" />
+              ) : (
+                <span aria-hidden className="flex shrink-0 text-text-tertiary [&_svg]:size-icon-sm">
+                  {tab.icon}
+                </span>
+              )}
               <span className="min-w-0 truncate">{name}</span>
-              {tab.changed === true && <span aria-hidden className="size-indicator shrink-0 rounded-pill bg-accent-default" />}
+              {tab.changed === true && <span aria-hidden title={changedLabel} className="size-indicator shrink-0 rounded-pill bg-accent-default" />}
+              {tab.changed === true && changedLabel !== undefined && <span className="sr-only">{changedLabel}</span>}
+              {tab.note !== undefined && <span className={cn("shrink-0 tabular-nums", tones[tab.tone ?? "neutral"])}>{tab.note}</span>}
             </button>
             {onClose !== undefined && (
               <Button
@@ -119,6 +154,13 @@ export function FileTabs({
           </div>
         );
       })}
+    </div>
+  );
+  if (end === undefined) return strip;
+  return (
+    <div className={cn("flex h-control-lg shrink-0 items-stretch bg-surface-sunken", className)}>
+      {strip}
+      <div className="flex shrink-0 items-center gap-inline-gap border-b border-line-subtle px-inset">{end}</div>
     </div>
   );
 }

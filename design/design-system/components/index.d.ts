@@ -4765,7 +4765,8 @@ export declare function DropdownMenuSubContent(props: DropdownMenuSubContentProp
 // file-tabs
 
 /**
- * One open file: `id` keys it, `path` names it, `changed` marks a file the agent changed since it was opened.
+ * One open file: `id` keys it, `path` names it, `changed` marks one that is not as it was opened. `icon` says what kind of
+ * file it is, and `note` what goes on with it, in a word or two, such as how far it is made.
  */
 export declare const FileTab: any;
 
@@ -4773,7 +4774,9 @@ export declare const FileTab: any;
  * The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title)
  * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along
  * the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs.
- * `label` names the row and `closeLabel` each close button, with `{name}` for the file name.
+ * `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words
+ * what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, and `onMenu` tells where
+ * a tab was pressed for its menu.
  */
 export interface FileTabsProps {
   tabs: readonly FileTab[];
@@ -4785,6 +4788,9 @@ export interface FileTabsProps {
    * @default "Close {name}"
    */
   closeLabel?: string;
+  changedLabel?: string;
+  end?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  onMenu?: (id: string, at: { readonly x: number; readonly y: number; }) => void;
   className?: string;
 }
 export declare function FileTabs(props: FileTabsProps): React.JSX.Element;
