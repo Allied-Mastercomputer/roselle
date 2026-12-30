@@ -7,8 +7,8 @@ use std::path::Path;
 use std::sync::Arc;
 
 use allied_gpui::{
-    ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox,
-    Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FileTab, FileTabTone, FileTabs,
+    ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Card,
+    Checkbox, Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FileTab, FileTabTone, FileTabs,
     FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles,
     MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField, OptionList,
     OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio, Ruler, SampleWords, ScreenNote,
@@ -82,6 +82,16 @@ impl Render for Gallery {
                     Countdown(3).into_any_element(),
                 ],
             ))
+            .child(
+                div().w(look.part.popover_width).child(
+                    Card::new("On the shelf")
+                        .large()
+                        .aside(Badge::new("Paused until 15:20").tone(BadgeTone::Warning).small())
+                        .detail("It is away, and your own pointer is back")
+                        .action(Button::new("hello", "Say hello").tone(Tone::Secondary))
+                        .action(Button::new("on", "Go on").tone(Tone::Accent)),
+                ),
+            )
             .child(
                 FileTabs::new(
                     "files",

@@ -3261,6 +3261,10 @@
   --am-component-window-home-height: 690px;
   --am-component-window-stage-width: 900px;
   --am-component-window-stage-height: 720px;
+  --am-component-window-notice-width: 540px;
+  --am-component-window-notice-height: 560px;
+  --am-component-window-welcome-width: 540px;
+  --am-component-window-welcome-height: 640px;
   --am-motion-fade-duration: 100ms;
   --am-motion-fade-delay: 0ms;
   --am-motion-slide-duration: 250ms;

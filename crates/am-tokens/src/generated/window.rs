@@ -351,6 +351,14 @@ pub struct Size<T = f32> {
     pub window_stage_width: T,
     /// The height of that window.
     pub window_stage_height: T,
+    /// A window that says one thing, such as why an app could not start.
+    pub window_notice_width: T,
+    /// The height of that window.
+    pub window_notice_height: T,
+    /// The window of the very first start.
+    pub window_welcome_width: T,
+    /// The height of that window.
+    pub window_welcome_height: T,
     /// The magnifier beside the pointer.
     pub loupe_width: T,
     /// The height of the magnifier, without its reading.
@@ -433,6 +441,10 @@ impl<T: Copy> Size<T> {
             window_home_height: f(self.window_home_height),
             window_stage_width: f(self.window_stage_width),
             window_stage_height: f(self.window_stage_height),
+            window_notice_width: f(self.window_notice_width),
+            window_notice_height: f(self.window_notice_height),
+            window_welcome_width: f(self.window_welcome_width),
+            window_welcome_height: f(self.window_welcome_height),
             loupe_width: f(self.loupe_width),
             loupe_height: f(self.loupe_height),
             camera_small: f(self.camera_small),
@@ -493,6 +505,10 @@ pub const SIZE: Size = Size {
     window_home_height: 690.0,
     window_stage_width: 900.0,
     window_stage_height: 720.0,
+    window_notice_width: 540.0,
+    window_notice_height: 560.0,
+    window_welcome_width: 540.0,
+    window_welcome_height: 640.0,
     loupe_width: 132.0,
     loupe_height: 96.0,
     camera_small: 144.0,

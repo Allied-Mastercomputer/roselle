@@ -435,6 +435,10 @@
   --spacing-window-home-height: var(--am-component-window-home-height);
   --spacing-window-stage-width: var(--am-component-window-stage-width);
   --spacing-window-stage-height: var(--am-component-window-stage-height);
+  --spacing-window-notice-width: var(--am-component-window-notice-width);
+  --spacing-window-notice-height: var(--am-component-window-notice-height);
+  --spacing-window-welcome-width: var(--am-component-window-welcome-width);
+  --spacing-window-welcome-height: var(--am-component-window-welcome-height);
   --spacing-loupe-width: var(--am-component-loupe-width);
   --spacing-loupe-height: var(--am-component-loupe-height);
   --spacing-camera-small: var(--am-component-camera-small);

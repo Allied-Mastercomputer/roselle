@@ -6,6 +6,7 @@
 
 mod around;
 mod button;
+mod card;
 mod choice;
 mod count;
 mod field;
@@ -41,6 +42,7 @@ use gpui_kit::{App, Window};
 
 pub use around::Around;
 pub use button::{ActionTile, Button, ButtonSize, Tone};
+pub use card::Card;
 pub use choice::{Checkbox, Radio, Segmented, Select, Swatches, Switch};
 pub use count::{CountBadge, Countdown};
 pub use field::Field;

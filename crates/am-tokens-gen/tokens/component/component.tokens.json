@@ -269,6 +269,34 @@
           "unit": "px"
         },
         "$description": "The height of that window."
+      },
+      "notice-width": {
+        "$value": {
+          "value": 540,
+          "unit": "px"
+        },
+        "$description": "A window that says one thing, such as why an app could not start."
+      },
+      "notice-height": {
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        },
+        "$description": "The height of that window."
+      },
+      "welcome-width": {
+        "$value": {
+          "value": 540,
+          "unit": "px"
+        },
+        "$description": "The window of the very first start."
+      },
+      "welcome-height": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$description": "The height of that window."
       }
     },
     "loupe": {
