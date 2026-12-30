@@ -26,6 +26,7 @@ mod sheet;
 mod shortcut;
 mod slide;
 mod step;
+mod tabs;
 mod timeline;
 mod toast;
 mod toolbar;
@@ -60,6 +61,7 @@ pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
 pub use shortcut::{Kbd, ShortcutList, ShortcutRow};
 pub use slide::{Slider, SliderRow};
 pub use step::StepRow;
+pub use tabs::{FileTab, FileTabMenu, FileTabTone, FileTabs};
 pub use timeline::{
     Timeline, TimelineBlock, TimelineGrip, TimelineGuide, TimelineMark, TimelineMove, TimelineRow, TimelineRuler,
     TimelineSeek, TimelineWave,

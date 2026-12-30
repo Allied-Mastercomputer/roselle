@@ -8,14 +8,15 @@ use std::sync::Arc;
 
 use allied_gpui::{
     ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Checkbox,
-    Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FloatingCard, Guide, Icon, KeyPress,
-    KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu,
-    MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField, OptionList, OptionRow, PanelSide, PlacePicker,
-    Progress, ProgressTone, Question, Radio, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame,
-    SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, Slider, SliderRow, StepRow, Styling, Swatches,
-    Switch, ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler,
-    TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator,
-    ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
+    Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FileTab, FileTabTone, FileTabs,
+    FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles,
+    MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField, OptionList,
+    OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio, Ruler, SampleWords, ScreenNote,
+    Segmented, Select, SelectionFrame, SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, Slider, SliderRow,
+    StepRow, Styling, Swatches, Switch, ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow,
+    TimelineRuler, TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule,
+    ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace,
+    WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -81,6 +82,25 @@ impl Render for Gallery {
                     Countdown(3).into_any_element(),
                 ],
             ))
+            .child(
+                FileTabs::new(
+                    "files",
+                    [
+                        FileTab::new("Error on ordering.png", Icon::Image).changed(true),
+                        FileTab::new("Checkout page after the third try.png", Icon::Image).changed(true),
+                        FileTab::new("Checkout on a phone", Icon::Video).note("43 %", FileTabTone::Neutral),
+                        FileTab::new("Menu", Icon::Video).note("Done", FileTabTone::Success),
+                        FileTab::new("Prices", Icon::Video).note("Failed", FileTabTone::Danger),
+                    ],
+                    0,
+                    |_, _, _| {},
+                )
+                .on_close(|_, _, _| {})
+                .crowd(Button::new("all", "5").tone(Tone::Ghost).size(ButtonSize::Small))
+                .end(
+                    Button::new("new", "New picture").icon(Icon::Camera).tone(Tone::Secondary).size(ButtonSize::Small),
+                ),
+            )
             .child(
                 div()
                     .flex()

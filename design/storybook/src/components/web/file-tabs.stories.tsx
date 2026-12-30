@@ -67,6 +67,11 @@ export const Kinds: StoryObj = {
           onClose={() => undefined}
           label="Open files"
           changedLabel="Not saved"
+          crowd={
+            <Button variant="ghost" size="sm">
+              {mixed.length}
+            </Button>
+          }
           end={
             <Button variant="secondary" size="sm">
               <PlusIcon aria-hidden />

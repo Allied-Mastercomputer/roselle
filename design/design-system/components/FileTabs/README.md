@@ -1,6 +1,6 @@
 # FileTabs
 
-The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title) and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, and `onMenu` tells where a tab was pressed for its menu.
+The open files of a pane as a row of tabs over the view: each shows its file name (the whole path in its title) and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs. `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, `crowd` stands before it only while they do not fit, such as a button that lists them all, and `onMenu` tells where a tab was pressed for its menu.
 
 ## Props
 
@@ -16,6 +16,7 @@ The open files of a pane as a row of tabs over the view: each shows its file nam
 | `closeLabel` | `string` | `"Close {name}"` |  |
 | `changedLabel` | `string` |  |  |
 | `end` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `crowd` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `onMenu` | `(id: string, at: { readonly x: number; readonly y: number; }) => void` |  |  |
 | `className` | `string` |  |  |
 

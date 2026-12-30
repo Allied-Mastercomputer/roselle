@@ -1,15 +1,15 @@
 //! Uses components with the mouse, without a screen.
 #![cfg(target_os = "linux")]
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
 use allied_gpui::{
-    Assets, Button, Icon, Look, MarkHandles, MediaTile, NumberField, OptionList, OptionRow, Radio, Select, SliderRow,
-    Timeline, TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton,
-    Toolbar, TrimStrip, WindowFrame,
+    Assets, Button, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField, OptionList, OptionRow, Radio,
+    Select, SliderRow, Timeline, TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar,
+    Toast, ToolButton, Toolbar, TrimStrip, WindowFrame,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
@@ -92,6 +92,20 @@ impl Screen {
             first_mouse: false,
         }));
         self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count }));
+    }
+
+    /// A click with another button than the left one.
+    fn press_with(&mut self, button: MouseButton, position: Point<Pixels>) {
+        let modifiers = Modifiers::default();
+        self.point_at(position);
+        self.send(PlatformInput::MouseDown(MouseDownEvent {
+            button,
+            position,
+            modifiers,
+            click_count: 1,
+            first_mouse: false,
+        }));
+        self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count: 1 }));
     }
 
     /// Takes hold at `from` and goes over `to`, one after the other, without letting go.
@@ -576,4 +590,83 @@ fn a_row_is_pressed_anywhere_unless_it_is_disabled() {
     assert_eq!(pressed.get(), 1);
     screen.click(point(px(100.0), px(56.0)));
     assert_eq!(pressed.get(), 1);
+}
+
+/// Tabs that tell what was done with them; the chosen one is the app's to keep.
+struct Files {
+    names: Vec<&'static str>,
+    chosen: Rc<Cell<usize>>,
+    told: Rc<RefCell<Vec<String>>>,
+}
+
+impl Files {
+    fn new(names: Vec<&'static str>) -> Self {
+        Self { names, chosen: Rc::default(), told: Rc::default() }
+    }
+}
+
+impl Render for Files {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let (chosen, told) = (self.chosen.clone(), self.told.clone());
+        let (closed, asked, view) = (told.clone(), told.clone(), cx.entity());
+        let tabs = self.names.iter().map(|name| FileTab::new(*name, Icon::Image));
+        let row = FileTabs::new("files", tabs, self.chosen.get(), move |index, _, cx| {
+            told.borrow_mut().push(format!("choose {index}"));
+            chosen.set(*index);
+            view.update(cx, |_, cx| cx.notify());
+        })
+        .on_close(move |index, _, _| closed.borrow_mut().push(format!("close {index}")))
+        .on_menu(move |menu, _, _| asked.borrow_mut().push(format!("menu {}", menu.index)))
+        .crowd(div().w(px(40.0)).h(px(20.0)).bg(gpui_kit::rgb(0x00ff_0000)))
+        .end(div().w(px(40.0)).h(px(20.0)).bg(gpui_kit::rgb(0x0000_ff00)));
+        div().size_full().bg(Look::of(cx).color.surface_ground).child(row)
+    }
+}
+
+/// Where the end of the row is, and what stands before it while the tabs do not fit.
+const END: Point<Pixels> = Point { x: px(372.0), y: px(18.0) };
+const CROWD: Point<Pixels> = Point { x: px(328.0), y: px(18.0) };
+
+#[test]
+fn a_tab_is_chosen_closed_and_asked_for_its_menu() {
+    let files = Files::new(vec!["One", "Two"]);
+    let told = files.told.clone();
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, files);
+    let said = || std::mem::take(&mut *told.borrow_mut());
+    let (one, two) = (point(px(40.0), px(18.0)), point(px(130.0), px(18.0)));
+    screen.click(point(px(73.0), px(18.0)));
+    assert_eq!(said(), ["close 0"], "closing a tab does not choose it too");
+    screen.click(two);
+    assert_eq!(said(), ["choose 1"]);
+    screen.press_with(MouseButton::Right, one);
+    assert_eq!(said(), ["menu 0"]);
+    screen.press_with(MouseButton::Middle, one);
+    assert_eq!(said(), ["close 0"]);
+    screen.click(two);
+    said();
+    screen.keys("right left end home");
+    assert_eq!(
+        said(),
+        ["choose 0", "choose 1", "choose 1", "choose 0"],
+        "the keys go around and stay with the chosen tab"
+    );
+}
+
+#[test]
+fn a_row_that_is_full_says_so_and_brings_the_chosen_tab_into_sight() {
+    let github = theme("github").expect("the theme");
+    let red = |[r, g, _, _]: [u8; 4]| r > 200 && g < 60;
+    let mut few = Screen::new(github, Shade::Dark, Files::new(vec!["One", "Two"]));
+    few.wait(1);
+    assert!(!red(few.color(CROWD)), "two tabs fit");
+    let many = Files::new(vec!["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]);
+    many.chosen.set(7);
+    let told = many.told.clone();
+    let mut full = Screen::new(github, Shade::Dark, many);
+    full.wait(1);
+    assert!(red(full.color(CROWD)), "eight do not");
+    let [_, green, _, _] = full.color(END);
+    assert!(green > 200, "the end stays in its place");
+    full.click(point(px(250.0), px(18.0)));
+    assert_eq!(*told.borrow(), ["choose 7"], "the last tab is in sight");
 }

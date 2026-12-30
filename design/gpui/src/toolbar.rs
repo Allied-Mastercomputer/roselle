@@ -59,6 +59,7 @@ impl RenderOnce for Toolbar {
         let d = &look.density;
         div()
             .occlude()
+            .min_w_0()
             .flex()
             .when(self.upright, Styled::flex_col)
             .items_center()

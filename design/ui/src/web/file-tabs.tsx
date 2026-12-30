@@ -1,5 +1,5 @@
 import { FileCodeIcon, XIcon } from "../shared/icons";
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
 import { focusRing } from "../shared/styles";
@@ -30,8 +30,9 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
  * and a close button when `onClose` is given. The chosen tab sits on the view's ground and is scrolled into sight along
  * the row when it overflows (the row alone scrolls, never the page); arrow keys, Home and End move between tabs.
  * `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words
- * what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, and `onMenu` tells where
- * a tab was pressed for its menu.
+ * what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, `crowd` stands
+ * before it only while they do not fit, such as a button that lists them all, and `onMenu` tells where a tab was pressed
+ * for its menu.
  */
 export function FileTabs({
   tabs,
@@ -42,6 +43,7 @@ export function FileTabs({
   closeLabel = "Close {name}",
   changedLabel,
   end,
+  crowd,
   onMenu,
   className,
 }: {
@@ -53,10 +55,26 @@ export function FileTabs({
   readonly closeLabel?: string;
   readonly changedLabel?: string;
   readonly end?: ReactNode;
+  readonly crowd?: ReactNode;
   readonly onMenu?: (id: string, at: { readonly x: number; readonly y: number }) => void;
   readonly className?: string;
 }) {
   const row = useRef<HTMLDivElement>(null);
+  const [crowded, setCrowded] = useState(false);
+  const watched = crowd !== undefined;
+  useEffect(() => {
+    const strip = row.current;
+    if (!watched || !strip) return;
+    const look = () => {
+      setCrowded(strip.scrollWidth > strip.clientWidth);
+    };
+    const seen = new ResizeObserver(look);
+    seen.observe(strip);
+    look();
+    return () => {
+      seen.disconnect();
+    };
+  }, [watched, tabs]);
   useEffect(() => {
     const strip = row.current;
     const tab = strip?.querySelector<HTMLElement>("[aria-selected=true]")?.parentElement;
@@ -85,7 +103,7 @@ export function FileTabs({
       role="tablist"
       aria-label={label}
       data-slot="file-tabs"
-      className={cn("flex h-control-lg items-stretch overflow-x-auto overflow-y-hidden border-b border-line-subtle bg-surface-sunken", end === undefined ? className : "min-w-0 flex-1")}
+      className={cn("flex h-control-lg items-stretch overflow-x-auto overflow-y-hidden border-b border-line-subtle bg-surface-sunken", end === undefined && !watched ? className : "min-w-0 flex-1")}
     >
       {tabs.map((tab, index) => {
         const chosen = tab.id === active;
@@ -156,11 +174,14 @@ export function FileTabs({
       })}
     </div>
   );
-  if (end === undefined) return strip;
+  if (end === undefined && !watched) return strip;
   return (
     <div className={cn("flex h-control-lg shrink-0 items-stretch bg-surface-sunken", className)}>
       {strip}
-      <div className="flex shrink-0 items-center gap-inline-gap border-b border-line-subtle px-inset">{end}</div>
+      <div className="flex shrink-0 items-center gap-inline-gap border-b border-line-subtle px-inset">
+        {crowded && crowd}
+        {end}
+      </div>
     </div>
   );
 }
