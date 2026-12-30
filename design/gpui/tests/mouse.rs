@@ -669,4 +669,6 @@ fn a_row_that_is_full_says_so_and_brings_the_chosen_tab_into_sight() {
     assert!(green > 200, "the end stays in its place");
     full.click(point(px(250.0), px(18.0)));
     assert_eq!(*told.borrow(), ["choose 7"], "the last tab is in sight");
+    full.click(point(px(284.0), px(18.0)));
+    assert_eq!(told.borrow().last().map(String::as_str), Some("close 7"), "to its very end, beside what came later");
 }

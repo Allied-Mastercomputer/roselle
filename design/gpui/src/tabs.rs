@@ -139,6 +139,8 @@ fn watch(strip: Entity<Strip>) -> impl IntoElement {
             let crowded = strip.scroll.max_offset().x > px(0.5);
             if strip.crowded != crowded {
                 strip.crowded = crowded;
+                // The row is as wide as it will be only now.
+                strip.brought = None;
                 cx.notify();
             }
         });
