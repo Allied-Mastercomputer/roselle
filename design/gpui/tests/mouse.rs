@@ -513,7 +513,7 @@ impl Render for Trimmed {
         let frames = |_| div().h(px(48.0)).into_any_element();
         div().w(px(400.0)).child(
             TrimStrip::new("trim", frames, 100, (0, 100), move |to, _, _| value.set(to.value))
-                .marks([40])
+                .marks([40, 100])
                 .on_end(move |_, _| gone.set(gone.get() + 1)),
         )
     }
@@ -529,6 +529,21 @@ fn an_end_of_the_strip_is_dragged_and_let_go() {
     assert_eq!((value.get(), gone.get()), ((0, 75), 0));
     screen.let_go(to);
     assert_eq!(gone.get(), 1);
+}
+
+#[test]
+fn a_handle_keeps_its_distance_to_the_pointer_and_leaves_the_mark_on_it_in_sight() {
+    let github = theme("github").expect("the theme");
+    let (value, gone) = (Rc::new(Cell::new((0, 100))), Rc::new(Cell::new(0)));
+    let mut screen = Screen::new(github, Shade::Dark, Trimmed(value.clone(), gone.clone()));
+    for held in [389.0, 399.0] {
+        let to = point(px(held - 4.0), px(24.0));
+        screen.drag(point(px(held), px(24.0)), &[to, to], Modifiers::default());
+        screen.let_go(to);
+        assert_eq!(value.get(), (0, 99), "one step, wherever the handle is held: {held}");
+    }
+    assert_ne!(screen.color(point(px(394.0), px(4.0))), screen.color(point(px(394.0), px(40.0))), "the flag is on it");
+    assert_eq!(gone.get(), 2);
 }
 
 /// The size of words, which the app keeps.

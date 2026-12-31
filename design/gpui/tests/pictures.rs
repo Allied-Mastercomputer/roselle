@@ -206,7 +206,7 @@ impl Render for Gallery {
                     ShortcutRow::new("Record").keys(["Ctrl", "Shift", "2"]).warning("Taken by another program"),
                 ],
             ))
-            .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}))
+            .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}).marks([30, 72, 110]))
             .child(Progress(0.95, ProgressTone::Success))
             .child(Note::new("From its corner it does not chase, swat or roll"))
             .child(
@@ -417,12 +417,19 @@ impl Render for Recorder {
             .over([
                 TimelineMark::new("m", "Error shows", 0.7, |_, _| {}).selected(true).into_any_element(),
                 TimelineMark::new("n", "Three marks", 0.62, |_, _| {}).count(3).into_any_element(),
+                TimelineMark::new("o", "Page opens", 0.4, |_, _| {}).into_any_element(),
                 TimelineGuide::new(0.4, "0:58.00").caught(true).into_any_element(),
             ])
             .child(
                 TimelineRow::new(Icon::Screen, "Screen")
                     .tall()
-                    .child(TimelineBlock::new("a", "First part", (0.0, 0.66), |_, _| {}).media(frames).selected(true))
+                    .child(
+                        TimelineBlock::new("a", "First part", (0.0, 0.66), |_, _| {})
+                            .media(frames)
+                            .selected(true)
+                            .fixed()
+                            .on_move(0.01, |_, _, _| {}),
+                    )
                     .child(TimelineBlock::new("b", "Second part", (0.67, 1.0), |_, _| {}).media(frames)),
             )
             .child(

@@ -147,7 +147,8 @@ export function TimelineMark({
 
 /**
  * Where something stands while it is dragged, in `over`: a line through all rows with the time in `label`. It is thin
- * and quiet while the thing moves freely, and in the accent once it is `caught` by something near.
+ * and quiet while the thing moves freely, and in the accent once it is `caught` by something near. The time stands below
+ * the flags, so that a mark stays in sight.
  */
 export function TimelineGuide({ at, length, label, caught = false }: { readonly at: number; readonly length: number; readonly label: string; readonly caught?: boolean }) {
   return (
@@ -156,7 +157,7 @@ export function TimelineGuide({ at, length, label, caught = false }: { readonly 
       <span
         role="status"
         className={cn(
-          "absolute top-0 left-0 -translate-x-1/2 rounded-check px-inset-tight text-label-12-strong whitespace-nowrap tabular-nums shadow-menu",
+          "absolute top-icon left-0 -translate-x-1/2 rounded-check px-inset-tight text-label-12-strong whitespace-nowrap tabular-nums shadow-menu",
           caught ? "bg-accent-default text-text-on-accent" : "bg-surface-overlay text-text-primary",
         )}
       >
@@ -228,7 +229,8 @@ const after = (grip: TimelineMove["grip"], start: number, end: number, by: numbe
  * words. With `onRangeChange` it is dragged to another time, and by its ends made longer or shorter; the arrow keys move
  * the block or the end that has the focus by one `step`, or ten with Shift. It tells where the pointer has it, and the
  * app answers with the place it takes. Only what is inside the timeline is drawn, and an end outside it has no handle.
- * A `fixed` one, such as a clip, moves only at its ends.
+ * A `fixed` one, such as a clip, moves only at its ends. The handles are small knobs on the very edges, so that hardly
+ * anything of the block is covered.
  */
 export function TimelineBlock({
   start,
@@ -340,12 +342,11 @@ export function TimelineBlock({
             onKeyUp={onRangeEnd}
             className={cn(
               focusRing,
-              "absolute inset-y-0 flex w-inset cursor-ew-resize touch-none items-center justify-center focus-visible:-outline-offset-2 focus-visible:outline-text-primary",
-              gripTones[selected ? "accent" : tone],
-              grip === "start" ? "left-0 rounded-l-control-lg" : "right-0 rounded-r-control-lg",
+              "absolute inset-y-0 flex w-inset cursor-ew-resize touch-none items-center focus-visible:-outline-offset-2 focus-visible:outline-text-primary",
+              grip === "start" ? "left-0 justify-start" : "right-0 justify-end",
             )}
           >
-            <span aria-hidden className="h-icon-sm w-hairline-width bg-surface-ground" />
+            <span aria-hidden className={cn("h-icon w-inset-tight", gripTones[selected ? "accent" : tone], grip === "start" ? "rounded-r-check" : "rounded-l-check")} />
           </span>
         ))}
     </div>

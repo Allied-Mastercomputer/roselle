@@ -1,6 +1,6 @@
 # TrimStrip
 
-A recording laid out as a strip of its frames (`media`), with a handle at each end that cuts it: what falls outside the two is dimmed. The arrow keys move a handle by one `step`, or ten with Shift. It tells where the pointer has a handle and whether Alt is held (`free`); the app answers with the `value`, which may hold at something near, and with the `guide`: the time where the handle is, and whether it is `caught`.
+A recording laid out as a strip of its frames (`media`), with a handle at each end that cuts it. The handles stand outside the part that is kept, so that their inner edges are where it is cut and no frame of it is covered; what falls outside is dimmed. The arrow keys move a handle by one `step`, or ten with Shift. It tells where the pointer has a handle and whether Alt is held (`free`); the app answers with the `value`, which may hold at something near, and with the `guide`: the time where the handle is, and whether it is `caught`.
 
 ## Props
 

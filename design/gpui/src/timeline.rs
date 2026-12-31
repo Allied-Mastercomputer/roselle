@@ -334,7 +334,8 @@ impl RenderOnce for TimelineMark {
     }
 }
 
-/// Where something stands while it is dragged, over a `Timeline`: a line through all rows with the time.
+/// Where something stands while it is dragged, over a `Timeline`: a line through all rows with the time, which leaves the
+/// flag of a mark in sight.
 #[derive(IntoElement)]
 pub struct TimelineGuide {
     at: f32,
@@ -365,7 +366,7 @@ impl RenderOnce for TimelineGuide {
             } else {
                 line.border_l(look.border.default).border_dashed().border_color(c.text_secondary)
             })
-            .child(guide_label(self.label, self.caught, &look).top_0())
+            .child(guide_label(self.label, self.caught, &look).top(look.density.icon))
         })
     }
 }
@@ -539,9 +540,10 @@ impl TimelineBlock {
     }
 }
 
-/// The end of a block that is taken hold of to move it.
+/// The end of a block that is taken hold of to move it: a small knob on the very edge, where the block ends, so that
+/// hardly anything of it is covered. It is taken hold of a little beside the knob too.
 fn grip_of(id: &SharedString, grip: TimelineGrip, color: Hsla, look: &Look) -> Stateful<Div> {
-    let (d, radius, at_start) = (&look.density, look.radius.control_lg, grip == TimelineGrip::Start);
+    let (d, radius, at_start) = (&look.density, look.radius.check, grip == TimelineGrip::Start);
     let name = named(id, if at_start { "start" } else { "end" });
     div()
         .debug_selector(|| name.to_string())
@@ -550,15 +552,19 @@ fn grip_of(id: &SharedString, grip: TimelineGrip, color: Hsla, look: &Look) -> S
         .top_0()
         .h_full()
         .w(d.inset)
-        .map(|s| if at_start { s.left_0().rounded_l(radius) } else { s.right_0().rounded_r(radius) })
+        .map(|s| if at_start { s.left_0().justify_start() } else { s.right_0().justify_end() })
         .occlude()
         .flex()
         .items_center()
-        .justify_center()
-        .bg(color)
         .cursor_ew_resize()
         .focus_visible(|s| s.border(look.border.focus).border_color(look.color.text_primary))
-        .child(div().w(look.border.default).h(d.icon_sm).bg(look.color.surface_ground))
+        .child(
+            div()
+                .w(d.inset_tight)
+                .h(d.icon)
+                .bg(color)
+                .map(|s| if at_start { s.rounded_r(radius) } else { s.rounded_l(radius) }),
+        )
 }
 
 /// What a block without frames says.

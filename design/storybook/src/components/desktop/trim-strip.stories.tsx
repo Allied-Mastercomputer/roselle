@@ -11,6 +11,7 @@ function Trim() {
     <TrimStrip
       media={<div className="h-shell-header bg-surface-active" />}
       max={144}
+      marks={[{ at: 20, label: "Error shows" }, { at: 72, label: "Second try" }]}
       value={value}
       startLabel="Start"
       endLabel="End"

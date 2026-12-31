@@ -45,7 +45,7 @@ One moment to come back to, in `over`: a small flag on the times and a thin line
 
 ### TimelineGuide
 
-Where something stands while it is dragged, in `over`: a line through all rows with the time in `label`. It is thin and quiet while the thing moves freely, and in the accent once it is `caught` by something near. `TimelineGuide` takes the props below.
+Where something stands while it is dragged, in `over`: a line through all rows with the time in `label`. It is thin and quiet while the thing moves freely, and in the accent once it is `caught` by something near. The time stands below the flags, so that a mark stays in sight. `TimelineGuide` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -67,7 +67,7 @@ One part of the recording: its icon and name, then what happens in it. `tall` is
 
 ### TimelineBlock
 
-A stretch of a row, from `start` to `end` of the `length`: a clip with its frames in `media`, or a block with its words. With `onRangeChange` it is dragged to another time, and by its ends made longer or shorter; the arrow keys move the block or the end that has the focus by one `step`, or ten with Shift. It tells where the pointer has it, and the app answers with the place it takes. Only what is inside the timeline is drawn, and an end outside it has no handle. A `fixed` one, such as a clip, moves only at its ends. `TimelineBlock` takes the props below.
+A stretch of a row, from `start` to `end` of the `length`: a clip with its frames in `media`, or a block with its words. With `onRangeChange` it is dragged to another time, and by its ends made longer or shorter; the arrow keys move the block or the end that has the focus by one `step`, or ten with Shift. It tells where the pointer has it, and the app answers with the place it takes. Only what is inside the timeline is drawn, and an end outside it has no handle. A `fixed` one, such as a clip, moves only at its ends. The handles are small knobs on the very edges, so that hardly anything of the block is covered. `TimelineBlock` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

@@ -799,7 +799,8 @@ export declare function TimelineMark(props: TimelineMarkProps): React.JSX.Elemen
 
 /**
  * Where something stands while it is dragged, in `over`: a line through all rows with the time in `label`. It is thin
- * and quiet while the thing moves freely, and in the accent once it is `caught` by something near.
+ * and quiet while the thing moves freely, and in the accent once it is `caught` by something near. The time stands below
+ * the flags, so that a mark stays in sight.
  */
 export interface TimelineGuideProps {
   at: number;
@@ -836,7 +837,8 @@ export declare const TimelineMove: any;
  * words. With `onRangeChange` it is dragged to another time, and by its ends made longer or shorter; the arrow keys move
  * the block or the end that has the focus by one `step`, or ten with Shift. It tells where the pointer has it, and the
  * app answers with the place it takes. Only what is inside the timeline is drawn, and an end outside it has no handle.
- * A `fixed` one, such as a clip, moves only at its ends.
+ * A `fixed` one, such as a clip, moves only at its ends. The handles are small knobs on the very edges, so that hardly
+ * anything of the block is covered.
  */
 export interface TimelineBlockProps {
   start: number;
@@ -1018,8 +1020,9 @@ export declare function ToolButton(props: ToolButtonProps): React.JSX.Element;
 // trim-strip
 
 /**
- * A recording laid out as a strip of its frames (`media`), with a handle at each end that cuts it: what falls outside
- * the two is dimmed. The arrow keys move a handle by one `step`, or ten with Shift. It tells where the pointer has a
+ * A recording laid out as a strip of its frames (`media`), with a handle at each end that cuts it. The handles stand
+ * outside the part that is kept, so that their inner edges are where it is cut and no frame of it is covered; what falls
+ * outside is dimmed. The arrow keys move a handle by one `step`, or ten with Shift. It tells where the pointer has a
  * handle and whether Alt is held (`free`); the app answers with the `value`, which may hold at something near, and with
  * the `guide`: the time where the handle is, and whether it is `caught`.
  */
