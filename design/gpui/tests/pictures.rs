@@ -208,6 +208,28 @@ impl Render for Gallery {
             ))
             .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}))
             .child(Progress(0.95, ProgressTone::Success))
+            .child(Note::new("From its corner it does not chase, swat or roll"))
+            .child(
+                Note::new("Nothing plays now: that is switched off")
+                    .action(Button::new("play", "Switch it on").tone(Tone::Secondary).size(ButtonSize::Small)),
+            )
+            .child(row(
+                cx,
+                vec![
+                    div()
+                        .w(look.part.field_narrow)
+                        .child(SliderRow::new("size", "Size", "1.0 ×", 0.2, |_, _, _| {}))
+                        .into_any_element(),
+                    NumberField::new("break", "Minutes", 60.0, (10.0, 240.0), |_, _, _| {})
+                        .unit("min")
+                        .into_any_element(),
+                    NumberField::new("long", "Minutes", 240.0, (10.0, 240.0), |_, _, _| {})
+                        .unit("min")
+                        .into_any_element(),
+                    Select::new("hour", ["0:00", "1:00"], 0, |_, _, _| {}).small().into_any_element(),
+                    Note::new("Small").small().into_any_element(),
+                ],
+            ))
             .child(
                 Note::new("Over 20 MB; it will be refused")
                     .tone(NoteTone::Warning)

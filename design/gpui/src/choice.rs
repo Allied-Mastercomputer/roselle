@@ -255,6 +255,7 @@ pub struct Select {
     id: SharedString,
     options: Vec<SharedString>,
     chosen: usize,
+    small: bool,
     change: Change<usize>,
 }
 
@@ -265,7 +266,19 @@ impl Select {
         chosen: usize,
         change: impl Fn(&usize, &mut Window, &mut App) + 'static,
     ) -> Self {
-        Self { id: id.into(), options: options.into_iter().map(Into::into).collect(), chosen, change: Rc::new(change) }
+        Self {
+            id: id.into(),
+            options: options.into_iter().map(Into::into).collect(),
+            chosen,
+            small: false,
+            change: Rc::new(change),
+        }
+    }
+
+    /// As high as a small button, with smaller words, such as at the end of a row.
+    pub fn small(mut self) -> Self {
+        self.small = true;
+        self
     }
 }
 
@@ -284,13 +297,17 @@ impl RenderOnce for Select {
                 .justify_between()
                 .gap(d.row_gap)
                 .w_full()
-                .h(d.control_height)
-                .px(d.control_padding)
+                .map(|s| {
+                    if self.small {
+                        s.h(d.control_sm).px(d.control_padding_sm).text(&look.text.copy_13)
+                    } else {
+                        s.h(d.control_height).px(d.control_padding).text(&look.text.copy_14)
+                    }
+                })
                 .rounded(look.radius.control)
                 .border(look.border.default)
                 .border_color(if open { c.line_focus } else { c.line_subtle })
                 .bg(c.surface_ground)
-                .text(&look.text.copy_14)
                 .text_color(c.text_primary)
                 .cursor_pointer()
                 .tab_index(0)

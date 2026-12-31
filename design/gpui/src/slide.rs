@@ -8,7 +8,9 @@ use gpui_kit::{
     prelude::FluentBuilder, relative,
 };
 
-use super::{Change, Chip, Look, Styling};
+use am_tokens::Shade;
+
+use super::{Change, Chip, Look, Styling, shadows};
 
 /// A value from 0 to 1 picked along a track, without words, as among the tools of a bar. The arrow keys move it by a small
 /// step.
@@ -107,11 +109,13 @@ impl RenderOnce for Slider {
             .debug_selector(|| format!("{}-thumb", self.id))
             .absolute()
             .left(relative(value))
+            .top((d.bar - d.icon) / 2.0)
             .ml(-d.inset / 2.0)
             .w(d.inset)
             .h(d.icon)
             .rounded(look.radius.check)
-            .bg(c.text_primary)
+            .bg(if look.shade == Shade::Dark { c.text_primary } else { c.surface_ground })
+            .shadow(shadows(look.elevation.small))
             .when(!self.disabled, |s| {
                 s.cursor_ew_resize()
                     .tab_index(0)
@@ -132,7 +136,7 @@ impl RenderOnce for Slider {
             .flex()
             .items_center()
             .w_full()
-            .h(d.icon)
+            .h(d.bar)
             .when(self.disabled, |s| s.opacity(look.opacity.disabled))
             .on_drag_move(move |event: &DragMoveEvent<Thumb>, window, cx| {
                 if event.drag(cx).0 == id {

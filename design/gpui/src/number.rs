@@ -177,11 +177,11 @@ impl RenderOnce for NumberField {
                 })
         };
         let unit = self.unit.map(|unit| div().text(&look.text.label_12).text_color(c.text_secondary).child(unit));
-        let (before, after) = if self.plain { (unit, None) } else { (None, unit) };
+        let (before, after) = if self.plain { (unit, None) } else { (None, unit.map(|unit| unit.pr(d.inset_tight))) };
         let keys = typed.clone();
         let words = div()
             .debug_selector(|| part("input").to_string())
-            .map(|s| if self.plain { s.flex_1().min_w_0() } else { s.w(d.control_lg) })
+            .map(|s| if self.plain { s.flex_1().min_w_0() } else { s.w(d.icon_xl) })
             .capture_key_down(move |event: &KeyDownEvent, window, cx| {
                 let by = match event.keystroke.key.as_str() {
                     "up" => step,

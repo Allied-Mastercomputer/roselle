@@ -321,7 +321,9 @@ impl RenderOnce for EmptyState {
 /// What kind of news it is. A note, a toast and a card show the same kind with the same icon and colours.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum NoteTone {
+    /// A fact beside the settings, without a colour of its own.
     #[default]
+    Neutral,
     Info,
     Success,
     Warning,
@@ -331,7 +333,7 @@ pub enum NoteTone {
 impl NoteTone {
     pub(crate) const fn icon(self) -> Icon {
         match self {
-            Self::Info => Icon::Info,
+            Self::Neutral | Self::Info => Icon::Info,
             Self::Success => Icon::Check,
             Self::Warning => Icon::Alert,
             Self::Danger => Icon::Fault,
@@ -342,6 +344,7 @@ impl NoteTone {
     pub(crate) const fn colors(self, look: &Look) -> (Hsla, Hsla, Hsla) {
         let c = &look.color;
         match self {
+            Self::Neutral => (c.surface_ground, c.line_subtle, c.text_secondary),
             Self::Info => (c.status_info_bg, c.status_info_border, c.status_info_fg),
             Self::Success => (c.status_success_bg, c.status_success_border, c.status_success_fg),
             Self::Warning => (c.status_warning_bg, c.status_warning_border, c.status_warning_fg),
@@ -355,16 +358,23 @@ impl NoteTone {
 pub struct Note {
     text: SharedString,
     tone: NoteTone,
+    small: bool,
     action: Option<AnyElement>,
 }
 
 impl Note {
     pub fn new(text: impl Into<SharedString>) -> Self {
-        Self { text: text.into(), tone: NoteTone::default(), action: None }
+        Self { text: text.into(), tone: NoteTone::default(), small: false, action: None }
     }
 
     pub fn tone(mut self, tone: NoteTone) -> Self {
         self.tone = tone;
+        self
+    }
+
+    /// Lower, with smaller words, where there is little room.
+    pub fn small(mut self) -> Self {
+        self.small = true;
         self
     }
 
@@ -380,19 +390,26 @@ impl RenderOnce for Note {
         let look = Look::of(cx);
         let d = &look.density;
         let (ground, line, text) = self.tone.colors(&look);
+        let icon = if self.tone == NoteTone::Success { Icon::CircleCheck } else { self.tone.icon() };
         div()
             .flex()
+            .flex_none()
             .items_center()
             .gap(d.row_gap)
             .px(d.inset_wide)
-            .py(d.inset_tight)
+            .map(|s| {
+                if self.small {
+                    s.min_h(d.control_sm).py(d.inset_tight).text(&look.text.copy_13)
+                } else {
+                    s.min_h(d.control_height).py(d.inset).text(&look.text.copy_14)
+                }
+            })
             .rounded(look.radius.control)
             .border(look.border.default)
             .border_color(line)
             .bg(ground)
-            .text(&look.text.copy_13)
             .text_color(text)
-            .child(self.tone.icon().draw(d.icon, text))
+            .child(icon.draw(d.icon, text))
             .child(div().flex_1().min_w_0().child(self.text))
             .children(self.action)
     }

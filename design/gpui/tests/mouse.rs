@@ -562,8 +562,8 @@ fn a_number_is_stepped_typed_and_picked() {
     assert!(is(200.0), "no more than the largest: {}", value.get());
     screen.keys("ctrl-a x enter");
     assert!(is(200.0), "no number: {}", value.get());
-    screen.click(point(px(98.0), px(14.0)));
-    screen.click(point(px(98.0), px(56.0)));
+    screen.click(point(px(86.0), px(14.0)));
+    screen.click(point(px(86.0), px(56.0)));
     assert!(is(12.0), "picked: {}", value.get());
 }
 

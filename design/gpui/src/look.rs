@@ -14,6 +14,7 @@ use gpui_kit::{App, BoxShadow, Font, FontFallbacks, FontWeight, Global, Hsla, Pi
 /// One theme on one ground, at one density.
 #[derive(Debug, Clone)]
 pub struct Look {
+    pub shade: Shade,
     pub color: Roles<Hsla>,
     pub elevation: Elevation,
     pub density: Density<Pixels>,
@@ -41,6 +42,7 @@ impl Look {
     pub fn new(theme: &WindowTheme, shade: Shade, density: &Density) -> Self {
         let on = theme.on(shade);
         Self {
+            shade,
             color: on.colors.map(color),
             elevation: on.elevation,
             density: density.map(px),
