@@ -596,12 +596,13 @@ fn a_row_is_pressed_anywhere_unless_it_is_disabled() {
 struct Files {
     names: Vec<&'static str>,
     chosen: Rc<Cell<usize>>,
+    width: Rc<Cell<f32>>,
     told: Rc<RefCell<Vec<String>>>,
 }
 
 impl Files {
     fn new(names: Vec<&'static str>) -> Self {
-        Self { names, chosen: Rc::default(), told: Rc::default() }
+        Self { names, chosen: Rc::default(), width: Rc::new(Cell::new(400.0)), told: Rc::default() }
     }
 }
 
@@ -619,6 +620,7 @@ impl Render for Files {
         .on_menu(move |menu, _, _| asked.borrow_mut().push(format!("menu {}", menu.index)))
         .crowd(div().w(px(40.0)).h(px(20.0)).bg(gpui_kit::rgb(0x00ff_0000)))
         .end(div().w(px(40.0)).h(px(20.0)).bg(gpui_kit::rgb(0x0000_ff00)));
+        let row = div().w(px(self.width.get())).child(row);
         div().size_full().bg(Look::of(cx).color.surface_ground).child(row)
     }
 }
@@ -671,4 +673,21 @@ fn a_row_that_is_full_says_so_and_brings_the_chosen_tab_into_sight() {
     assert_eq!(*told.borrow(), ["choose 7"], "the last tab is in sight");
     full.click(point(px(284.0), px(18.0)));
     assert_eq!(told.borrow().last().map(String::as_str), Some("close 7"), "to its very end, beside what came later");
+}
+
+#[test]
+fn the_chosen_tab_stays_in_sight_when_the_row_becomes_narrower() {
+    let files = Files::new(vec!["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]);
+    files.chosen.set(7);
+    let (told, width) = (files.told.clone(), files.width.clone());
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, files);
+    screen.wait(1);
+    width.set(240.0);
+    screen.click(point(px(250.0), px(18.0)));
+    screen.wait(1);
+    told.borrow_mut().clear();
+    screen.click(point(px(90.0), px(18.0)));
+    assert_eq!(*told.borrow(), ["choose 7"]);
+    screen.click(point(px(124.0), px(18.0)));
+    assert_eq!(told.borrow().last().map(String::as_str), Some("close 7"), "to its very end");
 }

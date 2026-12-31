@@ -79,9 +79,17 @@ export function FileTabs({
     const strip = row.current;
     const tab = strip?.querySelector<HTMLElement>("[aria-selected=true]")?.parentElement;
     if (!strip || !tab) return;
-    const left = tab.offsetLeft - strip.offsetLeft;
-    if (left < strip.scrollLeft) strip.scrollLeft = left;
-    else if (left + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + tab.offsetWidth - strip.clientWidth;
+    const bring = () => {
+      const left = tab.offsetLeft - strip.offsetLeft;
+      if (left < strip.scrollLeft) strip.scrollLeft = left;
+      else if (left + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + tab.offsetWidth - strip.clientWidth;
+    };
+    const seen = new ResizeObserver(bring);
+    seen.observe(strip);
+    bring();
+    return () => {
+      seen.disconnect();
+    };
   }, [active, crowded]);
   const move = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = tabs.length - 1;

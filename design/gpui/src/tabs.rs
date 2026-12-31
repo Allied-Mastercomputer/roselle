@@ -59,6 +59,8 @@ struct Strip {
     /// The tab that was brought into sight last.
     brought: Option<usize>,
     crowded: bool,
+    /// How wide the row was when it was looked at last.
+    width: Pixels,
     /// Goes with the chosen tab, so that the keys go on from there.
     focus: FocusHandle,
 }
@@ -132,12 +134,16 @@ fn went(key: &str, from: usize, count: usize) -> Option<usize> {
     }
 }
 
-/// Looks once the row is laid out whether its tabs fit, and has it drawn again when that has changed. It stands after them.
+/// Looks once the row is laid out whether its tabs fit and how wide it is, and has it drawn again with the chosen tab in
+/// sight when that has changed. It stands after them.
 fn watch(strip: Entity<Strip>) -> impl IntoElement {
     let look = move |cx: &mut App| {
         strip.update(cx, |strip, cx| {
             let crowded = strip.scroll.max_offset().x > px(0.5);
-            if strip.crowded != crowded {
+            let width = strip.scroll.bounds().size.width;
+            let resized = crowded && strip.width != width;
+            strip.width = width;
+            if strip.crowded != crowded || resized {
                 strip.crowded = crowded;
                 // The row is as wide as it will be only now.
                 strip.brought = None;
@@ -264,6 +270,7 @@ impl RenderOnce for FileTabs {
             scroll: ScrollHandle::new(),
             brought: None,
             crowded: false,
+            width: px(0.0),
             focus: cx.focus_handle().tab_index(0).tab_stop(true),
         });
         let (scroll, crowded, focus) = strip.update(cx, |strip, _| {
