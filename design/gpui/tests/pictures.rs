@@ -670,7 +670,7 @@ impl Render for AtHand {
                     .flex()
                     .gap(d.region_gap)
                     .child(stage().justify_center().child(ring("whole", Some(1))))
-                    .child(stage().justify_center().child(ring("rest", None)))
+                    .child(stage().justify_center().child(ring("rest", None).hint("Flick, or press 1 to 5")))
                     .child(stage().child(ring("left", Some(0)).edge(RingEdge::Left)))
                     .child(stage().justify_end().child(ring("right", Some(3)).edge(RingEdge::Right))),
             )

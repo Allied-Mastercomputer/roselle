@@ -152,6 +152,7 @@ pub struct ActionRing {
     id: SharedString,
     actions: Vec<RingAction>,
     label: SharedString,
+    hint: Option<SharedString>,
     picture: AnyElement,
     edge: Option<RingEdge>,
     follows: bool,
@@ -177,6 +178,7 @@ impl ActionRing {
             id: id.into(),
             actions: Vec::new(),
             label: label.into(),
+            hint: None,
             picture: picture.into_any_element(),
             edge: None,
             follows: true,
@@ -190,6 +192,12 @@ impl ActionRing {
 
     pub fn action(mut self, action: RingAction) -> Self {
         self.actions.push(action);
+        self
+    }
+
+    /// A few words beside the name of the middle, such as how the ring is used, for someone who does not know it yet.
+    pub fn hint(mut self, hint: impl Into<SharedString>) -> Self {
+        self.hint = Some(hint.into());
         self
     }
 
@@ -442,7 +450,7 @@ impl RenderOnce for ActionRing {
                     |media| media(look.radius.pill),
                 ),
             ),
-            None => (self.label.clone(), None, self.picture),
+            None => (self.label.clone(), self.hint, self.picture),
         };
         let (point_at, choose, pressed, pointed) = (self.point, self.choose.clone(), self.choose, self.pointed);
         let (close, chosen, reach) = (self.close, pointed.filter(|_| self.follows), Self::reach(self.edge, &look));
