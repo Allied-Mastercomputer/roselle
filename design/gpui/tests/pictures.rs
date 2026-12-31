@@ -7,16 +7,16 @@ use std::path::Path;
 use std::sync::Arc;
 
 use allied_gpui::{
-    ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape, CameraSize, Card,
-    Checkbox, Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EmptyState, Field, FileTab, FileTabTone, FileTabs,
-    FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe, MarkHandles,
-    MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField, OptionList,
-    OptionRow, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio, Ruler, SampleWords, ScreenNote,
-    Segmented, Select, SelectionFrame, SheetClear, SheetGrid, ShortcutList, ShortcutRow, SizePicker, Slider, SliderRow,
-    StepRow, Styling, Swatches, Switch, ThemeSample, Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow,
-    TimelineRuler, TimelineWave, TitleBar, Tone, ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule,
-    ToolbarSeparator, ToolbarStatus, TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace,
-    WindowStage,
+    ActionRing, ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape,
+    CameraSize, Card, Checkbox, Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EdgeTab, EmptyState, Field,
+    FileTab, FileTabTone, FileTabs, FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker,
+    Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone,
+    NumberField, OptionList, OptionRow, OrderList, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio,
+    RingAction, RingEdge, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid,
+    ShortcutList, ShortcutRow, SizePicker, Slider, SliderRow, StepRow, Styling, Swatches, Switch, ThemeSample,
+    Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave, TitleBar, Tone,
+    ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus, ToolbarTime,
+    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -612,6 +612,86 @@ fn what_a_recorder_is_made_of_draws_on_both_grounds() {
 #[test]
 fn what_stands_over_a_window_draws_on_both_grounds() {
     draw(size(px(1000.0), px(760.0)), "-asking", |_, cx| cx.new(|_| Asking));
+}
+
+/// What is at hand while the app has no window.
+struct AtHand;
+
+impl Render for AtHand {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        let ring = |id: &'static str, pointed: Option<usize>| {
+            ActionRing::new(
+                id,
+                "Open",
+                Icon::Images.draw(d.icon_xl, c.text_primary),
+                pointed,
+                |_, _, _| {},
+                |_, _, _| {},
+            )
+            .action(RingAction::new(Icon::Camera, "Take a picture").detail("Drag a box").media(picture))
+            .action(
+                RingAction::new(Icon::Record, "Record video").detail("Screen 1, with sound").danger().media(picture),
+            )
+            .action(RingAction::new(Icon::Microphone, "Mute"))
+            .action(RingAction::new(Icon::Cut, "Edit a video").media(picture))
+            .action(RingAction::new(Icon::Images, "Library").disabled(true))
+        };
+        let stage =
+            || div().relative().flex_1().h(px(320.0)).overflow_hidden().bg(c.surface_sunken).flex().items_center();
+        let tab = |id, edge| EdgeTab::new(id, edge, Icon::Images.draw(d.icon, c.text_primary));
+        let tools = Toolbar::new()
+            .upright()
+            .child(ToolbarGrip::new(|_, _, _| {}).upright())
+            .child(ToolbarTime { live: true, value: "0:42".into() })
+            .child(Button::new("stop", "Stop").icon_only(Icon::Stop).tone(Tone::Danger).size(ButtonSize::Large))
+            .child(ToolButton::new("pause", Icon::Pause, "Pause", |_, _| {}))
+            .child(ToolbarRule)
+            .child(ToolButton::new("mic", Icon::Microphone, "Microphone", |_, _| {}).switch(true));
+        let list = OrderList::new(
+            "order",
+            [(Icon::Camera, "Take a picture"), (Icon::Record, "Record video"), (Icon::Images, "Library")],
+            Some(1),
+            |_, _, _| {},
+            |_, _, _| {},
+        )
+        .numbered()
+        .on_remove("Take out", |_, _, _| {});
+        div()
+            .size_full()
+            .bg(c.surface_ground)
+            .p(d.region_gap)
+            .flex()
+            .flex_col()
+            .gap(d.region_gap)
+            .child(
+                div()
+                    .flex()
+                    .gap(d.region_gap)
+                    .child(stage().justify_center().child(ring("whole", Some(1))))
+                    .child(stage().justify_center().child(ring("rest", None)))
+                    .child(stage().child(ring("left", Some(0)).edge(RingEdge::Left)))
+                    .child(stage().justify_end().child(ring("right", Some(3)).edge(RingEdge::Right))),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_start()
+                    .gap(d.region_gap)
+                    .child(tab("a", RingEdge::Left))
+                    .child(tab("b", RingEdge::Right))
+                    .child(tab("c", RingEdge::Top))
+                    .child(tab("d", RingEdge::Bottom))
+                    .child(tools)
+                    .child(div().w(look.part.popover_width).child(list)),
+            )
+    }
+}
+
+#[test]
+fn what_is_at_hand_draws_on_both_grounds() {
+    draw(size(px(1360.0), px(680.0)), "-hand", |_, cx| cx.new(|_| AtHand));
 }
 
 /// Parts of the screen with their bars around them, and every theme by its own colours.

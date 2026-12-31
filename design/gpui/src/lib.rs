@@ -9,6 +9,7 @@ mod button;
 mod card;
 mod choice;
 mod count;
+mod edge;
 mod field;
 mod hint;
 mod icon;
@@ -20,7 +21,9 @@ mod menu;
 mod notice;
 mod number;
 mod onscreen;
+mod order;
 mod pick;
+mod ring;
 mod row;
 mod sample;
 mod sheet;
@@ -45,6 +48,7 @@ pub use button::{ActionTile, Button, ButtonSize, Tone};
 pub use card::Card;
 pub use choice::{Checkbox, Radio, Segmented, Select, Swatches, Switch};
 pub use count::{CountBadge, Countdown};
+pub use edge::EdgeTab;
 pub use field::Field;
 pub use hint::Hint;
 pub use icon::{Assets, Icon};
@@ -56,7 +60,9 @@ pub use menu::{Menu, MenuItem, MenuSeparator, MenuTitle, Question};
 pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Progress, ProgressTone, ScreenNote};
 pub use number::NumberField;
 pub use onscreen::{CameraBubble, CameraShape, CameraSize, KeyPress, KeySize};
+pub use order::OrderList;
 pub use pick::{Chip, ChipGroup, ChoiceTile, PlacePicker};
+pub use ring::{ActionRing, RingAction, RingEdge, RingKey};
 pub use row::{OptionList, OptionRow};
 pub use sample::{SampleWords, ThemeSample};
 pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
@@ -69,7 +75,9 @@ pub use timeline::{
     TimelineSeek, TimelineWave,
 };
 pub use toast::Toast;
-pub use toolbar::{ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus};
+pub use toolbar::{
+    ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus, ToolbarTime,
+};
 pub use trim::{TrimMove, TrimStrip};
 pub use window::{PanelSide, TitleBar, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage};
 pub use write::WordsField;

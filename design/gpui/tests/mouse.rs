@@ -7,9 +7,10 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use allied_gpui::{
-    Assets, Button, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField, OptionList, OptionRow, Radio,
-    Select, SliderRow, Timeline, TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar,
-    Toast, ToolButton, Toolbar, TrimStrip, WindowFrame,
+    ActionRing, Assets, Button, EdgeTab, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField,
+    OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Timeline, TimelineBlock,
+    TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton, Toolbar, TrimStrip,
+    WindowFrame,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
@@ -705,4 +706,131 @@ fn the_chosen_tab_stays_in_sight_when_the_row_becomes_narrower() {
     assert_eq!(*told.borrow(), ["choose 7"]);
     screen.click(point(px(124.0), px(18.0)));
     assert_eq!(told.borrow().last().map(String::as_str), Some("close 7"), "to its very end");
+}
+/// A ring in the middle of the window, a line at its left edge, and what was done with them.
+struct AtHand {
+    pointed: AimedAt,
+    done: Done,
+}
+
+impl Render for AtHand {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (pointed, chosen, rested) = (self.pointed.clone(), self.done.clone(), self.done.clone());
+        let ring =
+            [Icon::Camera, Icon::Record, Icon::Microphone, Icon::Cut].into_iter().zip(["One", "Two", "Three", "Four"]);
+        let ring = ring.fold(
+            ActionRing::new(
+                "ring",
+                "Open",
+                div(),
+                self.pointed.get(),
+                move |at, window, _| {
+                    pointed.set(*at);
+                    window.refresh();
+                },
+                move |at, _, _| chosen.borrow_mut().push(format!("{at:?}")),
+            ),
+            |ring, (icon, label)| ring.action(RingAction::new(icon, label)),
+        );
+        div()
+            .size_full()
+            .relative()
+            .bg(look.color.surface_ground)
+            .flex()
+            .items_center()
+            .justify_center()
+            .child(ring)
+            .child(
+                div().absolute().left_0().top(px(20.0)).child(
+                    EdgeTab::new("line", RingEdge::Left, div())
+                        .on_rest(move |_, _| rested.borrow_mut().push("rested".to_owned())),
+                ),
+            )
+    }
+}
+
+type AimedAt = Rc<Cell<Option<usize>>>;
+type Done = Rc<RefCell<Vec<String>>>;
+
+fn at_hand() -> (Screen, AimedAt, Done) {
+    let (pointed, done) = (Rc::new(Cell::new(None)), Rc::new(RefCell::new(Vec::new())));
+    let view = AtHand { pointed: pointed.clone(), done: done.clone() };
+    (Screen::new(THEMES[0], Shade::Dark, view), pointed, done)
+}
+
+#[test]
+fn a_ring_chooses_by_direction_and_the_middle_takes_what_is_pointed_at() {
+    let (mut screen, pointed, done) = at_hand();
+    for (to, at) in
+        [((200.0, 5.0), Some(0)), ((395.0, 150.0), Some(1)), ((230.0, 150.0), Some(1)), ((205.0, 152.0), None)]
+    {
+        screen.point_at(point(px(to.0), px(to.1)));
+        assert_eq!(pointed.get(), at, "{to:?}");
+    }
+    screen.click(point(px(205.0), px(152.0)));
+    screen.click(point(px(200.0), px(200.0)));
+    screen.click(point(px(200.0), px(233.0)));
+    assert_eq!(*done.borrow(), ["None", "Some(2)", "Some(2)"]);
+}
+
+#[test]
+fn the_line_on_the_edge_opens_only_when_the_pointer_rests_there() {
+    let (mut screen, _, done) = at_hand();
+    let (line, beside) = (point(px(2.0), px(40.0)), point(px(40.0), px(40.0)));
+    screen.point_at(line);
+    screen.point_at(beside);
+    screen.wait(1);
+    assert!(done.borrow().is_empty(), "passing over it opens nothing");
+    screen.drag(beside, &[line], Modifiers::default());
+    screen.wait(1);
+    assert!(done.borrow().is_empty(), "nor does a drag that ends there");
+    screen.let_go(beside);
+    screen.point_at(beside);
+    screen.point_at(line);
+    screen.wait(1);
+    assert_eq!(*done.borrow(), ["rested"]);
+}
+
+struct Ordered(Rc<RefCell<Vec<&'static str>>>, Rc<Cell<usize>>);
+
+impl Render for Ordered {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let (items, chosen, taken) = (self.0.clone(), self.1.clone(), self.0.clone());
+        let list = OrderList::new(
+            "list",
+            self.0.borrow().iter().map(|label| (Icon::Camera, *label)).collect::<Vec<_>>(),
+            Some(self.1.get()),
+            move |at, window, _| {
+                chosen.set(*at);
+                window.refresh();
+            },
+            move |(from, to), window, _| {
+                let one = items.borrow_mut().remove(*from);
+                items.borrow_mut().insert(*to, one);
+                window.refresh();
+            },
+        )
+        .on_remove("Take out", move |at, window, _| {
+            taken.borrow_mut().remove(*at);
+            window.refresh();
+        });
+        div().size_full().child(list)
+    }
+}
+
+#[test]
+fn a_row_is_dragged_to_its_new_place_and_moved_with_the_keys() {
+    let items = Rc::new(RefCell::new(vec!["One", "Two", "Three", "Four"]));
+    let mut screen = Screen::new(THEMES[0], Shade::Dark, Ordered(items.clone(), Rc::new(Cell::new(0))));
+    let row = |n: f32| point(px(100.0), px(32.0 * n + 16.0));
+    screen.drag(row(3.0), &[row(2.8), row(1.0), row(0.0)], Modifiers::default());
+    screen.let_go(row(0.0));
+    assert_eq!(*items.borrow(), ["Four", "One", "Two", "Three"]);
+    screen.click(row(1.0));
+    screen.keys("alt-down");
+    assert_eq!(*items.borrow(), ["Four", "Two", "One", "Three"]);
+    screen.point_at(row(1.0));
+    screen.click(point(px(400.0 - 20.0), px(48.0)));
+    assert_eq!(*items.borrow(), ["Four", "One", "Three"]);
 }

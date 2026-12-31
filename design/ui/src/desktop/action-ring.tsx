@@ -169,7 +169,7 @@ export function ActionRing({
           d={mark(Math.min(share * 0.86, widest), from, to)}
           style={{ transform: `rotate(${turn.toFixed(4)}rad)` }}
           className={cn(
-            "transition-[transform,opacity,fill] ease-slide",
+            "transition-[transform,opacity,fill] ease-fade",
             actions[pointed]?.tone === "danger" ? "fill-status-danger-solid" : "fill-accent-default",
             pointed === -1 && "opacity-0",
           )}
@@ -216,7 +216,21 @@ export function ActionRing({
         style={{ left: percent(shape.x * (1 - middle)), top: percent(shape.y * (1 - middle)), width: percent(middle), height: percent(middle) }}
         className={cn(focusRing, "absolute flex items-center justify-center overflow-hidden bg-surface-sunken text-text-primary shadow-base [&_svg]:size-icon-xl", shape.round)}
       >
-        {media ?? now.icon}
+        {media === undefined ? (
+          now.icon
+        ) : (
+          <span
+            className="absolute"
+            style={{
+              left: percent(shape.x - 1 / shape.width),
+              top: percent(shape.y - 1 / shape.height),
+              width: percent(2 / shape.width),
+              height: percent(2 / shape.height),
+            }}
+          >
+            {media}
+          </span>
+        )}
       </button>
       <div role="status" style={shape.width >= shape.height ? { left: "50%" } : { top: "50%" }} className={cn("pointer-events-none absolute flex items-baseline gap-row-gap rounded-control px-inset-wide py-inset-tight whitespace-nowrap text-text-primary shadow-menu", overlayGround, shape.words)}>
         <span className="text-label-13-strong">{now.label}</span>

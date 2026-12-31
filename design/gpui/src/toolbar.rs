@@ -2,8 +2,8 @@
 
 use gpui_kit::{
     AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, MouseButton, MouseDownEvent,
-    ParentElement, Pixels, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div,
-    prelude::FluentBuilder,
+    ParentElement, Pixels, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Transformation, Window, div,
+    percentage, prelude::FluentBuilder,
 };
 
 use gpui_kit::FontFeatures;
@@ -80,12 +80,21 @@ impl RenderOnce for Toolbar {
 
 /// Where a toolbar is taken hold of to move it off what it covers; it stands first.
 #[derive(IntoElement)]
-pub struct ToolbarGrip(Change<MouseDownEvent>);
+pub struct ToolbarGrip {
+    press: Change<MouseDownEvent>,
+    upright: bool,
+}
 
 impl ToolbarGrip {
     /// `press` is told where the mouse took hold; the app moves the toolbar with it until the button is let go.
     pub fn new(press: impl Fn(&MouseDownEvent, &mut Window, &mut App) + 'static) -> Self {
-        Self(std::rc::Rc::new(press))
+        Self { press: std::rc::Rc::new(press), upright: false }
+    }
+
+    /// For an upright toolbar.
+    pub fn upright(mut self) -> Self {
+        self.upright = true;
+        self
     }
 }
 
@@ -98,10 +107,14 @@ impl RenderOnce for ToolbarGrip {
             .flex()
             .flex_none()
             .items_center()
-            .h(d.control_lg)
+            .h(if self.upright { d.control_xs } else { d.control_lg })
             .cursor_grab()
-            .child(Icon::Grip.draw(d.icon, c.text_tertiary))
-            .on_mouse_down(MouseButton::Left, move |event, window, cx| (self.0)(event, window, cx))
+            .child(
+                Icon::Grip
+                    .draw(d.icon, c.text_tertiary)
+                    .when(self.upright, |icon| icon.with_transformation(Transformation::rotate(percentage(0.25)))),
+            )
+            .on_mouse_down(MouseButton::Left, move |event, window, cx| (self.press)(event, window, cx))
     }
 }
 
@@ -191,6 +204,39 @@ impl RenderOnce for ToolbarStatus {
                     .child(self.value),
             )
             .child(div().text(&look.text.copy_13).text_color(c.text_secondary).whitespace_nowrap().child(self.detail))
+    }
+}
+
+/// What a `ToolbarStatus` says, for an upright toolbar: the lamp with the time below.
+#[derive(IntoElement)]
+pub struct ToolbarTime {
+    pub live: bool,
+    pub value: SharedString,
+}
+
+impl RenderOnce for ToolbarTime {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let (c, d) = (&look.color, &look.density);
+        div()
+            .flex()
+            .flex_none()
+            .flex_col()
+            .items_center()
+            .gap(d.inline_gap)
+            .py(d.inset_tight)
+            .child(div().size(d.indicator).rounded(look.radius.pill).bg(if self.live {
+                c.status_danger_solid
+            } else {
+                c.line_input
+            }))
+            .child(
+                div()
+                    .text(&look.text.label_13_strong)
+                    .text_color(c.text_primary)
+                    .font_features(even_digits())
+                    .child(self.value),
+            )
     }
 }
 
