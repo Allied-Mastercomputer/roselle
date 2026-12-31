@@ -24,6 +24,7 @@ export function moved<T>(items: readonly T[], from: number, to: number): readonl
 export function OrderList({
   label,
   items,
+  numbered = false,
   value,
   onValueChange,
   onOrderChange,
@@ -32,6 +33,8 @@ export function OrderList({
 }: {
   readonly label: string;
   readonly items: readonly OrderItem[];
+  /** Each shows its place, for when a number key stands for it. */
+  readonly numbered?: boolean;
   /** The one chosen. */
   readonly value: string | undefined;
   readonly onValueChange: (value: string) => void;
@@ -93,6 +96,7 @@ export function OrderList({
             {item.icon}
             <span className="truncate">{item.label}</span>
           </button>
+          {numbered && <span className="shrink-0 px-inset-tight text-label-12 text-text-tertiary tabular-nums">{index + 1}</span>}
           {onRemove && (
             <Button
               variant="ghost"

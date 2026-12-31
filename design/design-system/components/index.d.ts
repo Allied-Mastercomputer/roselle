@@ -13,15 +13,15 @@ export declare const RingAction: any;
 
 /**
  * The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the
- * pointer is still over the middle.
+ * pointer has hardly moved.
  */
 export declare const ringActionAt: (x: number, y: number, reach: number, count: number, edge?: RingEdge) => number | undefined;
 
 /**
- * Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: point and let
- * go, or press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action
+ * Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: a flick and let
+ * go, or a press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action
  * pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside,
- * always in the same place. Near an `edge` of the screen it is half a ring. The keys 1 to 8 choose at once; the arrow keys go
+ * always in the same place. Near an `edge` of the screen it is half a ring. Each action carries its number: that key chooses it at once, with no pointer; the arrow keys go
  * round, Enter chooses.
  */
 export interface ActionRingProps {
@@ -559,6 +559,11 @@ export declare const moved: <T>(items: readonly T[], from: number, to: number) =
 export interface OrderListProps {
   label: string;
   items: readonly OrderItem[];
+  /**
+   * Each shows its place, for when a number key stands for it.
+   * @default false
+   */
+  numbered?: boolean;
   /**
    * The one chosen.
    */

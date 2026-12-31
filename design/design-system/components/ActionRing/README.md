@@ -1,6 +1,6 @@
 # ActionRing
 
-Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: point and let go, or press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside, always in the same place. Near an `edge` of the screen it is half a ring. The keys 1 to 8 choose at once; the arrow keys go round, Enter chooses.
+Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: a flick and let go, or a press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside, always in the same place. Near an `edge` of the screen it is half a ring. Each action carries its number: that key chooses it at once, with no pointer; the arrow keys go round, Enter chooses.
 
 ## Props
 
@@ -22,7 +22,7 @@ Up to eight actions on a band around the pointer, each in a direction of its own
 
 - `RingEdge`: The edge of the screen half a ring stands on; it opens away from it.
 - `RingAction`: 
-- `ringActionAt`: The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the pointer is still over the middle.
+- `ringActionAt`: The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the pointer has hardly moved.
 
 ## Preview
 

@@ -10,6 +10,7 @@ Things in an order of the person's own: drag one by its row, or move the chosen 
 |---|---|---|---|
 | `label` (required) | `string` |  |  |
 | `items` (required) | `readonly OrderItem[]` |  |  |
+| `numbered` | `boolean` | `false` | Each shows its place, for when a number key stands for it. |
 | `value` (required) | `string \| undefined` |  | The one chosen. |
 | `onValueChange` (required) | `(value: string) => void` |  |  |
 | `onOrderChange` (required) | `(values: readonly string[]) => void` |  | The values in their new order. |

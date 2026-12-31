@@ -20,8 +20,10 @@ export interface RingAction {
 }
 
 /** How large the middle is, and from where to where the mark on the band runs, as parts of the reach. */
-const parts = { whole: { middle: 0.56, from: 0.6, to: 0.96 }, half: { middle: 0.65, from: 0.685, to: 0.965 } } as const;
+const parts = { whole: { middle: 0.54, from: 0.575, to: 0.965 }, half: { middle: 0.63, from: 0.66, to: 0.97 } } as const;
 const corner = 0.07;
+/** How far the pointer goes before a direction counts, as a part of the reach: a short flick is enough. */
+const still = 0.2;
 /** The mark is never wider than this, in radians, with few actions. */
 const widest = 0.95;
 const full = 2 * Math.PI;
@@ -51,10 +53,10 @@ function mark(wide: number, from: number, to: number): string {
 
 /**
  * The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the
- * pointer is still over the middle.
+ * pointer has hardly moved.
  */
 export function ringActionAt(x: number, y: number, reach: number, count: number, edge?: RingEdge): number | undefined {
-  if (count === 0 || Math.hypot(x, y) < reach * parts[edge === undefined ? "whole" : "half"].middle) return undefined;
+  if (count === 0 || Math.hypot(x, y) < reach * still) return undefined;
   const at = Math.atan2(y, x);
   const away = (index: number) => Math.abs(((at - direction(index, count, edge) + full * 1.5) % full) - full / 2);
   return Array.from({ length: count }, (_, index) => index).reduce((best, index) => (away(index) < away(best) ? index : best), 0);
@@ -75,10 +77,10 @@ const percent = (part: number) => `${(part * 100).toFixed(3)}%`;
 const nearest = (turn: number, angle: number) => turn + (((((angle - turn) % full) + full * 1.5) % full) - full / 2);
 
 /**
- * Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: point and let
- * go, or press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action
+ * Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: a flick and let
+ * go, or a press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action
  * pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside,
- * always in the same place. Near an `edge` of the screen it is half a ring. The keys 1 to 8 choose at once; the arrow keys go
+ * always in the same place. Near an `edge` of the screen it is half a ring. Each action carries its number: that key chooses it at once, with no pointer; the arrow keys go
  * round, Enter chooses.
  */
 export function ActionRing({
@@ -160,7 +162,7 @@ export function ActionRing({
       aria-activedescendant={`${id}-${pointed === -1 ? "centre" : String(pointed)}`}
       data-slot="action-ring"
       onKeyDown={press}
-      className={cn("relative shrink-0 touch-none shadow-menu outline-none select-none", overlayGround, shape.box, shape.round)}
+      className={cn("relative shrink-0 touch-none shadow-menu transition-opacity ease-fade outline-none select-none starting:opacity-0", overlayGround, shape.box, shape.round)}
     >
       <svg aria-hidden viewBox={shape.view} className="absolute inset-0 size-full overflow-hidden">
         <path
@@ -190,12 +192,15 @@ export function ActionRing({
             }}
             style={{ left: percent(shape.x + (Math.cos(angle) * reach) / shape.width), top: percent(shape.y + (Math.sin(angle) * reach) / shape.height) }}
             className={cn(
-              "absolute flex size-control-lg -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-colors ease-fade disabled:opacity-disabled [&_svg]:size-icon-lg",
+              "absolute flex size-control-lg -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center transition-colors ease-fade disabled:opacity-disabled [&_svg]:size-icon",
               index !== pointed && "text-text-secondary",
               index === pointed && (action.tone === "danger" ? "text-status-danger-on-solid" : "text-text-on-accent"),
             )}
           >
             {action.icon}
+            <span aria-hidden className={cn("text-label-12 tabular-nums", index !== pointed && "text-text-tertiary")}>
+              {index + 1}
+            </span>
           </button>
         );
       })}
@@ -206,7 +211,7 @@ export function ActionRing({
         tabIndex={-1}
         aria-label={centre.label}
         onClick={() => {
-          onSelect(undefined);
+          onSelect(follows ? value : undefined);
         }}
         style={{ left: percent(shape.x * (1 - middle)), top: percent(shape.y * (1 - middle)), width: percent(middle), height: percent(middle) }}
         className={cn(focusRing, "absolute flex items-center justify-center overflow-hidden bg-surface-sunken text-text-primary shadow-base [&_svg]:size-icon-xl", shape.round)}
