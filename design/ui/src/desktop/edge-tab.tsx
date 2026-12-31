@@ -4,16 +4,17 @@ import { focusRing, overlayGround } from "../shared/styles";
 import type { RingEdge } from "./action-ring";
 
 const shapes: Readonly<Record<RingEdge, string>> = {
-  left: "h-edge-tab-length w-control-xs rounded-r-control",
-  right: "h-edge-tab-length w-control-xs rounded-l-control",
-  top: "h-control-xs w-edge-tab-length rounded-b-control",
-  bottom: "h-control-xs w-edge-tab-length rounded-t-control",
+  left: "h-edge-tab-length w-bar rounded-r-control hover:w-control-xs focus-visible:w-control-xs",
+  right: "h-edge-tab-length w-bar rounded-l-control hover:w-control-xs focus-visible:w-control-xs",
+  top: "h-bar w-edge-tab-length rounded-b-control hover:h-control-xs focus-visible:h-control-xs",
+  bottom: "h-bar w-edge-tab-length rounded-t-control hover:h-control-xs focus-visible:h-control-xs",
 };
 
 /**
- * A small tab that stays on an `edge` of the screen while the app has no window: pointed at or pressed, it opens what the
- * app puts beside it. It is faint until the pointer comes near, or while `aria-expanded` is not set. The app moves it along the
- * edges, from `onPointerDown` on.
+ * A thin line that stays on an `edge` of the screen while the app has no window. Only the line itself
+ * answers to the pointer, so nothing beside it is covered; pointed at, it grows into a tab with the app's mark. When the
+ * pointer rests there with no button held, or presses, the app puts something in its place, such as half an `ActionRing`. The app moves it along
+ * the edges, from `onPointerDown` on.
  */
 export function EdgeTab({
   edge,
@@ -34,7 +35,7 @@ export function EdgeTab({
       aria-label={label}
       className={cn(
         focusRing,
-        "inline-flex shrink-0 touch-none items-center justify-center text-text-primary opacity-veil shadow-menu transition-opacity ease-fade hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 [&_img]:size-icon [&_svg]:size-icon",
+        "inline-flex shrink-0 touch-none items-center justify-center overflow-hidden shadow-menu transition-[width,height] ease-expand [&>*]:shrink-0 [&>*]:opacity-0 [&>*]:transition-opacity [&>*]:ease-fade hover:[&>*]:opacity-100 focus-visible:[&>*]:opacity-100",
         overlayGround,
         shapes[edge],
         className,

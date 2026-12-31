@@ -1,6 +1,6 @@
 # ActionRing
 
-Up to eight actions around the pointer, each in a direction of its own, so the hand learns them: point and let go, or press. The direction alone counts, not how far the pointer goes. The centre holds the one act that is always there. Near an edge of the screen it is half a ring on that `edge`. The keys 1 to 8 choose at once; the arrow keys go round, Enter chooses.
+Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: point and let go, or press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside, always in the same place. Near an `edge` of the screen it is half a ring. The keys 1 to 8 choose at once; the arrow keys go round, Enter chooses.
 
 ## Props
 
@@ -10,19 +10,19 @@ Up to eight actions around the pointer, each in a direction of its own, so the h
 |---|---|---|---|
 | `label` (required) | `string` |  | The ring's name for assistive technology. |
 | `actions` (required) | `readonly RingAction[]` |  |  |
-| `centre` (required) | `{ readonly label: string; readonly icon: ReactNode; }` |  |  |
+| `centre` (required) | `Pick<RingAction, "label" \| "icon" \| "detail">` |  |  |
 | `edge` | `RingEdge` |  |  |
 | `follows` | `boolean` | `true` | The pointer chooses by its direction wherever it is; off in a ring that is part of a page, where only a press counts. |
-| `value` (required) | `string \| undefined` |  | The action pointed at; none is the centre. |
+| `value` (required) | `string \| undefined` |  | The action pointed at; none is the middle. |
 | `onValueChange` (required) | `(value: string \| undefined) => void` |  |  |
-| `onSelect` (required) | `(value: string \| undefined) => void` |  | An action is chosen; none is the centre. |
+| `onSelect` (required) | `(value: string \| undefined) => void` |  | An action is chosen; none is the middle. |
 | `onClose` | `() => void` |  | Escape, or whatever else puts it away with nothing chosen. |
 
 ## Helpers
 
 - `RingEdge`: The edge of the screen half a ring stands on; it opens away from it.
 - `RingAction`: 
-- `ringActionAt`: The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the pointer is still over the centre, which is `reach` times a third wide to each side.
+- `ringActionAt`: The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the pointer is still over the middle.
 
 ## Preview
 

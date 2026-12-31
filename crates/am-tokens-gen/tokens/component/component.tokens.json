@@ -378,14 +378,14 @@
     "action-ring": {
       "width": {
         "$value": {
-          "value": 304,
+          "value": 208,
           "unit": "px"
         },
         "$description": "A ring of actions around the pointer."
       },
       "half": {
         "$value": {
-          "value": 440,
+          "value": 264,
           "unit": "px"
         },
         "$description": "The long side of half a ring, on an edge of the screen."

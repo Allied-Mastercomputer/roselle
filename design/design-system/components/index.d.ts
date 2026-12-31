@@ -13,14 +13,16 @@ export declare const RingAction: any;
 
 /**
  * The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the
- * pointer is still over the centre, which is `reach` times a third wide to each side.
+ * pointer is still over the middle.
  */
 export declare const ringActionAt: (x: number, y: number, reach: number, count: number, edge?: RingEdge) => number | undefined;
 
 /**
- * Up to eight actions around the pointer, each in a direction of its own, so the hand learns them: point and let go, or
- * press. The direction alone counts, not how far the pointer goes. The centre holds the one act that is always there. Near an
- * edge of the screen it is half a ring on that `edge`. The keys 1 to 8 choose at once; the arrow keys go round, Enter chooses.
+ * Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: point and let
+ * go, or press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action
+ * pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside,
+ * always in the same place. Near an `edge` of the screen it is half a ring. The keys 1 to 8 choose at once; the arrow keys go
+ * round, Enter chooses.
  */
 export interface ActionRingProps {
   /**
@@ -28,7 +30,7 @@ export interface ActionRingProps {
    */
   label: string;
   actions: readonly RingAction[];
-  centre: { readonly label: string; readonly icon: ReactNode; };
+  centre: Pick<RingAction, "label" | "icon" | "detail">;
   edge?: RingEdge;
   /**
    * The pointer chooses by its direction wherever it is; off in a ring that is part of a page, where only a press counts.
@@ -36,12 +38,12 @@ export interface ActionRingProps {
    */
   follows?: boolean;
   /**
-   * The action pointed at; none is the centre.
+   * The action pointed at; none is the middle.
    */
   value: string | undefined;
   onValueChange: (value: string | undefined) => void;
   /**
-   * An action is chosen; none is the centre.
+   * An action is chosen; none is the middle.
    */
   onSelect: (value: string | undefined) => void;
   /**
@@ -170,9 +172,10 @@ export declare function Countdown(props: CountdownProps): React.JSX.Element;
 // edge-tab
 
 /**
- * A small tab that stays on an `edge` of the screen while the app has no window: pointed at or pressed, it opens what the
- * app puts beside it. It is faint until the pointer comes near, or while `aria-expanded` is not set. The app moves it along the
- * edges, from `onPointerDown` on.
+ * A thin line that stays on an `edge` of the screen while the app has no window. Only the line itself
+ * answers to the pointer, so nothing beside it is covered; pointed at, it grows into a tab with the app's mark. When the
+ * pointer rests there with no button held, or presses, the app puts something in its place, such as half an `ActionRing`. The app moves it along
+ * the edges, from `onPointerDown` on.
  */
 export interface EdgeTabProps extends React.ComponentPropsWithRef<"button"> {
   edge: RingEdge;
@@ -539,6 +542,39 @@ export interface OptionRowProps {
   control: ReactNode;
 }
 export declare function OptionRow(props: OptionRowProps): React.JSX.Element;
+
+// order-list
+
+export declare const OrderItem: any;
+
+/**
+ * Puts the item at `from` where `to` is.
+ */
+export declare const moved: <T>(items: readonly T[], from: number, to: number) => readonly T[];
+
+/**
+ * Things in an order of the person's own: drag one by its row, or move the chosen one with Alt and an arrow key. The cross
+ * takes one out, and shows on the row pointed at.
+ */
+export interface OrderListProps {
+  label: string;
+  items: readonly OrderItem[];
+  /**
+   * The one chosen.
+   */
+  value: string | undefined;
+  onValueChange: (value: string) => void;
+  /**
+   * The values in their new order.
+   */
+  onOrderChange: (values: readonly string[]) => void;
+  removeLabel: (label: string) => string;
+  /**
+   * Takes one out; without it the list keeps all it has.
+   */
+  onRemove?: (value: string) => void;
+}
+export declare function OrderList(props: OrderListProps): React.JSX.Element;
 
 // place-picker
 
@@ -1746,7 +1782,7 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "default"
    */
-  size?: "default" | "sm" | "lg" | "xl" | "icon" | "icon-sm" | "icon-xs";
+  size?: "icon" | "default" | "sm" | "lg" | "xl" | "icon-sm" | "icon-xs";
   /**
    * @default false
    */
@@ -2312,7 +2348,7 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "icon"
    */
-  size?: "default" | "sm" | "lg" | "xl" | "icon" | "icon-sm" | "icon-xs";
+  size?: "icon" | "default" | "sm" | "lg" | "xl" | "icon-sm" | "icon-xs";
   label: string;
 }
 export declare function IconButton(props: IconButtonProps): React.JSX.Element;

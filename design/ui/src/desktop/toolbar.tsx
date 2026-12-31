@@ -113,7 +113,7 @@ export function ToolButton({
       className={cn(
         focusRing,
         "inline-flex shrink-0 items-center justify-center rounded-control text-text-primary transition-colors ease-fade hover:bg-surface-active/wash active:bg-surface-active disabled:pointer-events-none disabled:opacity-disabled aria-pressed:bg-surface-active [&_svg]:size-icon [&[aria-pressed=true]_svg]:text-text-link [&_svg]:shrink-0",
-        showLabel ? "min-w-shell-header flex-col gap-inline-gap px-inset py-inset-tight text-label-12" : "size-control-lg",
+        showLabel ? "min-w-shell-header group-data-[orientation=vertical]/toolbar:w-full flex-col gap-inline-gap px-inset py-inset-tight text-label-12" : "size-control-lg",
         className,
       )}
       {...props}

@@ -58,6 +58,7 @@ export const cards = {
   FrequencyStrip: { height: 120 },
   HighlightPicker: { height: 208 },
   ActionRing: { height: 344 },
+  OrderList: { height: 160 },
   ActionTile: { height: 112 },
   EdgeTab: { height: 96 },
   CountBadge: { height: 80 },

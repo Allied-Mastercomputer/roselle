@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { cn } from "../shared/cn";
 import { focusRing, overlayGround } from "../shared/styles";
@@ -10,12 +10,20 @@ export interface RingAction {
   readonly value: string;
   readonly label: string;
   readonly icon: ReactNode;
+  /** What comes of it right now, in a few words: which screen, how long, how many. */
+  readonly detail?: string;
+  /** What it is about to take or open, as a picture that fills the middle; without it the middle shows the icon. */
+  readonly media?: ReactNode;
+  /** `danger` for what starts or ends a recording. */
+  readonly tone?: "accent" | "danger";
   readonly disabled?: boolean;
 }
 
-/** The part of the ring's reach that its centre takes. */
-const hole = 1 / 3;
-const middle = (1 + hole) / 2;
+/** How large the middle is, and from where to where the mark on the band runs, as parts of the reach. */
+const parts = { whole: { middle: 0.56, from: 0.6, to: 0.96 }, half: { middle: 0.65, from: 0.685, to: 0.965 } } as const;
+const corner = 0.07;
+/** The mark is never wider than this, in radians, with few actions. */
+const widest = 0.95;
 const full = 2 * Math.PI;
 
 /** The direction of an action in radians, clockwise from the right. A whole ring starts at the top; half a ring runs along its edge. */
@@ -29,58 +37,49 @@ function direction(index: number, count: number, edge: RingEdge | undefined): nu
 
 const point = (angle: number, reach: number) => `${(Math.cos(angle) * reach).toFixed(4)} ${(Math.sin(angle) * reach).toFixed(4)}`;
 
-function wedge(angle: number, share: number): string {
-  const [from, to] = [angle - share / 2, angle + share / 2];
-  return `M${point(from, hole)}L${point(from, 1)}A1 1 0 0 1 ${point(to, 1)}L${point(to, hole)}A${hole} ${hole} 0 0 0 ${point(from, hole)}Z`;
+/** The mark behind the action pointed at, drawn to the right: a piece of the band with round corners. */
+function mark(wide: number, from: number, to: number): string {
+  const half = wide / 2;
+  const [near, far] = [half - corner / from, half - corner / to];
+  return [
+    `M${point(-far, to)}A${String(to)} ${String(to)} 0 0 1 ${point(far, to)}`,
+    `Q${point(half, to)} ${point(half, to - corner)}L${point(half, from + corner)}`,
+    `Q${point(half, from)} ${point(near, from)}A${String(from)} ${String(from)} 0 0 0 ${point(-near, from)}`,
+    `Q${point(-half, from)} ${point(-half, from + corner)}L${point(-half, to - corner)}Q${point(-half, to)} ${point(-far, to)}Z`,
+  ].join("");
 }
 
 /**
  * The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the
- * pointer is still over the centre, which is `reach` times a third wide to each side.
+ * pointer is still over the middle.
  */
 export function ringActionAt(x: number, y: number, reach: number, count: number, edge?: RingEdge): number | undefined {
-  if (count === 0 || Math.hypot(x, y) < reach * hole) return undefined;
+  if (count === 0 || Math.hypot(x, y) < reach * parts[edge === undefined ? "whole" : "half"].middle) return undefined;
   const at = Math.atan2(y, x);
   const away = (index: number) => Math.abs(((at - direction(index, count, edge) + full * 1.5) % full) - full / 2);
   return Array.from({ length: count }, (_, index) => index).reduce((best, index) => (away(index) < away(best) ? index : best), 0);
 }
 
-const boxes = {
-  whole: "aspect-square w-action-ring-width rounded-pill",
-  left: "aspect-1/2 h-action-ring-half rounded-r-pill",
-  right: "aspect-1/2 h-action-ring-half rounded-l-pill",
-  top: "aspect-2/1 w-action-ring-half rounded-b-pill",
-  bottom: "aspect-2/1 w-action-ring-half rounded-t-pill",
+/** Its box, its round side, where its words stand, and where its centre lies in the box, whose sides are so many times the reach. */
+const shapes = {
+  whole: { box: "aspect-square w-action-ring-width", round: "rounded-pill", words: "top-full mt-row-gap -translate-x-1/2", view: "-1 -1 2 2", x: 0.5, y: 0.5, width: 2, height: 2 },
+  left: { box: "aspect-1/2 h-action-ring-half", round: "rounded-r-pill", words: "left-full ml-row-gap -translate-y-1/2", view: "0 -1 1 2", x: 0, y: 0.5, width: 1, height: 2 },
+  right: { box: "aspect-1/2 h-action-ring-half", round: "rounded-l-pill", words: "right-full mr-row-gap -translate-y-1/2", view: "-1 -1 1 2", x: 1, y: 0.5, width: 1, height: 2 },
+  top: { box: "aspect-2/1 w-action-ring-half", round: "rounded-b-pill", words: "top-full mt-row-gap -translate-x-1/2", view: "-1 0 2 1", x: 0.5, y: 0, width: 2, height: 1 },
+  bottom: { box: "aspect-2/1 w-action-ring-half", round: "rounded-t-pill", words: "bottom-full mb-row-gap -translate-x-1/2", view: "-1 -1 2 1", x: 0.5, y: 1, width: 2, height: 1 },
 } as const;
-const views = { whole: "-1 -1 2 2", left: "0 -1 1 2", right: "-1 -1 1 2", top: "-1 0 2 1", bottom: "-1 -1 2 1" } as const;
-/** Where the centre of the ring lies in its box, and how many times the reach the box is wide and high. */
-const frames = {
-  whole: { x: 0.5, y: 0.5, width: 2, height: 2 },
-  left: { x: 0, y: 0.5, width: 1, height: 2 },
-  right: { x: 1, y: 0.5, width: 1, height: 2 },
-  top: { x: 0.5, y: 0, width: 2, height: 1 },
-  bottom: { x: 0.5, y: 1, width: 2, height: 1 },
-} as const;
-const centres = {
-  whole: "rounded-pill",
-  left: "rounded-r-pill",
-  right: "rounded-l-pill",
-  top: "rounded-b-pill",
-  bottom: "rounded-t-pill",
-} as const;
-
-/** How wide the words of an action may be: as wide as its part of the ring, and never over the edge of the screen. */
-function room(angle: number, share: number, edge: RingEdge | undefined): number {
-  const wide = Math.min(0.6, 2 * middle * Math.sin(Math.min(share, Math.PI) / 2));
-  return edge === "left" || edge === "right" ? Math.min(wide, 2 * middle * Math.abs(Math.cos(angle))) : wide;
-}
 
 const percent = (part: number) => `${(part * 100).toFixed(3)}%`;
 
+/** The turn that brings the mark to `angle` the short way round. */
+const nearest = (turn: number, angle: number) => turn + (((((angle - turn) % full) + full * 1.5) % full) - full / 2);
+
 /**
- * Up to eight actions around the pointer, each in a direction of its own, so the hand learns them: point and let go, or
- * press. The direction alone counts, not how far the pointer goes. The centre holds the one act that is always there. Near an
- * edge of the screen it is half a ring on that `edge`. The keys 1 to 8 choose at once; the arrow keys go round, Enter chooses.
+ * Up to eight actions on a band around the pointer, each in a direction of its own, so the hand learns them: point and let
+ * go, or press. The direction alone counts, not how far the pointer goes. The middle is a mirror: it shows what the action
+ * pointed at is about to take, and with nothing pointed at it is the one act that is always there. The words stand outside,
+ * always in the same place. Near an `edge` of the screen it is half a ring. The keys 1 to 8 choose at once; the arrow keys go
+ * round, Enter chooses.
  */
 export function ActionRing({
   label,
@@ -96,53 +95,58 @@ export function ActionRing({
   /** The ring's name for assistive technology. */
   readonly label: string;
   readonly actions: readonly RingAction[];
-  readonly centre: { readonly label: string; readonly icon: ReactNode };
+  readonly centre: Pick<RingAction, "label" | "icon" | "detail">;
   readonly edge?: RingEdge;
   /** The pointer chooses by its direction wherever it is; off in a ring that is part of a page, where only a press counts. */
   readonly follows?: boolean;
-  /** The action pointed at; none is the centre. */
+  /** The action pointed at; none is the middle. */
   readonly value: string | undefined;
   readonly onValueChange: (value: string | undefined) => void;
-  /** An action is chosen; none is the centre. */
+  /** An action is chosen; none is the middle. */
   readonly onSelect: (value: string | undefined) => void;
   /** Escape, or whatever else puts it away with nothing chosen. */
   readonly onClose?: () => void;
 }) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
-  const shape = edge ?? "whole";
-  const frame = frames[shape];
-  const share = (edge === undefined ? full : full / 2) / actions.length;
+  const shape = shapes[edge ?? "whole"];
+  const { middle, from, to } = parts[edge === undefined ? "whole" : "half"];
+  const share = (edge === undefined ? full : full / 2) / Math.max(actions.length, 1);
   const pointed = actions.findIndex((action) => action.value === value);
+  const now = actions[pointed] ?? centre;
+  const media = actions[pointed]?.media;
+  const [turn, setTurn] = useState(() => direction(Math.max(pointed, 0), actions.length, edge));
+  const next = pointed === -1 ? turn : nearest(turn, direction(pointed, actions.length, edge));
+  if (Math.abs(next - turn) > 0.001) setTurn(next);
 
   useEffect(() => {
     if (!follows) return undefined;
     const follow = (event: PointerEvent) => {
       const box = root.current?.getBoundingClientRect();
       if (!box) return;
-      const reach = box.height / frame.height;
-      const index = ringActionAt(event.clientX - box.left - box.width * frame.x, event.clientY - box.top - box.height * frame.y, reach, actions.length, edge);
+      const index = ringActionAt(event.clientX - box.left - box.width * shape.x, event.clientY - box.top - box.height * shape.y, box.height / shape.height, actions.length, edge);
       const action = index === undefined ? undefined : actions[index];
-      const next = action?.disabled === true ? undefined : action?.value;
-      if (next !== value) onValueChange(next);
+      const chosen = action?.disabled === true ? undefined : action?.value;
+      if (chosen !== value) onValueChange(chosen);
     };
     window.addEventListener("pointermove", follow);
     return () => {
       window.removeEventListener("pointermove", follow);
     };
-  }, [actions, edge, follows, frame, value, onValueChange]);
+  }, [actions, edge, follows, shape, value, onValueChange]);
 
   const press = (event: KeyboardEvent) => {
     const numbered = /^[1-8]$/.test(event.key) ? actions[Number(event.key) - 1] : undefined;
     if (numbered !== undefined) {
       if (numbered.disabled !== true) onSelect(numbered.value);
     } else if (event.key === "Escape") onClose?.();
+    else if (event.key === "Enter") onSelect(value);
     else if (event.key.startsWith("Arrow")) {
       const open = actions.filter((action) => action.disabled !== true);
-      const now = open.findIndex((action) => action.value === value);
+      const at = open.findIndex((action) => action.value === value);
       const on = event.key === "ArrowRight" || event.key === "ArrowDown";
-      const next = now === -1 ? (on ? 0 : open.length - 1) : (now + (on ? 1 : -1) + open.length) % open.length;
-      onValueChange(open[next]?.value);
+      const step = at === -1 ? (on ? 0 : open.length - 1) : (at + (on ? 1 : -1) + open.length) % open.length;
+      onValueChange(open[step]?.value);
     } else return;
     event.preventDefault();
   };
@@ -156,33 +160,22 @@ export function ActionRing({
       aria-activedescendant={`${id}-${pointed === -1 ? "centre" : String(pointed)}`}
       data-slot="action-ring"
       onKeyDown={press}
-      className={cn("relative touch-none overflow-hidden shadow-menu outline-none select-none", overlayGround, boxes[shape])}
+      className={cn("relative shrink-0 touch-none shadow-menu outline-none select-none", overlayGround, shape.box, shape.round)}
     >
-      <svg aria-hidden viewBox={views[shape]} className="absolute inset-0 size-full">
-        {actions.map((action, index) => (
-          <path
-            key={action.value}
-            d={wedge(direction(index, actions.length, edge), share)}
-            className={index === pointed ? "fill-accent-default" : "fill-transparent"}
-            onClick={() => {
-              if (action.disabled !== true) onSelect(action.value);
-            }}
-          />
-        ))}
-        {actions.map((action, index) => {
-          const from = direction(index, actions.length, edge) + share / 2;
-          return (
-            <path
-              key={action.value}
-              d={`M${point(from, hole)}L${point(from, 1)}`}
-              vectorEffect="non-scaling-stroke"
-              className="stroke-line-subtle [stroke-width:var(--am-border-width-hairline)]"
-            />
-          );
-        })}
+      <svg aria-hidden viewBox={shape.view} className="absolute inset-0 size-full overflow-hidden">
+        <path
+          d={mark(Math.min(share * 0.86, widest), from, to)}
+          style={{ transform: `rotate(${turn.toFixed(4)}rad)` }}
+          className={cn(
+            "transition-[transform,opacity,fill] ease-slide",
+            actions[pointed]?.tone === "danger" ? "fill-status-danger-solid" : "fill-accent-default",
+            pointed === -1 && "opacity-0",
+          )}
+        />
       </svg>
       {actions.map((action, index) => {
         const angle = direction(index, actions.length, edge);
+        const reach = (from + to) / 2;
         return (
           <button
             key={action.value}
@@ -190,22 +183,19 @@ export function ActionRing({
             type="button"
             role="menuitem"
             tabIndex={-1}
+            aria-label={action.label}
             disabled={action.disabled}
             onClick={() => {
               onSelect(action.value);
             }}
-            style={{
-              left: percent(frame.x + (Math.cos(angle) * middle) / frame.width),
-              top: percent(frame.y + (Math.sin(angle) * middle) / frame.height),
-              width: percent(room(angle, share, edge) / frame.width),
-            }}
+            style={{ left: percent(shape.x + (Math.cos(angle) * reach) / shape.width), top: percent(shape.y + (Math.sin(angle) * reach) / shape.height) }}
             className={cn(
-              "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-inline-gap p-inset-tight text-center text-label-12 disabled:opacity-disabled [&_svg]:size-icon-lg",
-              index === pointed ? "text-text-on-accent" : "text-text-primary",
+              "absolute flex size-control-lg -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-colors ease-fade disabled:opacity-disabled [&_svg]:size-icon-lg",
+              index !== pointed && "text-text-secondary",
+              index === pointed && (action.tone === "danger" ? "text-status-danger-on-solid" : "text-text-on-accent"),
             )}
           >
             {action.icon}
-            {action.label}
           </button>
         );
       })}
@@ -214,25 +204,19 @@ export function ActionRing({
         type="button"
         role="menuitem"
         tabIndex={-1}
+        aria-label={centre.label}
         onClick={() => {
           onSelect(undefined);
         }}
-        style={{
-          left: percent(frame.x * (1 - hole)),
-          top: percent(frame.y * (1 - hole)),
-          width: percent(hole),
-          height: percent(hole),
-        }}
-        className={cn(
-          focusRing,
-          "absolute flex flex-col items-center justify-center gap-inline-gap p-inset-tight text-center text-label-12 text-text-primary shadow-base",
-          pointed === -1 ? "bg-surface-active" : "bg-surface-sunken",
-          centres[shape],
-        )}
+        style={{ left: percent(shape.x * (1 - middle)), top: percent(shape.y * (1 - middle)), width: percent(middle), height: percent(middle) }}
+        className={cn(focusRing, "absolute flex items-center justify-center overflow-hidden bg-surface-sunken text-text-primary shadow-base [&_svg]:size-icon-xl", shape.round)}
       >
-        {centre.icon}
-        {centre.label}
+        {media ?? now.icon}
       </button>
+      <div role="status" style={shape.width >= shape.height ? { left: "50%" } : { top: "50%" }} className={cn("pointer-events-none absolute flex items-baseline gap-row-gap rounded-control px-inset-wide py-inset-tight whitespace-nowrap text-text-primary shadow-menu", overlayGround, shape.words)}>
+        <span className="text-label-13-strong">{now.label}</span>
+        {now.detail !== undefined && <span className="text-label-12 text-text-secondary">{now.detail}</span>}
+      </div>
     </div>
   );
 }
