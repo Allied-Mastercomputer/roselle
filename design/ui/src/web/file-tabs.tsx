@@ -86,6 +86,7 @@ export function FileTabs({
     };
     const seen = new ResizeObserver(bring);
     seen.observe(strip);
+    seen.observe(tab);
     bring();
     return () => {
       seen.disconnect();
