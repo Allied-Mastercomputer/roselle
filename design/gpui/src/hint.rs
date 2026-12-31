@@ -42,13 +42,15 @@ pub fn hint(name: SharedString, keys: Vec<SharedString>) -> impl Fn(&mut Window,
         let look = Look::of(cx);
         let (c, d) = (&look.color, &look.density);
         let (name, keys, gap, between) = (name.clone(), keys.clone(), d.row_gap, d.inset_tight);
+        // a long name takes several lines
+        let widest = look.part.field_width;
         Tooltip::element(move |_, _| {
             div()
                 .debug_selector(|| format!("tooltip {name}"))
                 .flex()
                 .items_center()
                 .gap(gap)
-                .child(name.clone())
+                .child(div().max_w(widest).child(name.clone()))
                 .children((!keys.is_empty()).then(|| div().flex().gap(between).children(keys.iter().cloned().map(Kbd))))
         })
         .bg(c.surface_overlay)

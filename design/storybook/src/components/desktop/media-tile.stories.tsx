@@ -55,6 +55,23 @@ export const States: StoryObj = {
   ),
 };
 
+/** Files named after one window: each keeps its end, which is where they differ. */
+export const LongNames: StoryObj = {
+  render: () => (
+    <div className="grid max-w-dialog-width grid-cols-3 gap-section-gap">
+      {["14-02-11", "14-05-37", "14-06-20"].map((time) => (
+        <MediaTile
+          key={time}
+          title={`Orders of December, Sample Store 2026-12-31 ${time}`}
+          detail="Today"
+          media={<span className="block bg-surface-active" />}
+          onSelect={() => undefined}
+        />
+      ))}
+    </div>
+  ),
+};
+
 /** Habits to switch on and off: what is off steps back, and one cannot be used now. */
 export const Switches: StoryObj = {
   render: () => (

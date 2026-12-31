@@ -367,6 +367,7 @@ export declare function MarkHandles(props: MarkHandlesProps): React.JSX.Element;
 /**
  * A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`.
  * With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once.
+ * A name too long for it is cut in the middle, since files of one kind differ at the end, and is whole in the title.
  * `MediaPlaceholder` is its `media` while there is no picture. `onOpen` is the double click of a tile that is picked by a click, as in a folder.
  */
 export interface MediaTileProps {

@@ -1,19 +1,22 @@
 //! Pictures the person made, and the frame around what is being captured.
 
 use gpui_kit::{
-    AnyElement, App, Bounds, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement, Pixels, RenderOnce,
-    SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder, relative,
+    AnyElement, App, Bounds, ClickEvent, ElementId, Entity, InteractiveElement, IntoElement, ParentElement, Pixels,
+    RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, canvas, div, prelude::FluentBuilder,
+    relative,
 };
 
 use am_tokens::window::RATIO;
 
+use super::hint::hint;
 use super::{Act, Badge, Change, Icon, Look, Styling};
 
 /// Draws a picture with corners of the given radius: GPUI cuts what is inside a frame along a straight edge, so the
 /// picture rounds itself, as in `|corner| img(path).size_full().rounded(corner).into_any_element()`.
 pub(crate) type Corner = Box<dyn FnOnce(Pixels) -> AnyElement>;
 
-/// A small picture with its name. A click acts at once, or picks it where a double click opens it, as in a folder.
+/// A small picture with its name. A click acts at once, or picks it where a double click opens it, as in a folder. A
+/// name too long for it is cut in the middle, since files of one kind differ at the end; pointed at, it is shown whole.
 #[derive(IntoElement)]
 pub struct MediaTile {
     id: ElementId,
@@ -106,8 +109,33 @@ impl MediaTile {
     }
 }
 
+/// Lies under a line of `text` and tells `cut` whether the line is wider than its place.
+fn tells_a_cut(text: SharedString, cut: Entity<bool>) -> impl IntoElement {
+    canvas(
+        move |bounds, window, cx| {
+            let style = window.text_style();
+            let (size, run) = (style.font_size.to_pixels(window.rem_size()), style.to_run(text.len()));
+            let now = window.text_system().shape_line(text, size, &[run], None).width() > bounds.size.width;
+            if now != *cut.read(cx) {
+                cut.update(cx, |cut, cx| {
+                    *cut = now;
+                    cx.notify();
+                });
+            }
+        },
+        |_, (), _, _| {},
+    )
+    .absolute()
+    .top_0()
+    .left_0()
+    .size_full()
+}
+
 impl RenderOnce for MediaTile {
-    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let cut = window.use_keyed_state((self.id.clone(), "cut"), cx, |_, _| false);
+        let whole = cut.read(cx).then(|| hint(self.title.clone(), Vec::new()));
+        let measure = tells_a_cut(self.title.clone(), cut);
         let look = Look::of(cx);
         let (c, d, act, open) = (&look.color, &look.density, self.act, self.open);
         let (line, color) = if self.state == TileState::Selected {
@@ -166,8 +194,18 @@ impl RenderOnce for MediaTile {
                     .when(self.state == TileState::Selected, |s| s.child(tick)),
             )
             .child(
-                div().w_full().truncate().text(&look.text.label_13_strong).text_color(c.text_primary).child(self.title),
+                div()
+                    .relative()
+                    .w_full()
+                    .overflow_hidden()
+                    .whitespace_nowrap()
+                    .text_ellipsis_middle()
+                    .text(&look.text.label_13_strong)
+                    .text_color(c.text_primary)
+                    .child(measure)
+                    .child(self.title),
             )
+            .when_some(whole, StatefulInteractiveElement::tooltip)
             .children(self.detail.map(|text| {
                 div().w_full().truncate().text(&look.text.copy_13).text_color(c.text_secondary).child(text)
             }))

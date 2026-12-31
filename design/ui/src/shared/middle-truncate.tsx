@@ -19,7 +19,7 @@ export function MiddleTruncate({
   const head = text.slice(0, text.length - tail);
   return (
     <span data-slot="middle-truncate" title={text} className={cn("flex min-w-0", mono && "font-mono", className)}>
-      <span className="min-w-0 truncate">{head}</span>
+      <span className="min-w-0 overflow-hidden text-ellipsis whitespace-pre">{head}</span>
       <span className="shrink-0 whitespace-pre">{text.slice(text.length - tail)}</span>
     </span>
   );

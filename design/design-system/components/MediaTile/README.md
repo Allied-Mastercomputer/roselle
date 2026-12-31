@@ -1,6 +1,6 @@
 # MediaTile
 
-A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`. With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once. `MediaPlaceholder` is its `media` while there is no picture. `onOpen` is the double click of a tile that is picked by a click, as in a folder.
+A picture or a recording in a grid: its `media`, a `tag` on it (the kind, the length), its name and a `detail`. With `selected` it is picked and unpicked, marked by a frame and a tick; without it the tile opens or acts at once. A name too long for it is cut in the middle, since files of one kind differ at the end, and is whole in the title. `MediaPlaceholder` is its `media` while there is no picture. `onOpen` is the double click of a tile that is picked by a click, as in a folder.
 
 ## Props
 
@@ -35,6 +35,7 @@ Stands where a picture is not there yet, or cannot be: an icon in the middle, an
 
 - **Picked**: Two of a grid, one picked.
 - **States**: No picture yet, no picture to have, and a state to know about.
+- **Long Names**: Files named after one window: each keeps its end, which is where they differ.
 - **Switches**: Habits to switch on and off: what is off steps back, and one cannot be used now.
 
 ## In a design

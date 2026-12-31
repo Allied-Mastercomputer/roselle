@@ -309,6 +309,32 @@ fn a_click_picks_a_tile_and_a_double_click_opens_it() {
     screen.press(middle, 2);
     assert_eq!((picked.get(), opened.get()), (1, 1));
 }
+/// Two tiles in a narrow window, one with a name that does not fit.
+struct Names;
+
+/// Its last words say which file it is.
+const LONG: &str = "Orders of December and of the whole week before it, Sample Store 2026-12-31 14-05-37";
+
+impl Render for Names {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let tile = |id: &'static str, name: &'static str| {
+            div().w(px(150.0)).child(MediaTile::new(id, |_| Empty.into_any_element(), name, |_, _| {}))
+        };
+        div().flex().gap(px(20.0)).child(tile("long", LONG)).child(tile("short", "Empty cart"))
+    }
+}
+
+#[test]
+fn only_a_name_that_is_cut_is_shown_whole_when_pointed_at() {
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Names);
+    let bare = screen.picture();
+    for (at, shown) in [(250.0, false), (80.0, true)] {
+        screen.point_at(point(px(at), px(50.0)));
+        screen.wait(1);
+        assert_eq!(screen.picture() != bare, shown, "the tile at {at}");
+    }
+}
+
 /// A slider at half its way, which keeps what it is dragged to.
 struct Volume(Rc<Cell<f32>>);
 

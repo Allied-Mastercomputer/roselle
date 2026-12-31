@@ -476,7 +476,7 @@ impl Render for Recorder {
                     .child(div().w(part.field_narrow).child(MediaTile::new(
                         "three",
                         |_| MediaPlaceholder(Icon::Window).into_any_element(),
-                        "Minimised",
+                        "Orders of December, Sample Store 2026-12-31 14-05-37",
                         |_, _| {},
                     )))
                     .child(
