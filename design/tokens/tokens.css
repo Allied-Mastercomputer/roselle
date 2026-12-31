@@ -815,6 +815,9 @@
   --am-component-timeline-clip: 48px;
   --am-component-timeline-label: 112px;
   --am-component-media-ratio: 1.6;
+  --am-component-action-ring-width: 304px;
+  --am-component-action-ring-half: 440px;
+  --am-component-edge-tab-length: 56px;
   --am-component-placeholder-height: 96px;
   --am-component-textarea-min-height: 64px;
   --am-component-editor-min-height: 480px;

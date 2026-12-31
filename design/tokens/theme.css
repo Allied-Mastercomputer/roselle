@@ -447,6 +447,9 @@
   --spacing-timeline-row: var(--am-component-timeline-row);
   --spacing-timeline-clip: var(--am-component-timeline-clip);
   --spacing-timeline-label: var(--am-component-timeline-label);
+  --spacing-action-ring-width: var(--am-component-action-ring-width);
+  --spacing-action-ring-half: var(--am-component-action-ring-half);
+  --spacing-edge-tab-length: var(--am-component-edge-tab-length);
   --spacing-placeholder-height: var(--am-component-placeholder-height);
   --spacing-textarea-min-height: var(--am-component-textarea-min-height);
   --spacing-editor-min-height: var(--am-component-editor-min-height);

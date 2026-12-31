@@ -375,6 +375,12 @@ pub struct Size<T = f32> {
     pub timeline_clip: T,
     /// The names of the rows, at the start of a timeline.
     pub timeline_label: T,
+    /// A ring of actions around the pointer.
+    pub action_ring_width: T,
+    /// The long side of half a ring, on an edge of the screen.
+    pub action_ring_half: T,
+    /// The small tab on an edge of the screen, along that edge.
+    pub edge_tab_length: T,
     /// A loading placeholder block.
     pub placeholder_height: T,
     /// The smallest a multi-line field gets.
@@ -453,6 +459,9 @@ impl<T: Copy> Size<T> {
             timeline_row: f(self.timeline_row),
             timeline_clip: f(self.timeline_clip),
             timeline_label: f(self.timeline_label),
+            action_ring_width: f(self.action_ring_width),
+            action_ring_half: f(self.action_ring_half),
+            edge_tab_length: f(self.edge_tab_length),
             placeholder_height: f(self.placeholder_height),
             textarea_min_height: f(self.textarea_min_height),
             editor_min_height: f(self.editor_min_height),
@@ -517,6 +526,9 @@ pub const SIZE: Size = Size {
     timeline_row: 32.0,
     timeline_clip: 48.0,
     timeline_label: 112.0,
+    action_ring_width: 304.0,
+    action_ring_half: 440.0,
+    edge_tab_length: 56.0,
     placeholder_height: 96.0,
     textarea_min_height: 64.0,
     editor_min_height: 480.0,

@@ -2,6 +2,55 @@
 // Generated from @allied/ui; edit the components there.
 import type * as React from "react";
 
+// action-ring
+
+/**
+ * The edge of the screen half a ring stands on; it opens away from it.
+ */
+export declare const RingEdge: any;
+
+export declare const RingAction: any;
+
+/**
+ * The action that lies in the direction of a pointer `x` and `y` away from the centre, however far it is; nothing while the
+ * pointer is still over the centre, which is `reach` times a third wide to each side.
+ */
+export declare const ringActionAt: (x: number, y: number, reach: number, count: number, edge?: RingEdge) => number | undefined;
+
+/**
+ * Up to eight actions around the pointer, each in a direction of its own, so the hand learns them: point and let go, or
+ * press. The direction alone counts, not how far the pointer goes. The centre holds the one act that is always there. Near an
+ * edge of the screen it is half a ring on that `edge`. The keys 1 to 8 choose at once; the arrow keys go round, Enter chooses.
+ */
+export interface ActionRingProps {
+  /**
+   * The ring's name for assistive technology.
+   */
+  label: string;
+  actions: readonly RingAction[];
+  centre: { readonly label: string; readonly icon: ReactNode; };
+  edge?: RingEdge;
+  /**
+   * The pointer chooses by its direction wherever it is; off in a ring that is part of a page, where only a press counts.
+   * @default true
+   */
+  follows?: boolean;
+  /**
+   * The action pointed at; none is the centre.
+   */
+  value: string | undefined;
+  onValueChange: (value: string | undefined) => void;
+  /**
+   * An action is chosen; none is the centre.
+   */
+  onSelect: (value: string | undefined) => void;
+  /**
+   * Escape, or whatever else puts it away with nothing chosen.
+   */
+  onClose?: () => void;
+}
+export declare function ActionRing(props: ActionRingProps): React.JSX.Element;
+
 // action-tile
 
 /**
@@ -117,6 +166,23 @@ export interface CountdownProps {
   value: number;
 }
 export declare function Countdown(props: CountdownProps): React.JSX.Element;
+
+// edge-tab
+
+/**
+ * A small tab that stays on an `edge` of the screen while the app has no window: pointed at or pressed, it opens what the
+ * app puts beside it. It is faint until the pointer comes near, or while `aria-expanded` is not set. The app moves it along the
+ * edges, from `onPointerDown` on.
+ */
+export interface EdgeTabProps extends React.ComponentPropsWithRef<"button"> {
+  edge: RingEdge;
+  /**
+   * The app's own mark.
+   */
+  icon: ReactNode;
+  label: string;
+}
+export declare function EdgeTab(props: EdgeTabProps): React.JSX.Element;
 
 // floating-card
 
@@ -492,8 +558,8 @@ export interface PlacePickerProps {
   /**
    * The places by name, for assistive technology and the tooltips.
    */
-  names: Readonly<Record<"top-left" | "top" | "top-right" | "left" | "middle" | "right" | "bottom-left" | "bottom" | "bottom-right", string>>;
-  value: "top-left" | "top" | "top-right" | "left" | "middle" | "right" | "bottom-left" | "bottom" | "bottom-right";
+  names: Readonly<Record<"left" | "right" | "top" | "bottom" | "top-left" | "top-right" | "middle" | "bottom-left" | "bottom-right", string>>;
+  value: "left" | "right" | "top" | "bottom" | "top-left" | "top-right" | "middle" | "bottom-left" | "bottom-right";
   onValueChange: (value: Place) => void;
 }
 export declare function PlacePicker(props: PlacePickerProps): React.JSX.Element;
@@ -1676,7 +1742,7 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "default"
    */
-  variant?: "default" | "warning" | "accent" | "link" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
+  variant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
   /**
    * @default "default"
    */
@@ -2165,7 +2231,7 @@ export interface GaugeProps {
   /**
    * @default "auto"
    */
-  tone?: "warning" | "danger" | "success" | "accent" | "auto";
+  tone?: "warning" | "auto" | "danger" | "success" | "accent";
   /**
    * @default false
    */
@@ -2242,7 +2308,7 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "ghost"
    */
-  variant?: "default" | "warning" | "accent" | "link" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
+  variant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
   /**
    * @default "icon"
    */
@@ -3334,14 +3400,14 @@ export interface SelectContentProps extends React.ComponentPropsWithRef<"div"> {
    */
   position?: Position;
   asChild?: boolean;
-  side?: "top" | "left" | "right" | "bottom";
+  side?: "left" | "right" | "top" | "bottom";
   sideOffset?: number;
   align?: "center" | "start" | "end";
   alignOffset?: number;
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
+  collisionPadding?: number | Partial<Record<"left" | "right" | "top" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -3799,7 +3865,7 @@ export interface TooltipContentProps extends React.ComponentPropsWithRef<"div"> 
    */
   onPointerDownOutside?: (event: PointerDownOutsideEvent) => void;
   asChild?: boolean;
-  side?: "top" | "left" | "right" | "bottom";
+  side?: "left" | "right" | "top" | "bottom";
   /**
    * @default 6
    */
@@ -3809,7 +3875,7 @@ export interface TooltipContentProps extends React.ComponentPropsWithRef<"div"> 
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
+  collisionPadding?: number | Partial<Record<"left" | "right" | "top" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -3825,7 +3891,7 @@ export interface HintProps {
    * @default []
    */
   keys?: readonly string[];
-  side?: "top" | "left" | "right" | "bottom";
+  side?: "left" | "right" | "top" | "bottom";
   /**
    * How far from the control it stands, in pixels, such as clear of the bar the control is in.
    */
@@ -4095,8 +4161,8 @@ export declare function Choicebox(props: ChoiceboxProps): React.JSX.Element;
  * One large choice: a title, a line under it, and the round mark on the right.
  */
 export interface ChoiceboxItemProps extends React.ComponentPropsWithRef<"button"> {
-  asChild?: boolean;
   value: string;
+  asChild?: boolean;
   checked?: boolean;
   required?: boolean;
   title: ReactNode;
@@ -4595,7 +4661,7 @@ export interface DropdownMenuContentProps extends React.ComponentPropsWithRef<"d
    * Whether keyboard navigation should loop around
    */
   loop?: boolean;
-  side?: "top" | "left" | "right" | "bottom";
+  side?: "left" | "right" | "top" | "bottom";
   /**
    * @default 4
    */
@@ -4605,7 +4671,7 @@ export interface DropdownMenuContentProps extends React.ComponentPropsWithRef<"d
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
+  collisionPadding?: number | Partial<Record<"left" | "right" | "top" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -4638,9 +4704,9 @@ export declare function DropdownMenuGroup(props: DropdownMenuGroupProps): React.
  * One item; `inset` lines it up with items that carry an indicator.
  */
 export interface DropdownMenuItemProps extends React.ComponentPropsWithRef<"div"> {
+  disabled?: boolean;
   onSelect?: (event: Event) => void;
   asChild?: boolean;
-  disabled?: boolean;
   textValue?: string;
   inset?: boolean;
   /**
@@ -4654,9 +4720,9 @@ export declare function DropdownMenuItem(props: DropdownMenuItemProps): React.JS
  * An item that toggles on and off.
  */
 export interface DropdownMenuCheckboxItemProps extends React.ComponentPropsWithRef<"div"> {
+  disabled?: boolean;
   onSelect?: (event: Event) => void;
   asChild?: boolean;
-  disabled?: boolean;
   checked?: CheckedState;
   onCheckedChange?: (checked: boolean) => void;
   textValue?: string;
@@ -4667,8 +4733,8 @@ export declare function DropdownMenuCheckboxItem(props: DropdownMenuCheckboxItem
  * A set of items of which one is chosen.
  */
 export interface DropdownMenuRadioGroupProps extends React.ComponentPropsWithRef<"div"> {
-  asChild?: boolean;
   value?: string;
+  asChild?: boolean;
   onValueChange?: (value: string) => void;
 }
 export declare function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): React.JSX.Element;
@@ -4677,10 +4743,10 @@ export declare function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProp
  * One choice of a radio group.
  */
 export interface DropdownMenuRadioItemProps extends React.ComponentPropsWithRef<"div"> {
-  onSelect?: (event: Event) => void;
-  asChild?: boolean;
   disabled?: boolean;
   value: string;
+  onSelect?: (event: Event) => void;
+  asChild?: boolean;
   textValue?: string;
 }
 export declare function DropdownMenuRadioItem(props: DropdownMenuRadioItemProps): React.JSX.Element;
@@ -4723,8 +4789,8 @@ export declare function DropdownMenuSub(props: DropdownMenuSubProps): React.JSX.
  * The item that opens a nested menu.
  */
 export interface DropdownMenuSubTriggerProps extends React.ComponentPropsWithRef<"div"> {
-  asChild?: boolean;
   disabled?: boolean;
+  asChild?: boolean;
   textValue?: string;
   inset?: boolean;
 }
@@ -4749,7 +4815,7 @@ export interface DropdownMenuSubContentProps extends React.ComponentPropsWithRef
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
+  collisionPadding?: number | Partial<Record<"left" | "right" | "top" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -4992,7 +5058,7 @@ export interface PopoverContentProps extends React.ComponentPropsWithRef<"div"> 
    */
   forceMount?: true;
   asChild?: boolean;
-  side?: "top" | "left" | "right" | "bottom";
+  side?: "left" | "right" | "top" | "bottom";
   /**
    * @default 4
    */
@@ -5005,7 +5071,7 @@ export interface PopoverContentProps extends React.ComponentPropsWithRef<"div"> 
   arrowPadding?: number;
   avoidCollisions?: boolean;
   collisionBoundary?: Element | Boundary[];
-  collisionPadding?: number | Partial<Record<"top" | "left" | "right" | "bottom", number>>;
+  collisionPadding?: number | Partial<Record<"left" | "right" | "top" | "bottom", number>>;
   sticky?: Sticky;
   hideWhenDetached?: boolean;
   updatePositionStrategy?: UpdatePositionStrategy;
@@ -5300,7 +5366,7 @@ export interface SheetContentProps extends React.ComponentPropsWithRef<"div"> {
   /**
    * @default "right"
    */
-  side?: "top" | "left" | "right" | "bottom";
+  side?: "left" | "right" | "top" | "bottom";
   closeLabel: string;
 }
 export declare function SheetContent(props: SheetContentProps): React.JSX.Element;

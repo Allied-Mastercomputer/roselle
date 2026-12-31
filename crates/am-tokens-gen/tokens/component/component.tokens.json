@@ -375,6 +375,31 @@
         "$description": "A picture in a tile, its width over its height."
       }
     },
+    "action-ring": {
+      "width": {
+        "$value": {
+          "value": 304,
+          "unit": "px"
+        },
+        "$description": "A ring of actions around the pointer."
+      },
+      "half": {
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$description": "The long side of half a ring, on an edge of the screen."
+      }
+    },
+    "edge-tab": {
+      "length": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The small tab on an edge of the screen, along that edge."
+      }
+    },
     "placeholder": {
       "height": {
         "$value": {

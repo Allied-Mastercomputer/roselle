@@ -39,9 +39,9 @@ export function ToolbarStatus({
   readonly detail?: string;
 }) {
   return (
-    <div data-slot="toolbar-status" className="flex shrink-0 items-center gap-row-gap px-inset">
+    <div data-slot="toolbar-status" className="flex shrink-0 items-center gap-row-gap px-inset group-data-[orientation=vertical]/toolbar:flex-col group-data-[orientation=vertical]/toolbar:gap-inline-gap group-data-[orientation=vertical]/toolbar:px-0 group-data-[orientation=vertical]/toolbar:py-inset-tight">
       <span aria-hidden className={cn("size-indicator shrink-0 rounded-pill", live ? "bg-status-danger-solid" : "bg-line-input")} />
-      <span className="text-heading-16 text-text-primary tabular-nums">{value}</span>
+      <span className="text-heading-16 text-text-primary tabular-nums group-data-[orientation=vertical]/toolbar:text-label-13-strong">{value}</span>
       {detail !== undefined && <span className="text-copy-13 whitespace-nowrap text-text-secondary">{detail}</span>}
     </div>
   );
@@ -56,7 +56,7 @@ export function ToolbarGrip({ label, ...props }: Omit<ComponentProps<"span">, "t
     <span
       data-slot="toolbar-grip"
       title={label}
-      className="inline-flex h-control-lg shrink-0 cursor-grab touch-none items-center text-text-tertiary hover:text-text-primary active:cursor-grabbing [&_svg]:size-icon"
+      className="inline-flex h-control-lg shrink-0 cursor-grab touch-none items-center text-text-tertiary hover:text-text-primary active:cursor-grabbing [&_svg]:size-icon group-data-[orientation=vertical]/toolbar:h-control-xs group-data-[orientation=vertical]/toolbar:rotate-90"
       {...props}
     >
       <GripVerticalIcon aria-hidden />

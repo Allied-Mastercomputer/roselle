@@ -28,7 +28,7 @@ The name of a control that shows only its icon, and the `keys` that do the same,
 |---|---|---|---|
 | `name` (required) | `ReactNode` |  |  |
 | `keys` | `readonly string[]` | `[]` |  |
-| `side` | `"top" \| "left" \| "right" \| "bottom"` |  |  |
+| `side` | `"left" \| "right" \| "top" \| "bottom"` |  |  |
 | `offset` | `number` |  | How far from the control it stands, in pixels, such as clear of the bar the control is in. |
 | `open` | `boolean` |  | Keeps it in sight, as in a picture of it. |
 | `children` (required) | `React.ReactNode` |  | The one control it is about. |

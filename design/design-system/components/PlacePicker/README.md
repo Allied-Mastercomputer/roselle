@@ -9,8 +9,8 @@ Where something stands in the picture, picked on a small screen of nine places.
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` (required) | `string` |  | What is being placed, for assistive technology. |
-| `names` (required) | `Readonly<Record<"top-left" \| "top" \| "top-right" \| "left" \| "middle" \| "right" \| "bottom-left" \| "bottom" \| "bottom-right", string>>` |  | The places by name, for assistive technology and the tooltips. |
-| `value` (required) | `"top-left" \| "top" \| "top-right" \| "left" \| "middle" \| "right" \| "bottom-left" \| "bottom" \| "bottom-right"` |  |  |
+| `names` (required) | `Readonly<Record<"left" \| "right" \| "top" \| "bottom" \| "top-left" \| "top-right" \| "middle" \| "bottom-left" \| "bottom-right", string>>` |  | The places by name, for assistive technology and the tooltips. |
+| `value` (required) | `"left" \| "right" \| "top" \| "bottom" \| "top-left" \| "top-right" \| "middle" \| "bottom-left" \| "bottom-right"` |  |  |
 | `onValueChange` (required) | `(value: Place) => void` |  |  |
 
 ## Helpers

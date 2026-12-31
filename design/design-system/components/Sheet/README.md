@@ -22,7 +22,7 @@ The sheet's panel; `closeLabel` names its close button for assistive technology.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `side` | `"top" \| "left" \| "right" \| "bottom"` | `"right"` |  |
+| `side` | `"left" \| "right" \| "top" \| "bottom"` | `"right"` |  |
 | `closeLabel` (required) | `string` |  |  |
 
 ### SheetHeader
