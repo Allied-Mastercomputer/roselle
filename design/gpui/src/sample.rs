@@ -2,7 +2,10 @@
 
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, WindowTheme};
-use gpui_kit::{App, IntoElement, ParentElement, Pixels, RenderOnce, SharedString, Styled, Window, div, relative};
+use gpui_kit::{
+    App, IntoElement, ParentElement, Pixels, RenderOnce, SharedString, Styled, Window, div, prelude::FluentBuilder,
+    relative,
+};
 
 use super::{Look, Styling};
 
@@ -21,12 +24,19 @@ pub struct ThemeSample {
     look: Look,
     words: SampleWords,
     corner: Pixels,
+    small: bool,
 }
 
 impl ThemeSample {
     /// `corner` is the one the tile gives its picture.
     pub fn new(theme: &WindowTheme, shade: Shade, words: SampleWords, corner: Pixels) -> Self {
-        Self { look: Look::new(theme, shade, &COMFORTABLE), words, corner }
+        Self { look: Look::new(theme, shade, &COMFORTABLE), words, corner, small: false }
+    }
+
+    /// For a small tile, as where four stand in a row: only the title, the bar and what is on.
+    pub fn small(mut self) -> Self {
+        self.small = true;
+        self
     }
 }
 
@@ -55,7 +65,10 @@ impl RenderOnce for ThemeSample {
             .rounded(self.corner)
             .bg(c.surface_ground)
             .child(div().text(&look.text.label_13_strong).text_color(c.text_primary).child(self.words.title))
-            .child(div().text(&look.text.label_12).text_color(c.text_secondary).child(self.words.detail))
+            .when(self.small, Styled::justify_center)
+            .when(!self.small, |s| {
+                s.child(div().text(&look.text.label_12).text_color(c.text_secondary).child(self.words.detail))
+            })
             .child(
                 div()
                     .w_full()
@@ -64,12 +77,16 @@ impl RenderOnce for ThemeSample {
                     .bg(c.surface_active)
                     .child(div().h_full().w(relative(0.6)).rounded(pill).bg(c.accent_default)),
             )
-            .child(
-                div().flex().gap(d.inline_gap).child(badge(self.words.on, c.accent_subtle, c.text_link)).child(badge(
-                    self.words.live,
-                    c.status_danger_bg,
-                    c.status_danger_fg,
-                )),
-            )
+            .child(div().flex().gap(d.inline_gap).map(|s| {
+                if self.small {
+                    s.child(badge(self.words.on, c.status_success_bg, c.status_success_fg))
+                } else {
+                    s.child(badge(self.words.on, c.accent_subtle, c.text_link)).child(badge(
+                        self.words.live,
+                        c.status_danger_bg,
+                        c.status_danger_fg,
+                    ))
+                }
+            }))
     }
 }

@@ -643,7 +643,14 @@ impl Render for Placed {
                 on: "On".into(),
                 live: "0:42".into(),
             };
-            div().w(px(180.0)).h(px(112.0)).child(ThemeSample::new(theme, Shade::Dark, words, look.radius.card))
+            let small = ThemeSample::new(theme, Shade::Light, words.clone(), look.radius.card).small();
+            let large = ThemeSample::new(theme, Shade::Dark, words, look.radius.card);
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(8.0))
+                .child(div().w(px(180.0)).h(px(112.0)).child(large))
+                .child(div().w(px(148.0)).h(px(92.0)).child(small))
         });
         WindowFrame::new().child(
             div()
