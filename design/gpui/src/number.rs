@@ -6,8 +6,8 @@ use gpui_kit::component::Sizable;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::{
     App, AppContext, ClickEvent, Context, Div, ElementId, Entity, Focusable, InteractiveElement, IntoElement,
-    KeyDownEvent, ParentElement, RenderOnce, SharedString, Stateful, StatefulInteractiveElement, Styled, Subscription,
-    Window, div, prelude::FluentBuilder,
+    KeyDownEvent, ParentElement, Pixels, RenderOnce, SharedString, Stateful, StatefulInteractiveElement, Styled,
+    Subscription, Window, div, prelude::FluentBuilder,
 };
 
 use super::choice::dropdown;
@@ -119,6 +119,18 @@ impl NumberField {
     }
 }
 
+/// How wide the words are: enough for the longest number there can be, so that the field keeps its width.
+fn room(range: (f32, f32), step: f32, look: &Look) -> Pixels {
+    let d = &look.density;
+    let whole = |v: f32| v.trunc().to_string().len();
+    let part = step.to_string().split_once('.').map_or(0, |(_, part)| part.len() + 1);
+    match whole(range.0).max(whole(range.1)) + part {
+        0..=2 => d.icon_xl,
+        3 => d.control_height,
+        _ => d.control_lg,
+    }
+}
+
 /// What opens the menu of the usual ones.
 fn opener(id: &SharedString, look: &Look) -> Stateful<Div> {
     let (c, d) = (&look.color, &look.density);
@@ -181,7 +193,7 @@ impl RenderOnce for NumberField {
         let keys = typed.clone();
         let words = div()
             .debug_selector(|| part("input").to_string())
-            .map(|s| if self.plain { s.flex_1().min_w_0() } else { s.w(d.icon_xl) })
+            .map(|s| if self.plain { s.flex_1().min_w_0() } else { s.w(room(range, step, &look)) })
             .capture_key_down(move |event: &KeyDownEvent, window, cx| {
                 let by = match event.keystroke.key.as_str() {
                     "up" => step,
@@ -230,5 +242,21 @@ impl RenderOnce for NumberField {
             .children(after)
             .when(!self.plain, |s| s.child(side("more", Icon::Plus, step)))
             .children(presets)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn there_is_room_for_the_longest_number() {
+        let look = Look::default();
+        let d = &look.density;
+        assert_eq!(room((6.0, 60.0), 1.0, &look), d.icon_xl);
+        assert_eq!(room((50.0, 300.0), 10.0, &look), d.control_height);
+        assert_eq!(room((-20.0, 20.0), 1.0, &look), d.control_height, "a minus is a sign too");
+        assert_eq!(room((0.0, 9999.0), 1.0, &look), d.control_lg);
+        assert_eq!(room((0.5, 20.0), 0.5, &look), d.control_lg, "20.5 is as long as 1000");
     }
 }

@@ -7,6 +7,14 @@ import { focusRing } from "../shared/styles";
 
 const side = "flex h-full w-icon-xl shrink-0 items-center justify-center text-text-secondary transition-colors ease-fade hover:bg-surface-hover hover:text-text-primary disabled:pointer-events-none disabled:opacity-disabled [&_svg]:size-icon-sm";
 
+/** How wide the words are: enough for the longest number there can be, so that the field keeps its width. */
+const room = (min: number, max: number, step: number) => {
+  const whole = (v: number) => String(Math.trunc(v)).length;
+  const part = String(step).split(".")[1];
+  const signs = Math.max(whole(min), whole(max)) + (part === undefined ? 0 : part.length + 1);
+  return signs <= 2 ? "w-icon-xl" : signs === 3 ? "w-control-height" : "w-control-lg";
+};
+
 /**
  * A number that is typed, moved by one `step` at its sides, or picked from the usual ones in `presets`. What is typed
  * counts on Enter or when the field is left, brought inside the range; what is no number is taken back. The arrow keys up
@@ -89,7 +97,7 @@ export function NumberField({
         }}
         onBlur={take}
         onKeyDown={press}
-        className={cn("h-full min-w-0 bg-transparent text-center text-label-13 tabular-nums outline-none", plain ? "w-full flex-1" : "w-icon-xl")}
+        className={cn("h-full min-w-0 bg-transparent text-center text-label-13 tabular-nums outline-none", plain ? "w-full flex-1" : room(min, max, step))}
       />
       {!plain && unit !== undefined && <span className="pr-inset-tight text-label-12 text-text-secondary">{unit}</span>}
       {!plain && (
