@@ -1,9 +1,11 @@
 //! Pictures the person made, and the frame around what is being captured.
 
+use std::time::Duration;
+
 use gpui_kit::{
-    AnyElement, App, Bounds, ClickEvent, ElementId, Entity, InteractiveElement, IntoElement, ParentElement, Pixels,
-    RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, canvas, div, prelude::FluentBuilder,
-    relative,
+    Animation, AnimationExt, AnyElement, App, Bounds, ClickEvent, Div, ElementId, Entity, InteractiveElement,
+    IntoElement, ParentElement, Pixels, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, canvas,
+    div, prelude::FluentBuilder, pulsating_between, relative,
 };
 
 use am_tokens::window::RATIO;
@@ -227,7 +229,57 @@ impl RenderOnce for MediaTile {
 
 /// Stands in a tile where a picture is not there yet, or cannot be, as for a window that is minimised.
 #[derive(IntoElement)]
-pub struct MediaPlaceholder(pub Icon);
+pub struct MediaPlaceholder {
+    icon: Icon,
+    busy: bool,
+}
+
+impl MediaPlaceholder {
+    pub fn new(icon: Icon) -> Self {
+        Self { icon, busy: false }
+    }
+
+    /// The picture is on its way: the icon goes dim and bright again. Leave it off for someone who wants no motion.
+    pub fn busy(mut self, busy: bool) -> Self {
+        self.busy = busy;
+        self
+    }
+}
+
+/// Dims and brightens what it is given, again and again, for as long as it is shown.
+fn pulse(what: Div, low: f32) -> impl IntoElement {
+    let beat = Animation::new(PULSE).repeat().with_easing(pulsating_between(low, 1.0));
+    what.with_animation("pulse", beat, Styled::opacity)
+}
+
+/// One time down and up again.
+const PULSE: Duration = Duration::from_secs(2);
+
+/// Stands in for what is being loaded, and fills the place it is given.
+#[derive(IntoElement, Default)]
+pub struct Skeleton {
+    calm: bool,
+}
+
+impl Skeleton {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Without motion.
+    pub fn calm(mut self, calm: bool) -> Self {
+        self.calm = calm;
+        self
+    }
+}
+
+impl RenderOnce for Skeleton {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let block = div().size_full().rounded(look.radius.control).bg(look.color.surface_selected);
+        if self.calm { block.into_any_element() } else { pulse(block, look.opacity.disabled).into_any_element() }
+    }
+}
 
 impl RenderOnce for MediaPlaceholder {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
@@ -239,7 +291,10 @@ impl RenderOnce for MediaPlaceholder {
             .size_full()
             .rounded(look.radius.control_lg)
             .bg(look.color.surface_sunken)
-            .child(self.0.draw(look.density.icon_xl, look.color.text_tertiary))
+            .child({
+                let icon = div().flex().child(self.icon.draw(look.density.icon_xl, look.color.text_tertiary));
+                if self.busy { pulse(icon, look.opacity.disabled).into_any_element() } else { icon.into_any_element() }
+            })
     }
 }
 

@@ -107,12 +107,19 @@ impl RenderOnce for Segmented {
 pub struct Switch {
     id: ElementId,
     on: bool,
+    disabled: bool,
     change: Change<bool>,
 }
 
 impl Switch {
     pub fn new(id: impl Into<ElementId>, on: bool, change: impl Fn(&bool, &mut Window, &mut App) + 'static) -> Self {
-        Self { id: id.into(), on, change: Rc::new(change) }
+        Self { id: id.into(), on, disabled: false, change: Rc::new(change) }
+    }
+
+    /// It cannot be turned now.
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
     }
 }
 
@@ -121,7 +128,7 @@ impl RenderOnce for Switch {
         let look = Look::of(cx);
         let (c, d, on, change) = (&look.color, &look.density, self.on, self.change);
         div()
-            .debug_selector(|| self.id.to_string())
+            .debug_selector(|| found_by(&self.id.to_string(), self.disabled))
             .id(self.id)
             .flex()
             .flex_none()
@@ -132,13 +139,18 @@ impl RenderOnce for Switch {
             .rounded(look.radius.pill)
             .bg(if on { c.accent_default } else { c.surface_active })
             .when(on, Styled::justify_end)
-            .cursor_pointer()
-            .tab_index(0)
-            .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
             .child(
                 div().size(d.icon).rounded(look.radius.pill).bg(c.surface_ground).shadow(shadows(look.elevation.small)),
             )
-            .on_click(move |_: &ClickEvent, window, cx| change(&!on, window, cx))
+            .map(|s| {
+                if self.disabled {
+                    return s.opacity(look.opacity.disabled);
+                }
+                s.cursor_pointer()
+                    .tab_index(0)
+                    .focus_visible(|s| s.border(look.border.focus).border_color(c.line_focus))
+                    .on_click(move |_: &ClickEvent, window, cx| change(&!on, window, cx))
+            })
     }
 }
 

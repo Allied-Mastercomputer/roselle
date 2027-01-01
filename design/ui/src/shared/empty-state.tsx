@@ -25,7 +25,7 @@ export function EmptyState({
       )}
       <p className="text-heading-16 text-text-primary">{title}</p>
       <p className="max-w-dialog-narrow text-copy-14 text-text-secondary">{hint}</p>
-      {children && <div className="mt-inset flex items-center gap-row-gap">{children}</div>}
+      {children && <div className="mt-inset flex flex-wrap items-center justify-center gap-row-gap">{children}</div>}
     </div>
   );
 }

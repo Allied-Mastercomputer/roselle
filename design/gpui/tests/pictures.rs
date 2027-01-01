@@ -7,16 +7,16 @@ use std::path::Path;
 use std::sync::Arc;
 
 use allied_gpui::{
-    ActionRing, ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape,
+    ActionRing, ActionTile, Around, Assets, Badge, BadgeTone, Banner, Button, ButtonSize, CameraBubble, CameraShape,
     CameraSize, Card, Checkbox, ChoiceTile, CountBadge, Countdown, EdgeTab, EmptyState, Field, FileTab, FileTabTone,
     FileTabs, FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe,
     MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField,
     OptionList, OptionRow, OrderList, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio, RingAction,
     RingEdge, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid, ShortcutList,
-    ShortcutRow, SizePicker, Slider, SliderRow, StepRow, Styling, Swatches, Switch, Tabs, ThemeSample, Timeline,
-    TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave, TitleBar, Tone, ToolButton,
-    Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus, ToolbarTime, TrimStrip, WindowBar,
-    WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
+    ShortcutRow, SizePicker, Skeleton, Slider, SliderRow, StepRow, Styling, Swatches, Switch, Tabs, ThemeSample,
+    Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave, TitleBar, Tone,
+    ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus, ToolbarTime,
+    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -274,7 +274,7 @@ impl Render for Gallery {
                         ),
                     ),
             )
-            .child(EmptyState { title: "Nothing matches".into(), hint: "Try another name".into() });
+            .child(EmptyState::new("Nothing matches", "Try another name"));
         WindowFrame::new()
             .child(
                 TitleBar::new("Gallery", |_, _| {})
@@ -481,7 +481,7 @@ impl Render for Recorder {
                     .child(tile("two", Badge::new("Rescued").tone(BadgeTone::Warning)))
                     .child(div().w(part.field_narrow).child(MediaTile::new(
                         "three",
-                        |_| MediaPlaceholder(Icon::Window).into_any_element(),
+                        |_| MediaPlaceholder::new(Icon::Window).into_any_element(),
                         "Orders of December, Sample Store 2026-12-31 14-05-37",
                         |_, _| {},
                     )))
@@ -572,6 +572,45 @@ impl Render for Asking {
             .child(WindowPanel::new(PanelSide::Bottom).child(
                 div().flex().items_start().gap(gap).child(menu).child(question).child(Loupe::new(cover, "884, 330")),
             ))
+    }
+}
+
+/// Places that hold nothing yet, or wait for it.
+struct Waiting;
+
+impl Render for Waiting {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        let tile = |id: &'static str, busy: bool, name: &'static str| {
+            let media = move |_| MediaPlaceholder::new(Icon::Window).busy(busy).into_any_element();
+            div().w(look.part.field_narrow).child(MediaTile::new(id, media, name, |_, _| {}))
+        };
+        WindowFrame::new()
+            .child(
+                Banner::new("The camera is kept from this app", NoteTone::Warning)
+                    .action(Button::new("open", "Open the settings").tone(Tone::Secondary).size(ButtonSize::Small)),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(d.section_gap)
+                    .p(d.card_padding)
+                    .child(
+                        EmptyState::new("Drop a picture here", "Or press Ctrl V to paste one")
+                            .action(Button::new("file", "Open a picture").icon(Icon::Folder).tone(Tone::Accent))
+                            .action(Button::new("sheet", "New sheet").tone(Tone::Secondary))
+                            .action(Button::new("take", "Take a picture").icon(Icon::Camera).tone(Tone::Secondary)),
+                    )
+                    .child(EmptyState::new("Nothing matches", "Try another name"))
+                    .child(div().flex().gap(d.row_gap).child(tile("there", false, "Minimised")).child(tile(
+                        "coming",
+                        true,
+                        "On its way",
+                    )))
+                    .child(div().h(d.control_lg).child(Skeleton::new())),
+            )
     }
 }
 
@@ -693,6 +732,11 @@ impl Render for AtHand {
                     .child(div().w(look.part.popover_width).child(list)),
             )
     }
+}
+
+#[test]
+fn what_waits_draws_on_both_grounds() {
+    draw(size(px(720.0), px(640.0)), "-waiting", |_, cx| cx.new(|_| Waiting));
 }
 
 #[test]

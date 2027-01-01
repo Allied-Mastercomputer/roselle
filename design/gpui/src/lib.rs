@@ -55,9 +55,11 @@ pub use icon::{Assets, Icon};
 pub use layout::{LayoutOption, LayoutPicker};
 pub use look::{Look, Styling, shadows};
 pub use mark::{Grab, Guide, MarkHandles, SizePicker};
-pub use media::{Loupe, MediaPlaceholder, MediaTile, SelectionFrame};
+pub use media::{Loupe, MediaPlaceholder, MediaTile, SelectionFrame, Skeleton};
 pub use menu::{Menu, MenuItem, MenuSeparator, MenuTitle, Question};
-pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Progress, ProgressTone, ScreenNote};
+pub use notice::{
+    Badge, BadgeTone, Banner, EmptyState, FloatingCard, Note, NoteTone, Progress, ProgressTone, ScreenNote,
+};
 pub use number::NumberField;
 pub use onscreen::{CameraBubble, CameraShape, CameraSize, KeyPress, KeySize};
 pub use order::OrderList;

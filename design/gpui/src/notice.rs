@@ -290,11 +290,24 @@ impl RenderOnce for Progress {
     }
 }
 
-/// A place with nothing in it yet, and what to do about that.
+/// A place with nothing in it yet, and what to do about that, with the buttons that do it.
 #[derive(IntoElement)]
 pub struct EmptyState {
-    pub title: SharedString,
-    pub hint: SharedString,
+    title: SharedString,
+    hint: SharedString,
+    actions: Vec<Button>,
+}
+
+impl EmptyState {
+    pub fn new(title: impl Into<SharedString>, hint: impl Into<SharedString>) -> Self {
+        Self { title: title.into(), hint: hint.into(), actions: Vec::new() }
+    }
+
+    /// Stands under the words; several stand in a row, in the order they are given.
+    pub fn action(mut self, action: Button) -> Self {
+        self.actions.push(action);
+        self
+    }
 }
 
 impl RenderOnce for EmptyState {
@@ -314,7 +327,62 @@ impl RenderOnce for EmptyState {
             .bg(c.surface_ground)
             .text_center()
             .child(div().text(&look.text.heading_16).text_color(c.text_primary).child(self.title))
-            .child(div().text(&look.text.copy_14).text_color(c.text_secondary).child(self.hint))
+            .child(
+                div()
+                    .max_w(look.part.dialog_narrow)
+                    .text(&look.text.copy_14)
+                    .text_color(c.text_secondary)
+                    .child(self.hint),
+            )
+            .when(!self.actions.is_empty(), |s| {
+                let row = div().flex().flex_wrap().items_center().justify_center().gap(d.row_gap).mt(d.inset);
+                s.child(row.children(self.actions))
+            })
+    }
+}
+
+/// A state of the whole window, across it, while that lasts: something it needs is missing, or kept from it.
+#[derive(IntoElement)]
+pub struct Banner {
+    text: SharedString,
+    tone: NoteTone,
+    action: Option<Button>,
+}
+
+impl Banner {
+    pub fn new(text: impl Into<SharedString>, tone: NoteTone) -> Self {
+        Self { text: text.into(), tone, action: None }
+    }
+
+    /// What can be done about it, at its end.
+    pub fn action(mut self, action: Button) -> Self {
+        self.action = Some(action);
+        self
+    }
+}
+
+impl RenderOnce for Banner {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        let look = Look::of(cx);
+        let d = &look.density;
+        let (ground, line, color) = self.tone.colors(&look);
+        div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .w_full()
+            .min_h(d.control_lg)
+            .gap(d.row_gap)
+            .px(d.panel_padding)
+            .py(d.inset_tight)
+            .border_b(look.border.default)
+            .border_color(line)
+            .bg(ground)
+            .text(&look.text.label_14)
+            .text_color(look.color.text_primary)
+            .child(self.tone.icon().draw(d.icon, color))
+            .child(div().flex_1().min_w_0().child(self.text))
+            .children(self.action)
     }
 }
 

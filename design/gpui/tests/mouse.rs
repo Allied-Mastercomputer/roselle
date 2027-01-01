@@ -8,9 +8,9 @@ use std::time::Duration;
 
 use allied_gpui::{
     ActionRing, Assets, Button, EdgeTab, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField,
-    OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Tabs, Timeline, TimelineBlock,
-    TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton, Toolbar, TrimStrip,
-    WindowFrame,
+    OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Switch, Tabs, Timeline,
+    TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton, Toolbar,
+    TrimStrip, WindowFrame,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
@@ -783,6 +783,29 @@ fn a_tab_held_at_the_end_of_a_full_row_goes_on_to_the_last_place() {
     screen.point_at(first);
     screen.wait(1);
     assert_eq!(names.borrow().join(" "), order, "let go, it stays");
+}
+
+/// A switch that can be turned, over one that cannot.
+struct Turned(Rc<Cell<u32>>);
+
+impl Render for Turned {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let switch = |id: &'static str, off: bool| {
+            let turned = self.0.clone();
+            Switch::new(id, false, move |_, _, _| turned.set(turned.get() + 1)).disabled(off)
+        };
+        div().size_full().flex().flex_col().child(switch("one", false)).child(switch("two", true))
+    }
+}
+
+#[test]
+fn a_disabled_switch_is_not_turned() {
+    let turned = Rc::new(Cell::new(0));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Turned(turned.clone()));
+    screen.click(point(px(16.0), px(10.0)));
+    assert_eq!(turned.get(), 1);
+    screen.click(point(px(16.0), px(30.0)));
+    assert_eq!(turned.get(), 1);
 }
 
 /// Parts of a page, and the chosen one.
