@@ -129,6 +129,13 @@ impl Screen {
         }
     }
 
+    /// A click of a hand that slips by a few pixels meanwhile.
+    fn slip(&mut self, position: Point<Pixels>) {
+        let to = point(position.x + px(3.0), position.y + px(1.0));
+        self.drag(position, &[to], Modifiers::default());
+        self.let_go(to);
+    }
+
     fn let_go(&mut self, position: Point<Pixels>) {
         let (button, modifiers) = (MouseButton::Left, Modifiers::default());
         self.send(PlatformInput::MouseUp(MouseUpEvent { button, position, modifiers, click_count: 1 }));
@@ -797,6 +804,8 @@ fn a_tab_is_dragged_to_its_new_place_and_moved_with_the_keys() {
     screen.let_go(at(250.0));
     assert_eq!(names.borrow().join(" "), "One Two Three", "a tab is not dragged by its cross");
     assert!(told.borrow().is_empty());
+    screen.slip(at(70.0));
+    assert_eq!(*told.borrow(), ["close 0"], "a hand that slips on the cross still closes the tab");
 }
 
 #[test]
@@ -991,4 +1000,6 @@ fn a_row_is_dragged_to_its_new_place_and_moved_with_the_keys() {
     screen.point_at(row(1.0));
     screen.click(point(px(400.0 - 20.0), px(48.0)));
     assert_eq!(*items.borrow(), ["Four", "One", "Three"]);
+    screen.slip(point(px(400.0 - 20.0), px(48.0)));
+    assert_eq!(*items.borrow(), ["Four", "Three"], "a hand that slips on the cross still takes the row out");
 }

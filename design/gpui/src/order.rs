@@ -138,7 +138,14 @@ impl RenderOnce for OrderList {
                 .children(self.numbered.then(|| {
                     div().text(&look.text.label_12).text_color(c.text_tertiary).child((index + 1).to_string())
                 }))
-                .children(cross.map(|cross| div().invisible().group_hover(group, Styled::visible).child(cross)))
+                .children(cross.map(|cross| {
+                    // pressed here, the row is not taken hold of: a hand that slips a little still takes it out
+                    div()
+                        .invisible()
+                        .group_hover(group, Styled::visible)
+                        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                        .child(cross)
+                }))
         });
         div()
             .id(ElementId::from(self.id.clone()))
