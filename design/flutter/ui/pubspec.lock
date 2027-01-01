@@ -7,7 +7,7 @@ packages:
       path: "../tokens"
       relative: true
     source: path
-    version: "0.33.1"
+    version: "0.33.2"
   args:
     dependency: transitive
     description:
