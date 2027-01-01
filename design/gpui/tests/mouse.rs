@@ -10,7 +10,7 @@ use allied_gpui::{
     ActionRing, Assets, Button, EdgeTab, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField,
     OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Switch, Tabs, Timeline,
     TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton, Toolbar,
-    TrimStrip, WindowFrame,
+    ToolbarNote, TrimStrip, WindowFrame,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, THEMES, WindowTheme, theme};
@@ -332,6 +332,38 @@ fn only_a_name_that_is_cut_is_shown_whole_when_pointed_at() {
         screen.point_at(point(px(at), px(50.0)));
         screen.wait(1);
         assert_eq!(screen.picture() != bare, shown, "the tile at {at}");
+    }
+}
+
+/// A bar with a tool after its words, in a place of the given width.
+struct Noted(Rc<Cell<f32>>, Rc<Cell<u32>>);
+
+impl Render for Noted {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let pressed = self.1.clone();
+        let bar = Toolbar::new()
+            .child(ToolbarNote::new("Press a mark to change it, or a tool to add one"))
+            .child(ToolButton::new("more", Icon::Ellipsis, "More", move |_, _| pressed.set(pressed.get() + 1)));
+        div().size_full().child(div().flex().w(px(self.0.get())).child(bar))
+    }
+}
+
+#[test]
+fn words_in_a_bar_give_way_to_its_tools_and_are_told_whole() {
+    let (width, pressed) = (Rc::new(Cell::new(200.0)), Rc::new(Cell::new(0)));
+    let mut screen =
+        Screen::new(theme("github").expect("the theme"), Shade::Dark, Noted(width.clone(), pressed.clone()));
+    screen.click(point(px(174.0), px(26.0)));
+    assert_eq!(pressed.get(), 1, "the tool stays inside the bar");
+    for (wide, shown) in [(200.0, true), (400.0, false)] {
+        width.set(wide);
+        screen.point_at(point(px(20.0), px(200.0)));
+        screen.cx.update(App::refresh_windows);
+        screen.wait(1);
+        let bare = screen.picture();
+        screen.point_at(point(px(60.0), px(26.0)));
+        screen.wait(1);
+        assert_eq!(screen.picture() != bare, shown, "in {wide}");
     }
 }
 

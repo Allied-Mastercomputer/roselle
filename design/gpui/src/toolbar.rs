@@ -8,7 +8,7 @@ use gpui_kit::{
 
 use gpui_kit::FontFeatures;
 
-use super::hint::hint;
+use super::hint::{hint, tells_a_cut};
 use super::{Act, Change, Icon, Look, Styling, found_by, shadows};
 
 /// Controls side by side, or one below the other, over whatever is behind.
@@ -129,7 +129,8 @@ impl RenderOnce for ToolbarSeparator {
     }
 }
 
-/// A few words between the tools, as high as they are: what is in hand, or what to press next.
+/// A few words between the tools, as high as they are: what is in hand, or what to press next. Where the bar has no room
+/// for all of them they are cut, before any tool gives way, and shown whole when pointed at.
 #[derive(IntoElement)]
 pub struct ToolbarNote(SharedString);
 
@@ -140,19 +141,23 @@ impl ToolbarNote {
 }
 
 impl RenderOnce for ToolbarNote {
-    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let id = SharedString::from(format!("note {}", self.0));
+        let cut = window.use_keyed_state(ElementId::from(id.clone()), cx, |_, _| false);
+        let whole = cut.read(cx).then(|| hint(self.0.clone(), Vec::new()));
         let look = Look::of(cx);
         let d = &look.density;
         div()
+            .id(id)
             .flex()
-            .flex_none()
+            .min_w_0()
             .items_center()
             .h(d.control_lg)
             .px(d.inset)
             .text(&look.text.label_13)
             .text_color(look.color.text_secondary)
-            .whitespace_nowrap()
-            .child(self.0)
+            .when_some(whole, StatefulInteractiveElement::tooltip)
+            .child(div().relative().min_w_0().truncate().child(tells_a_cut(self.0.clone(), cut)).child(self.0))
     }
 }
 

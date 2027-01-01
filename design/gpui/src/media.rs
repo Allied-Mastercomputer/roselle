@@ -3,14 +3,14 @@
 use std::time::Duration;
 
 use gpui_kit::{
-    Animation, AnimationExt, AnyElement, App, Bounds, ClickEvent, Div, ElementId, Entity, InteractiveElement,
-    IntoElement, ParentElement, Pixels, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, canvas,
-    div, prelude::FluentBuilder, pulsating_between, relative,
+    Animation, AnimationExt, AnyElement, App, Bounds, ClickEvent, Div, ElementId, InteractiveElement, IntoElement,
+    ParentElement, Pixels, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window, div,
+    prelude::FluentBuilder, pulsating_between, relative,
 };
 
 use am_tokens::window::RATIO;
 
-use super::hint::hint;
+use super::hint::{hint, tells_a_cut};
 use super::{Act, Badge, Change, Icon, Look, Styling};
 
 /// Draws a picture with corners of the given radius: GPUI cuts what is inside a frame along a straight edge, so the
@@ -109,28 +109,6 @@ impl MediaTile {
         self.open = Some(std::rc::Rc::new(act));
         self
     }
-}
-
-/// Lies under a line of `text` and tells `cut` whether the line is wider than its place.
-fn tells_a_cut(text: SharedString, cut: Entity<bool>) -> impl IntoElement {
-    canvas(
-        move |bounds, window, cx| {
-            let style = window.text_style();
-            let (size, run) = (style.font_size.to_pixels(window.rem_size()), style.to_run(text.len()));
-            let now = window.text_system().shape_line(text, size, &[run], None).width() > bounds.size.width;
-            if now != *cut.read(cx) {
-                cut.update(cx, |cut, cx| {
-                    *cut = now;
-                    cx.notify();
-                });
-            }
-        },
-        |_, (), _, _| {},
-    )
-    .absolute()
-    .top_0()
-    .left_0()
-    .size_full()
 }
 
 impl RenderOnce for MediaTile {

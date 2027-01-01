@@ -2,8 +2,8 @@
 
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::{
-    AnyElement, AnyView, App, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
-    StatefulInteractiveElement, Styled, Window, div,
+    AnyElement, AnyView, App, Entity, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
+    StatefulInteractiveElement, Styled, Window, canvas, div,
 };
 
 use super::{Kbd, Look, Styling, shadows};
@@ -34,6 +34,28 @@ impl RenderOnce for Hint {
         let id = SharedString::from(format!("hint {}", self.name));
         div().id(id).flex_none().child(self.control).tooltip(hint(self.name, self.keys))
     }
+}
+
+/// Lies under a line of `text` and tells `cut` whether the line is wider than its place.
+pub(crate) fn tells_a_cut(text: SharedString, cut: Entity<bool>) -> impl IntoElement {
+    canvas(
+        move |bounds, window, cx| {
+            let style = window.text_style();
+            let (size, run) = (style.font_size.to_pixels(window.rem_size()), style.to_run(text.len()));
+            let now = window.text_system().shape_line(text, size, &[run], None).width() > bounds.size.width;
+            if now != *cut.read(cx) {
+                cut.update(cx, |cut, cx| {
+                    *cut = now;
+                    cx.notify();
+                });
+            }
+        },
+        |_, (), _, _| {},
+    )
+    .absolute()
+    .top_0()
+    .left_0()
+    .size_full()
 }
 
 /// What `tooltip` of an element is given.

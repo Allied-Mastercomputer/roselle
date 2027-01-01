@@ -32,7 +32,7 @@ Where a `Toolbar` is taken hold of to move it off what it covers; it stands firs
 
 ### ToolbarNote
 
-A few words between the tools, as high as they are: what is in hand, or what to press next. `ToolbarNote` takes the props below.
+A few words between the tools, as high as they are: what is in hand, or what to press next. Where the bar has no room for all of them they are cut, before any tool gives way, and told whole when pointed at. `ToolbarNote` takes the props below.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

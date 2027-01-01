@@ -1076,7 +1076,8 @@ export interface ToolbarGripProps extends React.ComponentPropsWithRef<"span"> {
 export declare function ToolbarGrip(props: ToolbarGripProps): React.JSX.Element;
 
 /**
- * A few words between the tools, as high as they are: what is in hand, or what to press next.
+ * A few words between the tools, as high as they are: what is in hand, or what to press next. Where the bar has no room for
+ * all of them they are cut, before any tool gives way, and told whole when pointed at.
  */
 export interface ToolbarNoteProps {
   children: React.ReactNode;

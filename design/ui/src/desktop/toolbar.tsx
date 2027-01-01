@@ -21,7 +21,7 @@ export function Toolbar({
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       aria-label={label}
-      className={cn(`group/toolbar inline-flex items-center gap-inline-gap rounded-overlay data-[orientation=vertical]:flex-col ${overlayGround} p-inset shadow-menu`, className)}
+      className={cn(`group/toolbar inline-flex max-w-full items-center gap-inline-gap rounded-overlay data-[orientation=vertical]:flex-col ${overlayGround} p-inset shadow-menu`, className)}
       {...props}
     />
   );
@@ -64,11 +64,14 @@ export function ToolbarGrip({ label, ...props }: Omit<ComponentProps<"span">, "t
   );
 }
 
-/** A few words between the tools, as high as they are: what is in hand, or what to press next. */
+/**
+ * A few words between the tools, as high as they are: what is in hand, or what to press next. Where the bar has no room for
+ * all of them they are cut, before any tool gives way, and told whole when pointed at.
+ */
 export function ToolbarNote({ children }: { readonly children: ReactNode }) {
   return (
-    <span data-slot="toolbar-note" className="flex h-control-lg shrink-0 items-center px-inset text-label-13 whitespace-nowrap text-text-secondary">
-      {children}
+    <span data-slot="toolbar-note" title={typeof children === "string" ? children : undefined} className="flex h-control-lg min-w-0 items-center px-inset text-label-13 text-text-secondary">
+      <span className="truncate">{children}</span>
     </span>
   );
 }
