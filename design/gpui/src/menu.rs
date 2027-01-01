@@ -84,6 +84,7 @@ enum ItemState {
 pub struct MenuItem {
     id: ElementId,
     icon: Option<Icon>,
+    off: bool,
     label: SharedString,
     detail: Option<SharedString>,
     keys: Vec<SharedString>,
@@ -100,6 +101,7 @@ impl MenuItem {
         Self {
             id: id.into(),
             icon: None,
+            off: false,
             label: label.into(),
             detail: None,
             keys: Vec::new(),
@@ -110,6 +112,12 @@ impl MenuItem {
 
     pub fn icon(mut self, icon: Icon) -> Self {
         self.icon = Some(icon);
+        self
+    }
+
+    /// Its icon struck through: it turns something off, or hides it.
+    pub fn off(mut self, off: bool) -> Self {
+        self.off = off;
         self
     }
 
@@ -160,7 +168,10 @@ impl RenderOnce for MenuItem {
             .rounded(look.radius.control)
             .text(&look.text.label_13)
             .text_color(color)
-            .children(self.icon.map(|icon| icon.draw(d.icon, color)))
+            .children(self.icon.map(|icon| {
+                let draw = if self.off { Icon::draw_off } else { Icon::draw };
+                draw(icon, d.icon, color)
+            }))
             .child(div().flex_1().min_w_0().truncate().child(self.label))
             .children(
                 self.detail.map(|detail| {
@@ -189,6 +200,7 @@ impl RenderOnce for MenuItem {
 #[derive(IntoElement)]
 pub struct Question {
     icon: Icon,
+    off: bool,
     tone: Option<NoteTone>,
     title: SharedString,
     detail: SharedString,
@@ -199,7 +211,13 @@ pub struct Question {
 impl Question {
     pub fn new(icon: Icon, title: impl Into<SharedString>, detail: impl Into<SharedString>) -> Self {
         let (title, detail) = (title.into(), detail.into());
-        Self { icon, tone: None, title, detail, body: Vec::new(), answers: Vec::new() }
+        Self { icon, off: false, tone: None, title, detail, body: Vec::new(), answers: Vec::new() }
+    }
+
+    /// Its icon struck through: it is about something hidden or turned off.
+    pub fn off(mut self, off: bool) -> Self {
+        self.off = off;
+        self
     }
 
     pub fn tone(mut self, tone: NoteTone) -> Self {
@@ -245,7 +263,10 @@ impl RenderOnce for Question {
                     .size(d.control_lg)
                     .rounded(look.radius.pill)
                     .bg(ground)
-                    .child(self.icon.draw(d.icon_lg, mark)),
+                    .child({
+                        let draw = if self.off { Icon::draw_off } else { Icon::draw };
+                        draw(self.icon, d.icon_lg, mark)
+                    }),
             )
             .child(
                 div()

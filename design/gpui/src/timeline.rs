@@ -6,7 +6,7 @@ use std::rc::Rc;
 use gpui_kit::{
     AnyElement, App, AppContext, Bounds, ClickEvent, Div, DragMoveEvent, ElementId, Entity, Hsla, InteractiveElement,
     IntoElement, KeyDownEvent, MouseButton, MouseDownEvent, ParentElement, Pixels, RenderOnce, SharedString, Stateful,
-    StatefulInteractiveElement, Styled, Window, canvas, div, prelude::FluentBuilder, relative,
+    StatefulInteractiveElement, Styled, Svg, Window, canvas, div, prelude::FluentBuilder, relative,
 };
 
 use super::hint::hint;
@@ -455,6 +455,7 @@ pub struct TimelineBlock {
     label: SharedString,
     span: (f32, f32),
     icon: Option<Icon>,
+    off: bool,
     detail: Option<SharedString>,
     tone: Option<NoteTone>,
     media: Option<Corner>,
@@ -478,6 +479,7 @@ impl TimelineBlock {
             label: label.into(),
             span,
             icon: None,
+            off: false,
             detail: None,
             tone: None,
             media: None,
@@ -493,6 +495,12 @@ impl TimelineBlock {
     /// What kind of block it is, before its words.
     pub fn icon(mut self, icon: Icon) -> Self {
         self.icon = Some(icon);
+        self
+    }
+
+    /// Its icon struck through: it hides something, or turns it off.
+    pub fn off(mut self, off: bool) -> Self {
+        self.off = off;
         self
     }
 
@@ -567,8 +575,8 @@ fn grip_of(id: &SharedString, grip: TimelineGrip, color: Hsla, look: &Look) -> S
         )
 }
 
-/// What a block without frames says.
-fn words_of(icon: Option<Icon>, label: SharedString, detail: Option<SharedString>, color: Hsla, look: &Look) -> Div {
+/// What a block without frames says, with its icon drawn in the words' color.
+fn words_of(icon: Option<Svg>, label: SharedString, detail: Option<SharedString>, color: Hsla, look: &Look) -> Div {
     let line = || div().min_w_0().truncate();
     div()
         .flex()
@@ -578,7 +586,7 @@ fn words_of(icon: Option<Icon>, label: SharedString, detail: Option<SharedString
         .min_w_0()
         .gap(look.density.inline_gap)
         .text_color(color)
-        .children(icon.map(|icon| icon.draw(look.density.icon_sm, color)))
+        .children(icon)
         .child(line().text(&look.text.label_12_strong).child(label))
         .children(detail.map(|text| line().text(&look.text.label_12).child(text)))
 }
@@ -662,7 +670,10 @@ impl RenderOnce for TimelineBlock {
             .map(|s| match self.media {
                 Some(media) => s.child(media(radius)),
                 None => s.px(if movable { d.inset_wide } else { d.inset }).child(words_of(
-                    self.icon,
+                    self.icon.map(|icon| {
+                        let draw = if self.off { Icon::draw_off } else { Icon::draw };
+                        draw(icon, d.icon_sm, words)
+                    }),
                     self.label.clone(),
                     self.detail,
                     words,

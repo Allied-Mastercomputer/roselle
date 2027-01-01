@@ -132,7 +132,7 @@ impl Render for Gallery {
                         .w(look.part.field_narrow)
                         .child(Select::new("delay", ["No delay", "After 3 s"], 0, |_, _, _| {}))
                         .into_any_element(),
-                    div().w(look.part.field_width).child(Field::new(&self.name, "Name")).into_any_element(),
+                    div().w(look.part.field_width).child(Field::new(&self.name, "Name").small()).into_any_element(),
                     Checkbox::new("machine", "Add details", true, |_, _, _| {}).into_any_element(),
                 ],
             ))
@@ -214,6 +214,8 @@ impl Render for Gallery {
             ))
             .child(TrimStrip::new("trim", picture, 144, (30, 110), |_, _, _| {}).marks([30, 72, 110]))
             .child(Progress(0.95, ProgressTone::Success))
+            .child(Progress(0.66, ProgressTone::Accent))
+            .child(Progress(0.98, ProgressTone::Danger))
             .child(Note::new("From its corner it does not chase, swat or roll"))
             .child(
                 Note::new("Nothing plays now: that is switched off")
@@ -508,6 +510,7 @@ impl Render for Asking {
             .child(MenuItem::new("built-in", "Built-in", |_, _| {}).icon(Icon::Microphone).detail("Short gap"))
             .child(MenuSeparator)
             .child(MenuItem::new("copy", "Copy", |_, _| {}).icon(Icon::Copy).keys(["Ctrl", "C"]))
+            .child(MenuItem::new("hide", "Turn it off", |_, _| {}).icon(Icon::Eye).off(true))
             .child(MenuItem::new("edit", "Edit", |_, _| {}).icon(Icon::Cut).detail("Recorded as Quick").disabled())
             .child(MenuItem::new("bin", "Throw away", |_, _| {}).icon(Icon::Bin).danger());
         let question = Question::new(Icon::Bin, "Throw this recording away?", "The 42 seconds cannot be brought back.")

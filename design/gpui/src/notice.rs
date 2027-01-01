@@ -18,6 +18,7 @@ pub enum BadgeTone {
     Warning,
     Info,
     Danger,
+    Accent,
 }
 
 /// A few words in a pill.
@@ -60,6 +61,7 @@ impl RenderOnce for Badge {
             BadgeTone::Warning => (c.status_warning_bg, c.status_warning_fg),
             BadgeTone::Info => (c.status_info_bg, c.status_info_fg),
             BadgeTone::Danger => (c.status_danger_bg, c.status_danger_fg),
+            BadgeTone::Accent => (c.accent_subtle, c.text_link),
         };
         div()
             .flex()
@@ -265,12 +267,16 @@ impl RenderOnce for FloatingCard {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ProgressTone {
+    /// How much room is taken, with enough left.
     #[default]
     Success,
     Warning,
+    Danger,
+    /// How far something is, such as the steps of a lesson.
+    Accent,
 }
 
-/// How much of something is used, from 0 to 1.
+/// How much of something is used or done, from 0 to 1.
 #[derive(IntoElement)]
 pub struct Progress(pub f32, pub ProgressTone);
 
@@ -278,7 +284,12 @@ impl RenderOnce for Progress {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let look = Look::of(cx);
         let c = &look.color;
-        let color = if self.1 == ProgressTone::Warning { c.status_warning_fg } else { c.status_success_fg };
+        let color = match self.1 {
+            ProgressTone::Success => c.status_success_fg,
+            ProgressTone::Warning => c.status_warning_fg,
+            ProgressTone::Danger => c.status_danger_fg,
+            ProgressTone::Accent => c.accent_default,
+        };
         div()
             .flex_none()
             .w_full()
