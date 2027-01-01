@@ -116,6 +116,177 @@ abstract final class AlliedReading {
   /// `reading.highlight-text-mix.dark`.
   static const double highlightTextMixDark = 0.7;
 
+  /// The top and bottom bars.
+  static const Color appMtcLightBar = Color(0xFFFFFFFF);
+
+  /// Behind lists and in sheets.
+  static const Color appMtcLightGround = Color(0xFFFAFAFA);
+
+  /// A band that groups rows.
+  static const Color appMtcLightSection = Color(0xFFF5F5F5);
+
+  /// A raised group in a sheet.
+  static const Color appMtcLightCard = Color(0xFFF5F5F5);
+
+  /// Body text.
+  static const Color appMtcLightText = Color(0xFF212121);
+
+  /// The chosen tab and headings.
+  static const Color appMtcLightTitle = Color(0xFF000000);
+
+  /// A tab not chosen and its underline.
+  static const Color appMtcLightSubtle = Color(0xFF757575);
+
+  /// Counts, dates and row icons.
+  static const Color appMtcLightFaint = Color(0xFF9E9E9E);
+
+  /// A place not shown in the bottom bar, and rings.
+  static const Color appMtcLightOff = Color(0xFFBDBDBD);
+
+  /// The main button.
+  static const Color appMtcLightPrimary = Color(0xFF1C5E88);
+
+  /// Text on the main button.
+  static const Color appMtcLightOnPrimary = Color(0xFFFFFFFF);
+
+  /// Links and the chosen ring.
+  static const Color appMtcLightLink = Color(0xFF2196F3);
+
+  /// Rating stars.
+  static const Color appMtcLightStar = Color(0xFFFFC107);
+
+  /// The off side of a switch of two or three.
+  static const Color appMtcLightSegment = Color(0xFFFFFFFF);
+
+  /// The side that is on.
+  static const Color appMtcLightSegmentOn = Color(0xFF1C5E88);
+
+  /// Text on the off side.
+  static const Color appMtcLightSegmentText = Color(0xFF1C5E88);
+
+  /// Text on the side that is on.
+  static const Color appMtcLightSegmentOnText = Color(0xFFFFFFFF);
+
+  /// A slider's track.
+  static const Color appMtcLightTrack = Color(0xFFE0E0E0);
+
+  /// A slider's handle.
+  static const Color appMtcLightThumb = Color(0xFF1C5E88);
+
+  /// The top and bottom bars.
+  static const Color appMtcDarkBar = Color(0xFF272729);
+
+  /// Behind lists and in sheets.
+  static const Color appMtcDarkGround = Color(0xFF303030);
+
+  /// A band that groups rows.
+  static const Color appMtcDarkSection = Color(0xFF303030);
+
+  /// A raised group in a sheet.
+  static const Color appMtcDarkCard = Color(0xFF616161);
+
+  /// Body text.
+  static const Color appMtcDarkText = Color(0xFFFFFFFF);
+
+  /// The chosen tab and headings.
+  static const Color appMtcDarkTitle = Color(0xFFFFFFFF);
+
+  /// A tab not chosen and its underline.
+  static const Color appMtcDarkSubtle = Color(0xFF757575);
+
+  /// Counts, dates and row icons.
+  static const Color appMtcDarkFaint = Color(0xFF9E9E9E);
+
+  /// A place not shown in the bottom bar, and rings.
+  static const Color appMtcDarkOff = Color(0xFFBDBDBD);
+
+  /// The main button.
+  static const Color appMtcDarkPrimary = Color(0xFF1C5E88);
+
+  /// Text on the main button.
+  static const Color appMtcDarkOnPrimary = Color(0xFFFFFFFF);
+
+  /// Links and the chosen ring.
+  static const Color appMtcDarkLink = Color(0xFF2196F3);
+
+  /// Rating stars.
+  static const Color appMtcDarkStar = Color(0xFFFFC107);
+
+  /// The off side of a switch of two or three.
+  static const Color appMtcDarkSegment = Color(0xFF424242);
+
+  /// The side that is on.
+  static const Color appMtcDarkSegmentOn = Color(0xFFE0E0E0);
+
+  /// Text on the off side.
+  static const Color appMtcDarkSegmentText = Color(0xFFE0E0E0);
+
+  /// Text on the side that is on.
+  static const Color appMtcDarkSegmentOnText = Color(0xFF424242);
+
+  /// A slider's track.
+  static const Color appMtcDarkTrack = Color(0xFFE0E0E0);
+
+  /// A slider's handle.
+  static const Color appMtcDarkThumb = Color(0xFF1C5E88);
+
+  /// The top and bottom bars.
+  static const Color appMtcWarmBar = Color(0xFF4B3C22);
+
+  /// Behind lists and in sheets.
+  static const Color appMtcWarmGround = Color(0xFF534428);
+
+  /// A band that groups rows.
+  static const Color appMtcWarmSection = Color(0xFF534428);
+
+  /// A raised group in a sheet.
+  static const Color appMtcWarmCard = Color(0xFF7C6D51);
+
+  /// Body text.
+  static const Color appMtcWarmText = Color(0xFFFFF0D4);
+
+  /// The chosen tab and headings.
+  static const Color appMtcWarmTitle = Color(0xFFFFF0D4);
+
+  /// A tab not chosen and its underline.
+  static const Color appMtcWarmSubtle = Color(0xFF8C7D61);
+
+  /// Counts, dates and row icons.
+  static const Color appMtcWarmFaint = Color(0xFFAE9F83);
+
+  /// A place not shown in the bottom bar, and rings.
+  static const Color appMtcWarmOff = Color(0xFFC8B99D);
+
+  /// The main button.
+  static const Color appMtcWarmPrimary = Color(0xFF426A71);
+
+  /// Text on the main button.
+  static const Color appMtcWarmOnPrimary = Color(0xFFFFF0D4);
+
+  /// Links and the chosen ring.
+  static const Color appMtcWarmLink = Color(0xFF4699CA);
+
+  /// Rating stars.
+  static const Color appMtcWarmStar = Color(0xFFFFBC06);
+
+  /// The off side of a switch of two or three.
+  static const Color appMtcWarmSegment = Color(0xFF625337);
+
+  /// The side that is on.
+  static const Color appMtcWarmSegmentOn = Color(0xFFE5D6BA);
+
+  /// Text on the off side.
+  static const Color appMtcWarmSegmentText = Color(0xFFE5D6BA);
+
+  /// Text on the side that is on.
+  static const Color appMtcWarmSegmentOnText = Color(0xFF625337);
+
+  /// A slider's track.
+  static const Color appMtcWarmTrack = Color(0xFFE5D6BA);
+
+  /// A slider's handle.
+  static const Color appMtcWarmThumb = Color(0xFF426A71);
+
 }
 
 /// The grounds a reader picks from, each with the colours of its text.
@@ -139,7 +310,34 @@ enum AlliedPage {
   dusk('dusk', ground: Color(0xFF26262A), text: Color(0xFF8E8D92), subtle: Color(0xFF8E8D92), line: Color(0xFF353439), accent: Color(0xFFB0956A)),
 
   /// `black`.
-  black('black', ground: Color(0xFF0B0B0B), text: Color(0xFFA39E95), subtle: Color(0xFF7F7B74), line: Color(0xFF20201E), accent: Color(0xFFC9954F));
+  black('black', ground: Color(0xFF0B0B0B), text: Color(0xFFA39E95), subtle: Color(0xFF7F7B74), line: Color(0xFF20201E), accent: Color(0xFFC9954F)),
+
+  /// `mtc-1`.
+  mtc1('mtc-1', ground: Color(0xFFFFFFFF), text: Color(0xFF000000), subtle: Color(0xFF000000), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-2`.
+  mtc2('mtc-2', ground: Color(0xFFF4F4F4), text: Color(0xFF1F2129), subtle: Color(0xFF1F2129), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-3`.
+  mtc3('mtc-3', ground: Color(0xFFF5E4E4), text: Color(0xFF000000), subtle: Color(0xFF000000), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-4`.
+  mtc4('mtc-4', ground: Color(0xFFF6F1E5), text: Color(0xFF000000), subtle: Color(0xFF000000), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-5`.
+  mtc5('mtc-5', ground: Color(0xFFB6AB96), text: Color(0xFF000000), subtle: Color(0xFF000000), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-6`.
+  mtc6('mtc-6', ground: Color(0xFFBCAAA4), text: Color(0xFF000000), subtle: Color(0xFF000000), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-7`.
+  mtc7('mtc-7', ground: Color(0xFF272729), text: Color(0xFF8C8C8F), subtle: Color(0xFF8C8C8F), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-8`.
+  mtc8('mtc-8', ground: Color(0xFF000000), text: Color(0xFFFFFFFF), subtle: Color(0xFFFFFFFF), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
+
+  /// `mtc-warm`.
+  mtcWarm('mtc-warm', ground: Color(0xFF4B3C22), text: Color(0xFF9F9077), subtle: Color(0xFF9F9077), line: Color(0xFFC8B99D), accent: Color(0xFF4699CA));
 
   const AlliedPage(this.id, {required this.ground, required this.text, required this.subtle, required this.line, required this.accent});
 

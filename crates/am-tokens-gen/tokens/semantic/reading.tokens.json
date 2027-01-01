@@ -884,6 +884,537 @@
         "accent": {
           "$value": "{reading.page.paper.accent}"
         }
+      },
+      "mtc-1": {
+        "$description": "White.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-2": {
+        "$description": "Pale grey.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9569,
+              0.9569,
+              0.9569
+            ],
+            "hex": "#F4F4F4"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.1294,
+              0.1608
+            ],
+            "hex": "#1F2129"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.1294,
+              0.1608
+            ],
+            "hex": "#1F2129"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-3": {
+        "$description": "Pale pink.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.8941,
+              0.8941
+            ],
+            "hex": "#F5E4E4"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-4": {
+        "$description": "Cream.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.9451,
+              0.898
+            ],
+            "hex": "#F6F1E5"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-5": {
+        "$description": "Tan; the app lays a paper texture over it.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7137,
+              0.6706,
+              0.5882
+            ],
+            "hex": "#B6AB96"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-6": {
+        "$description": "Rose brown.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7373,
+              0.6667,
+              0.6431
+            ],
+            "hex": "#BCAAA4"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-7": {
+        "$description": "Near black with soft grey text.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1529,
+              0.1529,
+              0.1608
+            ],
+            "hex": "#272729"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.549,
+              0.549,
+              0.5608
+            ],
+            "hex": "#8C8C8F"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.549,
+              0.549,
+              0.5608
+            ],
+            "hex": "#8C8C8F"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-8": {
+        "$description": "Black.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          }
+        }
+      },
+      "mtc-warm": {
+        "$description": "The near-black page in a warm brown light.",
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2941,
+              0.2353,
+              0.1333
+            ],
+            "hex": "#4B3C22"
+          }
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6235,
+              0.5647,
+              0.4667
+            ],
+            "hex": "#9F9077"
+          }
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6235,
+              0.5647,
+              0.4667
+            ],
+            "hex": "#9F9077"
+          },
+          "$description": "The bars' text; the same ink as the page, in a thinner face."
+        },
+        "line": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7843,
+              0.7255,
+              0.6157
+            ],
+            "hex": "#C8B99D"
+          }
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2745,
+              0.6,
+              0.7922
+            ],
+            "hex": "#4699CA"
+          }
+        }
       }
     },
     "highlight-text-mix": {
@@ -894,6 +1425,700 @@
       },
       "dark": {
         "$value": 0.7
+      }
+    },
+    "app": {
+      "$type": "color",
+      "$description": "Exact colours around an mtc page, by theme: bars, lists, sheets and controls. They are kept as they are and not checked for contrast, so they are no default; subtle and faint are for side notes only.",
+      "mtc-light": {
+        "bar": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "The top and bottom bars."
+        },
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9804,
+              0.9804,
+              0.9804
+            ],
+            "hex": "#FAFAFA"
+          },
+          "$description": "Behind lists and in sheets."
+        },
+        "section": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.9608,
+              0.9608
+            ],
+            "hex": "#F5F5F5"
+          },
+          "$description": "A band that groups rows."
+        },
+        "card": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.9608,
+              0.9608
+            ],
+            "hex": "#F5F5F5"
+          },
+          "$description": "A raised group in a sheet."
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.1294,
+              0.1294
+            ],
+            "hex": "#212121"
+          },
+          "$description": "Body text."
+        },
+        "title": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "hex": "#000000"
+          },
+          "$description": "The chosen tab and headings."
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4588,
+              0.4588,
+              0.4588
+            ],
+            "hex": "#757575"
+          },
+          "$description": "A tab not chosen and its underline."
+        },
+        "faint": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6196,
+              0.6196,
+              0.6196
+            ],
+            "hex": "#9E9E9E"
+          },
+          "$description": "Counts, dates and row icons."
+        },
+        "off": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          },
+          "$description": "A place not shown in the bottom bar, and rings."
+        },
+        "primary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.3686,
+              0.5333
+            ],
+            "hex": "#1C5E88"
+          },
+          "$description": "The main button."
+        },
+        "on-primary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "Text on the main button."
+        },
+        "link": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          },
+          "$description": "Links and the chosen ring."
+        },
+        "star": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.7569,
+              0.0275
+            ],
+            "hex": "#FFC107"
+          },
+          "$description": "Rating stars."
+        },
+        "segment": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "The off side of a switch of two or three."
+        },
+        "segment-on": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.3686,
+              0.5333
+            ],
+            "hex": "#1C5E88"
+          },
+          "$description": "The side that is on."
+        },
+        "segment-text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.3686,
+              0.5333
+            ],
+            "hex": "#1C5E88"
+          },
+          "$description": "Text on the off side."
+        },
+        "segment-on-text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "Text on the side that is on."
+        },
+        "track": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.8784,
+              0.8784
+            ],
+            "hex": "#E0E0E0"
+          },
+          "$description": "A slider's track."
+        },
+        "thumb": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.3686,
+              0.5333
+            ],
+            "hex": "#1C5E88"
+          },
+          "$description": "A slider's handle."
+        }
+      },
+      "mtc-dark": {
+        "bar": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1529,
+              0.1529,
+              0.1608
+            ],
+            "hex": "#272729"
+          },
+          "$description": "The top and bottom bars."
+        },
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1882,
+              0.1882,
+              0.1882
+            ],
+            "hex": "#303030"
+          },
+          "$description": "Behind lists and in sheets."
+        },
+        "section": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1882,
+              0.1882,
+              0.1882
+            ],
+            "hex": "#303030"
+          },
+          "$description": "A band that groups rows."
+        },
+        "card": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3804,
+              0.3804,
+              0.3804
+            ],
+            "hex": "#616161"
+          },
+          "$description": "A raised group in a sheet."
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "Body text."
+        },
+        "title": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "The chosen tab and headings."
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4588,
+              0.4588,
+              0.4588
+            ],
+            "hex": "#757575"
+          },
+          "$description": "A tab not chosen and its underline."
+        },
+        "faint": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6196,
+              0.6196,
+              0.6196
+            ],
+            "hex": "#9E9E9E"
+          },
+          "$description": "Counts, dates and row icons."
+        },
+        "off": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7412,
+              0.7412,
+              0.7412
+            ],
+            "hex": "#BDBDBD"
+          },
+          "$description": "A place not shown in the bottom bar, and rings."
+        },
+        "primary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.3686,
+              0.5333
+            ],
+            "hex": "#1C5E88"
+          },
+          "$description": "The main button."
+        },
+        "on-primary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$description": "Text on the main button."
+        },
+        "link": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1294,
+              0.5882,
+              0.9529
+            ],
+            "hex": "#2196F3"
+          },
+          "$description": "Links and the chosen ring."
+        },
+        "star": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.7569,
+              0.0275
+            ],
+            "hex": "#FFC107"
+          },
+          "$description": "Rating stars."
+        },
+        "segment": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2588,
+              0.2588,
+              0.2588
+            ],
+            "hex": "#424242"
+          },
+          "$description": "The off side of a switch of two or three."
+        },
+        "segment-on": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.8784,
+              0.8784
+            ],
+            "hex": "#E0E0E0"
+          },
+          "$description": "The side that is on."
+        },
+        "segment-text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.8784,
+              0.8784
+            ],
+            "hex": "#E0E0E0"
+          },
+          "$description": "Text on the off side."
+        },
+        "segment-on-text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2588,
+              0.2588,
+              0.2588
+            ],
+            "hex": "#424242"
+          },
+          "$description": "Text on the side that is on."
+        },
+        "track": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.8784,
+              0.8784
+            ],
+            "hex": "#E0E0E0"
+          },
+          "$description": "A slider's track."
+        },
+        "thumb": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.3686,
+              0.5333
+            ],
+            "hex": "#1C5E88"
+          },
+          "$description": "A slider's handle."
+        }
+      },
+      "mtc-warm": {
+        "bar": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2941,
+              0.2353,
+              0.1333
+            ],
+            "hex": "#4B3C22"
+          },
+          "$description": "The top and bottom bars."
+        },
+        "ground": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3255,
+              0.2667,
+              0.1569
+            ],
+            "hex": "#534428"
+          },
+          "$description": "Behind lists and in sheets."
+        },
+        "section": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3255,
+              0.2667,
+              0.1569
+            ],
+            "hex": "#534428"
+          },
+          "$description": "A band that groups rows."
+        },
+        "card": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4863,
+              0.4275,
+              0.3176
+            ],
+            "hex": "#7C6D51"
+          },
+          "$description": "A raised group in a sheet."
+        },
+        "text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.9412,
+              0.8314
+            ],
+            "hex": "#FFF0D4"
+          },
+          "$description": "Body text."
+        },
+        "title": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.9412,
+              0.8314
+            ],
+            "hex": "#FFF0D4"
+          },
+          "$description": "The chosen tab and headings."
+        },
+        "subtle": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.549,
+              0.4902,
+              0.3804
+            ],
+            "hex": "#8C7D61"
+          },
+          "$description": "A tab not chosen and its underline."
+        },
+        "faint": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6824,
+              0.6235,
+              0.5137
+            ],
+            "hex": "#AE9F83"
+          },
+          "$description": "Counts, dates and row icons."
+        },
+        "off": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7843,
+              0.7255,
+              0.6157
+            ],
+            "hex": "#C8B99D"
+          },
+          "$description": "A place not shown in the bottom bar, and rings."
+        },
+        "primary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2588,
+              0.4157,
+              0.4431
+            ],
+            "hex": "#426A71"
+          },
+          "$description": "The main button."
+        },
+        "on-primary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.9412,
+              0.8314
+            ],
+            "hex": "#FFF0D4"
+          },
+          "$description": "Text on the main button."
+        },
+        "link": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2745,
+              0.6,
+              0.7922
+            ],
+            "hex": "#4699CA"
+          },
+          "$description": "Links and the chosen ring."
+        },
+        "star": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.7373,
+              0.0235
+            ],
+            "hex": "#FFBC06"
+          },
+          "$description": "Rating stars."
+        },
+        "segment": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3843,
+              0.3255,
+              0.2157
+            ],
+            "hex": "#625337"
+          },
+          "$description": "The off side of a switch of two or three."
+        },
+        "segment-on": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.898,
+              0.8392,
+              0.7294
+            ],
+            "hex": "#E5D6BA"
+          },
+          "$description": "The side that is on."
+        },
+        "segment-text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.898,
+              0.8392,
+              0.7294
+            ],
+            "hex": "#E5D6BA"
+          },
+          "$description": "Text on the off side."
+        },
+        "segment-on-text": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3843,
+              0.3255,
+              0.2157
+            ],
+            "hex": "#625337"
+          },
+          "$description": "Text on the side that is on."
+        },
+        "track": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.898,
+              0.8392,
+              0.7294
+            ],
+            "hex": "#E5D6BA"
+          },
+          "$description": "A slider's track."
+        },
+        "thumb": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2588,
+              0.4157,
+              0.4431
+            ],
+            "hex": "#426A71"
+          },
+          "$description": "A slider's handle."
+        }
       }
     }
   }
