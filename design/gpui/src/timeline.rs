@@ -575,20 +575,27 @@ fn grip_of(id: &SharedString, grip: TimelineGrip, color: Hsla, look: &Look) -> S
         )
 }
 
-/// What a block without frames says, with its icon drawn in the words' color.
+/// What a block without frames says, with its icon drawn in the words' color. In a narrow one the detail gives way to
+/// the name.
 fn words_of(icon: Option<Svg>, label: SharedString, detail: Option<SharedString>, color: Hsla, look: &Look) -> Div {
-    let line = || div().min_w_0().truncate();
+    let gap = look.density.inline_gap;
+    let name = div().min_w_0().truncate().text(&look.text.label_12_strong).child(label);
+    // what does not fit beside the name wraps to a second line, which is out of sight
     div()
         .flex()
+        .flex_wrap()
         .items_center()
         .justify_center()
+        .content_start()
         .w_full()
-        .min_w_0()
-        .gap(look.density.inline_gap)
+        .h(look.density.icon)
+        .overflow_hidden()
+        .gap_x(gap)
         .text_color(color)
-        .children(icon)
-        .child(line().text(&look.text.label_12_strong).child(label))
-        .children(detail.map(|text| line().text(&look.text.label_12).child(text)))
+        .child(div().flex().items_center().max_w_full().min_w_0().h_full().gap(gap).children(icon).child(name))
+        .children(detail.map(|text| {
+            div().flex().flex_none().items_center().h_full().text(&look.text.label_12).whitespace_nowrap().child(text)
+        }))
 }
 
 /// Remembers the press that may become a drag, and selects the block with `act`.

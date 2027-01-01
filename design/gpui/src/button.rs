@@ -32,6 +32,17 @@ pub enum ButtonSize {
     ExtraLarge,
 }
 
+/// What is seen of a button's label.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Face {
+    #[default]
+    Label,
+    /// Only the icon; the label is told to screen readers and on hover.
+    Icon,
+    /// The label with an arrow down after it.
+    Menu,
+}
+
 #[derive(IntoElement)]
 pub struct Button {
     id: ElementId,
@@ -39,8 +50,7 @@ pub struct Button {
     icon: Option<Icon>,
     tone: Tone,
     size: ButtonSize,
-    /// Shows only the icon; the label is told to screen readers and on hover.
-    icon_only: bool,
+    face: Face,
     draw: fn(Icon, Pixels, Hsla) -> Svg,
     keys: Vec<SharedString>,
     side: Option<HintSide>,
@@ -57,7 +67,7 @@ impl Button {
             icon: None,
             tone: Tone::default(),
             size: ButtonSize::default(),
-            icon_only: false,
+            face: Face::default(),
             draw: Icon::draw,
             keys: Vec::new(),
             side: None,
@@ -79,7 +89,7 @@ impl Button {
     }
 
     pub fn icon_only(mut self, icon: Icon) -> Self {
-        self.icon_only = true;
+        self.face = Face::Icon;
         self.icon(icon)
     }
 
@@ -113,6 +123,12 @@ impl Button {
     /// Takes the whole width it is given.
     pub fn wide(mut self) -> Self {
         self.wide = true;
+        self
+    }
+
+    /// It opens a menu: an arrow down stands after the label.
+    pub fn opens(mut self) -> Self {
+        self.face = Face::Menu;
         self
     }
 
@@ -163,7 +179,8 @@ impl RenderOnce for Button {
             _ => words,
         };
         let label = self.label.unwrap_or_default();
-        let told = (self.icon_only || !self.keys.is_empty()).then(|| (label.clone(), self.keys));
+        let bare = self.face == Face::Icon;
+        let told = (bare || !self.keys.is_empty()).then(|| (label.clone(), self.keys));
         hinted(div().id(self.id), told, self.side)
             .debug_selector(|| found_by(&label, self.disabled))
             .flex()
@@ -177,8 +194,8 @@ impl RenderOnce for Button {
             .text_color(text)
             .whitespace_nowrap()
             .when(!link, |b| b.h(height))
-            .when(self.icon_only, |b| b.w(height))
-            .when(!link && !self.icon_only, |b| b.px(padding))
+            .when(bare, |b| b.w(height))
+            .when(!link && !bare, |b| b.px(padding))
             .when(self.wide, |b| b.flex_1().min_w_0())
             .when(self.tone == Tone::Secondary, |b| b.border(look.border.default).border_color(look.color.line_subtle))
             .when(self.disabled, |b| b.opacity(look.opacity.disabled))
@@ -188,7 +205,8 @@ impl RenderOnce for Button {
             .focus_visible(|s| s.border(look.border.focus).border_color(look.color.line_focus))
             .tab_index(0)
             .children(self.icon.map(|icon| (self.draw)(icon, d.icon, text)))
-            .when(!self.icon_only, |b| b.child(label))
+            .when(!bare, |b| b.child(label))
+            .when(self.face == Face::Menu, |b| b.child(Icon::ChevronDown.draw(d.icon, text)))
             .when_some(self.act.filter(|_| !self.disabled), |b, act| {
                 b.on_click(move |_: &ClickEvent, window, cx| act(window, cx))
             })

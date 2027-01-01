@@ -69,6 +69,7 @@ impl Render for Gallery {
                     Button::new("done", "Done").icon(Icon::Check).into_any_element(),
                     Button::new("save", "Save").icon(Icon::Save).tone(Tone::Secondary).into_any_element(),
                     Button::new("ghost", "Last region").tone(Tone::Ghost).into_any_element(),
+                    Button::new("file", "File").tone(Tone::Ghost).opens().into_any_element(),
                     Button::new("stop", "Stop").icon(Icon::Stop).tone(Tone::Danger).into_any_element(),
                     Button::new("off", "Off").tone(Tone::Secondary).disabled(true).into_any_element(),
                     Button::new("small", "Small").tone(Tone::Secondary).size(ButtonSize::Small).into_any_element(),

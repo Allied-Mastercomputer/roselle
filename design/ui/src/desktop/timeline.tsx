@@ -317,10 +317,13 @@ export function TimelineBlock({
         )}
       >
         {media === undefined ? (
-          <span className={cn("flex w-full min-w-0 items-center justify-center gap-inline-gap text-label-12-strong [&_svg]:size-icon-sm [&_svg]:shrink-0", movable ? "px-inset-wide" : "px-inset")}>
-            {icon}
-            <span className="truncate">{label}</span>
-            {detail !== undefined && <span className="truncate text-label-12">{detail}</span>}
+          // what does not fit beside the name wraps to a second line, which is out of sight
+          <span className={cn("flex h-icon w-full min-w-0 flex-wrap content-start items-center justify-center gap-x-inline-gap overflow-hidden text-label-12-strong", movable ? "px-inset-wide" : "px-inset")}>
+            <span className="flex h-full max-w-full min-w-0 items-center gap-inline-gap [&_svg]:size-icon-sm [&_svg]:shrink-0">
+              {icon}
+              <span className="truncate">{label}</span>
+            </span>
+            {detail !== undefined && <span className="flex h-full shrink-0 items-center text-label-12 whitespace-nowrap">{detail}</span>}
           </span>
         ) : (
           <span className="flex size-full [&>*]:h-full [&>*]:min-w-0 [&>*]:flex-1">{media}</span>

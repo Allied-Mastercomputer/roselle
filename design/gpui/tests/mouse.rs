@@ -594,6 +594,33 @@ impl Render for Cut {
     }
 }
 
+/// One block as wide as its row, with or without its length beside the name.
+struct Long(Rc<Cell<(f32, bool)>>);
+
+impl Render for Long {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let (wide, told) = self.0.get();
+        let block = TimelineBlock::new("hidden", "Hidden", (0.0, 1.0), |_, _| {}).icon(Icon::ZoomIn);
+        let block = if told { block.detail("44 s") } else { block };
+        div().size_full().child(div().w(px(112.0 + wide)).child(TimelineRow::new(Icon::ZoomIn, "Hidden").child(block)))
+    }
+}
+
+#[test]
+fn a_narrow_block_keeps_its_name_whole_and_leaves_its_length_out() {
+    let asked = Rc::new(Cell::new((0.0, false)));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Long(asked.clone()));
+    let mut shown = |wide, told| {
+        asked.set((wide, told));
+        screen.cx.update(App::refresh_windows);
+        screen.point_at(point(px(20.0), px(200.0)));
+        screen.wait(1);
+        screen.picture()
+    };
+    assert!(shown(200.0, true) != shown(200.0, false), "there is room for both");
+    assert!(shown(90.0, true) == shown(90.0, false), "the length would cut the name");
+}
+
 #[test]
 fn a_block_tells_where_its_end_is_dragged_to_and_that_it_was_let_go() {
     let heard = Rc::new(Heard::default());
