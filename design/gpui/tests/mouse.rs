@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use allied_gpui::{
-    ActionRing, Assets, Button, EdgeTab, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField,
+    ActionRing, Assets, Button, EdgeTab, FileTab, FileTabs, HintSide, Icon, Look, MarkHandles, MediaTile, NumberField,
     OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Switch, Tabs, Timeline,
     TimelineBlock, TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton, Toolbar,
     ToolbarNote, TrimStrip, WindowFrame,
@@ -371,6 +371,57 @@ fn words_in_a_bar_give_way_to_its_tools_and_are_told_whole() {
         screen.point_at(point(px(60.0), px(26.0)));
         screen.wait(1);
         assert_eq!(screen.picture() != bare, shown, "in {wide}");
+    }
+}
+
+/// A tool near the right edge that tells its name to the left.
+struct Edged;
+
+impl Render for Edged {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let tool = ToolButton::new("mic", Icon::Microphone, "Microphone", |_, _| {}).hint_side(HintSide::Left);
+        let bar = Toolbar::new().upright().child(tool);
+        div()
+            .size_full()
+            .bg(Look::of(cx).color.surface_ground)
+            .child(div().absolute().top(px(100.0)).right(px(10.0)).child(bar))
+    }
+}
+
+#[test]
+fn a_hint_stands_on_the_side_that_is_asked_for() {
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Edged);
+    let (left, under) = (point(px(315.0), px(126.0)), point(px(364.0), px(165.0)));
+    let bare = [left, under].map(|at| screen.color(at));
+    screen.point_at(point(px(374.0), px(130.0)));
+    screen.wait(1);
+    let told = [left, under].map(|at| screen.color(at));
+    assert_ne!(told[0], bare[0], "beside the tool");
+    assert_eq!(told[1], bare[1], "and not under it");
+}
+
+/// A row that tells where something is kept, in a place of the given width.
+struct Kept(Rc<Cell<f32>>);
+
+impl Render for Kept {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let row = OptionRow::new("Videos", div()).path("/home/lan/Videos/Recordings of the shop");
+        div().size_full().child(div().w(px(self.0.get())).child(OptionList::new([row])))
+    }
+}
+
+#[test]
+fn a_path_that_is_cut_is_shown_whole_when_pointed_at() {
+    for (wide, shown) in [(160.0, true), (380.0, false)] {
+        let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Kept(Rc::new(Cell::new(wide))));
+        screen.point_at(point(px(60.0), px(200.0)));
+        screen.wait(1);
+        let bare = screen.picture();
+        screen.point_at(point(px(60.0), px(30.0)));
+        let pointed = screen.picture();
+        screen.wait(1);
+        assert_eq!(screen.picture() != pointed, shown, "in {wide}");
+        assert_ne!(bare, pointed, "the row itself is pointed at");
     }
 }
 

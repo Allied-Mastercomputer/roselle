@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../shared/cn";
+import { MiddleTruncate } from "../shared/middle-truncate";
 
 /** Settings that belong together, one `OptionRow` each, in one frame. */
 export function OptionList({ label, children }: { readonly label: string; readonly children: ReactNode }) {
@@ -18,12 +19,14 @@ export function OptionList({ label, children }: { readonly label: string; readon
 /**
  * One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end.
  * Pressing anywhere on the row works the control. `warning` says the detail needs a look. A `disabled` one cannot be
- * chosen now, and its detail says why; the control is disabled with it.
+ * chosen now, and its detail says why; the control is disabled with it. `path` is where something is kept, in place of the
+ * detail: on one line, cut in the middle where it does not fit.
  */
 export function OptionRow({
   icon,
   label,
   detail,
+  path,
   value,
   warning = false,
   disabled = false,
@@ -32,6 +35,7 @@ export function OptionRow({
   readonly icon?: ReactNode;
   readonly label: string;
   readonly detail?: string;
+  readonly path?: string;
   readonly value?: string;
   readonly warning?: boolean;
   readonly disabled?: boolean;
@@ -56,6 +60,7 @@ export function OptionRow({
         {detail !== undefined && (
           <span className={cn("text-copy-13", warning ? "text-status-warning-fg" : "text-text-secondary")}>{detail}</span>
         )}
+        {path !== undefined && <MiddleTruncate text={path} className="text-copy-13 text-text-secondary" />}
       </span>
       {value !== undefined && <span className="truncate text-copy-13 text-text-secondary">{value}</span>}
       <span className="flex shrink-0">{control}</span>

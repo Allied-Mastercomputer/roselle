@@ -50,7 +50,7 @@ pub use choice::{Checkbox, Radio, Segmented, Select, Swatches, Switch};
 pub use count::{CountBadge, Countdown};
 pub use edge::EdgeTab;
 pub use field::Field;
-pub use hint::Hint;
+pub use hint::{Hint, HintSide};
 pub use icon::{Assets, Icon};
 pub use layout::{LayoutOption, LayoutPicker};
 pub use look::{Look, Styling, shadows};

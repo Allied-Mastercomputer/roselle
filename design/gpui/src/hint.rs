@@ -1,12 +1,70 @@
 //! What a control is called and which keys do the same, shown while it is pointed at.
 
+use std::cell::Cell;
+use std::rc::Rc;
+
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::{
-    AnyElement, AnyView, App, Entity, InteractiveElement, IntoElement, ParentElement, RenderOnce, SharedString,
-    StatefulInteractiveElement, Styled, Window, canvas, div,
+    Anchor, AnyElement, AnyView, App, AppContext, Bounds, Context, Div, Entity, InteractiveElement, IntoElement,
+    ParentElement, Pixels, Point, Render, RenderOnce, SharedString, Stateful, StatefulInteractiveElement, Styled,
+    Window, anchored, canvas, div, point,
 };
 
 use super::{Kbd, Look, Styling, shadows};
+
+/// The side of a control where its hint stands, for a control whose other sides are taken, as in an upright bar.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HintSide {
+    Above,
+    Below,
+    Left,
+    Right,
+}
+
+impl HintSide {
+    /// The middle of this side of `control`, and the side of the hint that touches it.
+    fn of(self, control: Bounds<Pixels>) -> (Point<Pixels>, Anchor) {
+        let middle = control.center();
+        match self {
+            Self::Above => (point(middle.x, control.top()), Anchor::BottomCenter),
+            Self::Below => (point(middle.x, control.bottom()), Anchor::TopCenter),
+            Self::Left => (point(control.left(), middle.y), Anchor::RightCenter),
+            Self::Right => (point(control.right(), middle.y), Anchor::LeftCenter),
+        }
+    }
+}
+
+/// A hint beside its control, wherever the pointer is on it.
+struct Beside {
+    hint: AnyView,
+    at: Point<Pixels>,
+    touches: Anchor,
+}
+
+impl Render for Beside {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        anchored().position(self.at).anchor(self.touches).snap_to_window().child(self.hint.clone())
+    }
+}
+
+/// Gives a control its hint: at the pointer, or on a side of its own.
+pub(crate) fn hinted(
+    control: Stateful<Div>,
+    told: Option<(SharedString, Vec<SharedString>)>,
+    side: Option<HintSide>,
+) -> Stateful<Div> {
+    let Some((name, keys)) = told else { return control };
+    let hint = hint(name, keys);
+    let Some(side) = side else { return control.tooltip(hint) };
+    let place = Rc::new(Cell::new(Bounds::default()));
+    let seen = place.clone();
+    let measure = canvas(move |bounds, _, _| seen.set(bounds), |_, (), _, _| {});
+    control.relative().child(measure.absolute().top_0().left_0().size_full()).tooltip(move |window, cx| {
+        let (at, touches) = side.of(place.get());
+        let hint = hint(window, cx);
+        cx.new(|_| Beside { hint, at, touches }).into()
+    })
+}
 
 /// The name of a control that shows only its icon, and the keys that do the same. `Button` and `ToolButton` have one of
 /// their own; this one goes around anything else.

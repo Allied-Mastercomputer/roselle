@@ -522,12 +522,14 @@ export declare function OptionList(props: OptionListProps): React.JSX.Element;
 /**
  * One setting: its icon and name, a `detail` under it, what it is set to in `value`, and its `control` at the end.
  * Pressing anywhere on the row works the control. `warning` says the detail needs a look. A `disabled` one cannot be
- * chosen now, and its detail says why; the control is disabled with it.
+ * chosen now, and its detail says why; the control is disabled with it. `path` is where something is kept, in place of the
+ * detail: on one line, cut in the middle where it does not fit.
  */
 export interface OptionRowProps {
   icon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   label: string;
   detail?: string;
+  path?: string;
   value?: string;
   /**
    * @default false

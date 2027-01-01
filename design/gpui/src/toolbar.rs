@@ -8,7 +8,7 @@ use gpui_kit::{
 
 use gpui_kit::FontFeatures;
 
-use super::hint::{hint, tells_a_cut};
+use super::hint::{HintSide, hint, hinted, tells_a_cut};
 use super::{Act, Change, Icon, Look, Styling, found_by, shadows};
 
 /// Controls side by side, or one below the other, over whatever is behind.
@@ -264,6 +264,7 @@ pub struct ToolButton {
     state: ToolState,
     disabled: bool,
     keys: Vec<SharedString>,
+    side: Option<HintSide>,
     act: Act,
 }
 
@@ -283,6 +284,7 @@ impl ToolButton {
             state: ToolState::Plain,
             disabled: false,
             keys: Vec::new(),
+            side: None,
             act,
         }
     }
@@ -294,6 +296,12 @@ impl ToolButton {
 
     pub fn pressed(mut self, pressed: bool) -> Self {
         self.state = if pressed { ToolState::On } else { ToolState::Plain };
+        self
+    }
+
+    /// Where its name is told; without it, at the pointer. In an upright bar that is the side away from the edge.
+    pub fn hint_side(mut self, side: HintSide) -> Self {
+        self.side = Some(side);
         self
     }
 
@@ -325,11 +333,9 @@ impl RenderOnce for ToolButton {
             ToolState::Off => self.icon.draw_off(d.icon, c.text_secondary),
             ToolState::Plain => self.icon.draw(d.icon, c.text_primary),
         };
-        let told = (!self.show_label || !self.keys.is_empty()).then(|| hint(self.label.clone(), self.keys));
-        div()
-            .id(self.id)
+        let told = (!self.show_label || !self.keys.is_empty()).then(|| (self.label.clone(), self.keys));
+        hinted(div().id(self.id), told, self.side)
             .debug_selector(|| found_by(&self.label, self.disabled))
-            .when_some(told, StatefulInteractiveElement::tooltip)
             .flex()
             .flex_none()
             .items_center()

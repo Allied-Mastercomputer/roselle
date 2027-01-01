@@ -5,7 +5,7 @@ use gpui_kit::{
     StatefulInteractiveElement, Styled, Svg, Window, div, prelude::FluentBuilder,
 };
 
-use super::hint::hint;
+use super::hint::{HintSide, hinted};
 use super::{Act, Icon, Look, Styling, found_by};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -43,6 +43,7 @@ pub struct Button {
     icon_only: bool,
     draw: fn(Icon, Pixels, Hsla) -> Svg,
     keys: Vec<SharedString>,
+    side: Option<HintSide>,
     disabled: bool,
     wide: bool,
     act: Option<Act>,
@@ -59,6 +60,7 @@ impl Button {
             icon_only: false,
             draw: Icon::draw,
             keys: Vec::new(),
+            side: None,
             disabled: false,
             wide: false,
             act: None,
@@ -79,6 +81,12 @@ impl Button {
     pub fn icon_only(mut self, icon: Icon) -> Self {
         self.icon_only = true;
         self.icon(icon)
+    }
+
+    /// Where its hint stands; without it the hint stands at the pointer.
+    pub fn hint_side(mut self, side: HintSide) -> Self {
+        self.side = Some(side);
+        self
     }
 
     /// The keys that do the same, held together. They are told while it is pointed at.
@@ -155,10 +163,8 @@ impl RenderOnce for Button {
             _ => words,
         };
         let label = self.label.unwrap_or_default();
-        let told = (self.icon_only || !self.keys.is_empty()).then(|| hint(label.clone(), self.keys));
-        div()
-            .id(self.id)
-            .when_some(told, StatefulInteractiveElement::tooltip)
+        let told = (self.icon_only || !self.keys.is_empty()).then(|| (label.clone(), self.keys));
+        hinted(div().id(self.id), told, self.side)
             .debug_selector(|| found_by(&label, self.disabled))
             .flex()
             .flex_none()

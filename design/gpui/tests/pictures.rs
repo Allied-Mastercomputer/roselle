@@ -202,6 +202,9 @@ impl Render for Gallery {
                 OptionRow::new("Hide keys", Switch::new("keys", false, |_, _, _| {}))
                     .icon(Icon::Keys)
                     .warning("Used by another app"),
+                OptionRow::new("Videos", Button::new("other", "Change").tone(Tone::Secondary).size(ButtonSize::Small))
+                    .icon(Icon::Folder)
+                    .path("C:\\Users\\Lan\\Videos\\Recordings"),
             ]))
             .child(ShortcutList::new(
                 "Everywhere",
