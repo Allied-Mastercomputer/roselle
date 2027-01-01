@@ -1,4 +1,4 @@
-import { Chip } from "../shared/chip";
+import { Checkbox } from "../shared/checkbox";
 import { cn } from "../shared/cn";
 import { Slider } from "../shared/slider";
 
@@ -35,9 +35,15 @@ export function SliderRow({
         <span className="min-w-0 flex-1 truncate text-label-13-strong text-text-primary">{label}</span>
         <span className="text-label-13 text-text-secondary tabular-nums">{shown}</span>
         {automatic && (
-          <Chip pressed={automatic.on} onPressedChange={automatic.onChange}>
+          <label className="flex shrink-0 items-center gap-row-gap text-label-13 text-text-primary">
+            <Checkbox
+              checked={automatic.on}
+              onCheckedChange={(on) => {
+                automatic.onChange(on === true);
+              }}
+            />
             {automatic.label}
-          </Chip>
+          </label>
         )}
       </div>
       <Slider

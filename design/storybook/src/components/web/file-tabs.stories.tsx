@@ -38,6 +38,35 @@ export const Open: StoryObj = {
   },
 };
 
+const several: FileTab[] = ["Error on ordering.png", "Checkout on a phone.png", "Menu.png", "Prices.png", "Receipt for a large table.png", "Map.png", "Opening hours.png", "Sign-in.png"].map(
+  (path) => ({ id: path, path, icon: <ImageIcon /> }),
+);
+
+/** Drag a tab to another place, or move the chosen one with Alt and an arrow key. At an end of a full row it scrolls on. */
+export const Order: StoryObj = {
+  render: function Ordered() {
+    const [tabs, setTabs] = useState(several);
+    const [active, setActive] = useState("Menu.png");
+    return (
+      <div className="max-w-page-narrow">
+        <FileTabs
+          tabs={tabs}
+          active={active}
+          onSelect={setActive}
+          onClose={(id) => {
+            setTabs(tabs.filter((tab) => tab.id !== id));
+          }}
+          onOrderChange={(ids) => {
+            setTabs(ids.flatMap((id) => tabs.filter((tab) => tab.id === id)));
+          }}
+          label="Open files"
+        />
+        <div className="h-placeholder-height bg-surface-ground" />
+      </div>
+    );
+  },
+};
+
 /** Without `onClose` the tabs only choose. */
 export const Fixed: StoryObj = {
   render: () => (

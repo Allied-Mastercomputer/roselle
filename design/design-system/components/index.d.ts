@@ -549,11 +549,6 @@ export declare function OptionRow(props: OptionRowProps): React.JSX.Element;
 export declare const OrderItem: any;
 
 /**
- * Puts the item at `from` where `to` is.
- */
-export declare const moved: <T>(items: readonly T[], from: number, to: number) => readonly T[];
-
-/**
  * Things in an order of the person's own: drag one by its row, or move the chosen one with Alt and an arrow key. The cross
  * takes one out, and shows on the row pointed at.
  */
@@ -1854,45 +1849,6 @@ export interface CheckboxProps extends React.ComponentPropsWithRef<"button"> {
 }
 export declare function Checkbox(props: CheckboxProps): React.JSX.Element;
 
-// chip
-
-/**
- * A small choice that is on or off by itself, such as what a recording takes with it; several stand in one row. Its icon
- * comes first. For one choice of a few use `ChipGroup`, for one setting of a list a `Switch`.
- */
-export interface ChipProps extends React.ComponentPropsWithRef<"button"> {
-  /**
-   * The controlled state of the toggle.
-   */
-  pressed?: boolean;
-  /**
-   * The state of the toggle when initially rendered. Use `defaultPressed`
-   * if you do not need to control the state of the toggle.
-   */
-  defaultPressed?: boolean;
-  /**
-   * The callback that fires when the state of the toggle changes.
-   */
-  onPressedChange?: (pressed: boolean) => void;
-  asChild?: boolean;
-}
-export declare function Chip(props: ChipProps): React.JSX.Element;
-
-/**
- * One choice of a few, each a chip, for sets that are too uneven or too long for a `Segmented`.
- */
-export interface ChipGroupProps {
-  /**
-   * The group's name for screen readers.
-   */
-  label: string;
-  value: Value;
-  options: readonly { readonly value: Value; readonly label: string; }[];
-  onValueChange: (value: Value) => void;
-  className?: string;
-}
-export declare function ChipGroup(props: ChipGroupProps): React.JSX.Element;
-
 // citation
 
 /**
@@ -3120,6 +3076,13 @@ export interface MiddleTruncateProps {
   className?: string;
 }
 export declare function MiddleTruncate(props: MiddleTruncateProps): React.JSX.Element;
+
+// moved
+
+/**
+ * Puts the item at `from` where `to` is.
+ */
+export declare const moved: <T>(items: readonly T[], from: number, to: number) => readonly T[];
 
 // note
 
@@ -4888,7 +4851,8 @@ export declare const FileTab: any;
  * `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words
  * what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, `crowd` stands
  * before it only while they do not fit, such as a button that lists them all, and `onMenu` tells where a tab was pressed
- * for its menu.
+ * for its menu. With `onOrderChange` a tab is dragged to another place, which chooses it, or the chosen one moved with Alt
+ * and an arrow key; it is told the ids in their new order each time the tab passes another.
  */
 export interface FileTabsProps {
   tabs: readonly FileTab[];
@@ -4904,6 +4868,7 @@ export interface FileTabsProps {
   end?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   crowd?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   onMenu?: (id: string, at: { readonly x: number; readonly y: number; }) => void;
+  onOrderChange?: (ids: readonly string[]) => void;
   className?: string;
 }
 export declare function FileTabs(props: FileTabsProps): React.JSX.Element;

@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use allied_gpui::{
     ActionRing, Assets, Button, EdgeTab, FileTab, FileTabs, Icon, Look, MarkHandles, MediaTile, NumberField,
-    OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Timeline, TimelineBlock,
+    OptionList, OptionRow, OrderList, Radio, RingAction, RingEdge, Select, SliderRow, Tabs, Timeline, TimelineBlock,
     TimelineGrip, TimelineMove, TimelineRow, TimelineRuler, TitleBar, Toast, ToolButton, Toolbar, TrimStrip,
     WindowFrame,
 };
@@ -634,9 +634,9 @@ fn a_row_is_pressed_anywhere_unless_it_is_disabled() {
     assert_eq!(pressed.get(), 1);
 }
 
-/// Tabs that tell what was done with them; the chosen one is the app's to keep.
+/// Tabs that tell what was done with them; their order and the chosen one are the app's to keep.
 struct Files {
-    names: Vec<&'static str>,
+    names: Rc<RefCell<Vec<&'static str>>>,
     chosen: Rc<Cell<usize>>,
     width: Rc<Cell<f32>>,
     told: Rc<RefCell<Vec<String>>>,
@@ -644,7 +644,12 @@ struct Files {
 
 impl Files {
     fn new(names: Vec<&'static str>) -> Self {
-        Self { names, chosen: Rc::default(), width: Rc::new(Cell::new(400.0)), told: Rc::default() }
+        Self {
+            names: Rc::new(RefCell::new(names)),
+            chosen: Rc::default(),
+            width: Rc::new(Cell::new(400.0)),
+            told: Rc::default(),
+        }
     }
 }
 
@@ -652,7 +657,8 @@ impl Render for Files {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let (chosen, told) = (self.chosen.clone(), self.told.clone());
         let (closed, asked, view) = (told.clone(), told.clone(), cx.entity());
-        let tabs = self.names.iter().map(|name| FileTab::new(*name, Icon::Image));
+        let (names, placed) = (self.names.clone(), self.chosen.clone());
+        let tabs: Vec<_> = self.names.borrow().iter().map(|name| FileTab::new(*name, Icon::Image)).collect();
         let row = FileTabs::new("files", tabs, self.chosen.get(), move |index, _, cx| {
             told.borrow_mut().push(format!("choose {index}"));
             chosen.set(*index);
@@ -660,6 +666,12 @@ impl Render for Files {
         })
         .on_close(move |index, _, _| closed.borrow_mut().push(format!("close {index}")))
         .on_menu(move |menu, _, _| asked.borrow_mut().push(format!("menu {}", menu.index)))
+        .on_order(move |(from, to), window, _| {
+            let one = names.borrow_mut().remove(*from);
+            names.borrow_mut().insert(*to, one);
+            placed.set(*to);
+            window.refresh();
+        })
         .crowd(div().w(px(40.0)).h(px(20.0)).bg(gpui_kit::rgb(0x00ff_0000)))
         .end(div().w(px(40.0)).h(px(20.0)).bg(gpui_kit::rgb(0x0000_ff00)));
         let row = div().w(px(self.width.get())).child(row);
@@ -733,6 +745,71 @@ fn the_chosen_tab_stays_in_sight_when_the_row_becomes_narrower() {
     screen.click(point(px(124.0), px(18.0)));
     assert_eq!(told.borrow().last().map(String::as_str), Some("close 7"), "to its very end");
 }
+
+#[test]
+fn a_tab_is_dragged_to_its_new_place_and_moved_with_the_keys() {
+    let files = Files::new(vec!["One", "Two", "Three"]);
+    let (names, chosen, told) = (files.names.clone(), files.chosen.clone(), files.told.clone());
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, files);
+    let at = |x: f32| point(px(x), px(18.0));
+    screen.drag(at(130.0), &[at(126.0), at(60.0), at(20.0)], Modifiers::default());
+    screen.let_go(at(20.0));
+    assert_eq!(*names.borrow(), ["Two", "One", "Three"]);
+    assert_eq!((chosen.get(), told.borrow().join(" ")), (0, "choose 1".to_owned()), "a drag chooses the tab");
+    screen.keys("alt-right alt-right alt-right");
+    assert_eq!(*names.borrow(), ["One", "Three", "Two"], "the last place is the end");
+    screen.keys("alt-left");
+    assert_eq!((names.borrow().join(" "), chosen.get()), ("One Two Three".to_owned(), 1));
+    told.borrow_mut().clear();
+    screen.drag(at(73.0), &[at(90.0), at(250.0)], Modifiers::default());
+    screen.let_go(at(250.0));
+    assert_eq!(names.borrow().join(" "), "One Two Three", "a tab is not dragged by its cross");
+    assert!(told.borrow().is_empty());
+}
+
+#[test]
+fn a_tab_held_at_the_end_of_a_full_row_goes_on_to_the_last_place() {
+    let files = Files::new(vec!["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]);
+    let names = files.names.clone();
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, files);
+    screen.wait(1);
+    let (first, end) = (point(px(40.0), px(18.0)), point(px(295.0), px(18.0)));
+    screen.drag(first, &[point(px(60.0), px(18.0)), end], Modifiers::default());
+    screen.wait(3);
+    assert_eq!(names.borrow().last(), Some(&"One"));
+    screen.let_go(end);
+    screen.wait(1);
+    let order = names.borrow().join(" ");
+    screen.point_at(first);
+    screen.wait(1);
+    assert_eq!(names.borrow().join(" "), order, "let go, it stays");
+}
+
+/// Parts of a page, and the chosen one.
+struct Parts(Rc<Cell<usize>>);
+
+impl Render for Parts {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        let chosen = self.0.clone();
+        div().size_full().child(Tabs::new("parts", ["One", "Two", "Three"], self.0.get(), move |to, window, _| {
+            chosen.set(*to);
+            window.refresh();
+        }))
+    }
+}
+
+#[test]
+fn a_part_of_a_page_is_chosen_with_the_mouse_and_the_keys() {
+    let chosen = Rc::new(Cell::new(0));
+    let mut screen = Screen::new(theme("github").expect("the theme"), Shade::Dark, Parts(chosen.clone()));
+    screen.click(point(px(55.0), px(18.0)));
+    assert_eq!(chosen.get(), 1);
+    screen.keys("right right");
+    assert_eq!(chosen.get(), 0, "the keys go around");
+    screen.keys("end");
+    assert_eq!(chosen.get(), 2);
+}
+
 /// A ring in the middle of the window, a line at its left edge, and what was done with them.
 struct AtHand {
     pointed: AimedAt,

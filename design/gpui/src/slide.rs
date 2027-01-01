@@ -10,7 +10,7 @@ use gpui_kit::{
 
 use am_tokens::Shade;
 
-use super::{Change, Chip, Look, Styling, shadows};
+use super::{Change, Checkbox, Look, Styling, shadows};
 
 /// A value from 0 to 1 picked along a track, without words, as among the tools of a bar. The arrow keys move it by a small
 /// step.
@@ -44,7 +44,7 @@ pub struct SliderRow {
     label: SharedString,
     shown: SharedString,
     value: f32,
-    automatic: Option<Chip>,
+    automatic: Option<Checkbox>,
     disabled: bool,
     change: Change<f32>,
 }
@@ -71,8 +71,8 @@ impl SliderRow {
     }
 
     /// The device can also set it by itself; the app switches that off when the slider is moved.
-    pub fn automatic(mut self, chip: Chip) -> Self {
-        self.automatic = Some(chip);
+    pub fn automatic(mut self, automatic: Checkbox) -> Self {
+        self.automatic = Some(automatic);
         self
     }
 

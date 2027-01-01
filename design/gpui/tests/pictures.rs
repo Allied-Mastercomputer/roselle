@@ -8,15 +8,15 @@ use std::sync::Arc;
 
 use allied_gpui::{
     ActionRing, ActionTile, Around, Assets, Badge, BadgeTone, Button, ButtonSize, CameraBubble, CameraShape,
-    CameraSize, Card, Checkbox, Chip, ChipGroup, ChoiceTile, CountBadge, Countdown, EdgeTab, EmptyState, Field,
-    FileTab, FileTabTone, FileTabs, FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker,
-    Look, Loupe, MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone,
-    NumberField, OptionList, OptionRow, OrderList, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio,
-    RingAction, RingEdge, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid,
-    ShortcutList, ShortcutRow, SizePicker, Slider, SliderRow, StepRow, Styling, Swatches, Switch, ThemeSample,
-    Timeline, TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave, TitleBar, Tone,
-    ToolButton, Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus, ToolbarTime,
-    TrimStrip, WindowBar, WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
+    CameraSize, Card, Checkbox, ChoiceTile, CountBadge, Countdown, EdgeTab, EmptyState, Field, FileTab, FileTabTone,
+    FileTabs, FloatingCard, Guide, Icon, KeyPress, KeySize, LayerRow, LayoutOption, LayoutPicker, Look, Loupe,
+    MarkHandles, MediaPlaceholder, MediaTile, Menu, MenuItem, MenuSeparator, MenuTitle, Note, NoteTone, NumberField,
+    OptionList, OptionRow, OrderList, PanelSide, PlacePicker, Progress, ProgressTone, Question, Radio, RingAction,
+    RingEdge, Ruler, SampleWords, ScreenNote, Segmented, Select, SelectionFrame, SheetClear, SheetGrid, ShortcutList,
+    ShortcutRow, SizePicker, Slider, SliderRow, StepRow, Styling, Swatches, Switch, Tabs, ThemeSample, Timeline,
+    TimelineBlock, TimelineGuide, TimelineMark, TimelineRow, TimelineRuler, TimelineWave, TitleBar, Tone, ToolButton,
+    Toolbar, ToolbarGrip, ToolbarNote, ToolbarRule, ToolbarSeparator, ToolbarStatus, ToolbarTime, TrimStrip, WindowBar,
+    WindowFrame, WindowNav, WindowPanel, WindowPlace, WindowStage,
 };
 use am_tokens::Shade;
 use am_tokens::window::{COMFORTABLE, theme};
@@ -92,6 +92,12 @@ impl Render for Gallery {
                         .action(Button::new("on", "Go on").tone(Tone::Accent)),
                 ),
             )
+            .child(Tabs::new(
+                "parts",
+                ["General", "Look", "Recording", "Camera and keys", "Shortcuts"],
+                3,
+                |_, _, _| {},
+            ))
             .child(
                 FileTabs::new(
                     "files",
@@ -318,9 +324,9 @@ impl Render for Recorder {
             .child(row(
                 cx,
                 vec![
-                    Chip::new("keys", "Keys", true, |_, _, _| {}).icon(Icon::Keys).into_any_element(),
-                    Chip::new("clicks", "Clicks", false, |_, _, _| {}).icon(Icon::Click).into_any_element(),
-                    ChipGroup::new("count", ["None", "3 s", "5 s"], 1, |_, _, _| {}).into_any_element(),
+                    Checkbox::new("keys", "Keys", true, |_, _, _| {}).into_any_element(),
+                    Checkbox::new("clicks", "Clicks", false, |_, _, _| {}).into_any_element(),
+                    Segmented::new("count", ["None", "3 s", "5 s"], 1, |_, _, _| {}).into_any_element(),
                 ],
             ))
             .child(
@@ -531,7 +537,7 @@ impl Render for Asking {
             .child(SizePicker::words("words", 4, 2, |_, _, _| {}));
         let stage = WindowStage::new(marks).tools(sizes);
         let side = WindowPanel::new(PanelSide::End)
-            .child(SliderRow::new("volume", "Brightness", "80", 0.8, |_, _, _| {}).automatic(Chip::new(
+            .child(SliderRow::new("volume", "Brightness", "80", 0.8, |_, _, _| {}).automatic(Checkbox::new(
                 "auto",
                 "Automatic",
                 true,

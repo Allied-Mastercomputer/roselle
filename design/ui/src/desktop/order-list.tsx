@@ -3,18 +3,13 @@ import type { KeyboardEvent, PointerEvent as Press, ReactNode } from "react";
 import { GripVerticalIcon, XIcon } from "../shared/icons";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
+import { moved } from "../shared/moved";
 import { focusRing } from "../shared/styles";
 
 export interface OrderItem {
   readonly value: string;
   readonly label: string;
   readonly icon: ReactNode;
-}
-
-/** Puts the item at `from` where `to` is. */
-export function moved<T>(items: readonly T[], from: number, to: number): readonly T[] {
-  const rest = items.filter((_, index) => index !== from);
-  return [...rest.slice(0, to), ...items.slice(from, from + 1), ...rest.slice(to)];
 }
 
 /**

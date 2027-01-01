@@ -1,7 +1,8 @@
 import { FileCodeIcon, XIcon } from "../shared/icons";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as Press, type ReactNode } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
+import { moved } from "../shared/moved";
 import { focusRing } from "../shared/styles";
 
 /**
@@ -23,6 +24,32 @@ const tones = {
   danger: "text-status-danger-fg",
 };
 
+/** How far the pointer goes before a press is a drag. */
+const slop = 4;
+/** How long a row that scrolls by itself takes to go by its own width, in milliseconds. */
+const crossing = 1200;
+
+/** Scrolls the row, never the page, until the tab is in sight. */
+function bring(strip: HTMLElement, tab: HTMLElement) {
+  const left = tab.offsetLeft - strip.offsetLeft;
+  if (left < strip.scrollLeft) strip.scrollLeft = left;
+  else if (left + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + tab.offsetWidth - strip.clientWidth;
+}
+
+/** Where the tab at `from` goes when the pointer is at `x`: past every tab whose middle the pointer has passed. */
+function placed(strip: HTMLElement, x: number, from: number): number {
+  const row = strip.getBoundingClientRect();
+  const at = Math.max(row.left, Math.min(row.right, x));
+  const middles = Array.from(strip.children, (tab) => {
+    const box = tab.getBoundingClientRect();
+    return box.left + box.width / 2;
+  });
+  let to = from;
+  while (at > (middles[to + 1] ?? Infinity)) to += 1;
+  while (at < (middles[to - 1] ?? -Infinity)) to -= 1;
+  return to;
+}
+
 const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 
 /**
@@ -32,7 +59,8 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
  * `label` names the row and `closeLabel` each close button, with `{name}` for the file name. `changedLabel` says in words
  * what the dot of a changed file means. `end` stays at the end of the row while the tabs scroll, `crowd` stands
  * before it only while they do not fit, such as a button that lists them all, and `onMenu` tells where a tab was pressed
- * for its menu.
+ * for its menu. With `onOrderChange` a tab is dragged to another place, which chooses it, or the chosen one moved with Alt
+ * and an arrow key; it is told the ids in their new order each time the tab passes another.
  */
 export function FileTabs({
   tabs,
@@ -45,6 +73,7 @@ export function FileTabs({
   end,
   crowd,
   onMenu,
+  onOrderChange,
   className,
 }: {
   readonly tabs: readonly FileTab[];
@@ -57,6 +86,7 @@ export function FileTabs({
   readonly end?: ReactNode;
   readonly crowd?: ReactNode;
   readonly onMenu?: (id: string, at: { readonly x: number; readonly y: number }) => void;
+  readonly onOrderChange?: (ids: readonly string[]) => void;
   readonly className?: string;
 }) {
   const row = useRef<HTMLDivElement>(null);
@@ -79,21 +109,89 @@ export function FileTabs({
     const strip = row.current;
     const tab = strip?.querySelector<HTMLElement>("[aria-selected=true]")?.parentElement;
     if (!strip || !tab) return;
-    const bring = () => {
-      const left = tab.offsetLeft - strip.offsetLeft;
-      if (left < strip.scrollLeft) strip.scrollLeft = left;
-      else if (left + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + tab.offsetWidth - strip.clientWidth;
-    };
-    const seen = new ResizeObserver(bring);
+    const seen = new ResizeObserver(() => {
+      bring(strip, tab);
+    });
     seen.observe(strip);
     seen.observe(tab);
-    bring();
+    bring(strip, tab);
     return () => {
       seen.disconnect();
     };
   }, [active, crowded]);
+  const latest = useRef({ tabs, onOrderChange });
+  useEffect(() => {
+    latest.current = { tabs, onOrderChange };
+  }, [tabs, onOrderChange]);
+  const drag = useRef<AbortController>(undefined);
+  useEffect(
+    () => () => {
+      drag.current?.abort();
+    },
+    [],
+  );
+  const hold = (press: Press<HTMLElement>, id: string) => {
+    const strip = row.current;
+    // A finger scrolls the row.
+    if (!strip || !onOrderChange || press.button !== 0 || press.pointerType === "touch") return;
+    drag.current?.abort();
+    const over = new AbortController();
+    drag.current = over;
+    const { pointerId, clientX: start } = press;
+    let at = start;
+    let dragging = false;
+    let frame = 0;
+    const carry = () => {
+      const ids = latest.current.tabs.map((tab) => tab.id);
+      const from = ids.indexOf(id);
+      if (from === -1) {
+        over.abort();
+        return;
+      }
+      const to = placed(strip, at, from);
+      if (to !== from) latest.current.onOrderChange?.(moved(ids, from, to));
+    };
+    const pull = (before: number) => (now: number) => {
+      const box = strip.getBoundingClientRect();
+      const side = at < box.left + box.height ? -1 : at > box.right - box.height ? 1 : 0;
+      const gone = strip.scrollLeft;
+      if (side !== 0) strip.scrollLeft = gone + Math.max(1, ((now - before) / crossing) * box.width) * side;
+      if (strip.scrollLeft !== gone) carry();
+      if (!over.signal.aborted) frame = requestAnimationFrame(pull(now));
+    };
+    over.signal.addEventListener("abort", () => {
+      cancelAnimationFrame(frame);
+    });
+    const go = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
+      at = event.clientX;
+      if (!dragging) {
+        if (Math.abs(at - start) < slop) return;
+        dragging = true;
+        onSelect(id);
+        frame = requestAnimationFrame(pull(performance.now()));
+      }
+      carry();
+    };
+    const end = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
+      over.abort();
+      const tab = strip.children[latest.current.tabs.findIndex((one) => one.id === id)];
+      if (dragging && tab instanceof HTMLElement) bring(strip, tab);
+    };
+    window.addEventListener("pointermove", go, { signal: over.signal });
+    window.addEventListener("pointerup", end, { signal: over.signal });
+    window.addEventListener("pointercancel", end, { signal: over.signal });
+  };
   const move = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = tabs.length - 1;
+    if (onOrderChange && event.altKey) {
+      const to = index + (event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0);
+      if (to === index) return;
+      event.preventDefault();
+      if (to >= 0 && to <= last) onOrderChange(moved(tabs.map((tab) => tab.id), index, to));
+      return;
+    }
     const to =
       event.key === "ArrowRight" ? (index === last ? 0 : index + 1)
       : event.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
@@ -143,6 +241,9 @@ export function FileTabs({
               title={tab.path}
               onClick={() => {
                 onSelect(tab.id);
+              }}
+              onPointerDown={(event) => {
+                hold(event, tab.id);
               }}
               onKeyDown={(event) => {
                 move(event, index);

@@ -87,7 +87,6 @@ export const cards = {
   KeyPress: { height: 520 },
   PlacePicker: { height: 200 },
   Timeline: { height: 240 },
-  Chip: { height: 144 },
   WindowFrame: { height: 560 },
   SwatchPicker: { height: 96 },
   TitleBar: { height: 208 },

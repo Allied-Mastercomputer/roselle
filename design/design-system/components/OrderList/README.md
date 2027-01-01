@@ -20,7 +20,6 @@ Things in an order of the person's own: drag one by its row, or move the chosen 
 ## Helpers
 
 - `OrderItem`: 
-- `moved`: Puts the item at `from` where `to` is.
 
 ## Preview
 

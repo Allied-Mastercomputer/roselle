@@ -8,6 +8,7 @@
     "./cn": "./src/shared/cn.ts",
     "./styles": "./src/shared/styles.ts",
     "./highlight": "./src/shared/highlight.ts",
+    "./moved": "./src/shared/moved.ts",
     "./web/code-view": "./src/web/code-view.ts",
     "./web/*": "./src/web/*.tsx",
     "./desktop/*": "./src/desktop/*.tsx",

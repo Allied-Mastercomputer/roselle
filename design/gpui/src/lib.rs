@@ -61,7 +61,7 @@ pub use notice::{Badge, BadgeTone, EmptyState, FloatingCard, Note, NoteTone, Pro
 pub use number::NumberField;
 pub use onscreen::{CameraBubble, CameraShape, CameraSize, KeyPress, KeySize};
 pub use order::OrderList;
-pub use pick::{Chip, ChipGroup, ChoiceTile, PlacePicker};
+pub use pick::{ChoiceTile, PlacePicker};
 pub use ring::{ActionRing, RingAction, RingEdge, RingKey};
 pub use row::{OptionList, OptionRow};
 pub use sample::{SampleWords, ThemeSample};
@@ -69,7 +69,7 @@ pub use sheet::{LayerRow, Ruler, SheetClear, SheetGrid};
 pub use shortcut::{Kbd, ShortcutList, ShortcutRow};
 pub use slide::{Slider, SliderRow};
 pub use step::StepRow;
-pub use tabs::{FileTab, FileTabMenu, FileTabTone, FileTabs};
+pub use tabs::{FileTab, FileTabMenu, FileTabTone, FileTabs, Tabs};
 pub use timeline::{
     Timeline, TimelineBlock, TimelineGrip, TimelineGuide, TimelineMark, TimelineMove, TimelineRow, TimelineRuler,
     TimelineSeek, TimelineWave,
