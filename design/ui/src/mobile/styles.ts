@@ -5,7 +5,7 @@ export const rowGroup = "flex flex-col overflow-hidden rounded-overlay bg-surfac
 
 /** The holder of one row: a hairline over every row but the first, starting where the row's text starts. */
 export const rowHolder =
-  "relative [--rule-start:var(--am-mobile-margin-compact)] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-mobile-margin-compact)+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-mobile-margin-compact)+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
+  "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
 
 /** What a row that answers a tap adds: the pressed colour and the focus ring inside its edges. */
 export const rowPress =

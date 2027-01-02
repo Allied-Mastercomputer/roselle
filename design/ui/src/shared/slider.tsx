@@ -24,8 +24,8 @@ export function Slider({
       )}
       {...props}
     >
-      <SliderPrimitive.Track className="relative h-bar w-full grow overflow-hidden rounded-pill bg-surface-active mobile:h-(--am-mobile-slider-track)">
-        <SliderPrimitive.Range className="absolute h-full bg-accent-default" />
+      <SliderPrimitive.Track className="relative h-bar w-full grow overflow-hidden rounded-pill bg-(--am-look-slider-ground,var(--am-color-surface-active)) mobile:h-(--am-look-slider-track,var(--am-mobile-slider-track))">
+        <SliderPrimitive.Range className="absolute h-full bg-(--am-look-slider-before,var(--am-color-accent-default))" />
       </SliderPrimitive.Track>
       {Array.from({ length: thumbs }, (_, i) => (
         <SliderPrimitive.Thumb
@@ -34,7 +34,7 @@ export function Slider({
           className={cn(
             focusRing,
             "block h-icon w-inset rounded-check bg-surface-ground shadow-small transition-colors disabled:pointer-events-none dark:bg-text-primary",
-            "mobile:h-(--am-mobile-slider-handle-height) mobile:w-(--am-mobile-slider-handle-width) mobile:rounded-pill mobile:bg-accent-default mobile:shadow-none mobile:ring-4 mobile:ring-surface-ground",
+            "mobile:h-(--am-look-slider-handle-height,var(--am-mobile-slider-handle-height)) mobile:w-(--am-look-slider-handle-width,var(--am-mobile-slider-handle-width)) mobile:rounded-pill mobile:bg-(--am-look-slider-handle,var(--am-color-accent-default)) mobile:shadow-none mobile:ring-(length:--am-look-slider-handle-gap,var(--am-density-inset-tight)) mobile:ring-surface-ground",
           )}
         />
       ))}

@@ -11,3 +11,6 @@ export const InALine: StoryObj = {
     </p>
   ),
 };
+
+/** The dots grow and shrink in turn. */
+export const Bounce: StoryObj = { render: () => <LoadingDots bounce label="Loading" /> };

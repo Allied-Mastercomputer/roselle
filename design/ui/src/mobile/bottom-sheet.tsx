@@ -1,5 +1,7 @@
 import { useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../shared/cn";
+import { Button } from "../shared/button";
+import { ChevronDownIcon } from "../shared/icons";
 import { focusRing, overlayGround } from "../shared/styles";
 
 /** A height a sheet rests at: about half of the screen, or all of it below the status bar. */
@@ -16,16 +18,19 @@ const slop = 6;
  * drag down, a tap beside it, Escape or its own action closes it. It is as tall as its content; with two `detents` it
  * rests at either, and a drag or a tap on the handle moves between them. With `modal={false}` the screen behind stays
  * undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`, one at a time;
- * `Sheet` is the web's side panel.
+ * `Sheet` is the web's side panel. `head` puts the tabs of the sheet, or the thing it is about, in place of the title, and
+ * `closeButton` a button that closes it in place of the handle.
  */
 export function BottomSheet({
   open,
   modal = true,
   handle = true,
+  closeButton,
   detents,
   resizeLabel,
   title,
   description,
+  head,
   closeLabel,
   onClose,
   children,
@@ -35,12 +40,16 @@ export function BottomSheet({
   readonly modal?: boolean;
   /** The bar at the top that says the sheet can be dragged; without it the sheet stays put until answered. */
   readonly handle?: boolean;
+  /** The name of a button at the end of the top that closes the sheet, which then has no handle and can still be dragged. */
+  readonly closeButton?: string;
   /** The heights it rests at, the first one when it opens. */
   readonly detents?: readonly SheetDetent[];
   /** The name of the handle of a sheet with two detents, for assistive technology. */
   readonly resizeLabel?: string;
   readonly title: ReactNode;
   readonly description?: ReactNode;
+  /** What stands at the top; the title and the description are then read by assistive technology alone. */
+  readonly head?: ReactNode;
   /** The name of the area beside the sheet, which closes it, for assistive technology. */
   readonly closeLabel: string;
   readonly onClose: () => void;
@@ -71,7 +80,8 @@ export function BottomSheet({
     start.current = null;
     setMoved(0);
   };
-  const drag = handle && {
+  const bare = closeButton !== undefined;
+  const drag = (handle || bare) && {
     onPointerDown: (event: PointerEvent) => {
       start.current = event.clientY;
     },
@@ -116,16 +126,18 @@ export function BottomSheet({
         aria-modal={modal}
         aria-labelledby={id}
         style={style}
-        className={`pointer-events-auto relative flex w-full max-w-(--am-mobile-sheet-max-width) animate-in flex-col rounded-t-overlay ${overlayGround} pb-[max(var(--am-density-card-padding),var(--safe-area-bottom,env(safe-area-inset-bottom)))] text-text-primary shadow-modal transition-[height,transform] duration-(--am-motion-slide-duration) ease-slide slide-in-from-bottom`}
+        className={`pointer-events-auto relative flex w-full max-w-(--am-mobile-sheet-max-width) animate-in flex-col rounded-t-(--am-look-bottom-sheet-radius,var(--am-radius-overlay)) ${overlayGround} [background-color:var(--am-look-bottom-sheet-ground,var(--am-color-surface-overlay))] pb-[max(var(--am-density-card-padding),var(--safe-area-bottom,env(safe-area-inset-bottom)))] text-text-primary shadow-modal transition-[height,transform] duration-(--am-look-bottom-sheet-enter-duration,var(--am-motion-slide-duration)) ease-(--am-look-bottom-sheet-enter-easing,var(--am-motion-slide-easing)) slide-in-from-bottom`}
       >
         <div
           {...drag}
           className={cn(
-            "flex shrink-0 flex-col px-(--am-mobile-margin-compact) pb-stack-gap",
-            handle ? "cursor-grab touch-none select-none" : "pt-card-padding",
+            "flex shrink-0 flex-col pb-stack-gap",
+            drag && "cursor-grab touch-none select-none",
+            bare ? "pt-inset" : !handle && "pt-card-padding",
           )}
         >
           {handle &&
+            !bare &&
             (resizable ? (
               <button
                 type="button"
@@ -142,15 +154,29 @@ export function BottomSheet({
                 <span className={bar} />
               </span>
             ))}
-          <div className="flex flex-col gap-inline-gap">
-            <h2 id={id} className="text-heading-20">
-              {title}
-            </h2>
-            {description && <p className="text-body text-text-secondary">{description}</p>}
+          <div className="flex items-center">
+            {head && <div className="min-w-0 flex-1">{head}</div>}
+            <div className={head ? "sr-only" : "flex min-w-0 flex-1 flex-col gap-inline-gap px-(--am-mobile-margin-compact)"}>
+              <h2 id={id} className="text-heading-20">
+                {title}
+              </h2>
+              {description && <p className="text-body text-text-secondary">{description}</p>}
+            </div>
+            {bare && (
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={closeButton}
+                onClick={close}
+                className="mr-inset shrink-0 text-(--am-look-bottom-sheet-close,var(--am-color-text-secondary))"
+              >
+                <ChevronDownIcon aria-hidden className="size-(--am-look-bottom-sheet-close-size,var(--am-density-icon-lg))" />
+              </Button>
+            )}
           </div>
         </div>
         {children && (
-          <div className="flex min-h-0 flex-1 flex-col gap-stack-gap overflow-x-hidden overflow-y-auto overscroll-contain px-(--am-mobile-margin-compact)">
+          <div className="-my-hairline-width flex min-h-0 flex-1 flex-col gap-stack-gap overflow-x-hidden overflow-y-auto overscroll-contain px-(--am-mobile-margin-compact) py-hairline-width">
             {children}
           </div>
         )}

@@ -1,6 +1,6 @@
 # BottomSheet
 
-A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A drag down, a tap beside it, Escape or its own action closes it. It is as tall as its content; with two `detents` it rests at either, and a drag or a tap on the handle moves between them. With `modal={false}` the screen behind stays undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`, one at a time; `Sheet` is the web's side panel.
+A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. A drag down, a tap beside it, Escape or its own action closes it. It is as tall as its content; with two `detents` it rests at either, and a drag or a tap on the handle moves between them. With `modal={false}` the screen behind stays undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`, one at a time; `Sheet` is the web's side panel. `head` puts the tabs of the sheet, or the thing it is about, in place of the title, and `closeButton` a button that closes it in place of the handle.
 
 ## Props
 
@@ -11,10 +11,12 @@ A panel that rises from the bottom over the screen, for a choice or a short task
 | `open` (required) | `boolean` |  |  |
 | `modal` | `boolean` | `true` |  |
 | `handle` | `boolean` | `true` | The bar at the top that says the sheet can be dragged; without it the sheet stays put until answered. |
+| `closeButton` | `string` |  | The name of a button at the end of the top that closes the sheet, which then has no handle and can still be dragged. |
 | `detents` | `readonly SheetDetent[]` |  | The heights it rests at, the first one when it opens. |
 | `resizeLabel` | `string` |  | The name of the handle of a sheet with two detents, for assistive technology. |
 | `title` (required) | `ReactNode` |  |  |
 | `description` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `head` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  | What stands at the top; the title and the description are then read by assistive technology alone. |
 | `closeLabel` (required) | `string` |  | The name of the area beside the sheet, which closes it, for assistive technology. |
 | `onClose` (required) | `() => void` |  |  |
 | `children` | `React.ReactNode` |  |  |
@@ -28,6 +30,7 @@ A panel that rises from the bottom over the screen, for a choice or a short task
 
 - **Open**: A choice over the screen it belongs to.
 - **Two Heights**: A long list opens at half of the screen; drag or tap its handle for all of it.
+- **With AHead**: Its own head and a button that closes it, in place of the title and the handle.
 
 ## In a design
 

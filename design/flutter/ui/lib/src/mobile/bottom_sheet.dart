@@ -217,12 +217,17 @@ class _BottomSheetState extends State<BottomSheet> {
     );
   }
 
-  void _close() {
+  Future<void> _close() async {
     final close = widget.onClose;
     if (close != null) {
       close();
-    } else {
-      Navigator.maybePop(context);
+      await WidgetsBinding.instance.endOfFrame;
+    } else if (await Navigator.maybePop(context)) {
+      return;
+    }
+    // it was not let go, so it returns from where the finger left it
+    if (mounted && _moved != 0) {
+      setState(() => _moved = 0);
     }
   }
 
@@ -242,17 +247,22 @@ class _BottomSheetState extends State<BottomSheet> {
     final down = velocity > _flick || _moved > height / 4;
     final up = velocity < -_flick || _moved < 0;
     final far = velocity > 2 * _flick || _moved > height / 2;
+    final smaller = _resizable && down && !far && _detent == SheetDetent.large;
+    final leaves = down && !(_resizable && up) && !smaller;
     setState(() {
       _dragging = false;
-      _moved = 0;
+      if (!leaves) {
+        _moved = 0;
+      }
       if (_resizable && up) {
         _detent = SheetDetent.large;
-      } else if (_resizable && down && !far && _detent == SheetDetent.large) {
+      } else if (smaller) {
         _detent = SheetDetent.medium;
-      } else if (down) {
-        _close();
       }
     });
+    if (leaves) {
+      _close();
+    }
   }
 
   bool _onScroll(ScrollNotification n) {

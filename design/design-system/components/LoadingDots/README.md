@@ -1,6 +1,6 @@
 # LoadingDots
 
-Three dots that pulse in turn while something is on its way; `label` is read out in their place.
+Three dots that pulse in turn while something is on its way, or with `bounce` grow and shrink in turn; `label` is read out in their place.
 
 ## Props
 
@@ -9,11 +9,13 @@ Three dots that pulse in turn while something is on its way; `label` is read out
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` (required) | `string` |  |  |
+| `bounce` | `boolean` | `false` |  |
 | `className` | `string` |  |  |
 
 ## Preview
 
 - **In ALine**
+- **Bounce**: The dots grow and shrink in turn.
 
 ## In a design
 

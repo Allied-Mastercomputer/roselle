@@ -49,3 +49,12 @@ export const LongTitle: StoryObj = {
     </div>
   ),
 };
+
+/** The title at the left of the bar. */
+export const AtTheStart: StoryObj = {
+  render: () => (
+    <div data-layer="mobile">
+      <ScreenHeader start title="Library" actions={<Button variant="ghost">Edit</Button>} />
+    </div>
+  ),
+};

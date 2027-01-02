@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { focusRing } from "../shared/styles";
+import { focusRing, navLabel, navLabelOn } from "../shared/styles";
 
 /** One place of the bottom navigation. */
 export interface BottomNavItem {
@@ -29,7 +29,7 @@ export function BottomNav({
     <nav
       data-slot="bottom-nav"
       aria-label={label}
-      className="flex shrink-0 border-t border-line-subtle bg-surface-ground pb-[var(--safe-area-bottom,env(safe-area-inset-bottom))]"
+      className="relative flex shrink-0 border-t-(length:--am-look-bottom-nav-line-width,var(--am-border-width-default)) border-solid border-(--am-look-bottom-nav-line,var(--am-color-line-subtle)) bg-(--am-look-bottom-nav-ground,var(--am-color-surface-ground)) pb-[var(--safe-area-bottom,env(safe-area-inset-bottom))] shadow-(--am-look-bottom-nav-shadow,0_0_transparent)"
     >
       {items.map((item) => (
         <button
@@ -39,9 +39,9 @@ export function BottomNav({
           onClick={() => {
             onValueChange(item.value);
           }}
-          className={`group/place flex h-(--am-mobile-bar-bottom) min-w-0 flex-1 flex-col items-center justify-center gap-hairline-width text-label-12 text-text-secondary transition-colors ease-fade aria-[current=page]:text-label-12-strong aria-[current=page]:text-text-primary active:text-text-primary [&_svg]:size-(--am-mobile-bar-icon) ${focusRing} focus-visible:-outline-offset-2`}
+          className={`group/place flex h-(--am-look-bottom-nav-height,var(--am-mobile-bar-bottom)) min-w-0 flex-1 flex-col items-center justify-center gap-hairline-width text-(color:--am-look-bottom-nav-text,var(--am-color-text-secondary)) transition-colors ease-fade aria-[current=page]:text-(color:--am-look-bottom-nav-text-on,var(--am-color-text-primary)) active:text-(color:--am-look-bottom-nav-text-on,var(--am-color-text-primary)) [&_svg]:size-(--am-look-bottom-nav-icon,var(--am-mobile-bar-icon)) ${navLabel} ${navLabelOn} ${focusRing} focus-visible:-outline-offset-2`}
         >
-          <span className="relative flex h-(--am-mobile-bar-indicator-height) w-(--am-mobile-bar-indicator-width) items-center justify-center rounded-pill transition-colors ease-fade group-active/place:bg-surface-active group-aria-[current=page]/place:bg-surface-active">
+          <span className="relative flex h-(--am-mobile-bar-indicator-height) w-(--am-mobile-bar-indicator-width) items-center justify-center rounded-pill transition-colors ease-fade group-active/place:bg-(--am-look-bottom-nav-indicator,var(--am-color-surface-active)) group-aria-[current=page]/place:bg-(--am-look-bottom-nav-indicator,var(--am-color-surface-active))">
             {item.value === value ? (item.chosenIcon ?? item.icon) : item.icon}
             {item.count !== undefined && item.count > 0 && (
               <span className="absolute top-0 right-inset rounded-pill bg-status-warning-fg px-inset-tight text-label-12-strong text-text-inverse">

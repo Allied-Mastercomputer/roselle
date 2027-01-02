@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@allied/ui/tabs";
+import { useState } from "react";
+import { TabPanels, Tabs, TabsContent, TabsList, TabsTrigger } from "@allied/ui/tabs";
 
 const meta: Meta = { title: "Shared/Tabs", component: Tabs };
 export default meta;
@@ -57,3 +58,26 @@ export const OnMobile: StoryObj = {
     </div>
   ),
 };
+
+const lists = ["history", "marked"];
+
+function Lists() {
+  const [list, setList] = useState("history");
+  return (
+    <div data-layer="mobile" className="max-w-dialog-narrow">
+      <Tabs value={list} onValueChange={setList}>
+        <TabsList hug inset>
+          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="marked">Marked</TabsTrigger>
+        </TabsList>
+        <TabPanels value={list} values={lists}>
+          <p>What was read last.</p>
+          <p>What was marked.</p>
+        </TabPanels>
+      </Tabs>
+    </div>
+  );
+}
+
+/** On a phone: tabs as wide as their words, over panels that slide. */
+export const SlidingPanels: StoryObj = { render: () => <Lists /> };

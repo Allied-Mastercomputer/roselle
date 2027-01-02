@@ -490,6 +490,25 @@
   --spacing-18: var(--am-primitive-space-72);
 }
 
+@theme {
+  --animate-shine: am-shine 1500ms linear infinite;
+  --animate-swell: am-swell 1400ms ease-in-out infinite backwards;
+  @keyframes am-shine {
+    to {
+      transform: translateX(200%);
+    }
+  }
+  @keyframes am-swell {
+    0%,
+    100% {
+      transform: scale(0);
+    }
+    50% {
+      transform: scale(1);
+    }
+  }
+}
+
 @utility am-material-glass-low {
   background-color: var(--am-glass-low-fill);
   border: var(--am-border-width-default) solid var(--am-glass-low-border);

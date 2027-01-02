@@ -168,9 +168,22 @@ void main() {
     final up = tester.getTopLeft(find.text('inside')).dy;
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.text('inside')).dy, up);
-    await tester.drag(find.text('Page'), const Offset(0, 300));
-    await tester.pumpAndSettle();
-    expect(find.text('inside'), findsNothing);
+    final finger = await tester.startGesture(
+      tester.getCenter(find.text('Page')),
+    );
+    for (var i = 0; i < 6; i++) {
+      await finger.moveBy(const Offset(0, 20));
+      await tester.pump();
+    }
+    var last = tester.getTopLeft(find.text('inside')).dy;
+    await finger.up();
+    await tester.pump();
+    while (find.text('inside').evaluate().isNotEmpty) {
+      final now = tester.getTopLeft(find.text('inside')).dy;
+      expect(now, greaterThanOrEqualTo(last), reason: 'it only goes down');
+      last = now;
+      await tester.pump(const Duration(milliseconds: 16));
+    }
   });
 
   testWidgets('pictures turn by themselves and rest under a finger', (

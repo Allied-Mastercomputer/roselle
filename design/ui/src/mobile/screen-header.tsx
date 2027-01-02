@@ -2,11 +2,12 @@ import { ArrowLeftIcon, XIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
+import { screenTitle } from "../shared/styles";
 
 /**
  * The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A
  * screen opened over another closes (`leave="close"`); one further in goes back. `large` sets the title big at the left,
- * for the first screen of a tab; it shrinks into the bar once the body scrolls.
+ * for the first screen of a tab; it shrinks into the bar once the body scrolls. `start` keeps it in the bar, at the left.
  */
 export function ScreenHeader({
   title,
@@ -16,6 +17,7 @@ export function ScreenHeader({
   onLeave,
   actions,
   large = false,
+  start = false,
 }: {
   readonly title: ReactNode;
   readonly detail?: ReactNode;
@@ -26,6 +28,8 @@ export function ScreenHeader({
   readonly onLeave?: () => void;
   readonly actions?: ReactNode;
   readonly large?: boolean;
+  /** Sets the title at the left of the bar and not in its middle. */
+  readonly start?: boolean;
 }) {
   const Title = large ? "p" : "h1";
   const Icon = leave === "close" ? XIcon : ArrowLeftIcon;
@@ -33,23 +37,26 @@ export function ScreenHeader({
   return (
     <header
       data-slot="screen-header"
-      className="flex shrink-0 flex-col border-b border-transparent transition-colors ease-fade group-data-[scrolled]/screen:border-line-subtle"
+      className="flex shrink-0 flex-col border-b border-transparent bg-(--am-look-screen-header-ground,transparent) transition-colors ease-fade group-data-[scrolled]/screen:border-line-subtle"
     >
       <div
         className={cn(
-          "grid min-h-(--am-mobile-bar-top) grid-cols-[minmax(var(--am-mobile-touch-target),1fr)_minmax(0,auto)_minmax(var(--am-mobile-touch-target),1fr)] items-center px-inset-tight",
+          "grid min-h-(--am-mobile-bar-top) items-center px-inset-tight",
+          start
+            ? "grid-cols-[auto_minmax(0,1fr)_auto]"
+            : "grid-cols-[minmax(var(--am-mobile-touch-target),1fr)_minmax(0,auto)_minmax(var(--am-mobile-touch-target),1fr)]",
           large && !onLeave && !actions && "hidden group-data-[scrolled]/screen:grid",
         )}
       >
         <div className="flex justify-start">
           {onLeave && (
-            <Button variant="ghost" size="icon" aria-label={leaveLabel} onClick={onLeave} className="text-text-primary">
+            <Button variant="ghost" size="icon" aria-label={leaveLabel} onClick={onLeave} className="text-(--am-look-screen-header-icon,var(--am-color-text-primary))">
               <Icon aria-hidden className="size-(--am-mobile-bar-icon)" />
             </Button>
           )}
         </div>
-        <div className={cn("flex min-w-0 flex-col items-center text-center", swap)}>
-          <Title className="max-w-full truncate text-heading-16">{title}</Title>
+        <div className={cn("flex min-w-0 flex-col", start ? "items-start text-left" : "items-center text-center", start && !onLeave && "pl-inset-wide", swap)}>
+          <Title className={cn("max-w-full truncate", screenTitle)}>{title}</Title>
           {detail && <p className="max-w-full truncate text-copy-14 text-text-secondary">{detail}</p>}
         </div>
         <div className="col-start-3 flex justify-end">{actions}</div>

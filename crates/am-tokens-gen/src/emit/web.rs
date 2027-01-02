@@ -219,6 +219,29 @@ pub fn tokens_css(contexts: &Contexts) -> String {
     out
 }
 
+/// The movements that go on for as long as something loads: a light that runs over a block, and a dot that grows from
+/// nothing and shrinks again.
+const LOOPS: &str = "
+@theme {
+  --animate-shine: am-shine 1500ms linear infinite;
+  --animate-swell: am-swell 1400ms ease-in-out infinite backwards;
+  @keyframes am-shine {
+    to {
+      transform: translateX(200%);
+    }
+  }
+  @keyframes am-swell {
+    0%,
+    100% {
+      transform: scale(0);
+    }
+    50% {
+      transform: scale(1);
+    }
+  }
+}
+";
+
 /// `theme.css`: the shadcn variables over Allied semantics, and Tailwind's `@theme inline` over the semantic and
 /// component tokens and the space scale (the other primitives never become utilities).
 #[must_use]
@@ -286,6 +309,7 @@ pub fn theme_css(contexts: &Contexts) -> String {
         }
     }
     block(&mut out, "", "@theme inline", &theme);
+    out.push_str(LOOPS);
     for level in glass_levels(set) {
         let _ = write!(out, "\n@utility {} {{\n{}}}\n", glass_class(&level), glass_rules(&level, "  "));
     }

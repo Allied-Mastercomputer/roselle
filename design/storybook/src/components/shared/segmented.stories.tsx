@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { BookOpenIcon, ListIcon } from "@allied/ui/icons";
 import { Segmented } from "@allied/ui/segmented";
 
 const meta: Meta = { title: "Shared/Segmented", component: Segmented };
@@ -35,3 +36,22 @@ export const OnMobile: StoryObj = {
     </div>
   ),
 };
+
+function Ways() {
+  const [way, setWay] = useState<"pages" | "scroll">("scroll");
+  return (
+    <Segmented
+      label="Way to read"
+      labels
+      value={way}
+      onValueChange={setWay}
+      options={[
+        { value: "pages", label: "Pages", icon: <BookOpenIcon /> },
+        { value: "scroll", label: "Scroll", icon: <ListIcon /> },
+      ]}
+    />
+  );
+}
+
+/** Each icon with its label. */
+export const IconsAndLabels: StoryObj = { render: () => <Ways /> };

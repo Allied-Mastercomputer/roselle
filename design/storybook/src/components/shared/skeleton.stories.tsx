@@ -13,3 +13,6 @@ export const Card: StoryObj = {
     </div>
   ),
 };
+
+/** A light runs over it. */
+export const Shine: StoryObj = { render: () => <Skeleton shine className="h-control-height w-full" /> };

@@ -6,6 +6,8 @@ import { DeviceFrame } from "@allied/ui/mobile/device-frame";
 import { ListRow } from "@allied/ui/mobile/list-row";
 import { Screen } from "@allied/ui/mobile/screen";
 import { ScreenHeader } from "@allied/ui/mobile/screen-header";
+import { Slider } from "@allied/ui/slider";
+import { Tabs, TabsList, TabsTrigger } from "@allied/ui/tabs";
 
 const meta: Meta = { title: "Mobile/BottomSheet", component: BottomSheet };
 export default meta;
@@ -46,6 +48,37 @@ export const TwoHeights: StoryObj = {
                 <ChoiceRow key={shelf} value={shelf} title={shelf} />
               ))}
             </ChoiceList>
+          </BottomSheet>
+        }
+      />
+    </DeviceFrame>
+  ),
+};
+
+/** Its own head and a button that closes it, in place of the title and the handle. */
+export const WithAHead: StoryObj = {
+  render: () => (
+    <DeviceFrame>
+      <Screen
+        label="Chapter"
+        top={<ScreenHeader title="Chapter" />}
+        overlay={
+          <BottomSheet
+            open
+            title="Reading"
+            closeButton="Close the menu"
+            closeLabel="Close"
+            onClose={() => undefined}
+            head={
+              <Tabs defaultValue="settings">
+                <TabsList hug inset>
+                  <TabsTrigger value="about">About</TabsTrigger>
+                  <TabsTrigger value="settings">Settings</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            }
+          >
+            <Slider aria-label="Text size" defaultValue={[30]} />
           </BottomSheet>
         }
       />

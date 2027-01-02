@@ -126,6 +126,8 @@ export const cards = {
   Banner: { height: 240 },
   BottomNav: { height: 120 },
   BottomSheet: { height: 900 },
+  Carousel: { height: 280 },
+  FloatingBar: { height: 900 },
   ConfirmSheet: { height: 900 },
   DeviceFrame: { height: 900 },
   FilterChip: { height: 96 },

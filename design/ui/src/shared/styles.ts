@@ -56,3 +56,26 @@ export const modalFrame =
 /** A modal window's action bar: a sunken strip along its bottom edge. */
 export const modalFooter =
   "-mx-card-padding -mb-card-padding flex flex-col-reverse gap-row-gap border-t border-line-subtle bg-surface-sunken px-card-padding py-panel-padding sm:flex-row sm:justify-end";
+
+// Text styles a theme may set for one component alone: each part of the style, and after it the style every other theme has.
+
+/** The name of a place of the bottom navigation that is not shown. */
+export const navLabel = "[font-family:var(--am-look-bottom-nav-label-font-family,inherit)] [font-size:var(--am-look-bottom-nav-label-font-size,var(--am-typography-label-12-font-size))] [font-weight:var(--am-look-bottom-nav-label-font-weight,var(--am-typography-label-12-font-weight))] [line-height:var(--am-look-bottom-nav-label-line-height,var(--am-typography-label-12-line-height))] [letter-spacing:var(--am-look-bottom-nav-label-letter-spacing,var(--am-typography-label-12-letter-spacing))]";
+
+/** The name of the place shown. */
+export const navLabelOn = "aria-[current=page]:[font-family:var(--am-look-bottom-nav-label-on-font-family,inherit)] aria-[current=page]:[font-size:var(--am-look-bottom-nav-label-on-font-size,var(--am-typography-label-12-strong-font-size))] aria-[current=page]:[font-weight:var(--am-look-bottom-nav-label-on-font-weight,var(--am-typography-label-12-strong-font-weight))] aria-[current=page]:[line-height:var(--am-look-bottom-nav-label-on-line-height,var(--am-typography-label-12-strong-line-height))] aria-[current=page]:[letter-spacing:var(--am-look-bottom-nav-label-on-letter-spacing,var(--am-typography-label-12-strong-letter-spacing))]";
+
+/** The words of a part of a choice. */
+export const segmentedLabel = "[font-family:var(--am-look-segmented-label-font-family,inherit)] [font-size:var(--am-look-segmented-label-font-size,var(--am-typography-label-13-font-size))] [font-weight:var(--am-look-segmented-label-font-weight,var(--am-typography-label-13-font-weight))] [line-height:var(--am-look-segmented-label-line-height,var(--am-typography-label-13-line-height))] [letter-spacing:var(--am-look-segmented-label-letter-spacing,var(--am-typography-label-13-letter-spacing))]";
+
+/** The words of a tab along a line that is not chosen. */
+export const tabLabel = "group-data-[variant=line]/tabs-list:[font-family:var(--am-look-tabs-label-font-family,inherit)] group-data-[variant=line]/tabs-list:[font-size:var(--am-look-tabs-label-font-size,var(--am-typography-copy-14-font-size))] group-data-[variant=line]/tabs-list:[font-weight:var(--am-look-tabs-label-font-weight,var(--am-typography-copy-14-font-weight))] group-data-[variant=line]/tabs-list:[line-height:var(--am-look-tabs-label-line-height,var(--am-typography-copy-14-line-height))] group-data-[variant=line]/tabs-list:[letter-spacing:var(--am-look-tabs-label-letter-spacing,var(--am-typography-copy-14-letter-spacing))]";
+
+/** The words of the chosen tab along a line. */
+export const tabLabelOn = "group-data-[variant=line]/tabs-list:data-[state=active]:[font-family:var(--am-look-tabs-label-on-font-family,inherit)] group-data-[variant=line]/tabs-list:data-[state=active]:[font-size:var(--am-look-tabs-label-on-font-size,var(--am-typography-copy-14-font-size))] group-data-[variant=line]/tabs-list:data-[state=active]:[font-weight:var(--am-look-tabs-label-on-font-weight,var(--am-typography-copy-14-font-weight))] group-data-[variant=line]/tabs-list:data-[state=active]:[line-height:var(--am-look-tabs-label-on-line-height,var(--am-typography-copy-14-line-height))] group-data-[variant=line]/tabs-list:data-[state=active]:[letter-spacing:var(--am-look-tabs-label-on-letter-spacing,var(--am-typography-copy-14-letter-spacing))]";
+
+/** The main line of a row. */
+export const rowTitle = "[font-family:var(--am-look-list-row-title-font-family,inherit)] [font-size:var(--am-look-list-row-title-font-size,var(--am-typography-body-font-size))] [font-weight:var(--am-look-list-row-title-font-weight,var(--am-typography-body-font-weight))] [line-height:var(--am-look-list-row-title-line-height,var(--am-typography-body-line-height))] [letter-spacing:var(--am-look-list-row-title-letter-spacing,var(--am-typography-body-letter-spacing))]";
+
+/** The title in the bar of a screen. */
+export const screenTitle = "[font-family:var(--am-look-screen-header-title-font-family,inherit)] [font-size:var(--am-look-screen-header-title-font-size,var(--am-typography-heading-16-font-size))] [font-weight:var(--am-look-screen-header-title-font-weight,var(--am-typography-heading-16-font-weight))] [line-height:var(--am-look-screen-header-title-line-height,var(--am-typography-heading-16-line-height))] [letter-spacing:var(--am-look-screen-header-title-letter-spacing,var(--am-typography-heading-16-letter-spacing))]";

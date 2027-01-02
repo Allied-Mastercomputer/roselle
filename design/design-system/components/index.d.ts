@@ -818,32 +818,6 @@ export interface StepRowProps {
 }
 export declare function StepRow(props: StepRowProps): React.JSX.Element;
 
-// swatch-picker
-
-/**
- * One colour to pick.
- */
-export declare const Swatch: any;
-
-/**
- * One colour of a few, each a round dot, with a ring around the picked one.
- */
-export interface SwatchPickerProps {
-  /**
-   * What the colour is for, for assistive technology.
-   */
-  label: string;
-  swatches: readonly Swatch[];
-  value: string;
-  onValueChange: (value: string) => void;
-  /**
-   * @default false
-   */
-  disabled?: boolean;
-  className?: string;
-}
-export declare function SwatchPicker(props: SwatchPickerProps): React.JSX.Element;
-
 // timeline
 
 /**
@@ -1316,7 +1290,8 @@ export declare const SheetDetent: any;
  * drag down, a tap beside it, Escape or its own action closes it. It is as tall as its content; with two `detents` it
  * rests at either, and a drag or a tap on the handle moves between them. With `modal={false}` the screen behind stays
  * undimmed and in use, for a note about what it shows. It lives in the `overlay` of its `Screen`, one at a time;
- * `Sheet` is the web's side panel.
+ * `Sheet` is the web's side panel. `head` puts the tabs of the sheet, or the thing it is about, in place of the title, and
+ * `closeButton` a button that closes it in place of the handle.
  */
 export interface BottomSheetProps {
   open: boolean;
@@ -1330,6 +1305,10 @@ export interface BottomSheetProps {
    */
   handle?: boolean;
   /**
+   * The name of a button at the end of the top that closes the sheet, which then has no handle and can still be dragged.
+   */
+  closeButton?: string;
+  /**
    * The heights it rests at, the first one when it opens.
    */
   detents?: readonly SheetDetent[];
@@ -1339,6 +1318,10 @@ export interface BottomSheetProps {
   resizeLabel?: string;
   title: ReactNode;
   description?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * What stands at the top; the title and the description are then read by assistive technology alone.
+   */
+  head?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   /**
    * The name of the area beside the sheet, which closes it, for assistive technology.
    */
@@ -1351,6 +1334,35 @@ export interface BottomSheetProps {
   actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
 }
 export declare function BottomSheet(props: BottomSheetProps): React.JSX.Element;
+
+// carousel
+
+/**
+ * Pictures in one place that give way to each other by themselves, with a mark for each under them. They follow a finger, and
+ * rest while a pointer or the focus is on them and when the system is set to less motion.
+ */
+export interface CarouselProps {
+  /**
+   * What the pictures are, for assistive technology.
+   */
+  label: string;
+  /**
+   * The width of a picture in heights.
+   */
+  aspectRatio: number;
+  /**
+   * How long each one stays, in milliseconds; 0 leaves the turning to the finger.
+   * @default 5000
+   */
+  every?: number;
+  /**
+   * Which one it is, in words, for assistive technology.
+   * @default (shown, count) => `${String(shown)} / ${String(count)}`
+   */
+  place?: (shown: number, count: number) => string;
+  children: React.ReactNode;
+}
+export declare function Carousel(props: CarouselProps): React.JSX.Element;
 
 // check-row
 
@@ -1476,6 +1488,21 @@ export interface FilterChipsProps {
   children: React.ReactNode;
 }
 export declare function FilterChips(props: FilterChipsProps): React.JSX.Element;
+
+// floating-bar
+
+/**
+ * A bar that floats over the end of a screen's body, for the one act the screen is for: what it is about and its buttons. It
+ * is the `floating` part of a `Screen`, and grows in its place when it appears; with `turns` it turns level meanwhile.
+ */
+export interface FloatingBarProps {
+  /**
+   * @default false
+   */
+  turns?: boolean;
+  children: React.ReactNode;
+}
+export declare function FloatingBar(props: FloatingBarProps): React.JSX.Element;
 
 // list-row
 
@@ -1603,7 +1630,7 @@ export declare function RowActions(props: RowActionsProps): React.JSX.Element;
 /**
  * The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A
  * screen opened over another closes (`leave="close"`); one further in goes back. `large` sets the title big at the left,
- * for the first screen of a tab; it shrinks into the bar once the body scrolls.
+ * for the first screen of a tab; it shrinks into the bar once the body scrolls. `start` keeps it in the bar, at the left.
  */
 export interface ScreenHeaderProps {
   title: ReactNode;
@@ -1625,6 +1652,11 @@ export interface ScreenHeaderProps {
    * @default false
    */
   large?: boolean;
+  /**
+   * Sets the title at the left of the bar and not in its middle.
+   * @default false
+   */
+  start?: boolean;
 }
 export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Element;
 
@@ -1633,7 +1665,7 @@ export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Elemen
 /**
  * One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`).
  * It sets the mobile layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in
- * `overlay`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar
+ * `overlay`, and a `FloatingBar` over the end of the body in `floating`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar
  * draws its edge once the body scrolls under it.
  */
 export interface ScreenProps {
@@ -1644,6 +1676,7 @@ export interface ScreenProps {
   top?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   bottom?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   overlay?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  floating?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   children?: React.ReactNode;
   /**
    * Classes of the scrolling body.
@@ -1702,7 +1735,7 @@ export declare const rowGroup: "flex flex-col overflow-hidden rounded-overlay bg
 /**
  * The holder of one row: a hairline over every row but the first, starting where the row's text starts.
  */
-export declare const rowHolder: "relative [--rule-start:var(--am-mobile-margin-compact)] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-mobile-margin-compact)+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-mobile-margin-compact)+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
+export declare const rowHolder: "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
 
 /**
  * What a row that answers a tap adds: the pressed colour and the focus ring inside its edges.
@@ -2976,10 +3009,15 @@ export declare function Label(props: LabelProps): React.JSX.Element;
 // loading-dots
 
 /**
- * Three dots that pulse in turn while something is on its way; `label` is read out in their place.
+ * Three dots that pulse in turn while something is on its way, or with `bounce` grow and shrink in turn; `label` is read
+ * out in their place.
  */
 export interface LoadingDotsProps {
   label: string;
+  /**
+   * @default false
+   */
+  bounce?: boolean;
   className?: string;
 }
 export declare function LoadingDots(props: LoadingDotsProps): React.JSX.Element;
@@ -3299,7 +3337,7 @@ export interface SegmentedProps {
   label: string;
   value: Value;
   /**
-   * With an `icon` only that is seen, and the label is its tooltip and its name for screen readers.
+   * With an `icon` only that is seen, and the label is its tooltip and its name for screen readers, unless `labels`.
    */
   options: readonly { readonly value: Value; readonly label: ReactNode; readonly icon?: ReactNode; }[];
   onValueChange: (value: Value) => void;
@@ -3311,6 +3349,11 @@ export interface SegmentedProps {
    * @default false
    */
   fill?: boolean;
+  /**
+   * Shows the label after the icon.
+   * @default false
+   */
+  labels?: boolean;
   className?: string;
 }
 export declare function Segmented(props: SegmentedProps): React.JSX.Element;
@@ -3477,9 +3520,14 @@ export declare function ShowMore(props: ShowMoreProps): React.JSX.Element;
 // skeleton
 
 /**
- * A pulsing block standing in for content that is loading.
+ * A pulsing block standing in for content that is loading; with `shine` a light runs over it instead.
  */
-export interface SkeletonProps extends React.ComponentPropsWithRef<"div"> {}
+export interface SkeletonProps extends React.ComponentPropsWithRef<"div"> {
+  /**
+   * @default false
+   */
+  shine?: boolean;
+}
 export declare function Skeleton(props: SkeletonProps): React.JSX.Element;
 
 // slider
@@ -3647,6 +3695,77 @@ export declare const modalFrame: "fixed inset-x-padding-x inset-y-0 z-50 m-auto 
  */
 export declare const modalFooter: "-mx-card-padding -mb-card-padding flex flex-col-reverse gap-row-gap border-t border-line-subtle bg-surface-sunken px-card-padding py-panel-padding sm:flex-row sm:justify-end";
 
+/**
+ * The name of a place of the bottom navigation that is not shown.
+ */
+export declare const navLabel: "[font-family:var(--am-look-bottom-nav-label-font-family,inherit)] [font-size:var(--am-look-bottom-nav-label-font-size,var(--am-typography-label-12-font-size))] [font-weight:var(--am-look-bottom-nav-label-font-weight,var(--am-typography-label-12-font-weight))] [line-height:var(--am-look-bottom-nav-label-line-height,var(--am-typography-label-12-line-height))] [letter-spacing:var(--am-look-bottom-nav-label-letter-spacing,var(--am-typography-label-12-letter-spacing))]";
+
+/**
+ * The name of the place shown.
+ */
+export declare const navLabelOn: "aria-[current=page]:[font-family:var(--am-look-bottom-nav-label-on-font-family,inherit)] aria-[current=page]:[font-size:var(--am-look-bottom-nav-label-on-font-size,var(--am-typography-label-12-strong-font-size))] aria-[current=page]:[font-weight:var(--am-look-bottom-nav-label-on-font-weight,var(--am-typography-label-12-strong-font-weight))] aria-[current=page]:[line-height:var(--am-look-bottom-nav-label-on-line-height,var(--am-typography-label-12-strong-line-height))] aria-[current=page]:[letter-spacing:var(--am-look-bottom-nav-label-on-letter-spacing,var(--am-typography-label-12-strong-letter-spacing))]";
+
+/**
+ * The words of a part of a choice.
+ */
+export declare const segmentedLabel: "[font-family:var(--am-look-segmented-label-font-family,inherit)] [font-size:var(--am-look-segmented-label-font-size,var(--am-typography-label-13-font-size))] [font-weight:var(--am-look-segmented-label-font-weight,var(--am-typography-label-13-font-weight))] [line-height:var(--am-look-segmented-label-line-height,var(--am-typography-label-13-line-height))] [letter-spacing:var(--am-look-segmented-label-letter-spacing,var(--am-typography-label-13-letter-spacing))]";
+
+/**
+ * The words of a tab along a line that is not chosen.
+ */
+export declare const tabLabel: "group-data-[variant=line]/tabs-list:[font-family:var(--am-look-tabs-label-font-family,inherit)] group-data-[variant=line]/tabs-list:[font-size:var(--am-look-tabs-label-font-size,var(--am-typography-copy-14-font-size))] group-data-[variant=line]/tabs-list:[font-weight:var(--am-look-tabs-label-font-weight,var(--am-typography-copy-14-font-weight))] group-data-[variant=line]/tabs-list:[line-height:var(--am-look-tabs-label-line-height,var(--am-typography-copy-14-line-height))] group-data-[variant=line]/tabs-list:[letter-spacing:var(--am-look-tabs-label-letter-spacing,var(--am-typography-copy-14-letter-spacing))]";
+
+/**
+ * The words of the chosen tab along a line.
+ */
+export declare const tabLabelOn: "group-data-[variant=line]/tabs-list:data-[state=active]:[font-family:var(--am-look-tabs-label-on-font-family,inherit)] group-data-[variant=line]/tabs-list:data-[state=active]:[font-size:var(--am-look-tabs-label-on-font-size,var(--am-typography-copy-14-font-size))] group-data-[variant=line]/tabs-list:data-[state=active]:[font-weight:var(--am-look-tabs-label-on-font-weight,var(--am-typography-copy-14-font-weight))] group-data-[variant=line]/tabs-list:data-[state=active]:[line-height:var(--am-look-tabs-label-on-line-height,var(--am-typography-copy-14-line-height))] group-data-[variant=line]/tabs-list:data-[state=active]:[letter-spacing:var(--am-look-tabs-label-on-letter-spacing,var(--am-typography-copy-14-letter-spacing))]";
+
+/**
+ * The main line of a row.
+ */
+export declare const rowTitle: "[font-family:var(--am-look-list-row-title-font-family,inherit)] [font-size:var(--am-look-list-row-title-font-size,var(--am-typography-body-font-size))] [font-weight:var(--am-look-list-row-title-font-weight,var(--am-typography-body-font-weight))] [line-height:var(--am-look-list-row-title-line-height,var(--am-typography-body-line-height))] [letter-spacing:var(--am-look-list-row-title-letter-spacing,var(--am-typography-body-letter-spacing))]";
+
+/**
+ * The title in the bar of a screen.
+ */
+export declare const screenTitle: "[font-family:var(--am-look-screen-header-title-font-family,inherit)] [font-size:var(--am-look-screen-header-title-font-size,var(--am-typography-heading-16-font-size))] [font-weight:var(--am-look-screen-header-title-font-weight,var(--am-typography-heading-16-font-weight))] [line-height:var(--am-look-screen-header-title-line-height,var(--am-typography-heading-16-line-height))] [letter-spacing:var(--am-look-screen-header-title-letter-spacing,var(--am-typography-heading-16-letter-spacing))]";
+
+// swatch-picker
+
+/**
+ * One colour to pick.
+ */
+export declare const Swatch: any;
+
+/**
+ * One colour of a few, each a round dot, with a ring around the picked one.
+ */
+export interface SwatchPickerProps {
+  /**
+   * What the colour is for, for assistive technology.
+   */
+  label: string;
+  swatches: readonly Swatch[];
+  value: string;
+  onValueChange: (value: string) => void;
+  /**
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Draws a check on the picked one.
+   * @default false
+   */
+  check?: boolean;
+  /**
+   * Spreads the dots evenly over the width, in one row.
+   * @default false
+   */
+  fill?: boolean;
+  className?: string;
+}
+export declare function SwatchPicker(props: SwatchPickerProps): React.JSX.Element;
+
 // switch
 
 /**
@@ -3700,7 +3819,8 @@ export declare function Tabs(props: TabsProps): React.JSX.Element;
 /**
  * The row of tabs: `line` underlines the chosen tab along a hairline (page sections), `segmented` raises it inside a
  * sunken track (a view switch in a toolbar). On a phone the tabs share the width, and a line of more than fit
- * scrolls sideways.
+ * scrolls sideways. There `hug` keeps each tab as wide as its words, from the left, and `inset` the line under the
+ * chosen one.
  */
 export interface TabsListProps extends React.ComponentPropsWithRef<"div"> {
   loop?: boolean;
@@ -3709,6 +3829,16 @@ export interface TabsListProps extends React.ComponentPropsWithRef<"div"> {
    * @default "line"
    */
   variant?: "line" | "segmented";
+  /**
+   * On a phone, each tab is as wide as its words, from the left of the row.
+   * @default false
+   */
+  hug?: boolean;
+  /**
+   * On a phone, the line under the chosen tab is as wide as its words and not as the tab.
+   * @default false
+   */
+  inset?: boolean;
 }
 export declare function TabsList(props: TabsListProps): React.JSX.Element;
 
@@ -3734,6 +3864,18 @@ export interface TabsContentProps extends React.ComponentPropsWithRef<"div"> {
   asChild?: boolean;
 }
 export declare function TabsContent(props: TabsContentProps): React.JSX.Element;
+
+/**
+ * The panels under the tabs `values`, in the same order, side by side: they slide to the one of `value`. `TabsContent` shows
+ * one at a time without a movement.
+ */
+export interface TabPanelsProps {
+  value: string;
+  values: readonly string[];
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function TabPanels(props: TabPanelsProps): React.JSX.Element;
 
 // terminal-output
 

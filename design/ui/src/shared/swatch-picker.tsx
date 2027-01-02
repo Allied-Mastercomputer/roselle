@@ -1,6 +1,7 @@
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
-import { cn } from "../shared/cn";
-import { focusRing } from "../shared/styles";
+import { cn } from "./cn";
+import { CheckIcon } from "./icons";
+import { focusRing } from "./styles";
 
 /** One colour to pick. */
 export interface Swatch {
@@ -18,6 +19,8 @@ export function SwatchPicker({
   value,
   onValueChange,
   disabled = false,
+  check = false,
+  fill = false,
   className,
 }: {
   /** What the colour is for, for assistive technology. */
@@ -26,6 +29,10 @@ export function SwatchPicker({
   readonly value: string;
   readonly onValueChange: (value: string) => void;
   readonly disabled?: boolean;
+  /** Draws a check on the picked one. */
+  readonly check?: boolean;
+  /** Spreads the dots evenly over the width, in one row. */
+  readonly fill?: boolean;
   readonly className?: string;
 }) {
   return (
@@ -36,7 +43,7 @@ export function SwatchPicker({
       value={value}
       onValueChange={onValueChange}
       disabled={disabled}
-      className={cn("inline-flex items-center gap-inline-gap group-data-[orientation=vertical]/toolbar:flex-col", className)}
+      className={cn("items-center", fill ? "flex w-full" : "inline-flex gap-inline-gap", "group-data-[orientation=vertical]/toolbar:flex-col", className)}
     >
       {swatches.map((swatch) => (
         <RadioGroupPrimitive.Item
@@ -46,14 +53,20 @@ export function SwatchPicker({
           title={swatch.label}
           className={cn(
             focusRing,
-            "group/swatch inline-flex size-control-sm shrink-0 items-center justify-center rounded-pill disabled:pointer-events-none disabled:opacity-disabled",
+            "group/swatch inline-flex h-control-sm items-center justify-center rounded-pill",
+            fill ? "min-w-0 flex-1" : "w-control-sm shrink-0",
+            "disabled:pointer-events-none disabled:opacity-disabled",
           )}
         >
           <span
             aria-hidden
             style={{ backgroundColor: swatch.colour }}
-            className="size-icon-lg rounded-pill border border-line-input outline-offset-2 outline-text-primary group-data-[state=checked]/swatch:outline-2"
-          />
+            className="flex size-(--am-look-swatch-dot,var(--am-density-icon-lg)) items-center justify-center rounded-pill border-(length:--am-look-swatch-ring-width,var(--am-border-width-default)) border-solid border-(--am-look-swatch-ring,var(--am-color-line-input)) outline-offset-(--am-look-swatch-ring-on-gap,2px) outline-(--am-look-swatch-ring-on,var(--am-color-text-primary)) group-data-[state=checked]/swatch:outline-(length:--am-look-swatch-ring-on-width,var(--am-border-width-focus)) group-data-[state=checked]/swatch:outline-solid"
+          >
+            {check && swatch.value === value && (
+              <CheckIcon className="size-(--am-look-swatch-mark-size,var(--am-density-icon)) shrink-0 text-(--am-look-swatch-mark,var(--am-color-text-primary))" />
+            )}
+          </span>
         </RadioGroupPrimitive.Item>
       ))}
     </RadioGroupPrimitive.Root>

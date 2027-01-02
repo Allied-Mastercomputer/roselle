@@ -4,7 +4,7 @@ import { cn } from "../shared/cn";
 /**
  * One phone screen: a top bar, a body that scrolls and what stays at the bottom (an `ActionBar` or the `BottomNav`).
  * It sets the mobile layer, so every component inside takes its phone size, and it holds an open `BottomSheet` in
- * `overlay`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar
+ * `overlay`, and a `FloatingBar` over the end of the body in `floating`. The bars keep clear of the system's own areas at the top and the bottom, and the top bar
  * draws its edge once the body scrolls under it.
  */
 export function Screen({
@@ -12,6 +12,7 @@ export function Screen({
   top,
   bottom,
   overlay,
+  floating,
   children,
   className,
 }: {
@@ -20,6 +21,7 @@ export function Screen({
   readonly top?: ReactNode;
   readonly bottom?: ReactNode;
   readonly overlay?: ReactNode;
+  readonly floating?: ReactNode;
   readonly children?: ReactNode;
   /** Classes of the scrolling body. */
   readonly className?: string;
@@ -42,6 +44,11 @@ export function Screen({
       >
         {children}
       </div>
+      {floating && (
+        <div className="relative z-1 h-0 shrink-0">
+          <div className="absolute inset-x-0 bottom-0">{floating}</div>
+        </div>
+      )}
       {bottom}
       {overlay}
     </section>

@@ -13,6 +13,8 @@ One colour of a few, each a round dot, with a ring around the picked one.
 | `value` (required) | `string` |  |  |
 | `onValueChange` (required) | `(value: string) => void` |  |  |
 | `disabled` | `boolean` | `false` |  |
+| `check` | `boolean` | `false` | Draws a check on the picked one. |
+| `fill` | `boolean` | `false` | Spreads the dots evenly over the width, in one row. |
 | `className` | `string` |  |  |
 
 ## Helpers
@@ -22,6 +24,7 @@ One colour of a few, each a round dot, with a ring around the picked one.
 ## Preview
 
 - **Colours**: The colours an app marks with; they are the app's own.
+- **Filling**: Spread over a row, with a check on the picked one.
 
 ## In a design
 

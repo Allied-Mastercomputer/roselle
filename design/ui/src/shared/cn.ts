@@ -41,6 +41,7 @@ export const themeScales = {
   ],
   ease: [
     "fade", "slide", "expand", "exit", "travel",
+    "mtc-chapter", "mtc-turn", "mtc-tab", "mtc-screen", "mtc-sheet-in", "mtc-sheet-out", "mtc-float",
   ],
 };
 
