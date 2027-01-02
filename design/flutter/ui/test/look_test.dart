@@ -536,6 +536,17 @@ void main() {
     expect(end('1.0.0'), end('light'));
     await tester.pumpWidget(host(list(aligned: false)));
     expect(end('1.0.0'), greaterThan(end('light')));
+    await tester.pumpWidget(
+      host(
+        _look(
+          const AlliedLook(listRow: AlliedListRowLook(gap: 16, gapEnd: 4)),
+          list(aligned: true),
+        ),
+      ),
+    );
+    final mark = tester.getTopLeft(find.byIcon(AlliedIcons.chevronRight)).dx;
+    expect(mark - end('light'), 4);
+    expect(end('1.0.0'), end('light'));
   });
 
   testWidgets('a handle may go past both ends of its track', (tester) async {

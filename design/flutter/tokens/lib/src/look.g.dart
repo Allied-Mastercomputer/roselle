@@ -827,6 +827,7 @@ class AlliedListRowLook with Diagnosticable {
     this.ruleFirst,
     this.heightTwo,
     this.gap,
+    this.gapEnd,
     this.text,
     this.icon,
     this.detail,
@@ -863,6 +864,9 @@ class AlliedListRowLook with Diagnosticable {
   /// Between the icon, the text and what stands at the end.
   final double? gap;
 
+  /// Before the mark or the control at the end; as `gap` where no theme sets it.
+  final double? gapEnd;
+
   /// The colour of the main line.
   final Color? text;
 
@@ -887,6 +891,7 @@ class AlliedListRowLook with Diagnosticable {
     double? ruleFirst,
     double? heightTwo,
     double? gap,
+    double? gapEnd,
     Color? text,
     Color? icon,
     TextStyle? detail,
@@ -903,6 +908,7 @@ class AlliedListRowLook with Diagnosticable {
       ruleFirst: ruleFirst ?? this.ruleFirst,
       heightTwo: heightTwo ?? this.heightTwo,
       gap: gap ?? this.gap,
+      gapEnd: gapEnd ?? this.gapEnd,
       text: text ?? this.text,
       icon: icon ?? this.icon,
       detail: detail ?? this.detail,
@@ -921,13 +927,14 @@ class AlliedListRowLook with Diagnosticable {
       ruleFirst: blendLook(a.ruleFirst, b.ruleFirst, t, lerpDouble),
       heightTwo: blendLook(a.heightTwo, b.heightTwo, t, lerpDouble),
       gap: blendLook(a.gap, b.gap, t, lerpDouble),
+      gapEnd: blendLook(a.gapEnd, b.gapEnd, t, lerpDouble),
       text: blendLook(a.text, b.text, t, Color.lerp),
       icon: blendLook(a.icon, b.icon, t, Color.lerp),
       detail: blendLook(a.detail, b.detail, t, TextStyle.lerp),
       textDetail: blendLook(a.textDetail, b.textDetail, t, Color.lerp),
     );
 
-  List<Object?> get _values => [height, padding, title, chevron, chevronSize, ruleWidth, ruleStart, ruleFirst, heightTwo, gap, text, icon, detail, textDetail];
+  List<Object?> get _values => [height, padding, title, chevron, chevronSize, ruleWidth, ruleStart, ruleFirst, heightTwo, gap, gapEnd, text, icon, detail, textDetail];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedListRowLook && sameLook(other._values, _values);
@@ -948,6 +955,7 @@ class AlliedListRowLook with Diagnosticable {
     properties.add(DiagnosticsProperty('ruleFirst', ruleFirst, defaultValue: null));
     properties.add(DiagnosticsProperty('heightTwo', heightTwo, defaultValue: null));
     properties.add(DiagnosticsProperty('gap', gap, defaultValue: null));
+    properties.add(DiagnosticsProperty('gapEnd', gapEnd, defaultValue: null));
     properties.add(DiagnosticsProperty('text', text, defaultValue: null));
     properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
     properties.add(DiagnosticsProperty('detail', detail, defaultValue: null));

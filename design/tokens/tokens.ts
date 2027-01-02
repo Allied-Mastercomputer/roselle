@@ -840,6 +840,7 @@ export const lookVar = {
   "look.list-row.rule-first": "--am-look-list-row-rule-first",
   "look.list-row.height-two": "--am-look-list-row-height-two",
   "look.list-row.gap": "--am-look-list-row-gap",
+  "look.list-row.gap-end": "--am-look-list-row-gap-end",
   "look.list-row.text": "--am-look-list-row-text",
   "look.list-row.icon": "--am-look-list-row-icon",
   "look.list-row.detail": "--am-look-list-row-detail",

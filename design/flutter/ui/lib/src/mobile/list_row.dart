@@ -90,9 +90,8 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
                 vertical: AlliedDensity.inset,
               ),
               child: Row(
-                spacing: gap,
                 children: [
-                  if (leading != null)
+                  if (leading != null) ...[
                     ConstrainedBox(
                       constraints: const BoxConstraints(
                         minWidth: AlliedMobile.rowIcon,
@@ -109,12 +108,17 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
                         ),
                       ),
                     ),
+                    SizedBox(width: gap),
+                  ],
                   Expanded(
                     child: value == null
                         ? text
                         : BesideOrUnder(text: text, value: value),
                   ),
-                  ...trailing,
+                  for (final end in trailing) ...[
+                    SizedBox(width: look.gapEnd ?? gap),
+                    end,
+                  ],
                 ],
               ),
             ),

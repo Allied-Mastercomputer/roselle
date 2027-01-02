@@ -424,6 +424,11 @@
         "$value": "{density.stack-gap}",
         "$description": "Between the icon, the text and what stands at the end."
       },
+      "gap-end": {
+        "$type": "dimension",
+        "$value": "{density.stack-gap}",
+        "$description": "Before the mark or the control at the end; as `gap` where no theme sets it."
+      },
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",

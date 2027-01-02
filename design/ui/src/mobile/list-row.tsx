@@ -75,10 +75,10 @@ export function ListRow({
       <RowBody title={title} overline={overline} detail={detail} leading={leading} />
       {trailing && <span className={`flex shrink-0 items-center text-(color:--am-look-list-row-text-detail,var(--am-color-text-secondary)) ${rowDetail}`}>{trailing}</span>}
       {onSelect && opens && (
-        <ChevronRightIcon aria-hidden className="-mr-inset-tight size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 text-(--am-look-list-row-chevron,var(--am-color-text-tertiary))" />
+        <ChevronRightIcon aria-hidden className="-mr-inset-tight ml-(--pull) [--pull:calc(var(--am-look-list-row-gap-end,var(--am-look-list-row-gap,var(--am-density-stack-gap)))-var(--am-look-list-row-gap,var(--am-density-stack-gap)))] size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 text-(--am-look-list-row-chevron,var(--am-color-text-tertiary))" />
       )}
       {trailing && !(onSelect && opens) && (
-        <span aria-hidden className="-mr-inset-tight hidden size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 in-data-[aligned]:block" />
+        <span aria-hidden className="-mr-inset-tight ml-(--pull) hidden [--pull:calc(var(--am-look-list-row-gap-end,var(--am-look-list-row-gap,var(--am-density-stack-gap)))-var(--am-look-list-row-gap,var(--am-density-stack-gap)))] size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 in-data-[aligned]:block" />
       )}
     </>
   );
