@@ -867,6 +867,7 @@ class AlliedScreenHeaderLook with Diagnosticable {
     this.ground,
     this.icon,
     this.title,
+    this.titleInner,
     this.text,
     this.end,
     this.lineWidth,
@@ -880,6 +881,9 @@ class AlliedScreenHeaderLook with Diagnosticable {
 
   /// The title in the bar.
   final TextStyle? title;
+
+  /// The title in the bar of a screen with a way back; as `title` where no theme sets it.
+  final TextStyle? titleInner;
 
   /// The colour of the title.
   final Color? text;
@@ -895,6 +899,7 @@ class AlliedScreenHeaderLook with Diagnosticable {
     Color? ground,
     Color? icon,
     TextStyle? title,
+    TextStyle? titleInner,
     Color? text,
     double? end,
     double? lineWidth,
@@ -903,6 +908,7 @@ class AlliedScreenHeaderLook with Diagnosticable {
       ground: ground ?? this.ground,
       icon: icon ?? this.icon,
       title: title ?? this.title,
+      titleInner: titleInner ?? this.titleInner,
       text: text ?? this.text,
       end: end ?? this.end,
       lineWidth: lineWidth ?? this.lineWidth,
@@ -913,12 +919,13 @@ class AlliedScreenHeaderLook with Diagnosticable {
       ground: blendLook(a.ground, b.ground, t, Color.lerp),
       icon: blendLook(a.icon, b.icon, t, Color.lerp),
       title: blendLook(a.title, b.title, t, TextStyle.lerp),
+      titleInner: blendLook(a.titleInner, b.titleInner, t, TextStyle.lerp),
       text: blendLook(a.text, b.text, t, Color.lerp),
       end: blendLook(a.end, b.end, t, lerpDouble),
       lineWidth: blendLook(a.lineWidth, b.lineWidth, t, lerpDouble),
     );
 
-  List<Object?> get _values => [ground, icon, title, text, end, lineWidth];
+  List<Object?> get _values => [ground, icon, title, titleInner, text, end, lineWidth];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedScreenHeaderLook && sameLook(other._values, _values);
@@ -932,6 +939,7 @@ class AlliedScreenHeaderLook with Diagnosticable {
     properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
     properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
     properties.add(DiagnosticsProperty('title', title, defaultValue: null));
+    properties.add(DiagnosticsProperty('titleInner', titleInner, defaultValue: null));
     properties.add(DiagnosticsProperty('text', text, defaultValue: null));
     properties.add(DiagnosticsProperty('end', end, defaultValue: null));
     properties.add(DiagnosticsProperty('lineWidth', lineWidth, defaultValue: null));

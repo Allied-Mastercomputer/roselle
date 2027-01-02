@@ -1270,6 +1270,11 @@
   --am-look-screen-header-title-font-weight: initial;
   --am-look-screen-header-title-line-height: initial;
   --am-look-screen-header-title-letter-spacing: initial;
+  --am-look-screen-header-title-inner-font-family: initial;
+  --am-look-screen-header-title-inner-font-size: initial;
+  --am-look-screen-header-title-inner-font-weight: initial;
+  --am-look-screen-header-title-inner-line-height: initial;
+  --am-look-screen-header-title-inner-letter-spacing: initial;
   --am-look-screen-header-text: initial;
   --am-look-screen-header-end: initial;
   --am-look-screen-header-line-width: initial;

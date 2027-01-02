@@ -2,7 +2,7 @@ import { ArrowLeftIcon, XIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { Button } from "../shared/button";
 import { cn } from "../shared/cn";
-import { screenTitle } from "../shared/styles";
+import { innerTitle, screenTitle } from "../shared/styles";
 
 /**
  * The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions. A
@@ -56,7 +56,7 @@ export function ScreenHeader({
           )}
         </div>
         <div className={cn("flex min-w-0 flex-col", start ? "items-start text-left" : "items-center text-center", start && !onLeave && "pl-inset-wide", swap)}>
-          <Title className={cn("max-w-full truncate", screenTitle)}>{title}</Title>
+          <Title className={cn("max-w-full truncate", onLeave ? innerTitle : screenTitle)}>{title}</Title>
           {detail && <p className="max-w-full truncate text-copy-14 text-text-secondary">{detail}</p>}
         </div>
         <div className="col-start-3 flex justify-end">{actions}</div>

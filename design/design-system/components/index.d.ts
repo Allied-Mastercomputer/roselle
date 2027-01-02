@@ -3760,6 +3760,11 @@ export declare const emptyTitle: "[font-family:var(--am-look-empty-state-title-f
  */
 export declare const emptyHint: "[font-family:var(--am-look-empty-state-hint-font-family,inherit)] [font-size:var(--am-look-empty-state-hint-font-size,var(--am-typography-copy-14-font-size))] [line-height:var(--am-look-empty-state-hint-line-height,var(--am-typography-copy-14-line-height))] [letter-spacing:var(--am-look-empty-state-hint-letter-spacing,var(--am-typography-copy-14-letter-spacing))] [font-weight:var(--am-look-empty-state-hint-font-weight,var(--am-typography-copy-14-font-weight))]";
 
+/**
+ * The title in the bar of a screen with a way back.
+ */
+export declare const innerTitle: "[font-family:var(--am-look-screen-header-title-inner-font-family,var(--am-look-screen-header-title-font-family,inherit))] [font-size:var(--am-look-screen-header-title-inner-font-size,var(--am-look-screen-header-title-font-size,var(--am-typography-heading-16-font-size)))] [font-weight:var(--am-look-screen-header-title-inner-font-weight,var(--am-look-screen-header-title-font-weight,var(--am-typography-heading-16-font-weight)))] [line-height:var(--am-look-screen-header-title-inner-line-height,var(--am-look-screen-header-title-line-height,var(--am-typography-heading-16-line-height)))] [letter-spacing:var(--am-look-screen-header-title-inner-letter-spacing,var(--am-look-screen-header-title-letter-spacing,var(--am-typography-heading-16-letter-spacing)))]";
+
 // swatch-picker
 
 /**

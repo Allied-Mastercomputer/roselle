@@ -67,6 +67,10 @@ class ScreenHeader extends StatelessWidget {
     final look = context.allied.look.screenHeader;
     final scrolled = ScreenScope.scrolledOf(context);
     final ink = look.text ?? c.textPrimary;
+    final named =
+        (onLeave == null ? null : look.titleInner) ??
+        look.title ??
+        AlliedType.heading16;
     final line = look.lineWidth ?? AlliedLineWidth.standard;
     // the sides are even up to the smaller one, so a title in the middle stays there
     const before = AlliedDensity.insetTight;
@@ -147,8 +151,7 @@ class ScreenHeader extends StatelessWidget {
                                   title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: (look.title ?? AlliedType.heading16)
-                                      .copyWith(color: ink),
+                                  style: named.copyWith(color: ink),
                                 ),
                               ),
                               if (detail != null)

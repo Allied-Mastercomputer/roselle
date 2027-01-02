@@ -378,6 +378,40 @@ void main() {
     );
   });
 
+  testWidgets('a screen with a way back may have a title of its own', (
+    tester,
+  ) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              screenHeader: AlliedScreenHeaderLook(
+                title: TextStyle(fontSize: 18),
+                titleInner: TextStyle(fontSize: 14),
+              ),
+            ),
+            Column(
+              children: [
+                const ScreenHeader(title: 'Shelf'),
+                ScreenHeader(
+                  title: 'Settings',
+                  leaveLabel: 'Back',
+                  onLeave: () {},
+                ),
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+    double size(String title) =>
+        tester.widget<Text>(find.text(title)).style!.fontSize!;
+    expect(size('Shelf'), 18);
+    expect(size('Settings'), 14);
+  });
+
   testWidgets('a handle may go past both ends of its track', (tester) async {
     setPhone(tester);
     var value = 0.0;

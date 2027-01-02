@@ -841,6 +841,7 @@ export const lookVar = {
   "look.screen-header.ground": "--am-look-screen-header-ground",
   "look.screen-header.icon": "--am-look-screen-header-icon",
   "look.screen-header.title": "--am-look-screen-header-title",
+  "look.screen-header.title-inner": "--am-look-screen-header-title-inner",
   "look.screen-header.text": "--am-look-screen-header-text",
   "look.screen-header.end": "--am-look-screen-header-end",
   "look.screen-header.line-width": "--am-look-screen-header-line-width",

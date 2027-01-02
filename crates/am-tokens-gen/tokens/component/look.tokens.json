@@ -431,6 +431,11 @@
         "$value": "{typography.heading-16}",
         "$description": "The title in the bar."
       },
+      "title-inner": {
+        "$type": "typography",
+        "$value": "{typography.heading-16}",
+        "$description": "The title in the bar of a screen with a way back; as `title` where no theme sets it."
+      },
       "text": {
         "$type": "color",
         "$value": "{color.text.primary}",
