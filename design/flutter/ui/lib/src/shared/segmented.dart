@@ -9,13 +9,21 @@ import '../theme.dart';
 @immutable
 class SegmentItem<T> {
   /// The option [value], shown as [label].
-  const SegmentItem({required this.value, required this.label, this.count});
+  const SegmentItem({
+    required this.value,
+    required this.label,
+    this.icon,
+    this.count,
+  });
 
   /// What picking it gives.
   final T value;
 
   /// Its text.
   final String label;
+
+  /// What stands before the text.
+  final IconData? icon;
 
   /// How many things are there.
   final int? count;
@@ -95,14 +103,32 @@ class SegmentTrack<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.segmented;
     final fade = AlliedMotion.fade;
-    final track = DecoratedBox(
+    final height = look.height ?? AlliedDensity.controlSm;
+    final padding = look.padding ?? AlliedDensity.insetTight;
+    final gap = look.gap ?? 0;
+    final ground = look.groundOn ?? c.surfaceGround;
+    final corner = BorderRadius.circular(look.radius ?? AlliedRadius.controlLg);
+    final part = look.radiusPart ?? AlliedRadius.control;
+    final outline = look.outlineWidth ?? 0;
+    // a track lower than a finger keeps its height, and the room around it answers too
+    final low = height + 2 * padding < AlliedMobile.touchTarget;
+    Widget track = DecoratedBox(
       decoration: BoxDecoration(
-        color: c.surfaceSunken,
-        borderRadius: BorderRadius.circular(AlliedRadius.controlLg),
-        boxShadow: context.allied.elevation.base,
+        color: look.ground ?? c.surfaceSunken,
+        borderRadius: corner,
+        boxShadow: [
+          ...look.shadow ?? context.allied.elevation.base,
+          if (outline > 0)
+            BoxShadow(
+              color: look.outline ?? c.lineSubtle,
+              spreadRadius: outline,
+            ),
+        ],
       ),
       child: Row(
+        spacing: gap,
         mainAxisSize: hug ? MainAxisSize.min : MainAxisSize.max,
         children: [
           for (final item in items)
@@ -112,6 +138,7 @@ class SegmentTrack<T> extends StatelessWidget {
               child: Press(
                 role: role,
                 on: item.value == value,
+                target: !low,
                 onPressed: onValueChange == null
                     ? null
                     : () => onValueChange!(item.value),
@@ -123,29 +150,25 @@ class SegmentTrack<T> extends StatelessWidget {
                         ? AlliedOpacity.disabled
                         : 1,
                     child: Padding(
-                      padding: const EdgeInsets.all(AlliedDensity.insetTight),
+                      padding: EdgeInsets.all(padding),
                       child: FocusRing(
                         visible: states.contains(WidgetState.focused),
-                        radius: AlliedRadius.control,
+                        radius: part,
+                        inside: padding == 0,
                         child: AnimatedContainer(
                           duration: fade.durationIn(context),
                           curve: fade.curve,
                           width: hug ? null : double.infinity,
-                          constraints: const BoxConstraints(
-                            minHeight: AlliedDensity.controlSm,
-                          ),
+                          constraints: BoxConstraints(minHeight: height),
                           padding: const EdgeInsets.symmetric(
                             horizontal: AlliedDensity.inset,
                           ),
                           decoration: BoxDecoration(
-                            color: on
-                                ? c.surfaceGround
-                                : c.surfaceGround.withValues(alpha: 0),
-                            borderRadius: BorderRadius.circular(
-                              AlliedRadius.control,
-                            ),
+                            color: on ? ground : ground.withValues(alpha: 0),
+                            borderRadius: BorderRadius.circular(part),
                             boxShadow: on
-                                ? context.allied.elevation.small
+                                ? look.shadowOn ??
+                                      context.allied.elevation.small
                                 : null,
                           ),
                           child: Center(
@@ -153,7 +176,12 @@ class SegmentTrack<T> extends StatelessWidget {
                             // words too long for their part shrink, so none is cut off
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: SegmentText(item: item, strong: strong),
+                              child: SegmentText(
+                                item: item,
+                                strong: strong,
+                                style: look.label,
+                                colour: strong ? look.textOn : look.text,
+                              ),
                             ),
                           ),
                         ),
@@ -166,6 +194,18 @@ class SegmentTrack<T> extends StatelessWidget {
         ],
       ),
     );
+    if (padding == 0) {
+      // the parts reach the edge, so the corners of the track cut them
+      track = CustomPaint(
+        painter: _UnderClip(
+          (track as DecoratedBox).decoration as BoxDecoration,
+        ),
+        child: ClipRRect(borderRadius: corner, child: track.child),
+      );
+    }
+    if (low) {
+      track = TouchReach(child: track);
+    }
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -176,10 +216,31 @@ class SegmentTrack<T> extends StatelessWidget {
   }
 }
 
-/// The words of a part, with its count.
+/// The ground and the lines of a track, outside of what its corners cut.
+class _UnderClip extends CustomPainter {
+  _UnderClip(this.decoration);
+
+  final BoxDecoration decoration;
+
+  @override
+  void paint(Canvas canvas, Size size) => decoration
+      .createBoxPainter(() {})
+      .paint(canvas, Offset.zero, ImageConfiguration(size: size));
+
+  @override
+  bool shouldRepaint(_UnderClip old) => old.decoration != decoration;
+}
+
+/// The words of a part, with its icon and its count.
 class SegmentText extends StatelessWidget {
-  /// Shows [item], in the full text colour when [strong].
-  const SegmentText({required this.item, required this.strong, super.key});
+  /// Shows [item], in the full text colour when [strong], in [style] and [colour] when they are given.
+  const SegmentText({
+    required this.item,
+    required this.strong,
+    this.style,
+    this.colour,
+    super.key,
+  });
 
   /// The part.
   final SegmentItem<Object?> item;
@@ -187,10 +248,17 @@ class SegmentText extends StatelessWidget {
   /// It is the chosen one, or pressed.
   final bool strong;
 
+  /// The text style, its size and weight.
+  final TextStyle? style;
+
+  /// The colour of the words and the icon.
+  final Color? colour;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Text.rich(
+    final ink = colour ?? (strong ? c.textPrimary : c.textSecondary);
+    final words = Text.rich(
       TextSpan(
         text: item.label,
         children: [
@@ -203,9 +271,17 @@ class SegmentText extends StatelessWidget {
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: AlliedType.copy14.copyWith(
-        color: strong ? c.textPrimary : c.textSecondary,
-      ),
+      style: (style ?? AlliedType.copy14).copyWith(color: ink),
     );
+    return item.icon == null
+        ? words
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AlliedDensity.rowGap,
+            children: [
+              Icon(item.icon, size: AlliedDensity.icon, color: ink),
+              Flexible(child: words),
+            ],
+          );
   }
 }

@@ -1004,26 +1004,75 @@ class AlliedSkeletonLook with Diagnosticable {
 class AlliedCarouselLook with Diagnosticable {
   /// The values that are given.
   const AlliedCarouselLook({
+    this.radius,
+    this.markWidth,
+    this.markHeight,
+    this.markRadius,
+    this.markGap,
+    this.mark,
+    this.markOn,
     this.slide,
   });
+
+  /// The corners of a picture.
+  final double? radius;
+
+  /// One mark under the pictures; there is one for each.
+  final double? markWidth;
+
+  /// The height of a mark.
+  final double? markHeight;
+
+  /// The corners of a mark.
+  final double? markRadius;
+
+  /// Between two marks.
+  final double? markGap;
+
+  /// The marks of the other pictures.
+  final Color? mark;
+
+  /// The mark of the picture shown.
+  final Color? markOn;
 
   /// One picture gives way to the next.
   final AlliedTransition? slide;
 
   /// These values with some replaced.
   AlliedCarouselLook copyWith({
+    double? radius,
+    double? markWidth,
+    double? markHeight,
+    double? markRadius,
+    double? markGap,
+    Color? mark,
+    Color? markOn,
     AlliedTransition? slide,
   }) =>
     AlliedCarouselLook(
+      radius: radius ?? this.radius,
+      markWidth: markWidth ?? this.markWidth,
+      markHeight: markHeight ?? this.markHeight,
+      markRadius: markRadius ?? this.markRadius,
+      markGap: markGap ?? this.markGap,
+      mark: mark ?? this.mark,
+      markOn: markOn ?? this.markOn,
       slide: slide ?? this.slide,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
   static AlliedCarouselLook lerp(AlliedCarouselLook a, AlliedCarouselLook b, double t) => identical(a, b) ? a : AlliedCarouselLook(
+      radius: blendLook(a.radius, b.radius, t, lerpDouble),
+      markWidth: blendLook(a.markWidth, b.markWidth, t, lerpDouble),
+      markHeight: blendLook(a.markHeight, b.markHeight, t, lerpDouble),
+      markRadius: blendLook(a.markRadius, b.markRadius, t, lerpDouble),
+      markGap: blendLook(a.markGap, b.markGap, t, lerpDouble),
+      mark: blendLook(a.mark, b.mark, t, Color.lerp),
+      markOn: blendLook(a.markOn, b.markOn, t, Color.lerp),
       slide: blendLook(a.slide, b.slide, t, swapTransition),
     );
 
-  List<Object?> get _values => [slide];
+  List<Object?> get _values => [radius, markWidth, markHeight, markRadius, markGap, mark, markOn, slide];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedCarouselLook && sameLook(other._values, _values);
@@ -1034,6 +1083,13 @@ class AlliedCarouselLook with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
+    properties.add(DiagnosticsProperty('markWidth', markWidth, defaultValue: null));
+    properties.add(DiagnosticsProperty('markHeight', markHeight, defaultValue: null));
+    properties.add(DiagnosticsProperty('markRadius', markRadius, defaultValue: null));
+    properties.add(DiagnosticsProperty('markGap', markGap, defaultValue: null));
+    properties.add(DiagnosticsProperty('mark', mark, defaultValue: null));
+    properties.add(DiagnosticsProperty('markOn', markOn, defaultValue: null));
     properties.add(DiagnosticsProperty('slide', slide, defaultValue: null));
   }
 }
@@ -1043,26 +1099,54 @@ class AlliedCarouselLook with Diagnosticable {
 class AlliedFloatingBarLook with Diagnosticable {
   /// The values that are given.
   const AlliedFloatingBarLook({
+    this.ground,
+    this.radius,
+    this.shadow,
+    this.margin,
     this.enter,
   });
+
+  /// The ground of the bar.
+  final Color? ground;
+
+  /// Its corners.
+  final double? radius;
+
+  /// The shadow that lifts it off the body.
+  final List<BoxShadow>? shadow;
+
+  /// From the edges of the body.
+  final double? margin;
 
   /// The bar grows in its place.
   final AlliedTransition? enter;
 
   /// These values with some replaced.
   AlliedFloatingBarLook copyWith({
+    Color? ground,
+    double? radius,
+    List<BoxShadow>? shadow,
+    double? margin,
     AlliedTransition? enter,
   }) =>
     AlliedFloatingBarLook(
+      ground: ground ?? this.ground,
+      radius: radius ?? this.radius,
+      shadow: shadow ?? this.shadow,
+      margin: margin ?? this.margin,
       enter: enter ?? this.enter,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
   static AlliedFloatingBarLook lerp(AlliedFloatingBarLook a, AlliedFloatingBarLook b, double t) => identical(a, b) ? a : AlliedFloatingBarLook(
+      ground: blendLook(a.ground, b.ground, t, Color.lerp),
+      radius: blendLook(a.radius, b.radius, t, lerpDouble),
+      shadow: blendLook(a.shadow, b.shadow, t, BoxShadow.lerpList),
+      margin: blendLook(a.margin, b.margin, t, lerpDouble),
       enter: blendLook(a.enter, b.enter, t, swapTransition),
     );
 
-  List<Object?> get _values => [enter];
+  List<Object?> get _values => [ground, radius, shadow, margin, enter];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedFloatingBarLook && sameLook(other._values, _values);
@@ -1073,6 +1157,10 @@ class AlliedFloatingBarLook with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
+    properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
+    properties.add(DiagnosticsProperty('shadow', shadow, defaultValue: null));
+    properties.add(DiagnosticsProperty('margin', margin, defaultValue: null));
     properties.add(DiagnosticsProperty('enter', enter, defaultValue: null));
   }
 }

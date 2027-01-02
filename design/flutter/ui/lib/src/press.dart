@@ -222,6 +222,43 @@ class _RingPainter extends CustomPainter {
       old.color != color || old.radius != radius || old.inside != inside;
 }
 
+/// Room for a finger around a control that is drawn lower than one: a tap above or below [child] goes to it.
+class TouchReach extends SingleChildRenderObjectWidget {
+  /// Gives [child] the height of the touch target.
+  const TouchReach({required super.child, super.key});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderTouchReach();
+}
+
+class _RenderTouchReach extends _RenderTouchTarget {
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    final child = this.child;
+    if (child == null || !size.contains(position)) {
+      return false;
+    }
+    final at = (child.parentData! as BoxParentData).offset;
+    final inside = Offset(
+      position.dx - at.dx,
+      (position.dy - at.dy).clamp(0, child.size.height - 1),
+    );
+    final hit = result.addWithRawTransform(
+      transform: Matrix4.translationValues(
+        position.dx - inside.dx,
+        position.dy - inside.dy,
+        0,
+      ),
+      position: position,
+      hitTest: (result, _) => child.hitTest(result, position: inside),
+    );
+    if (hit) {
+      result.add(BoxHitTestEntry(this, position));
+    }
+    return hit;
+  }
+}
+
 /// Gives a control at least the room of a finger, with the control in its middle. A width the parent insists on goes on
 /// to the control, so a button in a column of full width is as wide as the column.
 class _TouchTarget extends SingleChildRenderObjectWidget {

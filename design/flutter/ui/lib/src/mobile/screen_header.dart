@@ -19,7 +19,7 @@ enum ScreenLeave {
 
 /// The bar at the top of a screen: the way back, the title in the middle with a line under it, one or two actions.
 /// [large] sets the title big at the start, for the first screen of a place; it shrinks into the bar once the body
-/// scrolls.
+/// scrolls. [start] keeps the title in the bar, at its start.
 class ScreenHeader extends StatelessWidget {
   /// The bar of the screen [title].
   const ScreenHeader({
@@ -30,6 +30,7 @@ class ScreenHeader extends StatelessWidget {
     this.onLeave,
     this.actions = const [],
     this.large = false,
+    this.start = false,
     super.key,
   }) : assert(
          onLeave == null || leaveLabel != null,
@@ -57,9 +58,13 @@ class ScreenHeader extends StatelessWidget {
   /// Sets the title big while the body is at its start.
   final bool large;
 
+  /// Sets the title at the start of the bar and not in its middle.
+  final bool start;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.screenHeader;
     final scrolled = ScreenScope.scrolledOf(context);
     final small = !large || scrolled;
     final bar = small || onLeave != null || actions.isNotEmpty;
@@ -70,7 +75,7 @@ class ScreenHeader extends StatelessWidget {
       curve: AlliedMotion.fade.curve,
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
       decoration: BoxDecoration(
-        color: c.surfaceGround,
+        color: look.ground ?? c.surfaceGround,
         border: Border(
           bottom: BorderSide(
             color: scrolled ? c.lineSubtle : c.lineSubtle.withValues(alpha: 0),
@@ -96,7 +101,11 @@ class ScreenHeader extends StatelessWidget {
                     horizontal: AlliedDensity.insetTight,
                   ),
                   child: NavigationToolbar(
-                    middleSpacing: AlliedDensity.insetTight,
+                    centerMiddle: !start,
+                    // without a button the title starts where the body's text does
+                    middleSpacing: start && onLeave == null
+                        ? AlliedMobile.marginCompact - AlliedDensity.insetTight
+                        : AlliedDensity.insetTight,
                     leading: onLeave == null
                         ? null
                         : Center(
@@ -106,7 +115,7 @@ class ScreenHeader extends StatelessWidget {
                                 leave == ScreenLeave.close
                                     ? AlliedIcons.x
                                     : PlatformIcons.back,
-                                color: c.textPrimary,
+                                color: look.icon ?? c.textPrimary,
                               ),
                               label: leaveLabel!,
                               onPressed: onLeave,
@@ -115,6 +124,9 @@ class ScreenHeader extends StatelessWidget {
                     middle: small
                         ? Column(
                             mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: start
+                                ? CrossAxisAlignment.start
+                                : CrossAxisAlignment.center,
                             children: [
                               Semantics(
                                 header: true,
@@ -122,9 +134,8 @@ class ScreenHeader extends StatelessWidget {
                                   title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: AlliedType.heading16.copyWith(
-                                    color: c.textPrimary,
-                                  ),
+                                  style: (look.title ?? AlliedType.heading16)
+                                      .copyWith(color: c.textPrimary),
                                 ),
                               ),
                               if (detail != null)

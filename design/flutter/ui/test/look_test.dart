@@ -1,0 +1,289 @@
+import 'package:allied_ui/allied_ui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'host.dart';
+
+/// A part of the app with a look of its own.
+Widget _look(AlliedLook look, Widget child) => Builder(
+  builder: (context) => AlliedTheme(
+    tokens: context.allied.copyWith(look: look),
+    child: child,
+  ),
+);
+
+const _tabs = [
+  SegmentItem(value: 0, label: 'One'),
+  SegmentItem(value: 1, label: 'Two'),
+  SegmentItem(value: 2, label: 'Three'),
+];
+
+void main() {
+  testWidgets('the same component has two sizes under two looks', (
+    tester,
+  ) async {
+    setPhone(tester);
+    Widget tabs(String label) =>
+        Tabs<int>(label: label, value: 0, tabs: _tabs, onValueChange: (_) {});
+    await tester.pumpWidget(
+      host(
+        page([
+          tabs('plain'),
+          _look(
+            const AlliedLook(tabs: AlliedTabsLook(height: 36)),
+            tabs('low'),
+          ),
+        ]),
+      ),
+    );
+    final sizes = tester
+        .widgetList<Tabs<int>>(find.byType(Tabs<int>))
+        .map((tabs) => tester.getSize(find.byWidget(tabs)).height);
+    expect(sizes, [48, 36]);
+  });
+
+  testWidgets('a low track keeps its height and answers around it', (
+    tester,
+  ) async {
+    setPhone(tester);
+    var picked = 'a';
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              segmented: AlliedSegmentedLook(height: 28, padding: 0),
+            ),
+            Segmented<String>(
+              label: 'Way',
+              value: picked,
+              options: const [
+                SegmentItem(value: 'a', label: 'A', icon: AlliedIcons.bookOpen),
+                SegmentItem(value: 'b', label: 'B', icon: AlliedIcons.list),
+              ],
+              onValueChange: (value) => picked = value,
+            ),
+          ),
+        ]),
+      ),
+    );
+    final box = tester.getRect(find.byType(Segmented<String>));
+    expect(box.height, 48);
+    await tester.tapAt(box.topRight + const Offset(-40, 3));
+    await tester.pump(const Duration(seconds: 1));
+    expect(picked, 'b');
+    await tester.tapAt(box.bottomLeft + const Offset(40, -3));
+    await tester.pump(const Duration(seconds: 1));
+    expect(picked, 'a');
+  });
+
+  testWidgets('panels follow the tabs, and a swipe picks the next', (
+    tester,
+  ) async {
+    setPhone(tester);
+    var value = 0;
+    final picked = <int>[];
+    late StateSetter change;
+    await tester.pumpWidget(
+      host(
+        Screen.fill(
+          label: 'Test',
+          body: StatefulBuilder(
+            builder: (context, setState) {
+              change = setState;
+              return TabPanels<int>(
+                value: value,
+                values: const [0, 1, 2],
+                onValueChange: (next) => setState(() {
+                  picked.add(next);
+                  value = next;
+                }),
+                children: const [Text('one'), Text('two'), Text('three')],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    change(() => value = 2);
+    await tester.pumpAndSettle();
+    expect(find.text('three'), findsOneWidget);
+    expect(
+      picked,
+      isEmpty,
+      reason: 'the panel passed on the way is not picked',
+    );
+    await tester.fling(find.text('three'), const Offset(300, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(picked, [1]);
+    expect(find.text('two'), findsOneWidget);
+  });
+
+  testWidgets('a sheet with a button to close has no handle', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(host(page(const [Text('behind')])));
+    final context = tester.element(find.text('behind'));
+    showBottomSheet<void>(
+      context: context,
+      closeLabel: 'Close',
+      builder: (_) => const BottomSheet(
+        title: 'Page',
+        closeLabel: 'Close the page menu',
+        head: Text('a head'),
+        children: [Text('inside')],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Page'), findsNothing);
+    expect(find.text('a head'), findsOneWidget);
+    await tester.tap(find.byIcon(AlliedIcons.chevronDown));
+    await tester.pumpAndSettle();
+    expect(find.text('inside'), findsNothing);
+  });
+
+  testWidgets('a sheet moves in the times of its look', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        _look(
+          const AlliedLook(
+            bottomSheet: AlliedBottomSheetLook(
+              enter: AlliedMotion.mtcSheetIn,
+              leave: AlliedMotion.mtcSheetOut,
+            ),
+          ),
+          page(const [Text('behind')]),
+        ),
+      ),
+    );
+    final context = tester.element(find.text('behind'));
+    showBottomSheet<void>(
+      context: context,
+      closeLabel: 'Close',
+      builder: (_) =>
+          const BottomSheet(title: 'Page', children: [Text('inside')]),
+    );
+    await tester.pump();
+    await tester.pump(AlliedMotion.mtcSheetIn.duration);
+    final up = tester.getTopLeft(find.text('inside')).dy;
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('inside')).dy, up);
+    await tester.drag(find.text('Page'), const Offset(0, 300));
+    await tester.pumpAndSettle();
+    expect(find.text('inside'), findsNothing);
+  });
+
+  testWidgets('pictures turn by themselves and rest under a finger', (
+    tester,
+  ) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page(const [
+          Carousel(
+            label: 'New',
+            aspectRatio: 2,
+            children: [Text('first'), Text('second')],
+          ),
+        ]),
+      ),
+    );
+    expect(find.text('first'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('second'), findsOneWidget);
+    final finger = await tester.startGesture(
+      tester.getCenter(find.text('second')),
+    );
+    await tester.pump(const Duration(seconds: 12));
+    expect(find.text('second'), findsOneWidget);
+    await finger.up();
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('first'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a floating bar grows in its place', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        const Screen(
+          label: 'Test',
+          floating: FloatingBar(turns: true, child: Text('Read')),
+          children: [Text('body')],
+        ),
+      ),
+    );
+    final bar = find.ancestor(
+      of: find.text('Read'),
+      matching: find.byType(ScaleTransition),
+    );
+    expect(tester.widget<ScaleTransition>(bar.first).scale.value, 0);
+    await tester.pumpAndSettle();
+    expect(tester.widget<ScaleTransition>(bar.first).scale.value, 1);
+  });
+
+  testWidgets('an app draws its own pull over a list of slivers', (
+    tester,
+  ) async {
+    setPhone(tester);
+    var far = 0.0;
+    var read = 0;
+    await tester.pumpWidget(
+      host(
+        Screen.slivers(
+          label: 'Test',
+          onRefresh: () async => read++,
+          refresh: (context, pulled, busy, body) {
+            far = pulled > far ? pulled : far;
+            return body;
+          },
+          slivers: [
+            SliverRows(
+              itemCount: 40,
+              itemBuilder: (_, i) => ListRow(title: Text('row $i')),
+            ),
+          ],
+        ),
+      ),
+    );
+    final finger = await tester.startGesture(
+      tester.getCenter(find.text('row 1')),
+    );
+    for (var i = 0; i < 6; i++) {
+      await finger.moveBy(const Offset(0, 50));
+      await tester.pump();
+    }
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(far, greaterThan(AlliedMobile.touchTarget));
+    expect(read, 1);
+  });
+
+  testWidgets(
+    'a colour is picked, and its check is drawn only when asked for',
+    (tester) async {
+      setPhone(tester);
+      var picked = 'paper';
+      Widget picker({required bool check}) => SwatchPicker<String>(
+        label: 'Page',
+        value: picked,
+        check: check,
+        fill: true,
+        swatches: const [
+          Swatch(value: 'paper', label: 'Paper', colour: Color(0xFFF5F0E1)),
+          Swatch(value: 'night', label: 'Night', colour: Color(0xFF000000)),
+        ],
+        onValueChange: (value) => picked = value,
+      );
+      await tester.pumpWidget(host(page([picker(check: false)])));
+      expect(find.byIcon(AlliedIcons.check), findsNothing);
+      await tester.pumpWidget(host(page([picker(check: true)])));
+      expect(find.byIcon(AlliedIcons.check), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Night'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(picked, 'night');
+    },
+  );
+}

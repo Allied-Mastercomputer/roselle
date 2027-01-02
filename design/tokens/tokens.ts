@@ -866,7 +866,18 @@ export const lookVar = {
   "look.loading-dots.ground": "--am-look-loading-dots-ground",
   "look.skeleton.ground": "--am-look-skeleton-ground",
   "look.skeleton.shine": "--am-look-skeleton-shine",
+  "look.carousel.radius": "--am-look-carousel-radius",
+  "look.carousel.mark-width": "--am-look-carousel-mark-width",
+  "look.carousel.mark-height": "--am-look-carousel-mark-height",
+  "look.carousel.mark-radius": "--am-look-carousel-mark-radius",
+  "look.carousel.mark-gap": "--am-look-carousel-mark-gap",
+  "look.carousel.mark": "--am-look-carousel-mark",
+  "look.carousel.mark-on": "--am-look-carousel-mark-on",
   "look.carousel.slide": "--am-look-carousel-slide",
+  "look.floating-bar.ground": "--am-look-floating-bar-ground",
+  "look.floating-bar.radius": "--am-look-floating-bar-radius",
+  "look.floating-bar.shadow": "--am-look-floating-bar-shadow",
+  "look.floating-bar.margin": "--am-look-floating-bar-margin",
   "look.floating-bar.enter": "--am-look-floating-bar-enter",
 } as const;
 

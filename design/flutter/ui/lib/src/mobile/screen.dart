@@ -6,6 +6,15 @@ import 'package:flutter/widgets.dart';
 import '../motion.dart';
 import '../theme.dart';
 
+/// Draws a pull for news over or around the [body] of a screen: how far it is [pulled], in logical pixels, and whether the
+/// reading is under way ([busy]). The screen decides when a pull is far enough: at the height of a touch target.
+typedef RefreshBuilder = Widget Function(
+  BuildContext context,
+  double pulled,
+  bool busy,
+  Widget body,
+);
+
 /// One screen of a phone: a bar at the [top], a body that scrolls and what stays at the [bottom] (an `ActionBar`, a
 /// `Composer` or the `BottomNav`). The bars keep clear of the system's own areas, the bottom rises with the keyboard,
 /// and the top bar draws its edge once the body scrolls under it.
@@ -22,6 +31,8 @@ class Screen extends StatefulWidget {
     this.controller,
     this.padding = EdgeInsets.zero,
     this.onRefresh,
+    this.refresh,
+    this.floating,
     super.key,
   }) : slivers = null,
        body = null;
@@ -36,11 +47,13 @@ class Screen extends StatefulWidget {
     this.toast,
     this.overlay,
     this.controller,
+    this.onRefresh,
+    this.refresh,
+    this.floating,
     super.key,
   }) : children = null,
        body = null,
-       padding = EdgeInsets.zero,
-       onRefresh = null;
+       padding = EdgeInsets.zero;
 
   /// A screen whose [body] fills the space between the bars and scrolls, if at all, by itself: a chat, a reader.
   const Screen.fill({
@@ -51,12 +64,14 @@ class Screen extends StatefulWidget {
     this.banner,
     this.toast,
     this.overlay,
+    this.floating,
     super.key,
   }) : children = null,
        slivers = null,
        controller = null,
        padding = EdgeInsets.zero,
-       onRefresh = null;
+       onRefresh = null,
+       refresh = null;
 
   /// The screen's name for assistive technology, read out when it opens.
   final String label;
@@ -72,6 +87,9 @@ class Screen extends StatefulWidget {
 
   /// A `MobileToast` over the end of the body.
   final Widget? toast;
+
+  /// A `FloatingBar` over the end of the body, under the toast.
+  final Widget? floating;
 
   /// A `BottomSheet` that leaves the screen in use; one that asks for an answer is opened with `showBottomSheet`.
   final Widget? overlay;
@@ -93,6 +111,9 @@ class Screen extends StatefulWidget {
 
   /// Reads the body again when it is pulled down.
   final Future<void> Function()? onRefresh;
+
+  /// Draws the pull; a line of light under the bar without it.
+  final RefreshBuilder? refresh;
 
   @override
   State<Screen> createState() => _ScreenState();
@@ -188,18 +209,33 @@ class _ScreenState extends State<Screen> {
                                             ? body
                                             : _Refresh(
                                                 onRefresh: widget.onRefresh!,
+                                                builder:
+                                                    widget.refresh ?? _light,
                                                 child: body,
                                               ),
                                       ),
                                 ),
-                                if (widget.toast != null)
+                                if (widget.toast != null ||
+                                    widget.floating != null)
                                   Positioned(
                                     left: 0,
                                     right: 0,
-                                    bottom:
-                                        AlliedDensity.stackGap +
-                                        math.max(0, foot),
-                                    child: widget.toast!,
+                                    bottom: math.max(0, foot),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        if (widget.toast != null)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: AlliedDensity.stackGap,
+                                            ),
+                                            child: widget.toast,
+                                          ),
+                                        ?widget.floating,
+                                      ],
+                                    ),
                                   ),
                               ],
                             ),
@@ -244,11 +280,41 @@ class ScreenScope extends InheritedWidget {
       oldWidget.scrolled != scrolled;
 }
 
-/// Pulls the body down to read it again: a line of light under the bar while it does.
+/// A line of light under the bar that grows with the pull.
+Widget _light(BuildContext context, double pulled, bool busy, Widget body) {
+  final share = busy ? 1.0 : (pulled / AlliedMobile.touchTarget).clamp(0, 1);
+  return Stack(
+    fit: StackFit.expand,
+    children: [
+      body,
+      Align(
+        alignment: Alignment.topCenter,
+        child: AnimatedOpacity(
+          duration: AlliedMotion.fade.durationIn(context),
+          opacity: share == 0 ? 0 : 1,
+          child: FractionallySizedBox(
+            widthFactor: share.toDouble(),
+            child: SizedBox(
+              height: AlliedLineWidth.focus,
+              child: ColoredBox(color: context.colors.accentDefault),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// Pulls the body down to read it again.
 class _Refresh extends StatefulWidget {
-  const _Refresh({required this.onRefresh, required this.child});
+  const _Refresh({
+    required this.onRefresh,
+    required this.builder,
+    required this.child,
+  });
 
   final Future<void> Function() onRefresh;
+  final RefreshBuilder builder;
   final Widget child;
 
   @override
@@ -294,32 +360,9 @@ class _RefreshState extends State<_Refresh> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final share = _busy
-        ? 1.0
-        : (_pulled / AlliedMobile.touchTarget).clamp(0, 1);
-    return NotificationListener<ScrollNotification>(
-      onNotification: _onNotification,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          widget.child,
-          Align(
-            alignment: Alignment.topCenter,
-            child: AnimatedOpacity(
-              duration: AlliedMotion.fade.durationIn(context),
-              opacity: share == 0 ? 0 : 1,
-              child: FractionallySizedBox(
-                widthFactor: share.toDouble(),
-                child: SizedBox(
-                  height: AlliedLineWidth.focus,
-                  child: ColoredBox(color: context.colors.accentDefault),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollNotification>(
+        onNotification: _onNotification,
+        child: widget.builder(context, _pulled, _busy, widget.child),
+      );
 }

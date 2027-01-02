@@ -21,9 +21,7 @@ AlliedTransition? swapTransition(
 bool sameLook(List<Object?> a, List<Object?> b) {
   for (var i = 0; i < a.length; i++) {
     final (x, y) = (a[i], b[i]);
-    if (x is List<Object?> && y is List<Object?>
-        ? !listEquals(x, y)
-        : x != y) {
+    if (x is List<Object?> && y is List<Object?> ? !listEquals(x, y) : x != y) {
       return false;
     }
   }

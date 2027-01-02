@@ -129,7 +129,9 @@ class _SliderState extends State<Slider> {
         },
         child: LayoutBuilder(
           builder: (context, box) {
-            const handle = AlliedMobile.sliderHandleWidth;
+            final handle =
+                context.allied.look.slider.handleWidth ??
+                AlliedMobile.sliderHandleWidth;
             final run = box.maxWidth - handle;
             void to(double x, {bool commit = false}) {
               final at = ((ltr ? x : box.maxWidth - x) - handle / 2) / run;
@@ -180,36 +182,42 @@ class _SliderState extends State<Slider> {
   Widget _track(BuildContext context, double share) => ClipRRect(
     borderRadius: BorderRadius.circular(AlliedRadius.pill),
     child: ColoredBox(
-      color: context.colors.surfaceActive,
+      color: context.allied.look.slider.ground ?? context.colors.surfaceActive,
       child: SizedBox(
-        height: AlliedMobile.sliderTrack,
+        height: context.allied.look.slider.track ?? AlliedMobile.sliderTrack,
         width: double.infinity,
         child: FractionallySizedBox(
           alignment: AlignmentDirectional.centerStart,
           widthFactor: share,
-          child: ColoredBox(color: context.colors.accentDefault),
+          child: ColoredBox(
+            color:
+                context.allied.look.slider.before ??
+                context.colors.accentDefault,
+          ),
         ),
       ),
     ),
   );
 
   /// The handle, with a gap of the ground on both sides that parts it from the track.
-  Widget _handle(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: context.colors.accentDefault,
-      borderRadius: BorderRadius.circular(AlliedRadius.pill),
-      boxShadow: [
-        BoxShadow(
-          color: context.colors.surfaceGround,
-          spreadRadius: AlliedDensity.insetTight,
-        ),
-      ],
-    ),
-    child: const SizedBox(
-      width: AlliedMobile.sliderHandleWidth,
-      height: AlliedMobile.sliderHandleHeight,
-    ),
-  );
+  Widget _handle(BuildContext context) {
+    final look = context.allied.look.slider;
+    final gap = look.handleGap ?? AlliedDensity.insetTight;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: look.handle ?? context.colors.accentDefault,
+        borderRadius: BorderRadius.circular(AlliedRadius.pill),
+        boxShadow: [
+          if (gap > 0)
+            BoxShadow(color: context.colors.surfaceGround, spreadRadius: gap),
+        ],
+      ),
+      child: SizedBox(
+        width: look.handleWidth ?? AlliedMobile.sliderHandleWidth,
+        height: look.handleHeight ?? AlliedMobile.sliderHandleHeight,
+      ),
+    );
+  }
 }
 
 class _StepIntent extends Intent {

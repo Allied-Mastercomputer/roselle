@@ -1,8 +1,10 @@
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
 
+import '../icons.g.dart';
 import '../motion.dart';
 import '../press.dart';
+import '../shared/button.dart';
 import '../theme.dart';
 
 /// A height a sheet rests at.
@@ -23,8 +25,11 @@ Future<T?> showBottomSheet<T>({
   bool dismissible = true,
 }) {
   final navigator = Navigator.of(context, rootNavigator: true);
+  final look = context.allied.look.bottomSheet;
   return navigator.push<T>(
     _SheetRoute<T>(
+      enter: look.enter,
+      leave: look.leave,
       builder: builder,
       closeLabel: closeLabel,
       dismissible: dismissible,
@@ -37,6 +42,8 @@ Future<T?> showBottomSheet<T>({
 
 class _SheetRoute<T> extends PopupRoute<T> {
   _SheetRoute({
+    required this.enter,
+    required this.leave,
     required this.builder,
     required this.closeLabel,
     required this.dismissible,
@@ -45,6 +52,8 @@ class _SheetRoute<T> extends PopupRoute<T> {
     required this.themes,
   });
 
+  final AlliedTransition? enter;
+  final AlliedTransition? leave;
   final WidgetBuilder builder;
   final String closeLabel;
   final bool dismissible;
@@ -63,7 +72,24 @@ class _SheetRoute<T> extends PopupRoute<T> {
 
   @override
   Duration get transitionDuration =>
-      still ? Duration.zero : AlliedMotion.slide.duration;
+      still ? Duration.zero : (enter ?? AlliedMotion.slide).duration;
+
+  @override
+  Duration get reverseTransitionDuration =>
+      still ? Duration.zero : (leave ?? AlliedMotion.slide).duration;
+
+  late final CurvedAnimation _rise = CurvedAnimation(
+    parent: animation!,
+    curve: (enter ?? AlliedMotion.slide).curve,
+    // the way down is played from its end, so its own curve is turned around
+    reverseCurve: leave?.curve.flipped ?? AlliedMotion.slide.curve,
+  );
+
+  @override
+  void dispose() {
+    _rise.dispose();
+    super.dispose();
+  }
 
   @override
   Widget buildPage(
@@ -95,12 +121,7 @@ class _SheetRoute<T> extends PopupRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) => SlideTransition(
-    position: animation.drive(
-      Tween(
-        begin: const Offset(0, 1),
-        end: Offset.zero,
-      ).chain(CurveTween(curve: AlliedMotion.slide.curve)),
-    ),
+    position: _rise.drive(Tween(begin: const Offset(0, 1), end: Offset.zero)),
     child: child,
   );
 }
@@ -113,14 +134,22 @@ class BottomSheet extends StatefulWidget {
   const BottomSheet({
     required this.title,
     this.description,
+    this.head,
     this.handle = true,
+    this.closeLabel,
+    bool? drags,
     this.detents = const [],
     this.resizeLabel,
     this.onClose,
     this.actions = const [],
     this.children = const [],
+    this.body,
     super.key,
-  });
+  }) : drags = drags ?? (handle || closeLabel != null),
+       assert(
+         body == null || children.length == 0,
+         'a sheet holds children or a body',
+       );
 
   /// What it is about.
   final String title;
@@ -128,8 +157,19 @@ class BottomSheet extends StatefulWidget {
   /// More about it.
   final String? description;
 
-  /// The bar at the top that says the sheet can be dragged; without it the sheet stays put until answered.
+  /// What stands at the top in place of the title and the description, which then only assistive technology reads: the
+  /// `Tabs` of the sheet, or the thing it is about.
+  final Widget? head;
+
+  /// The bar at the top that says the sheet can be dragged; a sheet with a [closeLabel] has none.
   final bool handle;
+
+  /// The name of a button at the end of the top that closes the sheet; it stands in place of the handle.
+  final String? closeLabel;
+
+  /// A drag down closes it. A sheet with neither a handle nor a button to close it stays put until answered, unless this
+  /// says otherwise.
+  final bool drags;
 
   /// The heights it rests at, the first one when it opens.
   final List<SheetDetent> detents;
@@ -145,6 +185,9 @@ class BottomSheet extends StatefulWidget {
 
   /// What it holds; it scrolls when it is higher than the sheet.
   final List<Widget> children;
+
+  /// What it holds when that scrolls by itself, such as `TabPanels`; it fills the height of the first of [detents].
+  final Widget? body;
 
   @override
   State<BottomSheet> createState() => _BottomSheetState();
@@ -167,6 +210,10 @@ class _BottomSheetState extends State<BottomSheet> {
     assert(
       !_resizable || widget.resizeLabel != null,
       'a sheet with two heights needs a resizeLabel',
+    );
+    assert(
+      widget.body == null || widget.detents.isNotEmpty,
+      'a body that scrolls by itself needs a height',
     );
   }
 
@@ -210,6 +257,9 @@ class _BottomSheetState extends State<BottomSheet> {
 
   bool _onScroll(ScrollNotification n) {
     // a body pulled past its start pulls the sheet with it
+    if (n.metrics.axis != Axis.vertical) {
+      return false;
+    }
     if (n is OverscrollNotification &&
         n.overscroll < 0 &&
         n.dragDetails != null) {
@@ -223,9 +273,11 @@ class _BottomSheetState extends State<BottomSheet> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.bottomSheet;
     final media = MediaQuery.of(context);
     final slide = AlliedMotion.slide;
-    const corner = Radius.circular(AlliedRadius.fullscreen);
+    final corner = Radius.circular(look.radius ?? AlliedRadius.fullscreen);
+    final bar = widget.handle && widget.closeLabel == null;
     const margin = AlliedMobile.marginCompact;
     return LayoutBuilder(
       builder: (context, box) {
@@ -250,8 +302,8 @@ class _BottomSheetState extends State<BottomSheet> {
             maxWidth: AlliedMobile.sheetMaxWidth,
           ),
           decoration: BoxDecoration(
-            color: c.surfaceOverlay,
-            borderRadius: const BorderRadius.vertical(top: corner),
+            color: look.ground ?? c.surfaceOverlay,
+            borderRadius: BorderRadius.vertical(top: corner),
             boxShadow: context.allied.elevation.modal,
           ),
           padding: EdgeInsets.only(
@@ -263,52 +315,33 @@ class _BottomSheetState extends State<BottomSheet> {
             mainAxisSize: height == null ? MainAxisSize.min : MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (widget.handle)
+              if (bar)
                 _handle(context)
               else
-                const SizedBox(height: AlliedDensity.cardPadding),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  margin,
-                  0,
-                  margin,
-                  AlliedDensity.stackGap,
+                SizedBox(
+                  height: widget.closeLabel == null
+                      ? AlliedDensity.cardPadding
+                      : AlliedDensity.inset,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AlliedDensity.inlineGap,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        widget.title,
-                        style: AlliedType.heading20.copyWith(
-                          color: c.textPrimary,
-                        ),
-                      ),
-                    ),
-                    if (widget.description != null)
-                      Text(
-                        widget.description!,
-                        style: AlliedType.body.copyWith(color: c.textSecondary),
-                      ),
-                  ],
-                ),
-              ),
-              if (widget.children.isNotEmpty)
+              _top(context),
+              if (widget.body != null || widget.children.isNotEmpty)
                 Flexible(
                   fit: height == null ? FlexFit.loose : FlexFit.tight,
                   child: NotificationListener<ScrollNotification>(
-                    onNotification: widget.handle ? _onScroll : null,
-                    child: SingleChildScrollView(
-                      physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: margin),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AlliedDensity.stackGap,
-                        children: widget.children,
-                      ),
-                    ),
+                    onNotification: widget.drags ? _onScroll : null,
+                    child:
+                        widget.body ??
+                        SingleChildScrollView(
+                          physics: const ClampingScrollPhysics(),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: margin,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: AlliedDensity.stackGap,
+                            children: widget.children,
+                          ),
+                        ),
                   ),
                 ),
               if (widget.actions.isNotEmpty)
@@ -328,7 +361,7 @@ class _BottomSheetState extends State<BottomSheet> {
             ],
           ),
         );
-        if (widget.handle) {
+        if (widget.drags) {
           panel = GestureDetector(
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
@@ -344,10 +377,68 @@ class _BottomSheetState extends State<BottomSheet> {
           scopesRoute: true,
           namesRoute: true,
           label: widget.title,
-          onDismiss: widget.handle ? _close : null,
+          onDismiss: widget.drags ? _close : null,
           child: SheetScope(child: panel),
         );
       },
+    );
+  }
+
+  /// The head or the title, with the button that closes the sheet at the end.
+  Widget _top(BuildContext context) {
+    final c = context.colors;
+    final look = context.allied.look.bottomSheet;
+    const margin = AlliedMobile.marginCompact;
+    final head =
+        widget.head ??
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AlliedDensity.inlineGap,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                widget.title,
+                style: AlliedType.heading20.copyWith(color: c.textPrimary),
+              ),
+            ),
+            if (widget.description != null)
+              Text(
+                widget.description!,
+                style: AlliedType.body.copyWith(color: c.textSecondary),
+              ),
+          ],
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AlliedDensity.stackGap),
+      child: Row(
+        children: [
+          Expanded(
+            child: Padding(
+              // a head brings its own sides, as tabs do
+              padding: EdgeInsets.symmetric(
+                horizontal: widget.head == null ? margin : 0,
+              ),
+              child: head,
+            ),
+          ),
+          if (widget.closeLabel != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                end: AlliedDensity.inset,
+              ),
+              child: Button.icon(
+                icon: Icon(
+                  AlliedIcons.chevronDown,
+                  size: look.closeSize ?? AlliedDensity.iconLg,
+                  color: look.close ?? c.textSecondary,
+                ),
+                label: widget.closeLabel!,
+                onPressed: _close,
+              ),
+            ),
+        ],
+      ),
     );
   }
 

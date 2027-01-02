@@ -8,7 +8,8 @@ import '../theme.dart';
 import 'avatar.dart';
 import 'beside_or_under.dart';
 
-/// A row that says where its text starts, so the hairline over it starts there too.
+/// A row that says where its text starts, so the hairline over it starts there too: at the side padding every theme has; the
+/// list adds what a theme changes.
 abstract interface class RuledRow {
   /// The distance from the row's start to its text.
   double get ruleStart;
@@ -58,6 +59,7 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
   }) {
     final text = _text(context);
     final c = context.colors;
+    final look = context.allied.look.listRow;
     final quiet = AlliedType.copy14.copyWith(color: c.textSecondary);
     final lines = 1 + (overline == null ? 0 : 1) + (detail == null ? 0 : 1);
     final pressed = states.contains(WidgetState.pressed);
@@ -76,14 +78,14 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
           child: ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: switch (lines) {
-                1 => AlliedMobile.rowOne,
+                1 => look.height ?? AlliedMobile.rowOne,
                 2 => AlliedMobile.rowTwo,
                 _ => AlliedMobile.rowThree,
               },
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AlliedMobile.marginCompact,
+              padding: EdgeInsets.symmetric(
+                horizontal: look.padding ?? AlliedMobile.marginCompact,
                 vertical: AlliedDensity.inset,
               ),
               child: Row(
@@ -131,7 +133,8 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
         if (overline != null)
           DefaultTextStyle.merge(style: quiet, child: overline!),
         DefaultTextStyle.merge(
-          style: AlliedType.body.copyWith(color: c.textPrimary),
+          style: (context.allied.look.listRow.title ?? AlliedType.body)
+              .copyWith(color: c.textPrimary),
           child: title,
         ),
         if (detail != null)
@@ -174,6 +177,7 @@ class ListRow extends TextRow {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.listRow;
     final select = onSelect;
     final value = trailing == null
         ? null
@@ -185,8 +189,8 @@ class ListRow extends TextRow {
       if (select != null && opens)
         Icon(
           AlliedIcons.chevronRight,
-          size: AlliedDensity.iconLg,
-          color: c.textTertiary,
+          size: look.chevronSize ?? AlliedDensity.iconLg,
+          color: look.chevron ?? c.textTertiary,
         ),
     ];
     final ground = current ? c.surfaceSelected : null;

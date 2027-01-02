@@ -180,12 +180,15 @@ class _Ruled extends StatelessWidget {
     if (first) {
       return row;
     }
+    const margin = AlliedMobile.marginCompact;
+    final padding = context.allied.look.listRow.padding ?? margin;
     return CustomPaint(
       foregroundPainter: _RulePainter(
         colour: context.colors.lineSubtle,
-        start: row is RuledRow
-            ? (row as RuledRow).ruleStart
-            : AlliedMobile.marginCompact,
+        start:
+            padding -
+            margin +
+            (row is RuledRow ? (row as RuledRow).ruleStart : margin),
         ltr: Directionality.of(context) == TextDirection.ltr,
       ),
       child: row,

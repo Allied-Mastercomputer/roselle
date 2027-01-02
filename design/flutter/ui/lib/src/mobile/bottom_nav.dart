@@ -67,19 +67,24 @@ class BottomNav<T> extends StatelessWidget {
       'a bottom navigation has three to five places',
     );
     final c = context.colors;
+    final look = context.allied.look.bottomNav;
+    final line = look.lineWidth ?? AlliedLineWidth.standard;
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: label,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.surfaceGround,
-          border: Border(
-            top: BorderSide(
-              color: c.lineSubtle,
-              width: AlliedLineWidth.standard,
-            ),
-          ),
+          color: look.ground ?? c.surfaceGround,
+          boxShadow: look.shadow,
+          border: line == 0
+              ? null
+              : Border(
+                  top: BorderSide(
+                    color: look.line ?? c.lineSubtle,
+                    width: line,
+                  ),
+                ),
         ),
         child: Padding(
           padding: EdgeInsets.only(
@@ -102,6 +107,8 @@ class BottomNav<T> extends StatelessWidget {
 
   Widget _place(BuildContext context, BottomNavItem<T> item) {
     final c = context.colors;
+    final look = context.allied.look.bottomNav;
+    final indicator = look.indicator ?? c.surfaceActive;
     final on = item.value == value;
     return Press(
       role: PressRole.place,
@@ -110,14 +117,16 @@ class BottomNav<T> extends StatelessWidget {
       onPressed: () => onValueChange(item.value),
       builder: (context, states) {
         final pressed = states.contains(WidgetState.pressed);
-        final colour = on || pressed ? c.textPrimary : c.textSecondary;
+        final colour = on || pressed
+            ? look.textOn ?? c.textPrimary
+            : look.text ?? c.textSecondary;
         return FocusRing(
           visible: states.contains(WidgetState.focused),
           radius: AlliedRadius.control,
           inside: true,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AlliedMobile.barBottom,
+            constraints: BoxConstraints(
+              minHeight: look.height ?? AlliedMobile.barBottom,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -130,8 +139,8 @@ class BottomNav<T> extends StatelessWidget {
                   height: AlliedMobile.barIndicatorHeight,
                   decoration: BoxDecoration(
                     color: on || pressed
-                        ? c.surfaceActive
-                        : c.surfaceActive.withValues(alpha: 0),
+                        ? indicator
+                        : indicator.withValues(alpha: 0),
                     borderRadius: BorderRadius.circular(AlliedRadius.pill),
                   ),
                   child: Stack(
@@ -139,7 +148,7 @@ class BottomNav<T> extends StatelessWidget {
                     children: [
                       Icon(
                         on ? item.chosenIcon ?? item.icon : item.icon,
-                        size: AlliedMobile.barIcon,
+                        size: look.icon ?? AlliedMobile.barIcon,
                         color: colour,
                       ),
                       if (item.count > 0)
@@ -176,8 +185,11 @@ class BottomNav<T> extends StatelessWidget {
                   item.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: (on ? AlliedType.label12Strong : AlliedType.label12)
-                      .copyWith(color: colour),
+                  style:
+                      (on
+                              ? look.labelOn ?? AlliedType.label12Strong
+                              : look.label ?? AlliedType.label12)
+                          .copyWith(color: colour),
                 ),
               ],
             ),

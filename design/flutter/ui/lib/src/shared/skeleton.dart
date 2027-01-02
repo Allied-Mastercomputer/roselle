@@ -8,7 +8,7 @@ import 'repeating.dart';
 /// it waits for once.
 class Skeleton extends StatelessWidget {
   /// A block of [width] by [height]; without them it fills its place.
-  const Skeleton({this.width, this.height, super.key});
+  const Skeleton({this.width, this.height, this.shine = false, super.key});
 
   /// Its width.
   final double? width;
@@ -16,30 +16,59 @@ class Skeleton extends StatelessWidget {
   /// Its height.
   final double? height;
 
+  /// A light runs over it in place of the pulse.
+  final bool shine;
+
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Pulsing(
+  Widget build(BuildContext context) {
+    final look = context.allied.look.skeleton;
+    final ground = look.ground ?? context.colors.surfaceSelected;
+    final corner = BorderRadius.circular(AlliedRadius.control);
+    return ExcludeSemantics(
       child: SizedBox(
         width: width,
         height: height,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: context.colors.surfaceSelected,
-            borderRadius: BorderRadius.circular(AlliedRadius.control),
-          ),
-        ),
+        child: shine
+            ? Shining(
+                ground: ground,
+                light: look.shine ?? context.colors.surfaceGround,
+                corner: corner,
+              )
+            : Pulsing(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: ground,
+                    borderRadius: corner,
+                  ),
+                ),
+              ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Three dots that pulse in turn while something is on its way; [label] is read out in their place.
 class LoadingDots extends StatelessWidget {
   /// Dots that stand for [label].
-  const LoadingDots({required this.label, super.key});
+  const LoadingDots({required this.label, this.bounce = false, super.key});
 
   /// What is on its way.
   final String label;
+
+  /// The dots grow and shrink in turn in place of the pulse.
+  final bool bounce;
+
+  Widget _dot(BuildContext context) => SizedBox.square(
+    dimension: context.allied.look.loadingDots.dot ?? AlliedDensity.inlineGap,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color:
+            context.allied.look.loadingDots.ground ??
+            context.colors.textTertiary,
+        shape: BoxShape.circle,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -50,18 +79,10 @@ class LoadingDots extends StatelessWidget {
       spacing: AlliedDensity.inlineGap,
       children: [
         for (var i = 0; i < 3; i++)
-          Pulsing(
-            delay: i * 0.08,
-            child: SizedBox.square(
-              dimension: AlliedDensity.inlineGap,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: context.colors.textTertiary,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ),
-          ),
+          if (bounce)
+            Bouncing(delay: i * 0.2, child: _dot(context))
+          else
+            Pulsing(delay: i * 0.08, child: _dot(context)),
       ],
     ),
   );

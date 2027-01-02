@@ -16,6 +16,21 @@ class Sample {
 
 void _nothing() {}
 
+final _pages = [
+  for (final page in AlliedPage.values)
+    Swatch(value: page, label: page.id, colour: page.ground),
+];
+
+const _ways = [
+  SegmentItem(value: 'page', label: 'Pages', icon: AlliedIcons.bookOpen),
+  SegmentItem(value: 'scroll', label: 'Scroll', icon: AlliedIcons.list),
+];
+
+const _lists = [
+  SegmentItem(value: 0, label: 'History'),
+  SegmentItem(value: 1, label: 'Marked'),
+];
+
 /// The column of a sheet whose parts have no margins of their own.
 class _Column extends StatelessWidget {
   const _Column(this.children);
@@ -280,6 +295,65 @@ final samples = <Sample>[
         for (final checked in [true, false, null])
           Checkbox(label: 'Pick', checked: checked, onCheckedChange: (_) {}),
       ]),
+    ]),
+  ),
+  Sample(
+    'Pictures and colours',
+    (context) => _Column([
+      Carousel(
+        label: 'New works',
+        aspectRatio: 2,
+        children: [
+          for (final colour in [
+            context.colors.surfaceSelected,
+            context.colors.surfaceActive,
+            context.colors.surfaceSunken,
+          ])
+            ColoredBox(color: colour),
+        ],
+      ),
+      const Skeleton(height: AlliedDensity.controlHeight, shine: true),
+      const Center(child: LoadingDots(label: 'Loading', bounce: true)),
+      _Held(
+        AlliedPage.paper,
+        (value, change) => SwatchPicker<AlliedPage>(
+          label: 'Page',
+          value: value,
+          swatches: _pages,
+          onValueChange: change,
+        ),
+      ),
+      _Held(
+        AlliedPage.paper,
+        (value, change) => SwatchPicker<AlliedPage>(
+          label: 'Page, with a check',
+          value: value,
+          fill: true,
+          check: true,
+          swatches: _pages.take(5).toList(),
+          onValueChange: change,
+        ),
+      ),
+      _Held(
+        'scroll',
+        (value, change) => Segmented<String>(
+          label: 'Way to read',
+          value: value,
+          options: _ways,
+          onValueChange: change,
+        ),
+      ),
+      _Held(
+        0,
+        (value, change) => Tabs<int>(
+          label: 'Lists',
+          value: value,
+          hug: true,
+          inset: true,
+          tabs: _lists,
+          onValueChange: change,
+        ),
+      ),
     ]),
   ),
   Sample(
@@ -751,6 +825,190 @@ class SampleSheet extends StatelessWidget {
               ChoiceRow(value: page, title: Text(page.id)),
           ],
         ),
+      ),
+    ],
+  );
+}
+
+/// A theme that sets single components: a low pill of a choice, thin tabs, a square sheet, a bare bottom bar.
+AlliedTokens sampleLook(AlliedTokens tokens, {double tabs = 36}) {
+  final c = tokens.colors;
+  return tokens.copyWith(
+    look: AlliedLook(
+      tabs: AlliedTabsLook(
+        height: tabs,
+        padding: 16,
+        line: c.textSecondary,
+        lineWidth: 3,
+        lineRadius: 3,
+        rule: c.lineSubtle.withValues(alpha: 0),
+        labelOn: AlliedType.copy16Strong,
+        label: AlliedType.label14,
+      ),
+      segmented: AlliedSegmentedLook(
+        height: 32,
+        padding: 0,
+        radius: AlliedRadius.pill,
+        radiusPart: 0,
+        ground: c.surfaceGround,
+        groundOn: c.accentDefault,
+        shadow: const [],
+        shadowOn: const [],
+        outline: c.accentDefault,
+        outlineWidth: 1,
+        text: c.accentDefault,
+        textOn: c.textOnAccent,
+      ),
+      slider: AlliedSliderLook(
+        track: 4,
+        handleWidth: 8,
+        handleHeight: 8,
+        handleGap: 0,
+        before: c.surfaceActive,
+      ),
+      swatch: AlliedSwatchLook(
+        dot: 29,
+        ringWidth: 2,
+        ringOn: c.accentDefault,
+        ringOnWidth: 2,
+        ringOnGap: -2,
+        mark: c.accentDefault,
+        markSize: 20,
+      ),
+      bottomNav: AlliedBottomNavLook(
+        height: 56,
+        icon: 28,
+        lineWidth: 0,
+        shadow: tokens.elevation.small,
+        indicator: c.surfaceActive.withValues(alpha: 0),
+        labelOn: AlliedType.label12,
+      ),
+      listRow: const AlliedListRowLook(
+        height: 48,
+        padding: 24,
+        title: AlliedType.copy14,
+        chevronSize: 16,
+      ),
+      screenHeader: AlliedScreenHeaderLook(
+        icon: c.textSecondary,
+        title: AlliedType.copy16,
+      ),
+      bottomSheet: AlliedBottomSheetLook(
+        radius: 0,
+        ground: c.surfaceGround,
+        closeSize: 32,
+      ),
+      floatingBar: const AlliedFloatingBarLook(radius: AlliedRadius.pill),
+    ),
+  );
+}
+
+/// A list of works under [sampleLook], with the reading sheet over it or the floating bar on it.
+class SampleLookScreen extends StatelessWidget {
+  /// The screen; [sheet] shows the sheet.
+  const SampleLookScreen({this.sheet = false, super.key});
+
+  /// The sheet stands over the screen.
+  final bool sheet;
+
+  @override
+  Widget build(BuildContext context) => AlliedTheme(
+    tokens: sampleLook(context.allied),
+    child: Screen(
+      label: 'Library',
+      top: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ScreenHeader(
+            title: 'Library',
+            start: true,
+            actions: [
+              Button.icon(
+                icon: const Icon(AlliedIcons.search),
+                label: 'Search',
+                onPressed: _nothing,
+              ),
+            ],
+          ),
+          Tabs<int>(
+            label: 'Lists',
+            value: 0,
+            hug: true,
+            inset: true,
+            tabs: _lists,
+            onValueChange: (_) {},
+          ),
+        ],
+      ),
+      overlay: sheet ? const _ReadingSheet() : null,
+      floating: FloatingBar(
+        turns: true,
+        child: Row(
+          children: [
+            const Expanded(child: Text('The long river')),
+            Button(onPressed: _nothing, child: const Text('Read')),
+          ],
+        ),
+      ),
+      bottom: BottomNav<int>(
+        label: 'Main places',
+        value: 0,
+        onValueChange: (_) {},
+        items: const [
+          BottomNavItem(value: 0, label: 'Library', icon: AlliedIcons.bookOpen),
+          BottomNavItem(value: 1, label: 'Find', icon: AlliedIcons.search),
+          BottomNavItem(value: 2, label: 'More', icon: AlliedIcons.menu),
+        ],
+      ),
+      children: [
+        ListSection(
+          children: [
+            for (final name in ['The long river', 'Mùa nước nổi'])
+              ListRow(title: Text(name), onSelect: _nothing),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+class _ReadingSheet extends StatelessWidget {
+  const _ReadingSheet();
+
+  @override
+  Widget build(BuildContext context) => BottomSheet(
+    title: 'Reading',
+    closeLabel: 'Close',
+    head: AlliedTheme(
+      tokens: sampleLook(context.allied, tabs: 48),
+      child: Tabs<int>(
+        label: 'Reading',
+        value: 1,
+        hug: true,
+        inset: true,
+        tabs: const [
+          SegmentItem(value: 0, label: 'About'),
+          SegmentItem(value: 1, label: 'Settings'),
+        ],
+        onValueChange: (_) {},
+      ),
+    ),
+    children: [
+      Segmented<String>(
+        label: 'Way to read',
+        value: 'scroll',
+        options: _ways,
+        onValueChange: (_) {},
+      ),
+      Slider(label: 'Text size', value: 30, onValueChange: (_) {}),
+      SwatchPicker<AlliedPage>(
+        label: 'Page',
+        value: AlliedPage.paper,
+        fill: true,
+        check: true,
+        swatches: _pages.take(8).toList(),
+        onValueChange: (_) {},
       ),
     ],
   );

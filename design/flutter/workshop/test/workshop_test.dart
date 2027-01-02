@@ -60,6 +60,8 @@ final _pictures = <String, WidgetBuilder>{
         Screen(label: sample.name, children: [sample.builder(context)]),
   'screen': (_) => const SampleScreen(),
   'sheet': (_) => const SampleScreen(sheet: SampleSheet()),
+  'look': (_) => const SampleLookScreen(),
+  'look_sheet': (_) => const SampleLookScreen(sheet: true),
 };
 
 void main() {
@@ -91,6 +93,11 @@ void main() {
       await _expectPicture(tester, '${name}_large_text');
       await tester.pumpWidget(const SizedBox());
     });
+
+    if (name.startsWith('look')) {
+      // an app that sets sizes of its own answers for how large they are
+      continue;
+    }
 
     testWidgets('$name can be tapped, named and read', (tester) async {
       final semantics = tester.ensureSemantics();

@@ -407,6 +407,41 @@
       }
     },
     "carousel": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.overlay}",
+        "$description": "The corners of a picture."
+      },
+      "mark-width": {
+        "$type": "dimension",
+        "$value": "{density.card-padding}",
+        "$description": "One mark under the pictures; there is one for each."
+      },
+      "mark-height": {
+        "$type": "dimension",
+        "$value": "{density.inset-tight}",
+        "$description": "The height of a mark."
+      },
+      "mark-radius": {
+        "$type": "dimension",
+        "$value": "{radius.pill}",
+        "$description": "The corners of a mark."
+      },
+      "mark-gap": {
+        "$type": "dimension",
+        "$value": "{density.inset}",
+        "$description": "Between two marks."
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.line.input}",
+        "$description": "The marks of the other pictures."
+      },
+      "mark-on": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The mark of the picture shown."
+      },
       "slide": {
         "$type": "transition",
         "$value": "{motion.slide}",
@@ -414,6 +449,26 @@
       }
     },
     "floating-bar": {
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.overlay}",
+        "$description": "The ground of the bar."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.overlay}",
+        "$description": "Its corners."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.menu}",
+        "$description": "The shadow that lifts it off the body."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "From the edges of the body."
+      },
       "enter": {
         "$type": "transition",
         "$value": "{motion.slide}",
