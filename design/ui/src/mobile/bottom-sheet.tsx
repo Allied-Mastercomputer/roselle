@@ -126,14 +126,14 @@ export function BottomSheet({
         aria-modal={modal}
         aria-labelledby={id}
         style={style}
-        className={`pointer-events-auto relative flex w-full max-w-(--am-mobile-sheet-max-width) animate-in flex-col rounded-t-(--am-look-bottom-sheet-radius,var(--am-radius-overlay)) ${overlayGround} [background-color:var(--am-look-bottom-sheet-ground,var(--am-color-surface-overlay))] pb-[max(var(--am-density-card-padding),var(--safe-area-bottom,env(safe-area-inset-bottom)))] text-text-primary shadow-modal transition-[height,transform] duration-(--am-look-bottom-sheet-enter-duration,var(--am-motion-slide-duration)) ease-(--am-look-bottom-sheet-enter-easing,var(--am-motion-slide-easing)) slide-in-from-bottom`}
+        className={`pointer-events-auto relative flex w-full max-w-(--am-mobile-sheet-max-width) animate-in flex-col rounded-t-(--am-look-bottom-sheet-radius,var(--am-radius-overlay)) ${overlayGround} [background-color:var(--am-look-bottom-sheet-ground,var(--am-color-surface-overlay))] pb-[max(var(--am-density-card-padding),var(--safe-area-bottom,env(safe-area-inset-bottom)))] text-text-primary shadow-(--am-look-bottom-sheet-shadow,var(--am-elevation-modal)) transition-[height,transform] duration-(--am-look-bottom-sheet-enter-duration,var(--am-motion-slide-duration)) ease-(--am-look-bottom-sheet-enter-easing,var(--am-motion-slide-easing)) slide-in-from-bottom`}
       >
         <div
           {...drag}
           className={cn(
             "flex shrink-0 flex-col pb-stack-gap",
             drag && "cursor-grab touch-none select-none",
-            bare ? "pt-inset" : !handle && "pt-card-padding",
+            bare ? "pt-(--am-look-bottom-sheet-head-gap,var(--am-density-inset))" : !handle && "pt-card-padding",
           )}
         >
           {handle &&
@@ -168,7 +168,7 @@ export function BottomSheet({
                 size="icon"
                 aria-label={closeButton}
                 onClick={close}
-                className="mr-inset shrink-0 text-(--am-look-bottom-sheet-close,var(--am-color-text-secondary))"
+                className="mr-(--am-look-bottom-sheet-close-end,var(--am-density-inset)) shrink-0 text-(--am-look-bottom-sheet-close,var(--am-color-text-secondary))"
               >
                 <ChevronDownIcon aria-hidden className="size-(--am-look-bottom-sheet-close-size,var(--am-density-icon-lg))" />
               </Button>

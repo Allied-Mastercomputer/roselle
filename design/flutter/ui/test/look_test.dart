@@ -299,4 +299,153 @@ void main() {
       expect(picked, 'night');
     },
   );
+
+  testWidgets('the icons of the places stand on one line', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              bottomNav: AlliedBottomNavLook(
+                iconBox: 28,
+                label: TextStyle(fontSize: 11, height: 1.3),
+                labelOn: TextStyle(fontSize: 14, height: 1.3),
+              ),
+            ),
+            BottomNav<int>(
+              label: 'Places',
+              value: 0,
+              onValueChange: (_) {},
+              items: const [
+                BottomNavItem(value: 0, label: 'A', icon: AlliedIcons.house),
+                BottomNavItem(value: 1, label: 'B', icon: AlliedIcons.list),
+                BottomNavItem(value: 2, label: 'C', icon: AlliedIcons.menu),
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+    double at(IconData icon) => tester.getCenter(find.byIcon(icon)).dy;
+    expect(at(AlliedIcons.house), at(AlliedIcons.list));
+    expect(
+      tester.getCenter(find.text('A')).dy,
+      closeTo(tester.getCenter(find.text('B')).dy, 0.5),
+    );
+  });
+
+  testWidgets('a header without a line is as high as its bar', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              screenHeader: AlliedScreenHeaderLook(
+                lineWidth: 0,
+                end: 0,
+                text: Color(0xFF757575),
+              ),
+            ),
+            ScreenHeader(
+              title: 'Shelf',
+              leaveLabel: 'Back',
+              onLeave: () {},
+              actions: [
+                Button.icon(
+                  icon: const Icon(AlliedIcons.search),
+                  label: 'Search',
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+    final bar = tester.getRect(find.byType(ScreenHeader));
+    expect(bar.height, AlliedMobile.barTop);
+    expect(tester.getRect(find.byType(Button).last).right, bar.right);
+    expect(
+      tester.getCenter(find.text('Shelf')).dx,
+      closeTo(bar.center.dx, 0.5),
+      reason: 'the title stays in the middle',
+    );
+    expect(
+      tester.widget<Text>(find.text('Shelf')).style!.color,
+      const Color(0xFF757575),
+    );
+  });
+
+  testWidgets('a handle may go past both ends of its track', (tester) async {
+    setPhone(tester);
+    var value = 0.0;
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              slider: AlliedSliderLook(
+                handleWidth: 16,
+                handleHeight: 16,
+                beforeHeight: 6,
+                overhang: 8,
+              ),
+            ),
+            StatefulBuilder(
+              builder: (context, setState) => Slider(
+                label: 'Size',
+                value: value,
+                onValueChange: (next) => setState(() => value = next),
+              ),
+            ),
+          ),
+        ]),
+      ),
+    );
+    final track = tester.getRect(find.byType(Slider));
+    Finder handle() => find.descendant(
+      of: find.byType(Slider),
+      matching: find.byWidgetPredicate(
+        (w) => w is SizedBox && w.width == 16 && w.height == 16,
+      ),
+    );
+    expect(tester.getCenter(handle()).dx, track.left);
+    await tester.tapAt(Offset(track.left + track.width * 0.3, track.center.dy));
+    await tester.pumpAndSettle();
+    expect(value, closeTo(30, 0.01));
+    expect(
+      tester.getCenter(handle()).dx,
+      closeTo(track.left + track.width * 0.3, 0.01),
+    );
+  });
+
+  testWidgets('a floating bar has sides of its own', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              floatingBar: AlliedFloatingBarLook(
+                margin: 24,
+                marginEnd: 20,
+                marginBottom: 28,
+                paddingStart: 18,
+                paddingEnd: 8,
+              ),
+            ),
+            const FloatingBar(child: SizedBox(key: Key('held'), height: 40)),
+          ),
+        ]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final bar = tester.getRect(find.byType(FloatingBar));
+    final held = tester.getRect(find.byKey(const Key('held')));
+    expect(held.left - bar.left, 24 + 18);
+    expect(bar.right - held.right, 20 + 8);
+    expect(bar.bottom - held.bottom, 28 + AlliedDensity.inset);
+  });
 }

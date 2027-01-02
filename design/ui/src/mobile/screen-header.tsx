@@ -37,11 +37,11 @@ export function ScreenHeader({
   return (
     <header
       data-slot="screen-header"
-      className="flex shrink-0 flex-col border-b border-transparent bg-(--am-look-screen-header-ground,transparent) transition-colors ease-fade group-data-[scrolled]/screen:border-line-subtle"
+      className="flex shrink-0 flex-col border-b-(length:--am-look-screen-header-line-width,var(--am-border-width-default)) border-solid border-transparent [color:var(--am-look-screen-header-text,inherit)] bg-(--am-look-screen-header-ground,transparent) transition-colors ease-fade group-data-[scrolled]/screen:border-line-subtle"
     >
       <div
         className={cn(
-          "grid min-h-(--am-mobile-bar-top) items-center px-inset-tight",
+          "grid min-h-(--am-mobile-bar-top) items-center pr-(--am-look-screen-header-end,var(--am-density-inset-tight)) pl-inset-tight",
           start
             ? "grid-cols-[auto_minmax(0,1fr)_auto]"
             : "grid-cols-[minmax(var(--am-mobile-touch-target),1fr)_minmax(0,auto)_minmax(var(--am-mobile-touch-target),1fr)]",

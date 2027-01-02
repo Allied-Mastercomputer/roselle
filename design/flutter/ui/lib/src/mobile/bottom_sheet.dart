@@ -314,7 +314,7 @@ class _BottomSheetState extends State<BottomSheet> {
           decoration: BoxDecoration(
             color: look.ground ?? c.surfaceOverlay,
             borderRadius: BorderRadius.vertical(top: corner),
-            boxShadow: context.allied.elevation.modal,
+            boxShadow: look.shadow ?? context.allied.elevation.modal,
           ),
           padding: EdgeInsets.only(
             bottom: media.padding.bottom > AlliedDensity.cardPadding
@@ -331,7 +331,7 @@ class _BottomSheetState extends State<BottomSheet> {
                 SizedBox(
                   height: widget.closeLabel == null
                       ? AlliedDensity.cardPadding
-                      : AlliedDensity.inset,
+                      : look.headGap ?? AlliedDensity.inset,
                 ),
               _top(context),
               if (widget.body != null || widget.children.isNotEmpty)
@@ -434,8 +434,8 @@ class _BottomSheetState extends State<BottomSheet> {
           ),
           if (widget.closeLabel != null)
             Padding(
-              padding: const EdgeInsetsDirectional.only(
-                end: AlliedDensity.inset,
+              padding: EdgeInsetsDirectional.only(
+                end: look.closeEnd ?? AlliedDensity.inset,
               ),
               child: Button.icon(
                 icon: Icon(

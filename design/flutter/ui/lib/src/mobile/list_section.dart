@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
 
@@ -79,7 +81,7 @@ class ListSection extends StatelessWidget {
               ),
             ),
           if (plain)
-            RowColumn(children: children)
+            RowColumn(plain: true, children: children)
           else
             Padding(
               padding: EdgeInsets.symmetric(
@@ -127,10 +129,14 @@ class RowGroup extends StatelessWidget {
   }
 }
 
-/// Rows with a hairline over every one but the first, each starting where the row's text does.
+/// Rows with a hairline over every one but the first, each starting where the row's text does. Only [plain] rows, which run
+/// from edge to edge, take the line a theme may set over the first.
 class RowColumn extends StatelessWidget {
   /// A column of [children].
-  const RowColumn({required this.children, super.key});
+  const RowColumn({required this.children, this.plain = false, super.key});
+
+  /// They run from edge to edge.
+  final bool plain;
 
   /// The rows.
   final List<Widget> children;
@@ -140,7 +146,8 @@ class RowColumn extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,
     children: [
-      for (final (i, row) in children.indexed) _Ruled(first: i == 0, row: row),
+      for (final (i, row) in children.indexed)
+        _Ruled(first: i == 0, plain: plain, row: row),
     ],
   );
 }
@@ -164,31 +171,41 @@ class SliverRows extends StatelessWidget {
   Widget build(BuildContext context) => SliverList.builder(
     itemCount: itemCount,
     itemBuilder: (context, i) =>
-        _Ruled(first: i == 0, row: itemBuilder(context, i)),
+        _Ruled(first: i == 0, plain: true, row: itemBuilder(context, i)),
   );
 }
 
 class _Ruled extends StatelessWidget {
-  const _Ruled({required this.first, required this.row});
+  const _Ruled({required this.first, required this.plain, required this.row});
 
   final bool first;
+  final bool plain;
   final Widget row;
 
   @override
   Widget build(BuildContext context) {
     final row = this.row;
-    if (first) {
+    final look = context.allied.look.listRow;
+    final wanted = first ? (plain ? look.ruleFirst ?? 0 : 0.0) : look.ruleWidth;
+    if (wanted == 0) {
       return row;
     }
+    // a width of the theme's own fills whole pixels of the screen, at least one
+    final dot = MediaQuery.devicePixelRatioOf(context);
+    final width = wanted == null
+        ? AlliedSize.hairlineWidth
+        : math.max(1, (wanted * dot).round()) / dot;
     const margin = AlliedMobile.marginCompact;
-    final padding = context.allied.look.listRow.padding ?? margin;
+    final padding = look.padding ?? margin;
     return CustomPaint(
       foregroundPainter: _RulePainter(
         colour: context.colors.lineSubtle,
+        width: width,
         start:
+            look.ruleStart ??
             padding -
-            margin +
-            (row is RuledRow ? (row as RuledRow).ruleStart : margin),
+                margin +
+                (row is RuledRow ? (row as RuledRow).ruleStart : margin),
         ltr: Directionality.of(context) == TextDirection.ltr,
       ),
       child: row,
@@ -197,9 +214,15 @@ class _Ruled extends StatelessWidget {
 }
 
 class _RulePainter extends CustomPainter {
-  _RulePainter({required this.colour, required this.start, required this.ltr});
+  _RulePainter({
+    required this.colour,
+    required this.width,
+    required this.start,
+    required this.ltr,
+  });
 
   final Color colour;
+  final double width;
   final double start;
   final bool ltr;
 
@@ -209,12 +232,15 @@ class _RulePainter extends CustomPainter {
       ltr ? start : 0,
       0,
       ltr ? size.width : size.width - start,
-      AlliedSize.hairlineWidth,
+      width,
     ),
     Paint()..color = colour,
   );
 
   @override
   bool shouldRepaint(_RulePainter old) =>
-      old.colour != colour || old.start != start || old.ltr != ltr;
+      old.colour != colour ||
+      old.width != width ||
+      old.start != start ||
+      old.ltr != ltr;
 }

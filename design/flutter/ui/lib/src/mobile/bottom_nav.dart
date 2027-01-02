@@ -136,7 +136,7 @@ class BottomNav<T> extends StatelessWidget {
                   duration: AlliedMotion.fade.durationIn(context),
                   curve: AlliedMotion.fade.curve,
                   width: AlliedMobile.barIndicatorWidth,
-                  height: AlliedMobile.barIndicatorHeight,
+                  height: look.iconBox ?? AlliedMobile.barIndicatorHeight,
                   decoration: BoxDecoration(
                     color: on || pressed
                         ? indicator
@@ -181,21 +181,41 @@ class BottomNav<T> extends StatelessWidget {
                     ],
                   ),
                 ),
-                Text(
-                  item.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style:
-                      (on
-                              ? look.labelOn ?? AlliedType.label12Strong
-                              : look.label ?? AlliedType.label12)
-                          .copyWith(color: colour),
-                ),
+                _name(context, item.label, on: on, colour: colour),
               ],
             ),
           ),
         );
       },
     );
+  }
+
+  /// The name of a place, in a line as high as the higher of the two styles, so every icon stands at one height.
+  Widget _name(
+    BuildContext context,
+    String label, {
+    required bool on,
+    required Color colour,
+  }) {
+    final look = context.allied.look.bottomNav;
+    final chosen = look.labelOn ?? AlliedType.label12Strong;
+    final other = look.label ?? AlliedType.label12;
+    final text = Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: (on ? chosen : other).copyWith(color: colour),
+    );
+    double line(TextStyle style) =>
+        MediaQuery.textScalerOf(context).scale(style.fontSize!) *
+        (style.height ?? 1);
+    final high = line(chosen);
+    final low = line(other);
+    return high == low
+        ? text
+        : SizedBox(
+            height: high > low ? high : low,
+            child: Center(child: text),
+          );
   }
 }

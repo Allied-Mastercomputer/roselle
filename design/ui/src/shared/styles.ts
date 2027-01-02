@@ -65,6 +65,9 @@ export const navLabel = "[font-family:var(--am-look-bottom-nav-label-font-family
 /** The name of the place shown. */
 export const navLabelOn = "aria-[current=page]:[font-family:var(--am-look-bottom-nav-label-on-font-family,inherit)] aria-[current=page]:[font-size:var(--am-look-bottom-nav-label-on-font-size,var(--am-typography-label-12-strong-font-size))] aria-[current=page]:[font-weight:var(--am-look-bottom-nav-label-on-font-weight,var(--am-typography-label-12-strong-font-weight))] aria-[current=page]:[line-height:var(--am-look-bottom-nav-label-on-line-height,var(--am-typography-label-12-strong-line-height))] aria-[current=page]:[letter-spacing:var(--am-look-bottom-nav-label-on-letter-spacing,var(--am-typography-label-12-strong-letter-spacing))]";
 
+/** The line both names of a place stand in, as high as the higher of them, so every icon stands at one height. */
+export const navLine = "min-h-(--line) [--line:max(calc(var(--am-look-bottom-nav-label-font-size,var(--am-typography-label-12-font-size))*var(--am-look-bottom-nav-label-line-height,var(--am-typography-label-12-line-height))),calc(var(--am-look-bottom-nav-label-on-font-size,var(--am-typography-label-12-strong-font-size))*var(--am-look-bottom-nav-label-on-line-height,var(--am-typography-label-12-strong-line-height))))]";
+
 /** The words of a part of a choice. */
 export const segmentedLabel = "[font-family:var(--am-look-segmented-label-font-family,inherit)] [font-size:var(--am-look-segmented-label-font-size,var(--am-typography-label-13-font-size))] [font-weight:var(--am-look-segmented-label-font-weight,var(--am-typography-label-13-font-weight))] [line-height:var(--am-look-segmented-label-line-height,var(--am-typography-label-13-line-height))] [letter-spacing:var(--am-look-segmented-label-letter-spacing,var(--am-typography-label-13-letter-spacing))]";
 

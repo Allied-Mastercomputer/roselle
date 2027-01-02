@@ -132,9 +132,11 @@ class _SliderState extends State<Slider> {
             final handle =
                 context.allied.look.slider.handleWidth ??
                 AlliedMobile.sliderHandleWidth;
-            final run = box.maxWidth - handle;
+            final over = context.allied.look.slider.overhang ?? 0;
+            final run = box.maxWidth - handle + 2 * over;
             void to(double x, {bool commit = false}) {
-              final at = ((ltr ? x : box.maxWidth - x) - handle / 2) / run;
+              final at =
+                  ((ltr ? x : box.maxWidth - x) - handle / 2 + over) / run;
               _move(widget.min + at.clamp(0.0, 1.0) * span, commit: commit);
             }
 
@@ -158,10 +160,11 @@ class _SliderState extends State<Slider> {
                   height: AlliedMobile.touchTarget,
                   child: Stack(
                     alignment: AlignmentDirectional.centerStart,
+                    clipBehavior: Clip.none,
                     children: [
                       _track(context, share),
                       PositionedDirectional(
-                        start: share * run,
+                        start: share * run - over,
                         child: FocusRing(
                           visible: _focused && on,
                           radius: AlliedRadius.pill,
@@ -179,25 +182,42 @@ class _SliderState extends State<Slider> {
     );
   }
 
-  Widget _track(BuildContext context, double share) => ClipRRect(
-    borderRadius: BorderRadius.circular(AlliedRadius.pill),
-    child: ColoredBox(
-      color: context.allied.look.slider.ground ?? context.colors.surfaceActive,
-      child: SizedBox(
-        height: context.allied.look.slider.track ?? AlliedMobile.sliderTrack,
-        width: double.infinity,
-        child: FractionallySizedBox(
-          alignment: AlignmentDirectional.centerStart,
-          widthFactor: share,
+  Widget _track(BuildContext context, double share) {
+    final look = context.allied.look.slider;
+    final height = look.track ?? AlliedMobile.sliderTrack;
+    final before = look.beforeHeight ?? height;
+    Widget line({required double height, Color? ground, double? share}) =>
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AlliedRadius.pill),
           child: ColoredBox(
-            color:
-                context.allied.look.slider.before ??
-                context.colors.accentDefault,
+            color: ground ?? const Color(0x00000000),
+            child: SizedBox(
+              height: height,
+              width: double.infinity,
+              child: share == null
+                  ? null
+                  : FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      widthFactor: share,
+                      child: ColoredBox(
+                        color: look.before ?? context.colors.accentDefault,
+                      ),
+                    ),
+            ),
           ),
-        ),
-      ),
-    ),
-  );
+        );
+    final ground = look.ground ?? context.colors.surfaceActive;
+    if (before == height) {
+      return line(height: height, ground: ground, share: share);
+    }
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        line(height: height, ground: ground),
+        line(height: before, share: share),
+      ],
+    );
+  }
 
   /// The handle, with a gap of the ground on both sides that parts it from the track.
   Widget _handle(BuildContext context) {
@@ -208,6 +228,7 @@ class _SliderState extends State<Slider> {
         color: look.handle ?? context.colors.accentDefault,
         borderRadius: BorderRadius.circular(AlliedRadius.pill),
         boxShadow: [
+          ...?look.handleShadow,
           if (gap > 0)
             BoxShadow(color: context.colors.surfaceGround, spreadRadius: gap),
         ],

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { focusRing, navLabel, navLabelOn } from "../shared/styles";
+import { focusRing, navLabel, navLabelOn, navLine } from "../shared/styles";
 
 /** One place of the bottom navigation. */
 export interface BottomNavItem {
@@ -41,7 +41,7 @@ export function BottomNav({
           }}
           className={`group/place flex h-(--am-look-bottom-nav-height,var(--am-mobile-bar-bottom)) min-w-0 flex-1 flex-col items-center justify-center gap-hairline-width text-(color:--am-look-bottom-nav-text,var(--am-color-text-secondary)) transition-colors ease-fade aria-[current=page]:text-(color:--am-look-bottom-nav-text-on,var(--am-color-text-primary)) active:text-(color:--am-look-bottom-nav-text-on,var(--am-color-text-primary)) [&_svg]:size-(--am-look-bottom-nav-icon,var(--am-mobile-bar-icon)) ${navLabel} ${navLabelOn} ${focusRing} focus-visible:-outline-offset-2`}
         >
-          <span className="relative flex h-(--am-mobile-bar-indicator-height) w-(--am-mobile-bar-indicator-width) items-center justify-center rounded-pill transition-colors ease-fade group-active/place:bg-(--am-look-bottom-nav-indicator,var(--am-color-surface-active)) group-aria-[current=page]/place:bg-(--am-look-bottom-nav-indicator,var(--am-color-surface-active))">
+          <span className="relative flex h-(--am-look-bottom-nav-icon-box,var(--am-mobile-bar-indicator-height)) w-(--am-mobile-bar-indicator-width) items-center justify-center rounded-pill transition-colors ease-fade group-active/place:bg-(--am-look-bottom-nav-indicator,var(--am-color-surface-active)) group-aria-[current=page]/place:bg-(--am-look-bottom-nav-indicator,var(--am-color-surface-active))">
             {item.value === value ? (item.chosenIcon ?? item.icon) : item.icon}
             {item.count !== undefined && item.count > 0 && (
               <span className="absolute top-0 right-inset rounded-pill bg-status-warning-fg px-inset-tight text-label-12-strong text-text-inverse">
@@ -49,7 +49,9 @@ export function BottomNav({
               </span>
             )}
           </span>
-          <span className="max-w-full truncate">{item.label}</span>
+          <span className={`flex max-w-full items-center ${navLine}`}>
+            <span className="min-w-0 truncate">{item.label}</span>
+          </span>
         </button>
       ))}
     </nav>

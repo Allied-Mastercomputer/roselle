@@ -36,6 +36,7 @@ fn a_look_reaches_css_and_dart_and_only_where_it_is_set() {
     let (day, night) = dart.split_once("paperDark").unwrap();
     assert!(day.contains("tabs: AlliedTabsLook(\n      height: 36,"));
     assert!(day.contains("enter: AlliedTransition("));
+    assert!(dart.contains("import 'dart:ui' show Brightness;"), "the file compiles alone");
     assert!(dart.contains("package:flutter/animation.dart"));
     assert!(night.contains("height: 36") && !night.contains("AlliedSegmentedLook"));
 }

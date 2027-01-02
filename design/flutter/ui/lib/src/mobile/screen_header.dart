@@ -66,6 +66,12 @@ class ScreenHeader extends StatelessWidget {
     final c = context.colors;
     final look = context.allied.look.screenHeader;
     final scrolled = ScreenScope.scrolledOf(context);
+    final ink = look.text ?? c.textPrimary;
+    final line = look.lineWidth ?? AlliedLineWidth.standard;
+    // the sides are even up to the smaller one, so a title in the middle stays there
+    const before = AlliedDensity.insetTight;
+    final after = look.end ?? before;
+    final side = after < before ? after : before;
     final small = !large || scrolled;
     final bar = small || onLeave != null || actions.isNotEmpty;
     final slide = AlliedMotion.slide;
@@ -76,12 +82,16 @@ class ScreenHeader extends StatelessWidget {
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
       decoration: BoxDecoration(
         color: look.ground ?? c.surfaceGround,
-        border: Border(
-          bottom: BorderSide(
-            color: scrolled ? c.lineSubtle : c.lineSubtle.withValues(alpha: 0),
-            width: AlliedLineWidth.standard,
-          ),
-        ),
+        border: line == 0
+            ? null
+            : Border(
+                bottom: BorderSide(
+                  color: scrolled
+                      ? c.lineSubtle
+                      : c.lineSubtle.withValues(alpha: 0),
+                  width: line,
+                ),
+              ),
       ),
       child: AnimatedSize(
         duration: slide.durationIn(context),
@@ -97,28 +107,31 @@ class ScreenHeader extends StatelessWidget {
                   minHeight: AlliedMobile.barTop,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AlliedDensity.insetTight,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: side),
                   child: NavigationToolbar(
                     centerMiddle: !start,
                     // without a button the title starts where the body's text does
                     middleSpacing: start && onLeave == null
-                        ? AlliedMobile.marginCompact - AlliedDensity.insetTight
+                        ? AlliedMobile.marginCompact - side
                         : AlliedDensity.insetTight,
                     leading: onLeave == null
                         ? null
-                        : Center(
-                            widthFactor: 1,
-                            child: Button.icon(
-                              icon: Icon(
-                                leave == ScreenLeave.close
-                                    ? AlliedIcons.x
-                                    : PlatformIcons.back,
-                                color: look.icon ?? c.textPrimary,
+                        : Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: before - side,
+                            ),
+                            child: Center(
+                              widthFactor: 1,
+                              child: Button.icon(
+                                icon: Icon(
+                                  leave == ScreenLeave.close
+                                      ? AlliedIcons.x
+                                      : PlatformIcons.back,
+                                  color: look.icon ?? c.textPrimary,
+                                ),
+                                label: leaveLabel!,
+                                onPressed: onLeave,
                               ),
-                              label: leaveLabel!,
-                              onPressed: onLeave,
                             ),
                           ),
                     middle: small
@@ -135,7 +148,7 @@ class ScreenHeader extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: (look.title ?? AlliedType.heading16)
-                                      .copyWith(color: c.textPrimary),
+                                      .copyWith(color: ink),
                                 ),
                               ),
                               if (detail != null)
@@ -150,9 +163,14 @@ class ScreenHeader extends StatelessWidget {
                         : null,
                     trailing: actions.isEmpty
                         ? null
-                        : Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: actions,
+                        : Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              end: after - side,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: actions,
+                            ),
                           ),
                   ),
                 ).inBar(),
@@ -170,9 +188,7 @@ class ScreenHeader extends StatelessWidget {
                       header: true,
                       child: Text(
                         title,
-                        style: AlliedType.heading32.copyWith(
-                          color: c.textPrimary,
-                        ),
+                        style: AlliedType.heading32.copyWith(color: ink),
                       ),
                     ),
                     if (detail != null) Text(detail!, style: quiet),

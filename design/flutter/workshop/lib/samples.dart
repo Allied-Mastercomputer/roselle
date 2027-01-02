@@ -858,13 +858,18 @@ AlliedTokens sampleLook(AlliedTokens tokens, {double tabs = 36}) {
         outlineWidth: 1,
         text: c.accentDefault,
         textOn: c.textOnAccent,
+        icon: 24,
+        iconEnd: 8,
       ),
       slider: AlliedSliderLook(
         track: 4,
         handleWidth: 8,
         handleHeight: 8,
         handleGap: 0,
-        before: c.surfaceActive,
+        beforeHeight: 6,
+        overhang: 4,
+        handleShadow: tokens.elevation.small,
+        before: c.accentDefault,
       ),
       swatch: AlliedSwatchLook(
         dot: 29,
@@ -878,6 +883,7 @@ AlliedTokens sampleLook(AlliedTokens tokens, {double tabs = 36}) {
       bottomNav: AlliedBottomNavLook(
         height: 56,
         icon: 28,
+        iconBox: 28,
         lineWidth: 0,
         shadow: tokens.elevation.small,
         indicator: c.surfaceActive.withValues(alpha: 0),
@@ -888,17 +894,32 @@ AlliedTokens sampleLook(AlliedTokens tokens, {double tabs = 36}) {
         padding: 24,
         title: AlliedType.copy14,
         chevronSize: 16,
+        ruleWidth: 0.1,
+        ruleStart: 0,
+        ruleFirst: 0.1,
       ),
       screenHeader: AlliedScreenHeaderLook(
         icon: c.textSecondary,
         title: AlliedType.copy16,
+        text: c.textSecondary,
+        end: 0,
+        lineWidth: 0,
       ),
       bottomSheet: AlliedBottomSheetLook(
         radius: 0,
         ground: c.surfaceGround,
         closeSize: 32,
+        closeEnd: 16,
+        headGap: 0,
+        shadow: const [],
       ),
-      floatingBar: const AlliedFloatingBarLook(radius: AlliedRadius.pill),
+      floatingBar: const AlliedFloatingBarLook(
+        radius: AlliedRadius.pill,
+        marginEnd: 20,
+        marginBottom: 28,
+        paddingStart: 18,
+        paddingEnd: 8,
+      ),
     ),
   );
 }
@@ -963,6 +984,7 @@ class SampleLookScreen extends StatelessWidget {
       ),
       children: [
         ListSection(
+          plain: true,
           children: [
             for (final name in ['The long river', 'Mùa nước nổi'])
               ListRow(title: Text(name), onSelect: _nothing),

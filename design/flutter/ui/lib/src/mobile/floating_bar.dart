@@ -66,8 +66,14 @@ class _FloatingBarState extends State<FloatingBar>
   @override
   Widget build(BuildContext context) {
     final look = context.allied.look.floatingBar;
+    final margin = look.margin ?? AlliedMobile.marginCompact;
     Widget bar = Padding(
-      padding: EdgeInsets.all(look.margin ?? AlliedMobile.marginCompact),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        margin,
+        margin,
+        look.marginEnd ?? margin,
+        look.marginBottom ?? margin,
+      ),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: look.ground ?? context.colors.surfaceOverlay,
@@ -77,9 +83,11 @@ class _FloatingBarState extends State<FloatingBar>
           boxShadow: look.shadow ?? context.allied.elevation.menu,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AlliedDensity.sectionGap,
-            vertical: AlliedDensity.inset,
+          padding: EdgeInsetsDirectional.fromSTEB(
+            look.paddingStart ?? AlliedDensity.sectionGap,
+            AlliedDensity.inset,
+            look.paddingEnd ?? AlliedDensity.sectionGap,
+            AlliedDensity.inset,
           ),
           child: widget.child,
         ),

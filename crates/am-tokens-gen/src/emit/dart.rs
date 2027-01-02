@@ -93,7 +93,8 @@ pub fn package(
 pub fn app_theme(name: &str, base: &Contexts, themed: &Contexts) -> Result<String, Error> {
     let looks = dart_look::arguments(base, themed, mobile(themed)?)?;
     let curves = looks.iter().any(|l| l.contains("Cubic("));
-    let mut out = format!("{HEADER}\nimport 'package:allied_ui/allied_ui.dart';\n");
+    let mut out =
+        format!("{HEADER}\nimport 'dart:ui' show Brightness;\n\nimport 'package:allied_ui/allied_ui.dart';\n");
     if curves {
         out.push_str("import 'package:flutter/animation.dart';\n");
     }

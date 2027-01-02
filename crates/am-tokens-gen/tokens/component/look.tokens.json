@@ -12,6 +12,11 @@
         "$value": "{mobile.bar.icon}",
         "$description": "A place's icon."
       },
+      "icon-box": {
+        "$type": "dimension",
+        "$value": "{mobile.bar.indicator-height}",
+        "$description": "The room an icon stands in over its name, and the height of the pill behind it."
+      },
       "ground": {
         "$type": "color",
         "$value": "{color.surface.ground}",
@@ -162,6 +167,19 @@
         "$type": "typography",
         "$value": "{typography.copy-14}",
         "$description": "The words of a part."
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{density.icon}",
+        "$description": "The icon before the words."
+      },
+      "icon-end": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "After the words of a part that has an icon, which sets both a little to the start, as the eye centres them."
       }
     },
     "slider": {
@@ -169,6 +187,11 @@
         "$type": "dimension",
         "$value": "{mobile.slider.track}",
         "$description": "The height of the track."
+      },
+      "before-height": {
+        "$type": "dimension",
+        "$value": "{mobile.slider.track}",
+        "$description": "The height of the part before the handle; as the track where no theme sets it."
       },
       "handle-width": {
         "$type": "dimension",
@@ -184,6 +207,47 @@
         "$type": "dimension",
         "$value": "{density.inset-tight}",
         "$description": "The ground on both sides of the handle that parts it from the track."
+      },
+      "handle-shadow": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "alpha": 0
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "The shadow under the handle; none by default."
+      },
+      "overhang": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "How far the handle goes past the ends of the track; half of its width sets its middle on them."
       },
       "ground": {
         "$type": "color",
@@ -331,6 +395,24 @@
         "$type": "dimension",
         "$value": "{density.icon-lg}",
         "$description": "The size of that mark."
+      },
+      "rule-width": {
+        "$type": "dimension",
+        "$value": "{component.hairline.width}",
+        "$description": "The line between two rows; one pixel of the screen where that is more."
+      },
+      "rule-start": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "From the edge to the start of that line; where no theme sets it, it starts where the row's text does."
+      },
+      "rule-first": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "The line over the first row of a list that runs from edge to edge; 0 draws none."
       }
     },
     "screen-header": {
@@ -348,6 +430,21 @@
         "$type": "typography",
         "$value": "{typography.heading-16}",
         "$description": "The title in the bar."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The colour of the title."
+      },
+      "end": {
+        "$type": "dimension",
+        "$value": "{density.inset-tight}",
+        "$description": "After the last button."
+      },
+      "line-width": {
+        "$type": "dimension",
+        "$value": "{border-width.default}",
+        "$description": "The line under the bar, seen once the body scrolls; 0 leaves no room for one."
       }
     },
     "bottom-sheet": {
@@ -361,6 +458,16 @@
         "$value": "{radius.overlay}",
         "$description": "Its upper corners."
       },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.modal}",
+        "$description": "The shadow of the sheet, with the line around it."
+      },
+      "head-gap": {
+        "$type": "dimension",
+        "$value": "{density.inset}",
+        "$description": "Over the head of a sheet that has a button to close it."
+      },
       "close": {
         "$type": "color",
         "$value": "{color.text.secondary}",
@@ -370,6 +477,11 @@
         "$type": "dimension",
         "$value": "{density.icon-lg}",
         "$description": "The icon of that button."
+      },
+      "close-end": {
+        "$type": "dimension",
+        "$value": "{density.inset}",
+        "$description": "After that button."
       },
       "enter": {
         "$type": "transition",
@@ -468,6 +580,26 @@
         "$type": "dimension",
         "$value": "{mobile.margin.compact}",
         "$description": "From the edges of the body."
+      },
+      "margin-end": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "From the end edge; as `margin` where no theme sets it."
+      },
+      "margin-bottom": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "From the lower edge; as `margin` where no theme sets it."
+      },
+      "padding-start": {
+        "$type": "dimension",
+        "$value": "{density.section-gap}",
+        "$description": "Inside, before what it holds."
+      },
+      "padding-end": {
+        "$type": "dimension",
+        "$value": "{density.section-gap}",
+        "$description": "Inside, after what it holds."
       },
       "enter": {
         "$type": "transition",

@@ -180,6 +180,8 @@ class SegmentTrack<T> extends StatelessWidget {
                                 item: item,
                                 strong: strong,
                                 style: look.label,
+                                icon: look.icon,
+                                iconEnd: look.iconEnd,
                                 colour: strong ? look.textOn : look.text,
                               ),
                             ),
@@ -239,6 +241,8 @@ class SegmentText extends StatelessWidget {
     required this.strong,
     this.style,
     this.colour,
+    this.icon,
+    this.iconEnd,
     super.key,
   });
 
@@ -253,6 +257,12 @@ class SegmentText extends StatelessWidget {
 
   /// The colour of the words and the icon.
   final Color? colour;
+
+  /// The size of the icon.
+  final double? icon;
+
+  /// The space after the words of a part that has an icon.
+  final double? iconEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -279,8 +289,15 @@ class SegmentText extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: AlliedDensity.rowGap,
             children: [
-              Icon(item.icon, size: AlliedDensity.icon, color: ink),
-              Flexible(child: words),
+              Icon(item.icon, size: icon ?? AlliedDensity.icon, color: ink),
+              Flexible(
+                child: iconEnd == null
+                    ? words
+                    : Padding(
+                        padding: EdgeInsetsDirectional.only(end: iconEnd!),
+                        child: words,
+                      ),
+              ),
             ],
           );
   }

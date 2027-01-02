@@ -59,11 +59,15 @@ export function Segmented<Value extends string>({
             className="sr-only"
           />
           {option.icon !== undefined && (
-            <span aria-hidden className="flex [&_svg]:size-icon">
+            <span aria-hidden className="flex [&_svg]:size-(--am-look-segmented-icon,var(--am-density-icon))">
               {option.icon}
             </span>
           )}
-          {option.icon === undefined || labels ? option.label : <span className="sr-only">{option.label}</span>}
+          {option.icon === undefined ? (
+            option.label
+          ) : (
+            <span className={labels ? "pr-(--am-look-segmented-icon-end,0px)" : "sr-only"}>{option.label}</span>
+          )}
         </label>
       ))}
     </div>

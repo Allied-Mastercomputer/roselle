@@ -10,7 +10,7 @@ export function FloatingBar({ turns = false, children }: { readonly turns?: bool
     <div
       data-slot="floating-bar"
       className={cn(
-        "m-(--am-look-floating-bar-margin,var(--am-mobile-margin-compact)) flex animate-in items-center gap-stack-gap rounded-(--am-look-floating-bar-radius,var(--am-radius-overlay)) bg-(--am-look-floating-bar-ground,var(--am-color-surface-overlay)) px-section-gap py-inset text-body text-text-primary shadow-(--am-look-floating-bar-shadow,var(--am-elevation-menu)) duration-(--am-look-floating-bar-enter-duration,var(--am-motion-slide-duration)) ease-(--am-look-floating-bar-enter-easing,var(--am-motion-slide-easing)) zoom-in-0",
+        "m-(--am-look-floating-bar-margin,var(--am-mobile-margin-compact)) mr-(--am-look-floating-bar-margin-end,var(--am-look-floating-bar-margin,var(--am-mobile-margin-compact))) mb-(--am-look-floating-bar-margin-bottom,var(--am-look-floating-bar-margin,var(--am-mobile-margin-compact))) flex animate-in items-center gap-stack-gap rounded-(--am-look-floating-bar-radius,var(--am-radius-overlay)) bg-(--am-look-floating-bar-ground,var(--am-color-surface-overlay)) pr-(--am-look-floating-bar-padding-end,var(--am-density-section-gap)) pl-(--am-look-floating-bar-padding-start,var(--am-density-section-gap)) py-inset text-body text-text-primary shadow-(--am-look-floating-bar-shadow,var(--am-elevation-menu)) duration-(--am-look-floating-bar-enter-duration,var(--am-motion-slide-duration)) ease-(--am-look-floating-bar-enter-easing,var(--am-motion-slide-easing)) zoom-in-0",
         turns && "-spin-in-45",
       )}
     >

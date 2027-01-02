@@ -1,11 +1,11 @@
 // Class strings shared by the rows and groups of a phone.
 
 /** A group of rows set in from the screen's edges on one rounded surface, set apart from a sheet too. */
-export const rowGroup = "flex flex-col overflow-hidden rounded-overlay bg-surface-raised in-data-[slot=bottom-sheet]:bg-surface-sunken";
+export const rowGroup = "flex flex-col overflow-hidden rounded-overlay [--first-rule:0px] bg-surface-raised in-data-[slot=bottom-sheet]:bg-surface-sunken";
 
-/** The holder of one row: a hairline over every row but the first, starting where the row's text starts. */
+/** The holder of one row: a hairline over every row but the first, starting where the row's text starts; a theme may set its width and its start, and one over the first row of a list from edge to edge. */
 export const rowHolder =
-  "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
+  "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] [--rule:var(--am-look-list-row-rule-width,var(--am-component-hairline-width))] first:[--rule:var(--first-rule,var(--am-look-list-row-rule-first,0px))] before:pointer-events-none before:absolute before:top-0 before:right-0 before:left-(--am-look-list-row-rule-start,var(--rule-start)) before:z-1 before:h-(--rule) before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
 
 /** What a row that answers a tap adds: the pressed colour and the focus ring inside its edges. */
 export const rowPress =

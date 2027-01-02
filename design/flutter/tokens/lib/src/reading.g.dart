@@ -230,63 +230,6 @@ abstract final class AlliedReading {
   /// A slider's handle.
   static const Color appMtcDarkThumb = Color(0xFF1C5E88);
 
-  /// The top and bottom bars.
-  static const Color appMtcWarmBar = Color(0xFF4B3C22);
-
-  /// Behind lists and in sheets.
-  static const Color appMtcWarmGround = Color(0xFF534428);
-
-  /// A band that groups rows.
-  static const Color appMtcWarmSection = Color(0xFF534428);
-
-  /// A raised group in a sheet.
-  static const Color appMtcWarmCard = Color(0xFF7C6D51);
-
-  /// Body text.
-  static const Color appMtcWarmText = Color(0xFFFFF0D4);
-
-  /// The chosen tab and headings.
-  static const Color appMtcWarmTitle = Color(0xFFFFF0D4);
-
-  /// A tab not chosen and its underline.
-  static const Color appMtcWarmSubtle = Color(0xFF8C7D61);
-
-  /// Counts, dates and row icons.
-  static const Color appMtcWarmFaint = Color(0xFFAE9F83);
-
-  /// A place not shown in the bottom bar, and rings.
-  static const Color appMtcWarmOff = Color(0xFFC8B99D);
-
-  /// The main button.
-  static const Color appMtcWarmPrimary = Color(0xFF426A71);
-
-  /// Text on the main button.
-  static const Color appMtcWarmOnPrimary = Color(0xFFFFF0D4);
-
-  /// Links and the chosen ring.
-  static const Color appMtcWarmLink = Color(0xFF4699CA);
-
-  /// Rating stars.
-  static const Color appMtcWarmStar = Color(0xFFFFBC06);
-
-  /// The off side of a switch of two or three.
-  static const Color appMtcWarmSegment = Color(0xFF625337);
-
-  /// The side that is on.
-  static const Color appMtcWarmSegmentOn = Color(0xFFE5D6BA);
-
-  /// Text on the off side.
-  static const Color appMtcWarmSegmentText = Color(0xFFE5D6BA);
-
-  /// Text on the side that is on.
-  static const Color appMtcWarmSegmentOnText = Color(0xFF625337);
-
-  /// A slider's track.
-  static const Color appMtcWarmTrack = Color(0xFFE5D6BA);
-
-  /// A slider's handle.
-  static const Color appMtcWarmThumb = Color(0xFF426A71);
-
 }
 
 /// The grounds a reader picks from, each with the colours of its text.
@@ -334,10 +277,7 @@ enum AlliedPage {
   mtc7('mtc-7', ground: Color(0xFF272729), text: Color(0xFF8C8C8F), subtle: Color(0xFF8C8C8F), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
 
   /// `mtc-8`.
-  mtc8('mtc-8', ground: Color(0xFF000000), text: Color(0xFFFFFFFF), subtle: Color(0xFFFFFFFF), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3)),
-
-  /// `mtc-warm`.
-  mtcWarm('mtc-warm', ground: Color(0xFF4B3C22), text: Color(0xFF9F9077), subtle: Color(0xFF9F9077), line: Color(0xFFC8B99D), accent: Color(0xFF4699CA));
+  mtc8('mtc-8', ground: Color(0xFF000000), text: Color(0xFFFFFFFF), subtle: Color(0xFFFFFFFF), line: Color(0xFFBDBDBD), accent: Color(0xFF2196F3));
 
   const AlliedPage(this.id, {required this.ground, required this.text, required this.subtle, required this.line, required this.accent});
 

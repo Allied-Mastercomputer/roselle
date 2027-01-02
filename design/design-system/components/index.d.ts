@@ -1730,12 +1730,12 @@ export declare function Stepper(props: StepperProps): React.JSX.Element;
 /**
  * A group of rows set in from the screen's edges on one rounded surface, set apart from a sheet too.
  */
-export declare const rowGroup: "flex flex-col overflow-hidden rounded-overlay bg-surface-raised in-data-[slot=bottom-sheet]:bg-surface-sunken";
+export declare const rowGroup: "flex flex-col overflow-hidden rounded-overlay [--first-rule:0px] bg-surface-raised in-data-[slot=bottom-sheet]:bg-surface-sunken";
 
 /**
- * The holder of one row: a hairline over every row but the first, starting where the row's text starts.
+ * The holder of one row: a hairline over every row but the first, starting where the row's text starts; a theme may set its width and its start, and one over the first row of a list from edge to edge.
  */
-export declare const rowHolder: "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] not-first:before:pointer-events-none not-first:before:absolute not-first:before:top-0 not-first:before:right-0 not-first:before:left-(--rule-start) not-first:before:z-1 not-first:before:h-hairline-width not-first:before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
+export declare const rowHolder: "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] [--rule:var(--am-look-list-row-rule-width,var(--am-component-hairline-width))] first:[--rule:var(--first-rule,var(--am-look-list-row-rule-first,0px))] before:pointer-events-none before:absolute before:top-0 before:right-0 before:left-(--am-look-list-row-rule-start,var(--rule-start)) before:z-1 before:h-(--rule) before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
 
 /**
  * What a row that answers a tap adds: the pressed colour and the focus ring inside its edges.
@@ -3704,6 +3704,11 @@ export declare const navLabel: "[font-family:var(--am-look-bottom-nav-label-font
  * The name of the place shown.
  */
 export declare const navLabelOn: "aria-[current=page]:[font-family:var(--am-look-bottom-nav-label-on-font-family,inherit)] aria-[current=page]:[font-size:var(--am-look-bottom-nav-label-on-font-size,var(--am-typography-label-12-strong-font-size))] aria-[current=page]:[font-weight:var(--am-look-bottom-nav-label-on-font-weight,var(--am-typography-label-12-strong-font-weight))] aria-[current=page]:[line-height:var(--am-look-bottom-nav-label-on-line-height,var(--am-typography-label-12-strong-line-height))] aria-[current=page]:[letter-spacing:var(--am-look-bottom-nav-label-on-letter-spacing,var(--am-typography-label-12-strong-letter-spacing))]";
+
+/**
+ * The line both names of a place stand in, as high as the higher of them, so every icon stands at one height.
+ */
+export declare const navLine: "min-h-(--line) [--line:max(calc(var(--am-look-bottom-nav-label-font-size,var(--am-typography-label-12-font-size))*var(--am-look-bottom-nav-label-line-height,var(--am-typography-label-12-line-height))),calc(var(--am-look-bottom-nav-label-on-font-size,var(--am-typography-label-12-strong-font-size))*var(--am-look-bottom-nav-label-on-line-height,var(--am-typography-label-12-strong-line-height))))]";
 
 /**
  * The words of a part of a choice.

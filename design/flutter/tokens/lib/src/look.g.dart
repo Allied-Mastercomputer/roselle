@@ -144,6 +144,7 @@ class AlliedBottomNavLook with Diagnosticable {
   const AlliedBottomNavLook({
     this.height,
     this.icon,
+    this.iconBox,
     this.ground,
     this.line,
     this.lineWidth,
@@ -160,6 +161,9 @@ class AlliedBottomNavLook with Diagnosticable {
 
   /// A place's icon.
   final double? icon;
+
+  /// The room an icon stands in over its name, and the height of the pill behind it.
+  final double? iconBox;
 
   /// The ground of the bar.
   final Color? ground;
@@ -192,6 +196,7 @@ class AlliedBottomNavLook with Diagnosticable {
   AlliedBottomNavLook copyWith({
     double? height,
     double? icon,
+    double? iconBox,
     Color? ground,
     Color? line,
     double? lineWidth,
@@ -205,6 +210,7 @@ class AlliedBottomNavLook with Diagnosticable {
     AlliedBottomNavLook(
       height: height ?? this.height,
       icon: icon ?? this.icon,
+      iconBox: iconBox ?? this.iconBox,
       ground: ground ?? this.ground,
       line: line ?? this.line,
       lineWidth: lineWidth ?? this.lineWidth,
@@ -220,6 +226,7 @@ class AlliedBottomNavLook with Diagnosticable {
   static AlliedBottomNavLook lerp(AlliedBottomNavLook a, AlliedBottomNavLook b, double t) => identical(a, b) ? a : AlliedBottomNavLook(
       height: blendLook(a.height, b.height, t, lerpDouble),
       icon: blendLook(a.icon, b.icon, t, lerpDouble),
+      iconBox: blendLook(a.iconBox, b.iconBox, t, lerpDouble),
       ground: blendLook(a.ground, b.ground, t, Color.lerp),
       line: blendLook(a.line, b.line, t, Color.lerp),
       lineWidth: blendLook(a.lineWidth, b.lineWidth, t, lerpDouble),
@@ -231,7 +238,7 @@ class AlliedBottomNavLook with Diagnosticable {
       labelOn: blendLook(a.labelOn, b.labelOn, t, TextStyle.lerp),
     );
 
-  List<Object?> get _values => [height, icon, ground, line, lineWidth, shadow, indicator, text, textOn, label, labelOn];
+  List<Object?> get _values => [height, icon, iconBox, ground, line, lineWidth, shadow, indicator, text, textOn, label, labelOn];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedBottomNavLook && sameLook(other._values, _values);
@@ -244,6 +251,7 @@ class AlliedBottomNavLook with Diagnosticable {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty('height', height, defaultValue: null));
     properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
+    properties.add(DiagnosticsProperty('iconBox', iconBox, defaultValue: null));
     properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
     properties.add(DiagnosticsProperty('line', line, defaultValue: null));
     properties.add(DiagnosticsProperty('lineWidth', lineWidth, defaultValue: null));
@@ -275,6 +283,8 @@ class AlliedSegmentedLook with Diagnosticable {
     this.text,
     this.textOn,
     this.label,
+    this.icon,
+    this.iconEnd,
   });
 
   /// One part.
@@ -319,6 +329,12 @@ class AlliedSegmentedLook with Diagnosticable {
   /// The words of a part.
   final TextStyle? label;
 
+  /// The icon before the words.
+  final double? icon;
+
+  /// After the words of a part that has an icon, which sets both a little to the start, as the eye centres them.
+  final double? iconEnd;
+
   /// These values with some replaced.
   AlliedSegmentedLook copyWith({
     double? height,
@@ -335,6 +351,8 @@ class AlliedSegmentedLook with Diagnosticable {
     Color? text,
     Color? textOn,
     TextStyle? label,
+    double? icon,
+    double? iconEnd,
   }) =>
     AlliedSegmentedLook(
       height: height ?? this.height,
@@ -351,6 +369,8 @@ class AlliedSegmentedLook with Diagnosticable {
       text: text ?? this.text,
       textOn: textOn ?? this.textOn,
       label: label ?? this.label,
+      icon: icon ?? this.icon,
+      iconEnd: iconEnd ?? this.iconEnd,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -369,9 +389,11 @@ class AlliedSegmentedLook with Diagnosticable {
       text: blendLook(a.text, b.text, t, Color.lerp),
       textOn: blendLook(a.textOn, b.textOn, t, Color.lerp),
       label: blendLook(a.label, b.label, t, TextStyle.lerp),
+      icon: blendLook(a.icon, b.icon, t, lerpDouble),
+      iconEnd: blendLook(a.iconEnd, b.iconEnd, t, lerpDouble),
     );
 
-  List<Object?> get _values => [height, padding, gap, radius, radiusPart, ground, groundOn, shadow, shadowOn, outline, outlineWidth, text, textOn, label];
+  List<Object?> get _values => [height, padding, gap, radius, radiusPart, ground, groundOn, shadow, shadowOn, outline, outlineWidth, text, textOn, label, icon, iconEnd];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedSegmentedLook && sameLook(other._values, _values);
@@ -396,6 +418,8 @@ class AlliedSegmentedLook with Diagnosticable {
     properties.add(DiagnosticsProperty('text', text, defaultValue: null));
     properties.add(DiagnosticsProperty('textOn', textOn, defaultValue: null));
     properties.add(DiagnosticsProperty('label', label, defaultValue: null));
+    properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
+    properties.add(DiagnosticsProperty('iconEnd', iconEnd, defaultValue: null));
   }
 }
 
@@ -405,9 +429,12 @@ class AlliedSliderLook with Diagnosticable {
   /// The values that are given.
   const AlliedSliderLook({
     this.track,
+    this.beforeHeight,
     this.handleWidth,
     this.handleHeight,
     this.handleGap,
+    this.handleShadow,
+    this.overhang,
     this.ground,
     this.before,
     this.handle,
@@ -415,6 +442,9 @@ class AlliedSliderLook with Diagnosticable {
 
   /// The height of the track.
   final double? track;
+
+  /// The height of the part before the handle; as the track where no theme sets it.
+  final double? beforeHeight;
 
   /// The width of the handle; the area that answers a touch keeps its size.
   final double? handleWidth;
@@ -424,6 +454,12 @@ class AlliedSliderLook with Diagnosticable {
 
   /// The ground on both sides of the handle that parts it from the track.
   final double? handleGap;
+
+  /// The shadow under the handle; none by default.
+  final List<BoxShadow>? handleShadow;
+
+  /// How far the handle goes past the ends of the track; half of its width sets its middle on them.
+  final double? overhang;
 
   /// The track.
   final Color? ground;
@@ -437,18 +473,24 @@ class AlliedSliderLook with Diagnosticable {
   /// These values with some replaced.
   AlliedSliderLook copyWith({
     double? track,
+    double? beforeHeight,
     double? handleWidth,
     double? handleHeight,
     double? handleGap,
+    List<BoxShadow>? handleShadow,
+    double? overhang,
     Color? ground,
     Color? before,
     Color? handle,
   }) =>
     AlliedSliderLook(
       track: track ?? this.track,
+      beforeHeight: beforeHeight ?? this.beforeHeight,
       handleWidth: handleWidth ?? this.handleWidth,
       handleHeight: handleHeight ?? this.handleHeight,
       handleGap: handleGap ?? this.handleGap,
+      handleShadow: handleShadow ?? this.handleShadow,
+      overhang: overhang ?? this.overhang,
       ground: ground ?? this.ground,
       before: before ?? this.before,
       handle: handle ?? this.handle,
@@ -457,15 +499,18 @@ class AlliedSliderLook with Diagnosticable {
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
   static AlliedSliderLook lerp(AlliedSliderLook a, AlliedSliderLook b, double t) => identical(a, b) ? a : AlliedSliderLook(
       track: blendLook(a.track, b.track, t, lerpDouble),
+      beforeHeight: blendLook(a.beforeHeight, b.beforeHeight, t, lerpDouble),
       handleWidth: blendLook(a.handleWidth, b.handleWidth, t, lerpDouble),
       handleHeight: blendLook(a.handleHeight, b.handleHeight, t, lerpDouble),
       handleGap: blendLook(a.handleGap, b.handleGap, t, lerpDouble),
+      handleShadow: blendLook(a.handleShadow, b.handleShadow, t, BoxShadow.lerpList),
+      overhang: blendLook(a.overhang, b.overhang, t, lerpDouble),
       ground: blendLook(a.ground, b.ground, t, Color.lerp),
       before: blendLook(a.before, b.before, t, Color.lerp),
       handle: blendLook(a.handle, b.handle, t, Color.lerp),
     );
 
-  List<Object?> get _values => [track, handleWidth, handleHeight, handleGap, ground, before, handle];
+  List<Object?> get _values => [track, beforeHeight, handleWidth, handleHeight, handleGap, handleShadow, overhang, ground, before, handle];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedSliderLook && sameLook(other._values, _values);
@@ -477,9 +522,12 @@ class AlliedSliderLook with Diagnosticable {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty('track', track, defaultValue: null));
+    properties.add(DiagnosticsProperty('beforeHeight', beforeHeight, defaultValue: null));
     properties.add(DiagnosticsProperty('handleWidth', handleWidth, defaultValue: null));
     properties.add(DiagnosticsProperty('handleHeight', handleHeight, defaultValue: null));
     properties.add(DiagnosticsProperty('handleGap', handleGap, defaultValue: null));
+    properties.add(DiagnosticsProperty('handleShadow', handleShadow, defaultValue: null));
+    properties.add(DiagnosticsProperty('overhang', overhang, defaultValue: null));
     properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
     properties.add(DiagnosticsProperty('before', before, defaultValue: null));
     properties.add(DiagnosticsProperty('handle', handle, defaultValue: null));
@@ -710,6 +758,9 @@ class AlliedListRowLook with Diagnosticable {
     this.title,
     this.chevron,
     this.chevronSize,
+    this.ruleWidth,
+    this.ruleStart,
+    this.ruleFirst,
   });
 
   /// A row of one line.
@@ -727,6 +778,15 @@ class AlliedListRowLook with Diagnosticable {
   /// The size of that mark.
   final double? chevronSize;
 
+  /// The line between two rows; one pixel of the screen where that is more.
+  final double? ruleWidth;
+
+  /// From the edge to the start of that line; where no theme sets it, it starts where the row's text does.
+  final double? ruleStart;
+
+  /// The line over the first row of a list that runs from edge to edge; 0 draws none.
+  final double? ruleFirst;
+
   /// These values with some replaced.
   AlliedListRowLook copyWith({
     double? height,
@@ -734,6 +794,9 @@ class AlliedListRowLook with Diagnosticable {
     TextStyle? title,
     Color? chevron,
     double? chevronSize,
+    double? ruleWidth,
+    double? ruleStart,
+    double? ruleFirst,
   }) =>
     AlliedListRowLook(
       height: height ?? this.height,
@@ -741,6 +804,9 @@ class AlliedListRowLook with Diagnosticable {
       title: title ?? this.title,
       chevron: chevron ?? this.chevron,
       chevronSize: chevronSize ?? this.chevronSize,
+      ruleWidth: ruleWidth ?? this.ruleWidth,
+      ruleStart: ruleStart ?? this.ruleStart,
+      ruleFirst: ruleFirst ?? this.ruleFirst,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -750,9 +816,12 @@ class AlliedListRowLook with Diagnosticable {
       title: blendLook(a.title, b.title, t, TextStyle.lerp),
       chevron: blendLook(a.chevron, b.chevron, t, Color.lerp),
       chevronSize: blendLook(a.chevronSize, b.chevronSize, t, lerpDouble),
+      ruleWidth: blendLook(a.ruleWidth, b.ruleWidth, t, lerpDouble),
+      ruleStart: blendLook(a.ruleStart, b.ruleStart, t, lerpDouble),
+      ruleFirst: blendLook(a.ruleFirst, b.ruleFirst, t, lerpDouble),
     );
 
-  List<Object?> get _values => [height, padding, title, chevron, chevronSize];
+  List<Object?> get _values => [height, padding, title, chevron, chevronSize, ruleWidth, ruleStart, ruleFirst];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedListRowLook && sameLook(other._values, _values);
@@ -768,6 +837,9 @@ class AlliedListRowLook with Diagnosticable {
     properties.add(DiagnosticsProperty('title', title, defaultValue: null));
     properties.add(DiagnosticsProperty('chevron', chevron, defaultValue: null));
     properties.add(DiagnosticsProperty('chevronSize', chevronSize, defaultValue: null));
+    properties.add(DiagnosticsProperty('ruleWidth', ruleWidth, defaultValue: null));
+    properties.add(DiagnosticsProperty('ruleStart', ruleStart, defaultValue: null));
+    properties.add(DiagnosticsProperty('ruleFirst', ruleFirst, defaultValue: null));
   }
 }
 
@@ -779,6 +851,9 @@ class AlliedScreenHeaderLook with Diagnosticable {
     this.ground,
     this.icon,
     this.title,
+    this.text,
+    this.end,
+    this.lineWidth,
   });
 
   /// The ground of the bar.
@@ -790,16 +865,31 @@ class AlliedScreenHeaderLook with Diagnosticable {
   /// The title in the bar.
   final TextStyle? title;
 
+  /// The colour of the title.
+  final Color? text;
+
+  /// After the last button.
+  final double? end;
+
+  /// The line under the bar, seen once the body scrolls; 0 leaves no room for one.
+  final double? lineWidth;
+
   /// These values with some replaced.
   AlliedScreenHeaderLook copyWith({
     Color? ground,
     Color? icon,
     TextStyle? title,
+    Color? text,
+    double? end,
+    double? lineWidth,
   }) =>
     AlliedScreenHeaderLook(
       ground: ground ?? this.ground,
       icon: icon ?? this.icon,
       title: title ?? this.title,
+      text: text ?? this.text,
+      end: end ?? this.end,
+      lineWidth: lineWidth ?? this.lineWidth,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -807,9 +897,12 @@ class AlliedScreenHeaderLook with Diagnosticable {
       ground: blendLook(a.ground, b.ground, t, Color.lerp),
       icon: blendLook(a.icon, b.icon, t, Color.lerp),
       title: blendLook(a.title, b.title, t, TextStyle.lerp),
+      text: blendLook(a.text, b.text, t, Color.lerp),
+      end: blendLook(a.end, b.end, t, lerpDouble),
+      lineWidth: blendLook(a.lineWidth, b.lineWidth, t, lerpDouble),
     );
 
-  List<Object?> get _values => [ground, icon, title];
+  List<Object?> get _values => [ground, icon, title, text, end, lineWidth];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedScreenHeaderLook && sameLook(other._values, _values);
@@ -823,6 +916,9 @@ class AlliedScreenHeaderLook with Diagnosticable {
     properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
     properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
     properties.add(DiagnosticsProperty('title', title, defaultValue: null));
+    properties.add(DiagnosticsProperty('text', text, defaultValue: null));
+    properties.add(DiagnosticsProperty('end', end, defaultValue: null));
+    properties.add(DiagnosticsProperty('lineWidth', lineWidth, defaultValue: null));
   }
 }
 
@@ -833,8 +929,11 @@ class AlliedBottomSheetLook with Diagnosticable {
   const AlliedBottomSheetLook({
     this.ground,
     this.radius,
+    this.shadow,
+    this.headGap,
     this.close,
     this.closeSize,
+    this.closeEnd,
     this.enter,
     this.leave,
   });
@@ -845,11 +944,20 @@ class AlliedBottomSheetLook with Diagnosticable {
   /// Its upper corners.
   final double? radius;
 
+  /// The shadow of the sheet, with the line around it.
+  final List<BoxShadow>? shadow;
+
+  /// Over the head of a sheet that has a button to close it.
+  final double? headGap;
+
   /// The button that closes it, where it has one in place of the handle.
   final Color? close;
 
   /// The icon of that button.
   final double? closeSize;
+
+  /// After that button.
+  final double? closeEnd;
 
   /// The sheet rises.
   final AlliedTransition? enter;
@@ -861,16 +969,22 @@ class AlliedBottomSheetLook with Diagnosticable {
   AlliedBottomSheetLook copyWith({
     Color? ground,
     double? radius,
+    List<BoxShadow>? shadow,
+    double? headGap,
     Color? close,
     double? closeSize,
+    double? closeEnd,
     AlliedTransition? enter,
     AlliedTransition? leave,
   }) =>
     AlliedBottomSheetLook(
       ground: ground ?? this.ground,
       radius: radius ?? this.radius,
+      shadow: shadow ?? this.shadow,
+      headGap: headGap ?? this.headGap,
       close: close ?? this.close,
       closeSize: closeSize ?? this.closeSize,
+      closeEnd: closeEnd ?? this.closeEnd,
       enter: enter ?? this.enter,
       leave: leave ?? this.leave,
     );
@@ -879,13 +993,16 @@ class AlliedBottomSheetLook with Diagnosticable {
   static AlliedBottomSheetLook lerp(AlliedBottomSheetLook a, AlliedBottomSheetLook b, double t) => identical(a, b) ? a : AlliedBottomSheetLook(
       ground: blendLook(a.ground, b.ground, t, Color.lerp),
       radius: blendLook(a.radius, b.radius, t, lerpDouble),
+      shadow: blendLook(a.shadow, b.shadow, t, BoxShadow.lerpList),
+      headGap: blendLook(a.headGap, b.headGap, t, lerpDouble),
       close: blendLook(a.close, b.close, t, Color.lerp),
       closeSize: blendLook(a.closeSize, b.closeSize, t, lerpDouble),
+      closeEnd: blendLook(a.closeEnd, b.closeEnd, t, lerpDouble),
       enter: blendLook(a.enter, b.enter, t, swapTransition),
       leave: blendLook(a.leave, b.leave, t, swapTransition),
     );
 
-  List<Object?> get _values => [ground, radius, close, closeSize, enter, leave];
+  List<Object?> get _values => [ground, radius, shadow, headGap, close, closeSize, closeEnd, enter, leave];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedBottomSheetLook && sameLook(other._values, _values);
@@ -898,8 +1015,11 @@ class AlliedBottomSheetLook with Diagnosticable {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
     properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
+    properties.add(DiagnosticsProperty('shadow', shadow, defaultValue: null));
+    properties.add(DiagnosticsProperty('headGap', headGap, defaultValue: null));
     properties.add(DiagnosticsProperty('close', close, defaultValue: null));
     properties.add(DiagnosticsProperty('closeSize', closeSize, defaultValue: null));
+    properties.add(DiagnosticsProperty('closeEnd', closeEnd, defaultValue: null));
     properties.add(DiagnosticsProperty('enter', enter, defaultValue: null));
     properties.add(DiagnosticsProperty('leave', leave, defaultValue: null));
   }
@@ -1103,6 +1223,10 @@ class AlliedFloatingBarLook with Diagnosticable {
     this.radius,
     this.shadow,
     this.margin,
+    this.marginEnd,
+    this.marginBottom,
+    this.paddingStart,
+    this.paddingEnd,
     this.enter,
   });
 
@@ -1118,6 +1242,18 @@ class AlliedFloatingBarLook with Diagnosticable {
   /// From the edges of the body.
   final double? margin;
 
+  /// From the end edge; as `margin` where no theme sets it.
+  final double? marginEnd;
+
+  /// From the lower edge; as `margin` where no theme sets it.
+  final double? marginBottom;
+
+  /// Inside, before what it holds.
+  final double? paddingStart;
+
+  /// Inside, after what it holds.
+  final double? paddingEnd;
+
   /// The bar grows in its place.
   final AlliedTransition? enter;
 
@@ -1127,6 +1263,10 @@ class AlliedFloatingBarLook with Diagnosticable {
     double? radius,
     List<BoxShadow>? shadow,
     double? margin,
+    double? marginEnd,
+    double? marginBottom,
+    double? paddingStart,
+    double? paddingEnd,
     AlliedTransition? enter,
   }) =>
     AlliedFloatingBarLook(
@@ -1134,6 +1274,10 @@ class AlliedFloatingBarLook with Diagnosticable {
       radius: radius ?? this.radius,
       shadow: shadow ?? this.shadow,
       margin: margin ?? this.margin,
+      marginEnd: marginEnd ?? this.marginEnd,
+      marginBottom: marginBottom ?? this.marginBottom,
+      paddingStart: paddingStart ?? this.paddingStart,
+      paddingEnd: paddingEnd ?? this.paddingEnd,
       enter: enter ?? this.enter,
     );
 
@@ -1143,10 +1287,14 @@ class AlliedFloatingBarLook with Diagnosticable {
       radius: blendLook(a.radius, b.radius, t, lerpDouble),
       shadow: blendLook(a.shadow, b.shadow, t, BoxShadow.lerpList),
       margin: blendLook(a.margin, b.margin, t, lerpDouble),
+      marginEnd: blendLook(a.marginEnd, b.marginEnd, t, lerpDouble),
+      marginBottom: blendLook(a.marginBottom, b.marginBottom, t, lerpDouble),
+      paddingStart: blendLook(a.paddingStart, b.paddingStart, t, lerpDouble),
+      paddingEnd: blendLook(a.paddingEnd, b.paddingEnd, t, lerpDouble),
       enter: blendLook(a.enter, b.enter, t, swapTransition),
     );
 
-  List<Object?> get _values => [ground, radius, shadow, margin, enter];
+  List<Object?> get _values => [ground, radius, shadow, margin, marginEnd, marginBottom, paddingStart, paddingEnd, enter];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedFloatingBarLook && sameLook(other._values, _values);
@@ -1161,6 +1309,10 @@ class AlliedFloatingBarLook with Diagnosticable {
     properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
     properties.add(DiagnosticsProperty('shadow', shadow, defaultValue: null));
     properties.add(DiagnosticsProperty('margin', margin, defaultValue: null));
+    properties.add(DiagnosticsProperty('marginEnd', marginEnd, defaultValue: null));
+    properties.add(DiagnosticsProperty('marginBottom', marginBottom, defaultValue: null));
+    properties.add(DiagnosticsProperty('paddingStart', paddingStart, defaultValue: null));
+    properties.add(DiagnosticsProperty('paddingEnd', paddingEnd, defaultValue: null));
     properties.add(DiagnosticsProperty('enter', enter, defaultValue: null));
   }
 }
