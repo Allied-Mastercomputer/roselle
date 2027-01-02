@@ -933,6 +933,11 @@ void main() {
     expect(tester.getSize(ground), const Size(390 - 32, 36));
     expect(tester.getTopLeft(find.text('Two')).dx, 32);
     expect(tester.widget<Icon>(find.byIcon(AlliedIcons.check)).size, 16);
+    expect(
+      tester.getTopRight(find.byIcon(AlliedIcons.check)).dx,
+      390 - 32,
+      reason: 'the mark ends where the sides of the row begin',
+    );
   });
 
   testWidgets('a centred question with an act and a link', (tester) async {

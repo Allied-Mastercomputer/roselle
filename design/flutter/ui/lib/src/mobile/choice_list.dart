@@ -106,7 +106,7 @@ class ChoiceRow<T> extends TextRow {
           states: states,
           trailing: [
             SizedBox.square(
-              dimension: AlliedMobile.rowIcon,
+              dimension: mark,
               child: on
                   ? Icon(
                       AlliedIcons.check,

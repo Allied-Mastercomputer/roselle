@@ -63,7 +63,7 @@ export function ChoiceRow({
       )}
     >
       <RowBody title={title} overline={overline} detail={detail} leading={leading} />
-      <span className="flex size-(--am-mobile-row-icon) shrink-0 items-center justify-center">
+      <span className="flex size-(--am-look-choice-row-mark-size,var(--am-mobile-row-icon)) shrink-0 items-center justify-center">
         <RadioGroupPrimitive.Indicator className="flex">
           <CheckIcon aria-hidden className="size-(--am-look-choice-row-mark-size,var(--am-mobile-row-icon)) text-(color:--am-look-choice-row-mark,var(--am-color-accent-default))" />
         </RadioGroupPrimitive.Indicator>
