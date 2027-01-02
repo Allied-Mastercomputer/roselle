@@ -854,6 +854,7 @@ export const lookVar = {
   "look.bottom-sheet.enter": "--am-look-bottom-sheet-enter",
   "look.bottom-sheet.leave": "--am-look-bottom-sheet-leave",
   "look.loading-dots.dot": "--am-look-loading-dots-dot",
+  "look.loading-dots.gap": "--am-look-loading-dots-gap",
   "look.loading-dots.ground": "--am-look-loading-dots-ground",
   "look.skeleton.ground": "--am-look-skeleton-ground",
   "look.skeleton.shine": "--am-look-skeleton-shine",

@@ -76,7 +76,7 @@ class LoadingDots extends StatelessWidget {
     liveRegion: true,
     child: Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: AlliedDensity.inlineGap,
+      spacing: context.allied.look.loadingDots.gap ?? AlliedDensity.inlineGap,
       children: [
         for (var i = 0; i < 3; i++)
           if (bounce)

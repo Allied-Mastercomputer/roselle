@@ -14,7 +14,7 @@ export function LoadingDots({
   readonly className?: string;
 }) {
   return (
-    <span data-slot="loading-dots" role="status" aria-label={label} className={cn("inline-flex items-center gap-inline-gap", className)}>
+    <span data-slot="loading-dots" role="status" aria-label={label} className={cn("inline-flex items-center gap-(--am-look-loading-dots-gap,var(--am-density-inline-gap))", className)}>
       {[0, 1, 2].map((at) => (
         <span
           key={at}

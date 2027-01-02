@@ -421,6 +421,50 @@ void main() {
     );
   });
 
+  testWidgets('a sheet rises by its own height', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(host(page(const [Text('behind')])));
+    final screen = tester.getSize(find.byType(Screen)).height;
+    showBottomSheet<void>(
+      context: tester.element(find.text('behind')),
+      closeLabel: 'Close',
+      builder: (_) =>
+          const BottomSheet(title: 'Page', children: [Text('inside')]),
+    );
+    await tester.pump();
+    await tester.pump();
+    final panel = find
+        .descendant(
+          of: find.byType(BottomSheet),
+          matching: find.byType(AnimatedContainer),
+        )
+        .first;
+    expect(
+      tester.getTopLeft(panel).dy,
+      closeTo(screen, 0.5),
+      reason: 'it starts just under the screen',
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getBottomLeft(panel).dy, closeTo(screen, 0.5));
+  });
+
+  testWidgets('the dots stand as far apart as a theme says', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              loadingDots: AlliedLoadingDotsLook(dot: 10, gap: 2.5),
+            ),
+            const Align(child: LoadingDots(label: 'Loading')),
+          ),
+        ]),
+      ),
+    );
+    expect(tester.getSize(find.byType(LoadingDots)).width, 35);
+  });
+
   testWidgets('a floating bar has sides of its own', (tester) async {
     setPhone(tester);
     await tester.pumpWidget(

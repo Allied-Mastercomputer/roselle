@@ -1289,6 +1289,7 @@
   --am-look-bottom-sheet-leave-easing: initial;
   --am-look-bottom-sheet-leave: initial;
   --am-look-loading-dots-dot: initial;
+  --am-look-loading-dots-gap: initial;
   --am-look-loading-dots-ground: initial;
   --am-look-skeleton-ground: initial;
   --am-look-skeleton-shine: initial;

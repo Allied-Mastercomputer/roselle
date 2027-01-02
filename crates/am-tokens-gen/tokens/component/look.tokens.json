@@ -500,6 +500,11 @@
         "$value": "{density.inline-gap}",
         "$description": "One dot."
       },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{density.inline-gap}",
+        "$description": "Between two dots."
+      },
       "ground": {
         "$type": "color",
         "$value": "{color.text.tertiary}",

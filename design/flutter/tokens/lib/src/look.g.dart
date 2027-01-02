@@ -1031,11 +1031,15 @@ class AlliedLoadingDotsLook with Diagnosticable {
   /// The values that are given.
   const AlliedLoadingDotsLook({
     this.dot,
+    this.gap,
     this.ground,
   });
 
   /// One dot.
   final double? dot;
+
+  /// Between two dots.
+  final double? gap;
 
   /// The dots.
   final Color? ground;
@@ -1043,20 +1047,23 @@ class AlliedLoadingDotsLook with Diagnosticable {
   /// These values with some replaced.
   AlliedLoadingDotsLook copyWith({
     double? dot,
+    double? gap,
     Color? ground,
   }) =>
     AlliedLoadingDotsLook(
       dot: dot ?? this.dot,
+      gap: gap ?? this.gap,
       ground: ground ?? this.ground,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
   static AlliedLoadingDotsLook lerp(AlliedLoadingDotsLook a, AlliedLoadingDotsLook b, double t) => identical(a, b) ? a : AlliedLoadingDotsLook(
       dot: blendLook(a.dot, b.dot, t, lerpDouble),
+      gap: blendLook(a.gap, b.gap, t, lerpDouble),
       ground: blendLook(a.ground, b.ground, t, Color.lerp),
     );
 
-  List<Object?> get _values => [dot, ground];
+  List<Object?> get _values => [dot, gap, ground];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedLoadingDotsLook && sameLook(other._values, _values);
@@ -1068,6 +1075,7 @@ class AlliedLoadingDotsLook with Diagnosticable {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty('dot', dot, defaultValue: null));
+    properties.add(DiagnosticsProperty('gap', gap, defaultValue: null));
     properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
   }
 }

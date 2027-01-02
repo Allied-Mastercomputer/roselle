@@ -107,7 +107,13 @@ class _SheetRoute<T> extends PopupRoute<T> {
           removeBottom: true,
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: builder(context),
+            // it slides by its own height, not by the screen's
+            child: SlideTransition(
+              position: _rise.drive(
+                Tween(begin: const Offset(0, 1), end: Offset.zero),
+              ),
+              child: builder(context),
+            ),
           ),
         ),
       ),
@@ -120,10 +126,7 @@ class _SheetRoute<T> extends PopupRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => SlideTransition(
-    position: _rise.drive(Tween(begin: const Offset(0, 1), end: Offset.zero)),
-    child: child,
-  );
+  ) => child;
 }
 
 /// A panel that rises from the bottom over the screen, for a choice or a short task that keeps the screen in sight. It is
