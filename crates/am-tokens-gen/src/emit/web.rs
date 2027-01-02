@@ -4,7 +4,7 @@
 
 use std::fmt::Write as _;
 
-use super::Contexts;
+use super::{look, Contexts};
 use crate::{Color, Dimension, DimensionUnit, Duration, Shadow, Token, TokenSet, Value};
 
 /// The header of every generated CSS and TS file.
@@ -51,9 +51,9 @@ pub fn var_name(path: &str) -> String {
     format!("--am-{}", path.replace('.', "-"))
 }
 
-/// Whether a token belongs to the web outputs (the terminal layer does not).
+/// Whether a token belongs to the web outputs: the terminal layer does not, and a component's look only once a theme sets it.
 fn on_web(token: &Token) -> bool {
-    !token.path.starts_with("tui.")
+    !token.path.starts_with("tui.") && !look::is_look(token)
 }
 
 pub(crate) fn number(n: f64) -> String {
@@ -102,6 +102,10 @@ pub(crate) fn families(list: &[String]) -> String {
 }
 
 fn shadows(layers: &[Shadow]) -> String {
+    if layers.is_empty() {
+        // a list of shadows may hold it, which `none` may not
+        return "0 0 #0000".to_owned();
+    }
     layers
         .iter()
         .map(|s| {
@@ -121,7 +125,7 @@ fn shadows(layers: &[Shadow]) -> String {
 
 /// The declarations of one token: its property, and for composites one property per part too. An alias stays a
 /// `var()` so themes and modes flow through it; `still` writes every duration as 0 ms (reduced motion).
-fn declarations(token: &Token, still: bool) -> Vec<(String, String)> {
+pub(crate) fn declarations(token: &Token, still: bool) -> Vec<(String, String)> {
     let name = var_name(&token.path);
     let composite = matches!(token.value, Value::Typography(_) | Value::Transition(_));
     if let (Some(target), false, false) = (&token.alias, composite, still) {
@@ -202,6 +206,7 @@ pub fn tokens_css(contexts: &Contexts) -> String {
         block(&mut out, "", &format!("[data-layer=\"{name}\"]"), &changed(&contexts.light, layer));
     }
     block(&mut out, "", "[data-density=\"compact\"]", &changed(&contexts.light, &contexts.light_compact));
+    block(&mut out, "", "[data-theme]", &look::unset(contexts.light.under(look::GROUP)));
     let still: Vec<(String, String)> = contexts
         .light
         .iter()
@@ -326,21 +331,46 @@ pub fn glass_rules(level: &str, indent: &str) -> String {
 }
 
 /// An app theme's CSS: what it changes on a light ground under `[data-theme]`, and what it changes on a dark ground
-/// (against Allied's light values, so the dark rule wins over both) under the dark selectors.
-#[must_use]
-pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> String {
+/// (against Allied's light values, so the dark rule wins over both) under the dark selectors. What it sets for single
+/// components stands with them.
+pub fn theme_block(name: &str, base: &Contexts, theme: &Contexts) -> Result<String, crate::Error> {
     let mut out = HEADER.to_owned();
-    theme_rules(&mut out, name, base, theme);
-    out
+    let light = look::set_by(&base.light, &theme.light)?;
+    let dark = look::set_by(&base.dark, &theme.dark)?;
+    // the dark file lies over the light one; what it puts back to the default would keep the light value
+    let lost = light.iter().filter(|t| !dark.iter().any(|d| d.path == t.path)).copied();
+    let mut on_dark = look::unset(lost);
+    on_dark.extend(look::css(&dark));
+    theme_rules(&mut out, name, base, theme, [look::css(&light), on_dark]);
+    let still = [look::still(&light), look::still(&dark)];
+    if still.iter().any(|s| !s.is_empty()) {
+        out.push_str("\n@media (prefers-reduced-motion: reduce) {");
+        block(&mut out, "  ", &light_selector(name), &still[0]);
+        block(&mut out, "  ", &dark_selector(name), &still[1]);
+        out.push_str("}\n");
+    }
+    Ok(out)
 }
 
-fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts) {
-    let light = format!("[data-theme=\"{name}\"]");
-    block(out, "", &light, &with_scheme("only light", changed(&base.light, &theme.light)));
+fn light_selector(name: &str) -> String {
+    format!("[data-theme=\"{name}\"]")
+}
+
+fn dark_selector(name: &str) -> String {
+    let light = light_selector(name);
     // a part that names light itself stays light on a dark page, as a preview of the theme does
     let inside = format!("{light}:not([data-mode=\"light\"])");
-    let dark = format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {inside},\n[data-mode=\"dark\"] {inside}");
-    block(out, "", &dark, &with_scheme("dark", changed(&base.light, &theme.dark)));
+    format!("{light}.dark,\n{light}[data-mode=\"dark\"],\n.dark {inside},\n[data-mode=\"dark\"] {inside}")
+}
+
+fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts, looks: [Vec<(String, String)>; 2]) {
+    let [on_light, on_dark] = looks;
+    let mut light = changed(&base.light, &theme.light);
+    light.extend(on_light);
+    block(out, "", &light_selector(name), &with_scheme("only light", light));
+    let mut dark = changed(&base.light, &theme.dark);
+    dark.extend(on_dark);
+    block(out, "", &dark_selector(name), &with_scheme("dark", dark));
 }
 
 /// `themes.css`: the rules of every shared theme, each under `[data-theme="<name>"]`; `neutral` is the base in
@@ -349,7 +379,7 @@ fn theme_rules(out: &mut String, name: &str, base: &Contexts, theme: &Contexts) 
 pub fn themes_css(base: &Contexts, themes: &[(String, Contexts)]) -> String {
     let mut out = HEADER.to_owned();
     for (name, contexts) in themes {
-        theme_rules(&mut out, name, base, contexts);
+        theme_rules(&mut out, name, base, contexts, [Vec::new(), Vec::new()]);
     }
     out
 }
@@ -370,6 +400,7 @@ pub fn tokens_ts(contexts: &Contexts, themes: &[String]) -> String {
         let _ = writeln!(out, "  {:?}: {:?},", token.path, var_name(&token.path));
     }
     out.push_str("} as const;\n\n/** A token path. */\nexport type TokenPath = keyof typeof cssVar;\n\n/** `var(--am-…)` for a token path. */\nexport const cssValue = (path: TokenPath): string => `var(${cssVar[path]})`;\n");
+    out.push_str(&look::names_ts(&contexts.light));
     out.push_str(
         "\n/** Every semantic colour as sRGB hex per mode, for charts and canvas. */\nexport const colors = {\n",
     );

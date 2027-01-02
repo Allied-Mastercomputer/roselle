@@ -69,7 +69,7 @@
           "delay": "{primitive.duration.instant}",
           "timingFunction": "{primitive.easing.glide}"
         },
-        "$description": "A new screen slides in from the right. On Flutter, CupertinoPageTransition has the exact curve; this is the nearest single one."
+        "$description": "A new screen slides in from the right. On Flutter, `CupertinoPageTransition` has the exact curve; this is the nearest single one."
       },
       "sheet-in": {
         "$value": {

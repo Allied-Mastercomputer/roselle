@@ -63,7 +63,7 @@ abstract final class AlliedMotion {
     curve: Cubic(0.25, 0.1, 0.25, 1),
   );
 
-  /// A new screen slides in from the right. On Flutter, CupertinoPageTransition has the exact curve; this is the nearest single one.
+  /// A new screen slides in from the right. On Flutter, `CupertinoPageTransition` has the exact curve; this is the nearest single one.
   static const AlliedTransition mtcScreen = AlliedTransition(
     duration: Duration(milliseconds: 300),
     delay: Duration(milliseconds: 0),

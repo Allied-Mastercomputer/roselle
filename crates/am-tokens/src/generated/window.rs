@@ -726,7 +726,7 @@ pub struct Motion {
     pub mtc_turn: Transition,
     /// The content under a row of tabs slides to the chosen one.
     pub mtc_tab: Transition,
-    /// A new screen slides in from the right. On Flutter, CupertinoPageTransition has the exact curve; this is the nearest single one.
+    /// A new screen slides in from the right. On Flutter, `CupertinoPageTransition` has the exact curve; this is the nearest single one.
     pub mtc_screen: Transition,
     /// A sheet rises from the bottom.
     pub mtc_sheet_in: Transition,

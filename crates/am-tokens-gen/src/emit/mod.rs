@@ -1,8 +1,10 @@
 //! The outputs: each emitter writes one surface's files from the resolved contexts.
 
 pub mod dart;
+mod dart_look;
 pub mod design_system;
 pub mod docs;
+pub mod look;
 pub mod rust;
 pub mod web;
 pub mod window;
@@ -99,8 +101,8 @@ pub fn app_theme(names: &rust::ThemeNames, loader: &dyn Loader, light: &Path, da
     let themed = Contexts::read(&crate::allied_with_theme(loader, light, dark)?)?;
     Ok(AppTheme {
         rust: rust::theme(names, &themed)?,
-        css: web::theme_block(names.name, &base, &themed),
-        dart: dart::app_theme(names.name, &themed)?,
+        css: web::theme_block(names.name, &base, &themed)?,
+        dart: dart::app_theme(names.name, &base, &themed)?,
         findings: checks::run(&themed),
     })
 }

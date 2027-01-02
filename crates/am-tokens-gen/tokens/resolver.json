@@ -64,6 +64,9 @@
       "sources": [
         {
           "$ref": "component/component.tokens.json"
+        },
+        {
+          "$ref": "component/look.tokens.json"
         }
       ]
     },

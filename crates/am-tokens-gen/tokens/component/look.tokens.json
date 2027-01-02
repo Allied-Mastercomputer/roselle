@@ -1,0 +1,424 @@
+{
+  "look": {
+    "$description": "What an app's theme may set for one component alone. Each value here is the one a phone shows without it: a component whose token no theme sets follows its surroundings (layer, density, theme), so these never reach the outputs as values, only as names.",
+    "bottom-nav": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{mobile.bar.bottom}",
+        "$description": "The bar, above the navigation bar inset."
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{mobile.bar.icon}",
+        "$description": "A place's icon."
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.ground}",
+        "$description": "The ground of the bar."
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{color.line.subtle}",
+        "$description": "The line over the bar."
+      },
+      "line-width": {
+        "$type": "dimension",
+        "$value": "{border-width.default}",
+        "$description": "The width of that line; 0 draws none."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "alpha": 0
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "The shadow the bar casts on the body; none by default."
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.surface.active}",
+        "$description": "The pill behind the icon of the place shown and of one being pressed."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The icon and name of the other places."
+      },
+      "text-on": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The icon and name of the place shown."
+      },
+      "label": {
+        "$type": "typography",
+        "$value": "{typography.label-12}",
+        "$description": "The name of the other places."
+      },
+      "label-on": {
+        "$type": "typography",
+        "$value": "{typography.label-12-strong}",
+        "$description": "The name of the place shown."
+      }
+    },
+    "segmented": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{density.control-sm}",
+        "$description": "One part."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{density.inset-tight}",
+        "$description": "Between the edge of the track and its parts."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "Between two parts, beside their padding."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control-lg}",
+        "$description": "The corners of the track."
+      },
+      "radius-part": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$description": "The corners of a part."
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.sunken}",
+        "$description": "The track."
+      },
+      "ground-on": {
+        "$type": "color",
+        "$value": "{color.surface.ground}",
+        "$description": "The chosen part."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.base}",
+        "$description": "The shadow of the track."
+      },
+      "shadow-on": {
+        "$type": "shadow",
+        "$value": "{elevation.small}",
+        "$description": "The shadow of the chosen part."
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{color.line.subtle}",
+        "$description": "A line around the track, outside of its height."
+      },
+      "outline-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "The width of that line; 0 draws none."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The words and icons of the other parts."
+      },
+      "text-on": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The words and icon of the chosen part."
+      },
+      "label": {
+        "$type": "typography",
+        "$value": "{typography.copy-14}",
+        "$description": "The words of a part."
+      }
+    },
+    "slider": {
+      "track": {
+        "$type": "dimension",
+        "$value": "{mobile.slider.track}",
+        "$description": "The height of the track."
+      },
+      "handle-width": {
+        "$type": "dimension",
+        "$value": "{mobile.slider.handle-width}",
+        "$description": "The width of the handle; the area that answers a touch keeps its size."
+      },
+      "handle-height": {
+        "$type": "dimension",
+        "$value": "{mobile.slider.handle-height}",
+        "$description": "The height of the handle."
+      },
+      "handle-gap": {
+        "$type": "dimension",
+        "$value": "{density.inset-tight}",
+        "$description": "The ground on both sides of the handle that parts it from the track."
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.active}",
+        "$description": "The track."
+      },
+      "before": {
+        "$type": "color",
+        "$value": "{color.accent.default}",
+        "$description": "The part of the track before the handle."
+      },
+      "handle": {
+        "$type": "color",
+        "$value": "{color.accent.default}",
+        "$description": "The handle."
+      }
+    },
+    "swatch": {
+      "dot": {
+        "$type": "dimension",
+        "$value": "{density.icon-lg}",
+        "$description": "A colour to pick."
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.line.input}",
+        "$description": "The ring inside the edge of a dot."
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "{border-width.default}",
+        "$description": "The width of that ring."
+      },
+      "ring-on": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The ring of the chosen dot."
+      },
+      "ring-on-width": {
+        "$type": "dimension",
+        "$value": "{border-width.focus}",
+        "$description": "The width of the ring of the chosen dot."
+      },
+      "ring-on-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "From the edge of the chosen dot out to its ring; below 0 the ring lies on the dot."
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The check on the chosen dot, where the picker draws one; it has to show on every colour offered."
+      },
+      "mark-size": {
+        "$type": "dimension",
+        "$value": "{density.icon}",
+        "$description": "The size of that check."
+      }
+    },
+    "tabs": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{mobile.touch.target}",
+        "$description": "A tab of a row along a line."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{density.inset-wide}",
+        "$description": "The space at the sides of its words."
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The line under the chosen tab."
+      },
+      "line-width": {
+        "$type": "dimension",
+        "$value": "{border-width.focus}",
+        "$description": "The height of that line."
+      },
+      "line-radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "The upper corners of that line."
+      },
+      "rule": {
+        "$type": "color",
+        "$value": "{color.line.subtle}",
+        "$description": "The hairline under the whole row."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The words of the other tabs."
+      },
+      "text-on": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The words of the chosen tab."
+      },
+      "label": {
+        "$type": "typography",
+        "$value": "{typography.copy-14}",
+        "$description": "The words of the other tabs."
+      },
+      "label-on": {
+        "$type": "typography",
+        "$value": "{typography.copy-14}",
+        "$description": "The words of the chosen tab."
+      },
+      "slide": {
+        "$type": "transition",
+        "$value": "{motion.slide}",
+        "$description": "The line and the panels move to the chosen tab."
+      }
+    },
+    "list-row": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{mobile.row.one}",
+        "$description": "A row of one line."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "The space at the sides of a row."
+      },
+      "title": {
+        "$type": "typography",
+        "$value": "{typography.body}",
+        "$description": "The main line."
+      },
+      "chevron": {
+        "$type": "color",
+        "$value": "{color.text.tertiary}",
+        "$description": "The mark of a row that opens another screen."
+      },
+      "chevron-size": {
+        "$type": "dimension",
+        "$value": "{density.icon-lg}",
+        "$description": "The size of that mark."
+      }
+    },
+    "screen-header": {
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.ground}",
+        "$description": "The ground of the bar."
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The button that goes back or closes."
+      },
+      "title": {
+        "$type": "typography",
+        "$value": "{typography.heading-16}",
+        "$description": "The title in the bar."
+      }
+    },
+    "bottom-sheet": {
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.overlay}",
+        "$description": "The ground of the sheet."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.overlay}",
+        "$description": "Its upper corners."
+      },
+      "close": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The button that closes it, where it has one in place of the handle."
+      },
+      "close-size": {
+        "$type": "dimension",
+        "$value": "{density.icon-lg}",
+        "$description": "The icon of that button."
+      },
+      "enter": {
+        "$type": "transition",
+        "$value": "{motion.slide}",
+        "$description": "The sheet rises."
+      },
+      "leave": {
+        "$type": "transition",
+        "$value": "{motion.slide}",
+        "$description": "The sheet goes back down."
+      }
+    },
+    "loading-dots": {
+      "dot": {
+        "$type": "dimension",
+        "$value": "{density.inline-gap}",
+        "$description": "One dot."
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.text.tertiary}",
+        "$description": "The dots."
+      }
+    },
+    "skeleton": {
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.selected}",
+        "$description": "The block that stands in for content."
+      },
+      "shine": {
+        "$type": "color",
+        "$value": "{color.surface.ground}",
+        "$description": "The light that runs over it, where it has one."
+      }
+    },
+    "carousel": {
+      "slide": {
+        "$type": "transition",
+        "$value": "{motion.slide}",
+        "$description": "One picture gives way to the next."
+      }
+    },
+    "floating-bar": {
+      "enter": {
+        "$type": "transition",
+        "$value": "{motion.slide}",
+        "$description": "The bar grows in its place."
+      }
+    }
+  }
+}

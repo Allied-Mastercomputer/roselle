@@ -3,6 +3,7 @@ library;
 
 export 'src/colors.g.dart';
 export 'src/elevation.g.dart';
+export 'src/look.g.dart';
 export 'src/motion.g.dart';
 export 'src/reading.g.dart';
 export 'src/sizes.g.dart';
