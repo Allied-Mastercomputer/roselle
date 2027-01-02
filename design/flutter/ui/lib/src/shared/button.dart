@@ -58,6 +58,7 @@ class Button extends StatelessWidget {
     this.variant = ButtonVariant.primary,
     this.size = ButtonSize.medium,
     this.label,
+    this.fill = false,
     super.key,
   }) : round = false;
 
@@ -71,7 +72,8 @@ class Button extends StatelessWidget {
     this.size = ButtonSize.medium,
     this.round = false,
     super.key,
-  }) : child = null;
+  }) : child = null,
+       fill = false;
 
   /// Its text.
   final Widget? child;
@@ -97,11 +99,20 @@ class Button extends StatelessWidget {
   /// Draws it as a circle.
   final bool round;
 
+  /// Takes the whole width it is given; otherwise it is as wide as its words.
+  final bool fill;
+
   @override
   Widget build(BuildContext context) {
+    final onlyIcon = child == null;
+    final line = variant == ButtonVariant.link;
+    // a theme sets the usual button with words; every other keeps its size
+    final set = onlyIcon || size != ButtonSize.medium
+        ? const AlliedButtonLook()
+        : context.allied.look.button;
     final height = switch (size) {
       ButtonSize.sm => AlliedDensity.controlSm,
-      ButtonSize.medium => AlliedDensity.controlHeight,
+      ButtonSize.medium => set.height ?? AlliedDensity.controlHeight,
       ButtonSize.lg => AlliedDensity.controlLg,
     };
     final padding = switch (size) {
@@ -113,25 +124,22 @@ class Button extends StatelessWidget {
         ? AlliedRadius.pill
         : size == ButtonSize.lg
         ? AlliedRadius.controlLg
-        : AlliedRadius.control;
-    final onlyIcon = child == null;
+        : set.radius ?? AlliedRadius.control;
     return Press(
       onPressed: onPressed,
       onLongPress: onLongPress,
       label: label,
       builder: (context, states) {
         final look = _Look.of(context.colors, variant, states);
-        final style = AlliedType.button14.copyWith(
+        final words = line ? set.linkLabel : set.label;
+        final style = (words ?? AlliedType.button14).copyWith(
           color: look.text,
           fontWeight: variant == ButtonVariant.ghost ? FontWeight.w400 : null,
-          decoration:
-              variant == ButtonVariant.link &&
-                  states.contains(WidgetState.pressed)
+          decoration: line && states.contains(WidgetState.pressed)
               ? TextDecoration.underline
               : null,
           decorationColor: look.text,
         );
-        final line = variant == ButtonVariant.link;
         return Opacity(
           opacity: states.contains(WidgetState.disabled)
               ? AlliedOpacity.disabled
@@ -142,12 +150,14 @@ class Button extends StatelessWidget {
             child: AnimatedContainer(
               duration: AlliedMotion.fade.durationIn(context),
               curve: AlliedMotion.fade.curve,
-              constraints: line
-                  ? null
-                  : BoxConstraints(
-                      minHeight: height,
-                      minWidth: onlyIcon ? height : 0,
-                    ),
+              constraints: BoxConstraints(
+                minHeight: line ? set.linkHeight ?? 0 : height,
+                minWidth: fill
+                    ? double.infinity
+                    : onlyIcon && !line
+                    ? height
+                    : 0,
+              ),
               padding: line || onlyIcon
                   ? EdgeInsets.zero
                   : EdgeInsets.symmetric(
@@ -167,7 +177,7 @@ class Button extends StatelessWidget {
                   color: look.text,
                   size: onlyIcon && size != ButtonSize.sm
                       ? AlliedMobile.barIcon
-                      : AlliedDensity.iconLg,
+                      : set.icon ?? AlliedDensity.iconLg,
                 ),
                 child: DefaultTextStyle.merge(
                   style: style,
@@ -177,7 +187,7 @@ class Button extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: AlliedDensity.inlineGap,
+                    spacing: set.gap ?? AlliedDensity.inlineGap,
                     children: [
                       ?icon,
                       if (child != null) Flexible(child: child!),

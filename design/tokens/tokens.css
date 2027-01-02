@@ -1316,6 +1316,40 @@
   --am-look-floating-bar-enter-delay: initial;
   --am-look-floating-bar-enter-easing: initial;
   --am-look-floating-bar-enter: initial;
+  --am-look-button-height: initial;
+  --am-look-button-radius: initial;
+  --am-look-button-label-font-family: initial;
+  --am-look-button-label-font-size: initial;
+  --am-look-button-label-font-weight: initial;
+  --am-look-button-label-line-height: initial;
+  --am-look-button-label-letter-spacing: initial;
+  --am-look-button-icon: initial;
+  --am-look-button-gap: initial;
+  --am-look-button-link-height: initial;
+  --am-look-button-link-label-font-family: initial;
+  --am-look-button-link-label-font-size: initial;
+  --am-look-button-link-label-font-weight: initial;
+  --am-look-button-link-label-line-height: initial;
+  --am-look-button-link-label-letter-spacing: initial;
+  --am-look-empty-state-tile: initial;
+  --am-look-empty-state-icon-size: initial;
+  --am-look-empty-state-icon: initial;
+  --am-look-empty-state-title-font-family: initial;
+  --am-look-empty-state-title-font-size: initial;
+  --am-look-empty-state-title-font-weight: initial;
+  --am-look-empty-state-title-line-height: initial;
+  --am-look-empty-state-title-letter-spacing: initial;
+  --am-look-empty-state-text: initial;
+  --am-look-empty-state-hint-font-family: initial;
+  --am-look-empty-state-hint-font-size: initial;
+  --am-look-empty-state-hint-font-weight: initial;
+  --am-look-empty-state-hint-line-height: initial;
+  --am-look-empty-state-hint-letter-spacing: initial;
+  --am-look-empty-state-text-hint: initial;
+  --am-look-empty-state-icon-gap: initial;
+  --am-look-empty-state-hint-gap: initial;
+  --am-look-empty-state-action-gap: initial;
+  --am-look-empty-state-padding: initial;
 }
 
 @media (prefers-reduced-motion: reduce) {

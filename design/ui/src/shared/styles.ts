@@ -82,3 +82,18 @@ export const rowTitle = "[font-family:var(--am-look-list-row-title-font-family,i
 
 /** The title in the bar of a screen. */
 export const screenTitle = "[font-family:var(--am-look-screen-header-title-font-family,inherit)] [font-size:var(--am-look-screen-header-title-font-size,var(--am-typography-heading-16-font-size))] [font-weight:var(--am-look-screen-header-title-font-weight,var(--am-typography-heading-16-font-weight))] [line-height:var(--am-look-screen-header-title-line-height,var(--am-typography-heading-16-line-height))] [letter-spacing:var(--am-look-screen-header-title-letter-spacing,var(--am-typography-heading-16-letter-spacing))]";
+
+/** The words of a button in its usual size, without their weight: a quiet button has its own. */
+export const buttonLabel = "[font-family:var(--am-look-button-label-font-family,inherit)] [font-size:var(--am-look-button-label-font-size,var(--am-typography-button-13-font-size))] [line-height:var(--am-look-button-label-line-height,var(--am-typography-button-13-line-height))] [letter-spacing:var(--am-look-button-label-letter-spacing,var(--am-typography-button-13-letter-spacing))]";
+
+/** The weight of those words. */
+export const buttonWeight = "[font-weight:var(--am-look-button-label-font-weight,var(--am-typography-button-13-font-weight))]";
+
+/** The words of a button that reads as a link. */
+export const buttonLink = "[font-family:var(--am-look-button-link-label-font-family,inherit)] [font-size:var(--am-look-button-link-label-font-size,var(--am-typography-button-13-font-size))] [line-height:var(--am-look-button-link-label-line-height,var(--am-typography-button-13-line-height))] [letter-spacing:var(--am-look-button-link-label-letter-spacing,var(--am-typography-button-13-letter-spacing))] [font-weight:var(--am-look-button-link-label-font-weight,var(--am-typography-button-13-font-weight))]";
+
+/** What is missing from an empty place. */
+export const emptyTitle = "[font-family:var(--am-look-empty-state-title-font-family,inherit)] [font-size:var(--am-look-empty-state-title-font-size,var(--am-typography-heading-16-font-size))] [line-height:var(--am-look-empty-state-title-line-height,var(--am-typography-heading-16-line-height))] [letter-spacing:var(--am-look-empty-state-title-letter-spacing,var(--am-typography-heading-16-letter-spacing))] [font-weight:var(--am-look-empty-state-title-font-weight,var(--am-typography-heading-16-font-weight))]";
+
+/** What to do about it. */
+export const emptyHint = "[font-family:var(--am-look-empty-state-hint-font-family,inherit)] [font-size:var(--am-look-empty-state-hint-font-size,var(--am-typography-copy-14-font-size))] [line-height:var(--am-look-empty-state-hint-line-height,var(--am-typography-copy-14-line-height))] [letter-spacing:var(--am-look-empty-state-hint-letter-spacing,var(--am-typography-copy-14-letter-spacing))] [font-weight:var(--am-look-empty-state-hint-font-weight,var(--am-typography-copy-14-font-weight))]";

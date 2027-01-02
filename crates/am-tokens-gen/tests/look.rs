@@ -61,3 +61,18 @@ fn an_unknown_look_is_refused() {
     let error = themed(theme, theme).unwrap_err().to_string();
     assert!(error.contains("look.tabs.hight"), "{error}");
 }
+
+#[test]
+fn the_parts_of_an_app_become_constants() {
+    let light = r#"{ "app": { "$type": "dimension", "story-row": {
+        "cover-width": { "$value": { "value": 67.5, "unit": "px" }, "$description": "The cover." },
+        "gap": { "$value": "{density.inset}" } } } }"#;
+    let (css, dart) = themed(light, "{}").unwrap();
+    assert!(dart.contains("abstract final class PaperParts {"), "{dart}");
+    assert!(dart.contains("  /// The cover.") && dart.contains("static const double storyRowCoverWidth = 67.5;"));
+    assert!(dart.contains("static const double storyRowGap = 8;"));
+    assert!(css.contains("--am-app-story-row-cover-width: 67.5px;"), "{css}");
+    let night =
+        r#"{ "app": { "story-row": { "gap": { "$type": "dimension", "$value": { "value": 3, "unit": "px" } } } } }"#;
+    assert!(themed(light, night).unwrap_err().to_string().contains("app.story-row.gap"));
+}

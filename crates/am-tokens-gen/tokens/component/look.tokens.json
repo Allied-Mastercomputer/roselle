@@ -611,6 +611,109 @@
         "$value": "{motion.slide}",
         "$description": "The bar grows in its place."
       }
+    },
+    "button": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{density.control-height}",
+        "$description": "A button with words in the usual size; the other sizes and the buttons that show only an icon keep theirs."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$description": "Its corners."
+      },
+      "label": {
+        "$type": "typography",
+        "$value": "{typography.button-14}",
+        "$description": "Its words."
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{density.icon-lg}",
+        "$description": "The icon before the words."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{density.inline-gap}",
+        "$description": "Between the icon and the words."
+      },
+      "link-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "The least height of a button that reads as a link; 0 makes it as high as its words."
+      },
+      "link-label": {
+        "$type": "typography",
+        "$value": "{typography.button-14}",
+        "$description": "The words of a button that reads as a link."
+      }
+    },
+    "empty-state": {
+      "tile": {
+        "$type": "dimension",
+        "$value": "{density.control-lg}",
+        "$description": "The raised tile the icon stands in; 0 leaves the icon bare."
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{density.icon-xl}",
+        "$description": "The icon."
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The colour of the icon."
+      },
+      "title": {
+        "$type": "typography",
+        "$value": "{typography.heading-16}",
+        "$description": "What is missing."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The colour of the title."
+      },
+      "hint": {
+        "$type": "typography",
+        "$value": "{typography.copy-14}",
+        "$description": "What to do next."
+      },
+      "text-hint": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The colour of the hint."
+      },
+      "icon-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Between the icon, or its tile, and the title."
+      },
+      "hint-gap": {
+        "$type": "dimension",
+        "$value": "{density.inline-gap}",
+        "$description": "Between the title and the hint."
+      },
+      "action-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Over the action."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{density.card-padding}",
+        "$description": "The space at the sides."
+      }
     }
   }
 }

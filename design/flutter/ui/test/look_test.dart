@@ -465,6 +465,72 @@ void main() {
     expect(tester.getSize(find.byType(LoadingDots)).width, 35);
   });
 
+  testWidgets('an empty place and its button take the sizes of a theme', (
+    tester,
+  ) async {
+    setPhone(tester);
+    Widget empty({String? hint}) => EmptyState(
+      icon: AlliedIcons.folder,
+      title: 'Nothing here',
+      hint: hint,
+      action: Button(
+        fill: true,
+        variant: ButtonVariant.accent,
+        icon: const Icon(AlliedIcons.plus),
+        onPressed: () {},
+        child: const Text('Add'),
+      ),
+    );
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              button: AlliedButtonLook(
+                height: 44,
+                radius: 22,
+                gap: 8,
+                label: AlliedType.copy16Strong,
+              ),
+              emptyState: AlliedEmptyStateLook(
+                tile: 0,
+                iconSize: 100,
+                iconGap: 16,
+                actionGap: 24,
+                padding: 40,
+                title: AlliedType.copy16,
+                text: Color(0xFF9E9E9E),
+              ),
+            ),
+            empty(),
+          ),
+        ]),
+      ),
+    );
+    final place = tester.getRect(find.byType(EmptyState));
+    final icon = tester.getRect(find.byIcon(AlliedIcons.folder));
+    final title = tester.getRect(find.text('Nothing here'));
+    final button = tester.getRect(find.byType(Button));
+    final drawn = tester.getRect(
+      find.descendant(
+        of: find.byType(Button),
+        matching: find.byType(AnimatedContainer),
+      ),
+    );
+    expect(icon.height, 100);
+    expect(title.top - icon.bottom, 16);
+    expect(drawn.width, place.width - 80);
+    expect(drawn.height, 44);
+    expect(button.top - title.bottom, 24);
+    expect(
+      drawn.top - button.top,
+      2,
+      reason: 'the room for a finger stays 48 high',
+    );
+    await tester.pumpWidget(host(page([empty(hint: 'Add one.')])));
+    expect(find.text('Add one.'), findsOneWidget);
+  });
+
   testWidgets('a floating bar has sides of its own', (tester) async {
     setPhone(tester);
     await tester.pumpWidget(

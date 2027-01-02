@@ -92,7 +92,8 @@ pub fn package(
 /// The Dart file of an app's own theme, over the classes of the package: `<name>Light` and `<name>Dark`.
 pub fn app_theme(name: &str, base: &Contexts, themed: &Contexts) -> Result<String, Error> {
     let looks = dart_look::arguments(base, themed, mobile(themed)?)?;
-    let curves = looks.iter().any(|l| l.contains("Cubic("));
+    let parts = dart_look::parts(name, themed, mobile(themed)?)?;
+    let curves = looks.iter().chain([&parts]).any(|l| l.contains("Cubic("));
     let mut out =
         format!("{HEADER}\nimport 'dart:ui' show Brightness;\n\nimport 'package:allied_ui/allied_ui.dart';\n");
     if curves {
@@ -100,6 +101,7 @@ pub fn app_theme(name: &str, base: &Contexts, themed: &Contexts) -> Result<Strin
     }
     out.push_str("import 'package:flutter/painting.dart';\n");
     tokens_const(&mut out, name, themed, &looks)?;
+    out.push_str(&parts);
     Ok(out)
 }
 

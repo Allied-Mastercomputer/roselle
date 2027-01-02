@@ -10,8 +10,8 @@ use unicode_width::UnicodeWidthChar;
 use crate::emit::Contexts;
 use crate::{Token, TokenSet, Type, Value};
 
-/// The top-level groups a token may live in.
-pub const TOP_LEVELS: [&str; 17] = [
+/// The top-level groups a token may live in; `app` is for the theme of an app, which sets its own parts there.
+pub const TOP_LEVELS: [&str; 18] = [
     "primitive",
     "color",
     "typography",
@@ -29,6 +29,7 @@ pub const TOP_LEVELS: [&str; 17] = [
     "tui",
     "reading",
     "mobile",
+    "app",
 ];
 
 /// The categories of semantic colour (`color.<category>.…`).

@@ -1,6 +1,6 @@
 # EmptyState
 
-What a place holds when it holds nothing yet: what is missing and what to do next, with the action to do it. `icon` sits in a raised tile above the title.
+What a place holds when it holds nothing yet: what is missing and what to do next, with the action to do it. `icon` sits above the title, in a raised tile unless the theme leaves it bare.
 
 ## Props
 
@@ -9,7 +9,7 @@ What a place holds when it holds nothing yet: what is missing and what to do nex
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` (required) | `string` |  |  |
-| `hint` (required) | `string` |  |  |
+| `hint` | `string` |  |  |
 | `icon` | `IconType` |  |  |
 | `children` | `React.ReactNode` |  |  |
 

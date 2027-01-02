@@ -22,10 +22,42 @@ fn kind(token: &Token) -> Result<(&'static str, &'static str), Error> {
 }
 
 fn class_name(component: &str) -> String {
-    let name = ident(component);
+    format!("Allied{}Look", capital(component))
+}
+
+/// A token path as the start of a Dart type's name.
+fn capital(path: &str) -> String {
+    let name = ident(path);
     let mut letters = name.chars();
     let first = letters.next().map(|c| c.to_ascii_uppercase()).into_iter();
-    format!("Allied{}Look", first.chain(letters).collect::<String>())
+    first.chain(letters).collect()
+}
+
+/// The group in which an app's theme holds the values of the app's own parts.
+const APP: &str = "app";
+
+/// What the theme `name` sets for the app's own parts, as a class of constants (`app.row.gap` gives `rowGap`); empty
+/// where it sets none. A constant has one value, so one that differs on dark is refused.
+pub(super) fn parts(name: &str, theme: &Contexts, phone: &TokenSet) -> Result<String, Error> {
+    let mut fields = String::new();
+    for token in theme.light.under(APP) {
+        if theme.dark.get(&token.path).map(|t| &t.value) != Some(&token.value) {
+            return Err(Error::Emit { what: format!("{} differs on dark, and Dart keeps it fixed", token.path) });
+        }
+        let (ty, _) = kind(token)?;
+        let field = ident(token.path.split_once('.').map_or("", |(_, rest)| rest));
+        fields.push('\n');
+        doc(&mut fields, token);
+        let _ = writeln!(fields, "  static const {ty} {field} = {};", value(token, phone)?);
+    }
+    Ok(if fields.is_empty() {
+        fields
+    } else {
+        format!(
+            "\n/// What the theme `{name}` sets for the parts that are the app's own.\nabstract final class {}Parts {{{fields}}}\n",
+            capital(name)
+        )
+    })
 }
 
 /// One class of values that may be absent: its fields with their types, docs and the function that blends each.

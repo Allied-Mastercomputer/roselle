@@ -27,6 +27,8 @@ class AlliedLook with Diagnosticable {
     this.skeleton = const AlliedSkeletonLook(),
     this.carousel = const AlliedCarouselLook(),
     this.floatingBar = const AlliedFloatingBarLook(),
+    this.button = const AlliedButtonLook(),
+    this.emptyState = const AlliedEmptyStateLook(),
   });
 
   /// `look.bottom-nav`.
@@ -65,6 +67,12 @@ class AlliedLook with Diagnosticable {
   /// `look.floating-bar`.
   final AlliedFloatingBarLook floatingBar;
 
+  /// `look.button`.
+  final AlliedButtonLook button;
+
+  /// `look.empty-state`.
+  final AlliedEmptyStateLook emptyState;
+
   /// These values with some replaced.
   AlliedLook copyWith({
     AlliedBottomNavLook? bottomNav,
@@ -79,6 +87,8 @@ class AlliedLook with Diagnosticable {
     AlliedSkeletonLook? skeleton,
     AlliedCarouselLook? carousel,
     AlliedFloatingBarLook? floatingBar,
+    AlliedButtonLook? button,
+    AlliedEmptyStateLook? emptyState,
   }) =>
     AlliedLook(
       bottomNav: bottomNav ?? this.bottomNav,
@@ -93,6 +103,8 @@ class AlliedLook with Diagnosticable {
       skeleton: skeleton ?? this.skeleton,
       carousel: carousel ?? this.carousel,
       floatingBar: floatingBar ?? this.floatingBar,
+      button: button ?? this.button,
+      emptyState: emptyState ?? this.emptyState,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -109,9 +121,11 @@ class AlliedLook with Diagnosticable {
       skeleton: AlliedSkeletonLook.lerp(a.skeleton, b.skeleton, t),
       carousel: AlliedCarouselLook.lerp(a.carousel, b.carousel, t),
       floatingBar: AlliedFloatingBarLook.lerp(a.floatingBar, b.floatingBar, t),
+      button: AlliedButtonLook.lerp(a.button, b.button, t),
+      emptyState: AlliedEmptyStateLook.lerp(a.emptyState, b.emptyState, t),
     );
 
-  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar];
+  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedLook && sameLook(other._values, _values);
@@ -134,6 +148,8 @@ class AlliedLook with Diagnosticable {
     properties.add(DiagnosticsProperty('skeleton', skeleton, defaultValue: const AlliedSkeletonLook()));
     properties.add(DiagnosticsProperty('carousel', carousel, defaultValue: const AlliedCarouselLook()));
     properties.add(DiagnosticsProperty('floatingBar', floatingBar, defaultValue: const AlliedFloatingBarLook()));
+    properties.add(DiagnosticsProperty('button', button, defaultValue: const AlliedButtonLook()));
+    properties.add(DiagnosticsProperty('emptyState', emptyState, defaultValue: const AlliedEmptyStateLook()));
   }
 }
 
@@ -1322,5 +1338,211 @@ class AlliedFloatingBarLook with Diagnosticable {
     properties.add(DiagnosticsProperty('paddingStart', paddingStart, defaultValue: null));
     properties.add(DiagnosticsProperty('paddingEnd', paddingEnd, defaultValue: null));
     properties.add(DiagnosticsProperty('enter', enter, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `button`.
+@immutable
+class AlliedButtonLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedButtonLook({
+    this.height,
+    this.radius,
+    this.label,
+    this.icon,
+    this.gap,
+    this.linkHeight,
+    this.linkLabel,
+  });
+
+  /// A button with words in the usual size; the other sizes and the buttons that show only an icon keep theirs.
+  final double? height;
+
+  /// Its corners.
+  final double? radius;
+
+  /// Its words.
+  final TextStyle? label;
+
+  /// The icon before the words.
+  final double? icon;
+
+  /// Between the icon and the words.
+  final double? gap;
+
+  /// The least height of a button that reads as a link; 0 makes it as high as its words.
+  final double? linkHeight;
+
+  /// The words of a button that reads as a link.
+  final TextStyle? linkLabel;
+
+  /// These values with some replaced.
+  AlliedButtonLook copyWith({
+    double? height,
+    double? radius,
+    TextStyle? label,
+    double? icon,
+    double? gap,
+    double? linkHeight,
+    TextStyle? linkLabel,
+  }) =>
+    AlliedButtonLook(
+      height: height ?? this.height,
+      radius: radius ?? this.radius,
+      label: label ?? this.label,
+      icon: icon ?? this.icon,
+      gap: gap ?? this.gap,
+      linkHeight: linkHeight ?? this.linkHeight,
+      linkLabel: linkLabel ?? this.linkLabel,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedButtonLook lerp(AlliedButtonLook a, AlliedButtonLook b, double t) => identical(a, b) ? a : AlliedButtonLook(
+      height: blendLook(a.height, b.height, t, lerpDouble),
+      radius: blendLook(a.radius, b.radius, t, lerpDouble),
+      label: blendLook(a.label, b.label, t, TextStyle.lerp),
+      icon: blendLook(a.icon, b.icon, t, lerpDouble),
+      gap: blendLook(a.gap, b.gap, t, lerpDouble),
+      linkHeight: blendLook(a.linkHeight, b.linkHeight, t, lerpDouble),
+      linkLabel: blendLook(a.linkLabel, b.linkLabel, t, TextStyle.lerp),
+    );
+
+  List<Object?> get _values => [height, radius, label, icon, gap, linkHeight, linkLabel];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedButtonLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('height', height, defaultValue: null));
+    properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
+    properties.add(DiagnosticsProperty('label', label, defaultValue: null));
+    properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
+    properties.add(DiagnosticsProperty('gap', gap, defaultValue: null));
+    properties.add(DiagnosticsProperty('linkHeight', linkHeight, defaultValue: null));
+    properties.add(DiagnosticsProperty('linkLabel', linkLabel, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `empty-state`.
+@immutable
+class AlliedEmptyStateLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedEmptyStateLook({
+    this.tile,
+    this.iconSize,
+    this.icon,
+    this.title,
+    this.text,
+    this.hint,
+    this.textHint,
+    this.iconGap,
+    this.hintGap,
+    this.actionGap,
+    this.padding,
+  });
+
+  /// The raised tile the icon stands in; 0 leaves the icon bare.
+  final double? tile;
+
+  /// The icon.
+  final double? iconSize;
+
+  /// The colour of the icon.
+  final Color? icon;
+
+  /// What is missing.
+  final TextStyle? title;
+
+  /// The colour of the title.
+  final Color? text;
+
+  /// What to do next.
+  final TextStyle? hint;
+
+  /// The colour of the hint.
+  final Color? textHint;
+
+  /// Between the icon, or its tile, and the title.
+  final double? iconGap;
+
+  /// Between the title and the hint.
+  final double? hintGap;
+
+  /// Over the action.
+  final double? actionGap;
+
+  /// The space at the sides.
+  final double? padding;
+
+  /// These values with some replaced.
+  AlliedEmptyStateLook copyWith({
+    double? tile,
+    double? iconSize,
+    Color? icon,
+    TextStyle? title,
+    Color? text,
+    TextStyle? hint,
+    Color? textHint,
+    double? iconGap,
+    double? hintGap,
+    double? actionGap,
+    double? padding,
+  }) =>
+    AlliedEmptyStateLook(
+      tile: tile ?? this.tile,
+      iconSize: iconSize ?? this.iconSize,
+      icon: icon ?? this.icon,
+      title: title ?? this.title,
+      text: text ?? this.text,
+      hint: hint ?? this.hint,
+      textHint: textHint ?? this.textHint,
+      iconGap: iconGap ?? this.iconGap,
+      hintGap: hintGap ?? this.hintGap,
+      actionGap: actionGap ?? this.actionGap,
+      padding: padding ?? this.padding,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedEmptyStateLook lerp(AlliedEmptyStateLook a, AlliedEmptyStateLook b, double t) => identical(a, b) ? a : AlliedEmptyStateLook(
+      tile: blendLook(a.tile, b.tile, t, lerpDouble),
+      iconSize: blendLook(a.iconSize, b.iconSize, t, lerpDouble),
+      icon: blendLook(a.icon, b.icon, t, Color.lerp),
+      title: blendLook(a.title, b.title, t, TextStyle.lerp),
+      text: blendLook(a.text, b.text, t, Color.lerp),
+      hint: blendLook(a.hint, b.hint, t, TextStyle.lerp),
+      textHint: blendLook(a.textHint, b.textHint, t, Color.lerp),
+      iconGap: blendLook(a.iconGap, b.iconGap, t, lerpDouble),
+      hintGap: blendLook(a.hintGap, b.hintGap, t, lerpDouble),
+      actionGap: blendLook(a.actionGap, b.actionGap, t, lerpDouble),
+      padding: blendLook(a.padding, b.padding, t, lerpDouble),
+    );
+
+  List<Object?> get _values => [tile, iconSize, icon, title, text, hint, textHint, iconGap, hintGap, actionGap, padding];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedEmptyStateLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('tile', tile, defaultValue: null));
+    properties.add(DiagnosticsProperty('iconSize', iconSize, defaultValue: null));
+    properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
+    properties.add(DiagnosticsProperty('title', title, defaultValue: null));
+    properties.add(DiagnosticsProperty('text', text, defaultValue: null));
+    properties.add(DiagnosticsProperty('hint', hint, defaultValue: null));
+    properties.add(DiagnosticsProperty('textHint', textHint, defaultValue: null));
+    properties.add(DiagnosticsProperty('iconGap', iconGap, defaultValue: null));
+    properties.add(DiagnosticsProperty('hintGap', hintGap, defaultValue: null));
+    properties.add(DiagnosticsProperty('actionGap', actionGap, defaultValue: null));
+    properties.add(DiagnosticsProperty('padding', padding, defaultValue: null));
   }
 }
