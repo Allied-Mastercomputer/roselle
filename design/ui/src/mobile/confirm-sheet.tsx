@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Button } from "../shared/button";
 import { BottomSheet } from "./bottom-sheet";
 
@@ -14,6 +14,10 @@ export function ConfirmSheet({
   confirmLabel,
   cancelLabel,
   destructive = false,
+  centred = false,
+  confirmIcon,
+  confirmVariant = "default",
+  cancelVariant = "ghost",
   onConfirm,
   onCancel,
   children,
@@ -24,6 +28,12 @@ export function ConfirmSheet({
   readonly confirmLabel: string;
   readonly cancelLabel: string;
   readonly destructive?: boolean;
+  /** Sets the question and what will happen in the middle. */
+  readonly centred?: boolean;
+  readonly confirmIcon?: ReactNode;
+  /** How the act is drawn, unless it is `destructive`. */
+  readonly confirmVariant?: ComponentProps<typeof Button>["variant"];
+  readonly cancelVariant?: ComponentProps<typeof Button>["variant"];
   readonly onConfirm: () => void;
   readonly onCancel: () => void;
   /** What else to know: the cost, the time, what stays. */
@@ -35,14 +45,16 @@ export function ConfirmSheet({
       title={title}
       description={description}
       handle={false}
+      centred={centred}
       closeLabel={cancelLabel}
       onClose={onCancel}
       actions={
         <>
-          <Button variant={destructive ? "destructive" : "default"} onClick={onConfirm}>
+          <Button variant={destructive ? "destructive" : confirmVariant} onClick={onConfirm}>
+            {confirmIcon}
             {confirmLabel}
           </Button>
-          <Button variant="ghost" onClick={onCancel}>
+          <Button variant={cancelVariant} onClick={onCancel}>
             {cancelLabel}
           </Button>
         </>

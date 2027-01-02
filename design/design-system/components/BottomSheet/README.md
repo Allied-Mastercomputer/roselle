@@ -21,6 +21,9 @@ A panel that rises from the bottom over the screen, for a choice or a short task
 | `onClose` (required) | `() => void` |  |  |
 | `children` | `React.ReactNode` |  |  |
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  | The sheet's buttons, stacked, the main one first. |
+| `centred` | `boolean` | `false` | Sets the title and the description in the middle. |
+| `flush` | `boolean` | `false` | Runs the children from edge to edge, for a plain `ListSection`. |
+| `height` | `number` |  | Its height in pixels above the system's own bar, whatever it holds; at most what the screen has room for. |
 
 ## Helpers
 

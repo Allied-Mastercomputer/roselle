@@ -14,6 +14,7 @@ export function ChoiceList({
   value,
   defaultValue,
   onValueChange,
+  plain = false,
   children,
 }: {
   /** What is being chosen, for assistive technology. */
@@ -21,6 +22,8 @@ export function ChoiceList({
   readonly value?: string;
   readonly defaultValue?: string;
   readonly onValueChange?: (value: string) => void;
+  /** Runs the rows from edge to edge and not on a surface of their own. */
+  readonly plain?: boolean;
   readonly children: ReactNode;
 }) {
   return (
@@ -30,7 +33,7 @@ export function ChoiceList({
       {...(value === undefined ? {} : { value })}
       {...(defaultValue === undefined ? {} : { defaultValue })}
       {...(onValueChange === undefined ? {} : { onValueChange })}
-      className={cn(rowGroup, "shrink-0")}
+      className={cn(plain ? "flex flex-col" : rowGroup, "shrink-0")}
     >
       {Children.map(children, (row) => (
         <div className={rowHolder}>{row}</div>
@@ -53,12 +56,16 @@ export function ChoiceRow({
       data-slot="choice-row"
       value={value}
       disabled={disabled}
-      className={cn(rowFrame({ overline, detail }), rowPress)}
+      className={cn(
+        rowFrame({ overline, detail }),
+        rowPress,
+        "relative isolate before:absolute before:inset-x-(--am-look-choice-row-inset,0px) before:inset-y-(--am-look-choice-row-inset-block,0px) before:-z-1 before:rounded-(--am-look-choice-row-radius,0px) data-[state=checked]:before:bg-(--am-look-choice-row-ground,transparent)",
+      )}
     >
       <RowBody title={title} overline={overline} detail={detail} leading={leading} />
       <span className="flex size-(--am-mobile-row-icon) shrink-0 items-center justify-center">
-        <RadioGroupPrimitive.Indicator>
-          <CheckIcon aria-hidden className="size-(--am-mobile-row-icon) text-accent-default" />
+        <RadioGroupPrimitive.Indicator className="flex">
+          <CheckIcon aria-hidden className="size-(--am-look-choice-row-mark-size,var(--am-mobile-row-icon)) text-(color:--am-look-choice-row-mark,var(--am-color-accent-default))" />
         </RadioGroupPrimitive.Indicator>
       </span>
     </RadioGroupPrimitive.Item>

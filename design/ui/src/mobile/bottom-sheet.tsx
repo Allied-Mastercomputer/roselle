@@ -2,7 +2,7 @@ import { useId, useRef, useState, type CSSProperties, type PointerEvent, type Re
 import { cn } from "../shared/cn";
 import { Button } from "../shared/button";
 import { ChevronDownIcon } from "../shared/icons";
-import { focusRing, overlayGround } from "../shared/styles";
+import { focusRing, overlayGround, sheetDescription, sheetTitle } from "../shared/styles";
 
 /** A height a sheet rests at: about half of the screen, or all of it below the status bar. */
 export type SheetDetent = "medium" | "large";
@@ -35,6 +35,9 @@ export function BottomSheet({
   onClose,
   children,
   actions,
+  centred = false,
+  flush = false,
+  height,
 }: {
   readonly open: boolean;
   readonly modal?: boolean;
@@ -56,6 +59,12 @@ export function BottomSheet({
   readonly children?: ReactNode;
   /** The sheet's buttons, stacked, the main one first. */
   readonly actions?: ReactNode;
+  /** Sets the title and the description in the middle. */
+  readonly centred?: boolean;
+  /** Runs the children from edge to edge, for a plain `ListSection`. */
+  readonly flush?: boolean;
+  /** Its height in pixels above the system's own bar, whatever it holds; at most what the screen has room for. */
+  readonly height?: number;
 }) {
   const id = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -102,6 +111,7 @@ export function BottomSheet({
   const style: CSSProperties = {
     maxHeight: room,
     ...(detent && { height: heights[detent] }),
+    ...(height !== undefined && { height: `calc(${String(height)}px + var(--safe-area-bottom, env(safe-area-inset-bottom)))` }),
     ...(moved > 0 && { transform: `translateY(${String(moved)}px)`, transition: "none" }),
   };
   return (
@@ -156,11 +166,11 @@ export function BottomSheet({
             ))}
           <div className="flex items-center">
             {head && <div className="min-w-0 flex-1">{head}</div>}
-            <div className={head ? "sr-only" : "flex min-w-0 flex-1 flex-col gap-inline-gap px-(--am-mobile-margin-compact)"}>
-              <h2 id={id} className="text-heading-20">
+            <div className={head ? "sr-only" : cn("flex min-w-0 flex-1 flex-col gap-inline-gap px-(--am-look-bottom-sheet-padding,var(--am-mobile-margin-compact))", centred && "text-center")}>
+              <h2 id={id} className={sheetTitle}>
                 {title}
               </h2>
-              {description && <p className="text-body text-text-secondary">{description}</p>}
+              {description && <p className={`text-(color:--am-look-bottom-sheet-text-description,var(--am-color-text-secondary)) ${sheetDescription}`}>{description}</p>}
             </div>
             {bare && (
               <Button
@@ -176,12 +186,12 @@ export function BottomSheet({
           </div>
         </div>
         {children && (
-          <div className="-my-hairline-width flex min-h-0 flex-1 flex-col gap-stack-gap overflow-x-hidden overflow-y-auto overscroll-contain px-(--am-mobile-margin-compact) py-hairline-width">
+          <div className={cn("-my-hairline-width flex min-h-0 flex-1 flex-col gap-stack-gap overflow-x-hidden overflow-y-auto overscroll-contain py-hairline-width", !flush && "px-(--am-mobile-margin-compact)")}>
             {children}
           </div>
         )}
         {actions && (
-          <div className="flex shrink-0 flex-col gap-(--am-mobile-touch-gap) px-(--am-mobile-margin-compact) pt-stack-gap">{actions}</div>
+          <div className="flex shrink-0 flex-col gap-(--am-mobile-touch-gap) px-(--am-look-bottom-sheet-action-padding,var(--am-mobile-margin-compact)) pt-stack-gap">{actions}</div>
         )}
       </div>
     </div>

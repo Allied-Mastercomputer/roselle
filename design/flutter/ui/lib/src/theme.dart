@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'motion.dart';
+import 'touch.dart';
 
 /// Hands the colours and shadows of a theme to everything below it.
 class AlliedTheme extends InheritedTheme {
@@ -120,7 +121,7 @@ class AlliedScope extends StatelessWidget {
                 ),
                 child: DefaultTextStyle(
                   style: AlliedType.body.copyWith(color: colors.textPrimary),
-                  child: child,
+                  child: TouchField(child: child),
                 ),
               ),
             );

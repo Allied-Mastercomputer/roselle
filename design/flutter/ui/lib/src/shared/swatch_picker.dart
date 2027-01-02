@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
 
@@ -69,6 +71,9 @@ class SwatchPicker<T> extends StatelessWidget {
             ],
           )
         : Wrap(
+            spacing: context.allied.look.touch.room == null
+                ? 0
+                : AlliedMobile.touchGap,
             children: [for (final swatch in swatches) _dot(context, swatch)],
           ),
   );
@@ -80,17 +85,19 @@ class SwatchPicker<T> extends StatelessWidget {
     final size = look.dot ?? AlliedDensity.iconLg;
     final gap = look.ringOnGap ?? AlliedLineWidth.focus;
     final ring = look.ringOnWidth ?? AlliedLineWidth.focus;
+    final room = context.allied.look.touch.room ?? AlliedMobile.touchTarget;
     return Press(
       role: PressRole.choice,
       on: on,
       // dots that share a row are as wide as their share, and as high as a finger
       target: !fill,
+      reaches: fill && room < AlliedMobile.touchTarget,
       label: swatch.label,
       onPressed: onValueChange == null
           ? null
           : () => onValueChange!(swatch.value),
       builder: (context, states) => SizedBox(
-        height: fill ? AlliedMobile.touchTarget : null,
+        height: fill ? math.max(room, size) : null,
         child: Center(
           widthFactor: 1,
           heightFactor: fill ? null : 1,

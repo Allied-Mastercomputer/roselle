@@ -12,6 +12,10 @@ Future<bool> showConfirmSheet({
   required String cancelLabel,
   String? description,
   bool destructive = false,
+  bool centred = false,
+  Widget? confirmIcon,
+  ButtonVariant confirmVariant = ButtonVariant.primary,
+  ButtonVariant cancelVariant = ButtonVariant.ghost,
   List<Widget> children = const [],
 }) async =>
     await showBottomSheet<bool>(
@@ -23,6 +27,10 @@ Future<bool> showConfirmSheet({
         confirmLabel: confirmLabel,
         cancelLabel: cancelLabel,
         destructive: destructive,
+        centred: centred,
+        confirmIcon: confirmIcon,
+        confirmVariant: confirmVariant,
+        cancelVariant: cancelVariant,
         onConfirm: () => Navigator.pop(context, true),
         onCancel: () => Navigator.pop(context, false),
         children: children,
@@ -41,6 +49,10 @@ class ConfirmSheet extends StatelessWidget {
     required this.onCancel,
     this.description,
     this.destructive = false,
+    this.centred = false,
+    this.confirmIcon,
+    this.confirmVariant = ButtonVariant.primary,
+    this.cancelVariant = ButtonVariant.ghost,
     this.children = const [],
     super.key,
   });
@@ -60,6 +72,18 @@ class ConfirmSheet extends StatelessWidget {
   /// The act removes something.
   final bool destructive;
 
+  /// Sets the question and what will happen in the middle.
+  final bool centred;
+
+  /// The icon of the act.
+  final Widget? confirmIcon;
+
+  /// How the act is drawn, unless it is [destructive].
+  final ButtonVariant confirmVariant;
+
+  /// How the way out is drawn.
+  final ButtonVariant cancelVariant;
+
   /// Does it.
   final VoidCallback onConfirm;
 
@@ -74,17 +98,17 @@ class ConfirmSheet extends StatelessWidget {
     title: title,
     description: description,
     handle: false,
+    centred: centred,
     onClose: onCancel,
     actions: [
       Button(
-        variant: destructive
-            ? ButtonVariant.destructive
-            : ButtonVariant.primary,
+        variant: destructive ? ButtonVariant.destructive : confirmVariant,
+        icon: confirmIcon,
         onPressed: onConfirm,
         child: Text(confirmLabel),
       ),
       Button(
-        variant: ButtonVariant.ghost,
+        variant: cancelVariant,
         onPressed: onCancel,
         child: Text(cancelLabel),
       ),

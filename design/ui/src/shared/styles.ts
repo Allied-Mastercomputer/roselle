@@ -100,3 +100,15 @@ export const emptyHint = "[font-family:var(--am-look-empty-state-hint-font-famil
 
 /** The title in the bar of a screen with a way back. */
 export const innerTitle = "[font-family:var(--am-look-screen-header-title-inner-font-family,var(--am-look-screen-header-title-font-family,inherit))] [font-size:var(--am-look-screen-header-title-inner-font-size,var(--am-look-screen-header-title-font-size,var(--am-typography-heading-16-font-size)))] [font-weight:var(--am-look-screen-header-title-inner-font-weight,var(--am-look-screen-header-title-font-weight,var(--am-typography-heading-16-font-weight)))] [line-height:var(--am-look-screen-header-title-inner-line-height,var(--am-look-screen-header-title-line-height,var(--am-typography-heading-16-line-height)))] [letter-spacing:var(--am-look-screen-header-title-inner-letter-spacing,var(--am-look-screen-header-title-letter-spacing,var(--am-typography-heading-16-letter-spacing)))]";
+
+/** The lines of a row around its main one. */
+export const rowDetail = "[font-family:var(--am-look-list-row-detail-font-family,inherit)] [font-size:var(--am-look-list-row-detail-font-size,var(--am-typography-copy-14-font-size))] [line-height:var(--am-look-list-row-detail-line-height,var(--am-typography-copy-14-line-height))] [letter-spacing:var(--am-look-list-row-detail-letter-spacing,var(--am-typography-copy-14-letter-spacing))] [font-weight:var(--am-look-list-row-detail-font-weight,var(--am-typography-copy-14-font-weight))]";
+
+/** The title over a list. */
+export const sectionTitle = "[font-family:var(--am-look-list-section-title-font-family,inherit)] [font-size:var(--am-look-list-section-title-font-size,var(--am-typography-label-14-strong-font-size))] [line-height:var(--am-look-list-section-title-line-height,var(--am-typography-label-14-strong-line-height))] [letter-spacing:var(--am-look-list-section-title-letter-spacing,var(--am-typography-label-14-strong-letter-spacing))] [font-weight:var(--am-look-list-section-title-font-weight,var(--am-typography-label-14-strong-font-weight))]";
+
+/** The title of a sheet. */
+export const sheetTitle = "[font-family:var(--am-look-bottom-sheet-title-font-family,inherit)] [font-size:var(--am-look-bottom-sheet-title-font-size,var(--am-typography-heading-20-font-size))] [line-height:var(--am-look-bottom-sheet-title-line-height,var(--am-typography-heading-20-line-height))] [letter-spacing:var(--am-look-bottom-sheet-title-letter-spacing,var(--am-typography-heading-20-letter-spacing))] [font-weight:var(--am-look-bottom-sheet-title-font-weight,var(--am-typography-heading-20-font-weight))]";
+
+/** The words under the title of a sheet. */
+export const sheetDescription = "[font-family:var(--am-look-bottom-sheet-description-font-family,inherit)] [font-size:var(--am-look-bottom-sheet-description-font-size,var(--am-typography-body-font-size))] [line-height:var(--am-look-bottom-sheet-description-line-height,var(--am-typography-body-line-height))] [letter-spacing:var(--am-look-bottom-sheet-description-letter-spacing,var(--am-typography-body-letter-spacing))] [font-weight:var(--am-look-bottom-sheet-description-font-weight,var(--am-typography-body-font-weight))]";

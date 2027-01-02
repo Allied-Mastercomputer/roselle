@@ -1,5 +1,6 @@
 import { Children, useId, type ReactNode } from "react";
 import { cn } from "../shared/cn";
+import { sectionTitle } from "../shared/styles";
 import { rowGroup, rowHolder } from "./styles";
 
 /**
@@ -32,11 +33,11 @@ export function ListSection({
       {title && (
         <div
           className={cn(
-            "flex min-h-(--am-mobile-touch-target) items-center justify-between gap-row-gap",
-            plain ? "px-(--am-mobile-margin-compact)" : "mx-(--am-mobile-margin-compact) px-(--am-mobile-margin-compact)",
+            "flex min-h-(--am-look-list-section-height,var(--am-mobile-touch-target)) items-center justify-between gap-row-gap",
+            plain ? "px-(--am-look-list-section-padding,var(--am-mobile-margin-compact))" : "mx-(--am-mobile-margin-compact) px-(--am-mobile-margin-compact)",
           )}
         >
-          <h2 id={id} className="text-label-14-strong text-text-secondary">
+          <h2 id={id} className={`text-(color:--am-look-list-section-text,var(--am-color-text-secondary)) ${sectionTitle}`}>
             {title}
           </h2>
           {action}
@@ -51,7 +52,7 @@ export function ListSection({
         <p
           className={cn(
             "pt-inset text-copy-14 text-text-secondary",
-            plain ? "px-(--am-mobile-margin-compact)" : "mx-(--am-mobile-margin-compact) px-(--am-mobile-margin-compact)",
+            plain ? "px-(--am-look-list-section-padding,var(--am-mobile-margin-compact))" : "mx-(--am-mobile-margin-compact) px-(--am-mobile-margin-compact)",
           )}
         >
           {note}

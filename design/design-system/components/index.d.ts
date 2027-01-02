@@ -1332,6 +1332,20 @@ export interface BottomSheetProps {
    * The sheet's buttons, stacked, the main one first.
    */
   actions?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Sets the title and the description in the middle.
+   * @default false
+   */
+  centred?: boolean;
+  /**
+   * Runs the children from edge to edge, for a plain `ListSection`.
+   * @default false
+   */
+  flush?: boolean;
+  /**
+   * Its height in pixels above the system's own bar, whatever it holds; at most what the screen has room for.
+   */
+  height?: number;
 }
 export declare function BottomSheet(props: BottomSheetProps): React.JSX.Element;
 
@@ -1400,6 +1414,11 @@ export interface ChoiceListProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /**
+   * Runs the rows from edge to edge and not on a surface of their own.
+   * @default false
+   */
+  plain?: boolean;
   children: React.ReactNode;
 }
 export declare function ChoiceList(props: ChoiceListProps): React.JSX.Element;
@@ -1443,6 +1462,21 @@ export interface ConfirmSheetProps {
    * @default false
    */
   destructive?: boolean;
+  /**
+   * Sets the question and what will happen in the middle.
+   * @default false
+   */
+  centred?: boolean;
+  confirmIcon?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * How the act is drawn, unless it is `destructive`.
+   * @default "default"
+   */
+  confirmVariant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "ghost" | "destructive" | "danger-solid";
+  /**
+   * @default "ghost"
+   */
+  cancelVariant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "ghost" | "destructive" | "danger-solid";
   onConfirm: () => void;
   onCancel: () => void;
   /**
@@ -1735,7 +1769,7 @@ export declare const rowGroup: "flex flex-col overflow-hidden rounded-overlay [-
 /**
  * The holder of one row: a hairline over every row but the first, starting where the row's text starts; a theme may set its width and its start, and one over the first row of a list from edge to edge.
  */
-export declare const rowHolder: "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] [--rule:var(--am-look-list-row-rule-width,var(--am-component-hairline-width))] first:[--rule:var(--first-rule,var(--am-look-list-row-rule-first,0px))] before:pointer-events-none before:absolute before:top-0 before:right-0 before:left-(--am-look-list-row-rule-start,var(--rule-start)) before:z-1 before:h-(--rule) before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-density-stack-gap))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-density-stack-gap))]";
+export declare const rowHolder: "relative [--rule-start:var(--am-look-list-row-padding,var(--am-mobile-margin-compact))] [--rule:var(--am-look-list-row-rule-width,var(--am-component-hairline-width))] first:[--rule:var(--first-rule,var(--am-look-list-row-rule-first,0px))] before:pointer-events-none before:absolute before:top-0 before:right-0 before:left-(--am-look-list-row-rule-start,var(--rule-start)) before:z-1 before:h-(--rule) before:bg-line-subtle has-data-[slot=row-leading]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-row-icon)+var(--am-look-list-row-gap,var(--am-density-stack-gap)))] has-[[data-slot=row-leading]_[data-slot=avatar]]:[--rule-start:calc(var(--am-look-list-row-padding,var(--am-mobile-margin-compact))+var(--am-mobile-avatar)+var(--am-look-list-row-gap,var(--am-density-stack-gap)))]";
 
 /**
  * What a row that answers a tap adds: the pressed colour and the focus ring inside its edges.
@@ -1773,7 +1807,7 @@ export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
   /**
    * @default "default"
    */
-  variant?: "default" | "warning" | "danger" | "success" | "accent" | "info" | "waiting" | "running" | "secondary" | "outline" | "destructive";
+  variant?: "default" | "warning" | "danger" | "success" | "accent" | "info" | "secondary" | "outline" | "destructive" | "waiting" | "running";
   /**
    * @default "default"
    */
@@ -1815,7 +1849,7 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "default"
    */
-  variant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
+  variant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "ghost" | "destructive" | "danger-solid";
   /**
    * @default "default"
    */
@@ -2342,7 +2376,7 @@ export interface IconButtonProps extends React.ComponentPropsWithRef<"button"> {
   /**
    * @default "ghost"
    */
-  variant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "destructive" | "ghost" | "danger-solid";
+  variant?: "default" | "warning" | "link" | "accent" | "secondary" | "outline" | "ghost" | "destructive" | "danger-solid";
   /**
    * @default "icon"
    */
@@ -3764,6 +3798,26 @@ export declare const emptyHint: "[font-family:var(--am-look-empty-state-hint-fon
  * The title in the bar of a screen with a way back.
  */
 export declare const innerTitle: "[font-family:var(--am-look-screen-header-title-inner-font-family,var(--am-look-screen-header-title-font-family,inherit))] [font-size:var(--am-look-screen-header-title-inner-font-size,var(--am-look-screen-header-title-font-size,var(--am-typography-heading-16-font-size)))] [font-weight:var(--am-look-screen-header-title-inner-font-weight,var(--am-look-screen-header-title-font-weight,var(--am-typography-heading-16-font-weight)))] [line-height:var(--am-look-screen-header-title-inner-line-height,var(--am-look-screen-header-title-line-height,var(--am-typography-heading-16-line-height)))] [letter-spacing:var(--am-look-screen-header-title-inner-letter-spacing,var(--am-look-screen-header-title-letter-spacing,var(--am-typography-heading-16-letter-spacing)))]";
+
+/**
+ * The lines of a row around its main one.
+ */
+export declare const rowDetail: "[font-family:var(--am-look-list-row-detail-font-family,inherit)] [font-size:var(--am-look-list-row-detail-font-size,var(--am-typography-copy-14-font-size))] [line-height:var(--am-look-list-row-detail-line-height,var(--am-typography-copy-14-line-height))] [letter-spacing:var(--am-look-list-row-detail-letter-spacing,var(--am-typography-copy-14-letter-spacing))] [font-weight:var(--am-look-list-row-detail-font-weight,var(--am-typography-copy-14-font-weight))]";
+
+/**
+ * The title over a list.
+ */
+export declare const sectionTitle: "[font-family:var(--am-look-list-section-title-font-family,inherit)] [font-size:var(--am-look-list-section-title-font-size,var(--am-typography-label-14-strong-font-size))] [line-height:var(--am-look-list-section-title-line-height,var(--am-typography-label-14-strong-line-height))] [letter-spacing:var(--am-look-list-section-title-letter-spacing,var(--am-typography-label-14-strong-letter-spacing))] [font-weight:var(--am-look-list-section-title-font-weight,var(--am-typography-label-14-strong-font-weight))]";
+
+/**
+ * The title of a sheet.
+ */
+export declare const sheetTitle: "[font-family:var(--am-look-bottom-sheet-title-font-family,inherit)] [font-size:var(--am-look-bottom-sheet-title-font-size,var(--am-typography-heading-20-font-size))] [line-height:var(--am-look-bottom-sheet-title-line-height,var(--am-typography-heading-20-line-height))] [letter-spacing:var(--am-look-bottom-sheet-title-letter-spacing,var(--am-typography-heading-20-letter-spacing))] [font-weight:var(--am-look-bottom-sheet-title-font-weight,var(--am-typography-heading-20-font-weight))]";
+
+/**
+ * The words under the title of a sheet.
+ */
+export declare const sheetDescription: "[font-family:var(--am-look-bottom-sheet-description-font-family,inherit)] [font-size:var(--am-look-bottom-sheet-description-font-size,var(--am-typography-body-font-size))] [line-height:var(--am-look-bottom-sheet-description-line-height,var(--am-typography-body-line-height))] [letter-spacing:var(--am-look-bottom-sheet-description-letter-spacing,var(--am-typography-body-letter-spacing))] [font-weight:var(--am-look-bottom-sheet-description-font-weight,var(--am-typography-body-font-weight))]";
 
 // swatch-picker
 

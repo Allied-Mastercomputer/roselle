@@ -14,6 +14,10 @@ Asks before something that spends or cannot be undone: what will happen, then th
 | `confirmLabel` (required) | `string` |  |  |
 | `cancelLabel` (required) | `string` |  |  |
 | `destructive` | `boolean` | `false` |  |
+| `centred` | `boolean` | `false` | Sets the question and what will happen in the middle. |
+| `confirmIcon` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `confirmVariant` | `"default" \| "warning" \| "link" \| "accent" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "danger-solid"` | `"default"` | How the act is drawn, unless it is `destructive`. |
+| `cancelVariant` | `"default" \| "warning" \| "link" \| "accent" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "danger-solid"` | `"ghost"` |  |
 | `onConfirm` (required) | `() => void` |  |  |
 | `onCancel` (required) | `() => void` |  |  |
 | `children` | `React.ReactNode` |  | What else to know: the cost, the time, what stays. |

@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "../shared/icons";
 import type { ReactNode } from "react";
 import { cn } from "../shared/cn";
-import { rowTitle } from "../shared/styles";
+import { rowDetail, rowTitle } from "../shared/styles";
 import { rowPress } from "./styles";
 
 /** What every row of a list can say. */
@@ -16,14 +16,14 @@ export interface RowText {
 
 const heights = {
   one: "min-h-(--am-look-list-row-height,var(--am-mobile-row-one))",
-  two: "min-h-(--am-mobile-row-two)",
+  two: "min-h-(--am-look-list-row-height-two,var(--am-mobile-row-two))",
   three: "min-h-(--am-mobile-row-three)",
 };
 
 /** The classes of a row's frame, as tall as its lines. */
 export function rowFrame({ overline, detail }: Pick<RowText, "overline" | "detail">) {
   const lines = overline && detail ? "three" : overline || detail ? "two" : "one";
-  return `flex w-full items-center gap-stack-gap px-(--am-look-list-row-padding,var(--am-mobile-margin-compact)) py-inset text-left ${heights[lines]}`;
+  return `flex w-full items-center gap-(--am-look-list-row-gap,var(--am-density-stack-gap)) px-(--am-look-list-row-padding,var(--am-mobile-margin-compact)) py-inset text-left ${heights[lines]}`;
 }
 
 /** The leading mark and the lines of text of a row. */
@@ -33,15 +33,15 @@ export function RowBody({ title, overline, detail, leading }: RowText) {
       {leading && (
         <span
           data-slot="row-leading"
-          className="flex min-w-(--am-mobile-row-icon) shrink-0 items-center justify-center text-text-secondary [&>svg]:size-(--am-mobile-row-icon)"
+          className="flex min-w-(--am-mobile-row-icon) shrink-0 items-center justify-center text-(color:--am-look-list-row-icon,var(--am-color-text-secondary)) [&>svg]:size-(--am-mobile-row-icon)"
         >
           {leading}
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col">
-        {overline && <span className="text-copy-14 text-text-secondary">{overline}</span>}
-        <span className={`text-text-primary ${rowTitle}`}>{title}</span>
-        {detail && <span className="text-copy-14 text-text-secondary">{detail}</span>}
+        {overline && <span className={`text-(color:--am-look-list-row-text-detail,var(--am-color-text-secondary)) ${rowDetail}`}>{overline}</span>}
+        <span className={`text-(color:--am-look-list-row-text,var(--am-color-text-primary)) ${rowTitle}`}>{title}</span>
+        {detail && <span className={`text-(color:--am-look-list-row-text-detail,var(--am-color-text-secondary)) ${rowDetail}`}>{detail}</span>}
       </span>
     </>
   );
@@ -73,7 +73,7 @@ export function ListRow({
   const content = (
     <>
       <RowBody title={title} overline={overline} detail={detail} leading={leading} />
-      {trailing && <span className="flex shrink-0 items-center text-copy-14 text-text-secondary">{trailing}</span>}
+      {trailing && <span className={`flex shrink-0 items-center text-(color:--am-look-list-row-text-detail,var(--am-color-text-secondary)) ${rowDetail}`}>{trailing}</span>}
       {onSelect && opens && (
         <ChevronRightIcon aria-hidden className="-mr-inset-tight size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 text-(--am-look-list-row-chevron,var(--am-color-text-tertiary))" />
       )}

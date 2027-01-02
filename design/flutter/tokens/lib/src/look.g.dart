@@ -29,6 +29,10 @@ class AlliedLook with Diagnosticable {
     this.floatingBar = const AlliedFloatingBarLook(),
     this.button = const AlliedButtonLook(),
     this.emptyState = const AlliedEmptyStateLook(),
+    this.listSection = const AlliedListSectionLook(),
+    this.choiceRow = const AlliedChoiceRowLook(),
+    this.progress = const AlliedProgressLook(),
+    this.touch = const AlliedTouchLook(),
   });
 
   /// `look.bottom-nav`.
@@ -73,6 +77,18 @@ class AlliedLook with Diagnosticable {
   /// `look.empty-state`.
   final AlliedEmptyStateLook emptyState;
 
+  /// `look.list-section`.
+  final AlliedListSectionLook listSection;
+
+  /// `look.choice-row`.
+  final AlliedChoiceRowLook choiceRow;
+
+  /// `look.progress`.
+  final AlliedProgressLook progress;
+
+  /// `look.touch`.
+  final AlliedTouchLook touch;
+
   /// These values with some replaced.
   AlliedLook copyWith({
     AlliedBottomNavLook? bottomNav,
@@ -89,6 +105,10 @@ class AlliedLook with Diagnosticable {
     AlliedFloatingBarLook? floatingBar,
     AlliedButtonLook? button,
     AlliedEmptyStateLook? emptyState,
+    AlliedListSectionLook? listSection,
+    AlliedChoiceRowLook? choiceRow,
+    AlliedProgressLook? progress,
+    AlliedTouchLook? touch,
   }) =>
     AlliedLook(
       bottomNav: bottomNav ?? this.bottomNav,
@@ -105,6 +125,10 @@ class AlliedLook with Diagnosticable {
       floatingBar: floatingBar ?? this.floatingBar,
       button: button ?? this.button,
       emptyState: emptyState ?? this.emptyState,
+      listSection: listSection ?? this.listSection,
+      choiceRow: choiceRow ?? this.choiceRow,
+      progress: progress ?? this.progress,
+      touch: touch ?? this.touch,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -123,9 +147,13 @@ class AlliedLook with Diagnosticable {
       floatingBar: AlliedFloatingBarLook.lerp(a.floatingBar, b.floatingBar, t),
       button: AlliedButtonLook.lerp(a.button, b.button, t),
       emptyState: AlliedEmptyStateLook.lerp(a.emptyState, b.emptyState, t),
+      listSection: AlliedListSectionLook.lerp(a.listSection, b.listSection, t),
+      choiceRow: AlliedChoiceRowLook.lerp(a.choiceRow, b.choiceRow, t),
+      progress: AlliedProgressLook.lerp(a.progress, b.progress, t),
+      touch: AlliedTouchLook.lerp(a.touch, b.touch, t),
     );
 
-  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState];
+  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState, listSection, choiceRow, progress, touch];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedLook && sameLook(other._values, _values);
@@ -150,6 +178,10 @@ class AlliedLook with Diagnosticable {
     properties.add(DiagnosticsProperty('floatingBar', floatingBar, defaultValue: const AlliedFloatingBarLook()));
     properties.add(DiagnosticsProperty('button', button, defaultValue: const AlliedButtonLook()));
     properties.add(DiagnosticsProperty('emptyState', emptyState, defaultValue: const AlliedEmptyStateLook()));
+    properties.add(DiagnosticsProperty('listSection', listSection, defaultValue: const AlliedListSectionLook()));
+    properties.add(DiagnosticsProperty('choiceRow', choiceRow, defaultValue: const AlliedChoiceRowLook()));
+    properties.add(DiagnosticsProperty('progress', progress, defaultValue: const AlliedProgressLook()));
+    properties.add(DiagnosticsProperty('touch', touch, defaultValue: const AlliedTouchLook()));
   }
 }
 
@@ -777,6 +809,12 @@ class AlliedListRowLook with Diagnosticable {
     this.ruleWidth,
     this.ruleStart,
     this.ruleFirst,
+    this.heightTwo,
+    this.gap,
+    this.text,
+    this.icon,
+    this.detail,
+    this.textDetail,
   });
 
   /// A row of one line.
@@ -803,6 +841,24 @@ class AlliedListRowLook with Diagnosticable {
   /// The line over the first row of a list that runs from edge to edge; 0 draws none.
   final double? ruleFirst;
 
+  /// A row with a detail or an overline.
+  final double? heightTwo;
+
+  /// Between the icon, the text and what stands at the end.
+  final double? gap;
+
+  /// The colour of the main line.
+  final Color? text;
+
+  /// The colour of the icon before the text.
+  final Color? icon;
+
+  /// The lines over and under the main one, and a value at the end.
+  final TextStyle? detail;
+
+  /// Their colour.
+  final Color? textDetail;
+
   /// These values with some replaced.
   AlliedListRowLook copyWith({
     double? height,
@@ -813,6 +869,12 @@ class AlliedListRowLook with Diagnosticable {
     double? ruleWidth,
     double? ruleStart,
     double? ruleFirst,
+    double? heightTwo,
+    double? gap,
+    Color? text,
+    Color? icon,
+    TextStyle? detail,
+    Color? textDetail,
   }) =>
     AlliedListRowLook(
       height: height ?? this.height,
@@ -823,6 +885,12 @@ class AlliedListRowLook with Diagnosticable {
       ruleWidth: ruleWidth ?? this.ruleWidth,
       ruleStart: ruleStart ?? this.ruleStart,
       ruleFirst: ruleFirst ?? this.ruleFirst,
+      heightTwo: heightTwo ?? this.heightTwo,
+      gap: gap ?? this.gap,
+      text: text ?? this.text,
+      icon: icon ?? this.icon,
+      detail: detail ?? this.detail,
+      textDetail: textDetail ?? this.textDetail,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -835,9 +903,15 @@ class AlliedListRowLook with Diagnosticable {
       ruleWidth: blendLook(a.ruleWidth, b.ruleWidth, t, lerpDouble),
       ruleStart: blendLook(a.ruleStart, b.ruleStart, t, lerpDouble),
       ruleFirst: blendLook(a.ruleFirst, b.ruleFirst, t, lerpDouble),
+      heightTwo: blendLook(a.heightTwo, b.heightTwo, t, lerpDouble),
+      gap: blendLook(a.gap, b.gap, t, lerpDouble),
+      text: blendLook(a.text, b.text, t, Color.lerp),
+      icon: blendLook(a.icon, b.icon, t, Color.lerp),
+      detail: blendLook(a.detail, b.detail, t, TextStyle.lerp),
+      textDetail: blendLook(a.textDetail, b.textDetail, t, Color.lerp),
     );
 
-  List<Object?> get _values => [height, padding, title, chevron, chevronSize, ruleWidth, ruleStart, ruleFirst];
+  List<Object?> get _values => [height, padding, title, chevron, chevronSize, ruleWidth, ruleStart, ruleFirst, heightTwo, gap, text, icon, detail, textDetail];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedListRowLook && sameLook(other._values, _values);
@@ -856,6 +930,12 @@ class AlliedListRowLook with Diagnosticable {
     properties.add(DiagnosticsProperty('ruleWidth', ruleWidth, defaultValue: null));
     properties.add(DiagnosticsProperty('ruleStart', ruleStart, defaultValue: null));
     properties.add(DiagnosticsProperty('ruleFirst', ruleFirst, defaultValue: null));
+    properties.add(DiagnosticsProperty('heightTwo', heightTwo, defaultValue: null));
+    properties.add(DiagnosticsProperty('gap', gap, defaultValue: null));
+    properties.add(DiagnosticsProperty('text', text, defaultValue: null));
+    properties.add(DiagnosticsProperty('icon', icon, defaultValue: null));
+    properties.add(DiagnosticsProperty('detail', detail, defaultValue: null));
+    properties.add(DiagnosticsProperty('textDetail', textDetail, defaultValue: null));
   }
 }
 
@@ -960,6 +1040,11 @@ class AlliedBottomSheetLook with Diagnosticable {
     this.closeEnd,
     this.enter,
     this.leave,
+    this.title,
+    this.description,
+    this.textDescription,
+    this.padding,
+    this.actionPadding,
   });
 
   /// The ground of the sheet.
@@ -989,6 +1074,21 @@ class AlliedBottomSheetLook with Diagnosticable {
   /// The sheet goes back down.
   final AlliedTransition? leave;
 
+  /// The title.
+  final TextStyle? title;
+
+  /// The words under it.
+  final TextStyle? description;
+
+  /// Their colour.
+  final Color? textDescription;
+
+  /// The space at the sides of the title.
+  final double? padding;
+
+  /// The space at the sides of its buttons.
+  final double? actionPadding;
+
   /// These values with some replaced.
   AlliedBottomSheetLook copyWith({
     Color? ground,
@@ -1000,6 +1100,11 @@ class AlliedBottomSheetLook with Diagnosticable {
     double? closeEnd,
     AlliedTransition? enter,
     AlliedTransition? leave,
+    TextStyle? title,
+    TextStyle? description,
+    Color? textDescription,
+    double? padding,
+    double? actionPadding,
   }) =>
     AlliedBottomSheetLook(
       ground: ground ?? this.ground,
@@ -1011,6 +1116,11 @@ class AlliedBottomSheetLook with Diagnosticable {
       closeEnd: closeEnd ?? this.closeEnd,
       enter: enter ?? this.enter,
       leave: leave ?? this.leave,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      textDescription: textDescription ?? this.textDescription,
+      padding: padding ?? this.padding,
+      actionPadding: actionPadding ?? this.actionPadding,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -1024,9 +1134,14 @@ class AlliedBottomSheetLook with Diagnosticable {
       closeEnd: blendLook(a.closeEnd, b.closeEnd, t, lerpDouble),
       enter: blendLook(a.enter, b.enter, t, swapTransition),
       leave: blendLook(a.leave, b.leave, t, swapTransition),
+      title: blendLook(a.title, b.title, t, TextStyle.lerp),
+      description: blendLook(a.description, b.description, t, TextStyle.lerp),
+      textDescription: blendLook(a.textDescription, b.textDescription, t, Color.lerp),
+      padding: blendLook(a.padding, b.padding, t, lerpDouble),
+      actionPadding: blendLook(a.actionPadding, b.actionPadding, t, lerpDouble),
     );
 
-  List<Object?> get _values => [ground, radius, shadow, headGap, close, closeSize, closeEnd, enter, leave];
+  List<Object?> get _values => [ground, radius, shadow, headGap, close, closeSize, closeEnd, enter, leave, title, description, textDescription, padding, actionPadding];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedBottomSheetLook && sameLook(other._values, _values);
@@ -1046,6 +1161,11 @@ class AlliedBottomSheetLook with Diagnosticable {
     properties.add(DiagnosticsProperty('closeEnd', closeEnd, defaultValue: null));
     properties.add(DiagnosticsProperty('enter', enter, defaultValue: null));
     properties.add(DiagnosticsProperty('leave', leave, defaultValue: null));
+    properties.add(DiagnosticsProperty('title', title, defaultValue: null));
+    properties.add(DiagnosticsProperty('description', description, defaultValue: null));
+    properties.add(DiagnosticsProperty('textDescription', textDescription, defaultValue: null));
+    properties.add(DiagnosticsProperty('padding', padding, defaultValue: null));
+    properties.add(DiagnosticsProperty('actionPadding', actionPadding, defaultValue: null));
   }
 }
 
@@ -1552,5 +1672,241 @@ class AlliedEmptyStateLook with Diagnosticable {
     properties.add(DiagnosticsProperty('hintGap', hintGap, defaultValue: null));
     properties.add(DiagnosticsProperty('actionGap', actionGap, defaultValue: null));
     properties.add(DiagnosticsProperty('padding', padding, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `list-section`.
+@immutable
+class AlliedListSectionLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedListSectionLook({
+    this.title,
+    this.text,
+    this.height,
+    this.padding,
+  });
+
+  /// The title over the rows.
+  final TextStyle? title;
+
+  /// Its colour.
+  final Color? text;
+
+  /// The line the title stands in.
+  final double? height;
+
+  /// The space at the sides of the title and the note, in a list from edge to edge.
+  final double? padding;
+
+  /// These values with some replaced.
+  AlliedListSectionLook copyWith({
+    TextStyle? title,
+    Color? text,
+    double? height,
+    double? padding,
+  }) =>
+    AlliedListSectionLook(
+      title: title ?? this.title,
+      text: text ?? this.text,
+      height: height ?? this.height,
+      padding: padding ?? this.padding,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedListSectionLook lerp(AlliedListSectionLook a, AlliedListSectionLook b, double t) => identical(a, b) ? a : AlliedListSectionLook(
+      title: blendLook(a.title, b.title, t, TextStyle.lerp),
+      text: blendLook(a.text, b.text, t, Color.lerp),
+      height: blendLook(a.height, b.height, t, lerpDouble),
+      padding: blendLook(a.padding, b.padding, t, lerpDouble),
+    );
+
+  List<Object?> get _values => [title, text, height, padding];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedListSectionLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('title', title, defaultValue: null));
+    properties.add(DiagnosticsProperty('text', text, defaultValue: null));
+    properties.add(DiagnosticsProperty('height', height, defaultValue: null));
+    properties.add(DiagnosticsProperty('padding', padding, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `choice-row`.
+@immutable
+class AlliedChoiceRowLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedChoiceRowLook({
+    this.ground,
+    this.radius,
+    this.inset,
+    this.insetBlock,
+    this.mark,
+    this.markSize,
+  });
+
+  /// Behind the picked row; clear by default.
+  final Color? ground;
+
+  /// The corners of that ground.
+  final double? radius;
+
+  /// From the sides of the row to that ground.
+  final double? inset;
+
+  /// From the upper and the lower edge of the row to that ground.
+  final double? insetBlock;
+
+  /// The check of the picked row.
+  final Color? mark;
+
+  /// The size of that check.
+  final double? markSize;
+
+  /// These values with some replaced.
+  AlliedChoiceRowLook copyWith({
+    Color? ground,
+    double? radius,
+    double? inset,
+    double? insetBlock,
+    Color? mark,
+    double? markSize,
+  }) =>
+    AlliedChoiceRowLook(
+      ground: ground ?? this.ground,
+      radius: radius ?? this.radius,
+      inset: inset ?? this.inset,
+      insetBlock: insetBlock ?? this.insetBlock,
+      mark: mark ?? this.mark,
+      markSize: markSize ?? this.markSize,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedChoiceRowLook lerp(AlliedChoiceRowLook a, AlliedChoiceRowLook b, double t) => identical(a, b) ? a : AlliedChoiceRowLook(
+      ground: blendLook(a.ground, b.ground, t, Color.lerp),
+      radius: blendLook(a.radius, b.radius, t, lerpDouble),
+      inset: blendLook(a.inset, b.inset, t, lerpDouble),
+      insetBlock: blendLook(a.insetBlock, b.insetBlock, t, lerpDouble),
+      mark: blendLook(a.mark, b.mark, t, Color.lerp),
+      markSize: blendLook(a.markSize, b.markSize, t, lerpDouble),
+    );
+
+  List<Object?> get _values => [ground, radius, inset, insetBlock, mark, markSize];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedChoiceRowLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
+    properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
+    properties.add(DiagnosticsProperty('inset', inset, defaultValue: null));
+    properties.add(DiagnosticsProperty('insetBlock', insetBlock, defaultValue: null));
+    properties.add(DiagnosticsProperty('mark', mark, defaultValue: null));
+    properties.add(DiagnosticsProperty('markSize', markSize, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `progress`.
+@immutable
+class AlliedProgressLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedProgressLook({
+    this.height,
+    this.ground,
+    this.fill,
+  });
+
+  /// The bar.
+  final double? height;
+
+  /// The part that is still to come.
+  final Color? ground;
+
+  /// The part that is done, where the bar has no tone of its own.
+  final Color? fill;
+
+  /// These values with some replaced.
+  AlliedProgressLook copyWith({
+    double? height,
+    Color? ground,
+    Color? fill,
+  }) =>
+    AlliedProgressLook(
+      height: height ?? this.height,
+      ground: ground ?? this.ground,
+      fill: fill ?? this.fill,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedProgressLook lerp(AlliedProgressLook a, AlliedProgressLook b, double t) => identical(a, b) ? a : AlliedProgressLook(
+      height: blendLook(a.height, b.height, t, lerpDouble),
+      ground: blendLook(a.ground, b.ground, t, Color.lerp),
+      fill: blendLook(a.fill, b.fill, t, Color.lerp),
+    );
+
+  List<Object?> get _values => [height, ground, fill];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedProgressLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('height', height, defaultValue: null));
+    properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
+    properties.add(DiagnosticsProperty('fill', fill, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `touch`.
+@immutable
+class AlliedTouchLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedTouchLook({
+    this.room,
+  });
+
+  /// The least room a control takes on a phone. A theme that sets less lets a control drawn lower take only what it is drawn with; a finger that misses every control still gives it the whole touch target.
+  final double? room;
+
+  /// These values with some replaced.
+  AlliedTouchLook copyWith({
+    double? room,
+  }) =>
+    AlliedTouchLook(
+      room: room ?? this.room,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedTouchLook lerp(AlliedTouchLook a, AlliedTouchLook b, double t) => identical(a, b) ? a : AlliedTouchLook(
+      room: blendLook(a.room, b.room, t, lerpDouble),
+    );
+
+  List<Object?> get _values => [room];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedTouchLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('room', room, defaultValue: null));
   }
 }

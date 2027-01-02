@@ -60,7 +60,8 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
     final text = _text(context);
     final c = context.colors;
     final look = context.allied.look.listRow;
-    final quiet = AlliedType.copy14.copyWith(color: c.textSecondary);
+    final quiet = quietOf(context);
+    final gap = look.gap ?? AlliedDensity.stackGap;
     final lines = 1 + (overline == null ? 0 : 1) + (detail == null ? 0 : 1);
     final pressed = states.contains(WidgetState.pressed);
     return Opacity(
@@ -79,7 +80,7 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
             constraints: BoxConstraints(
               minHeight: switch (lines) {
                 1 => look.height ?? AlliedMobile.rowOne,
-                2 => AlliedMobile.rowTwo,
+                2 => look.heightTwo ?? AlliedMobile.rowTwo,
                 _ => AlliedMobile.rowThree,
               },
             ),
@@ -89,7 +90,7 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
                 vertical: AlliedDensity.inset,
               ),
               child: Row(
-                spacing: AlliedDensity.stackGap,
+                spacing: gap,
                 children: [
                   if (leading != null)
                     ConstrainedBox(
@@ -98,7 +99,7 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
                       ),
                       child: IconTheme.merge(
                         data: IconThemeData(
-                          color: c.textSecondary,
+                          color: look.icon ?? c.textSecondary,
                           size: AlliedMobile.rowIcon,
                         ),
                         child: DefaultTextStyle.merge(
@@ -123,9 +124,18 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
     );
   }
 
+  /// The style of the lines around the main one and of a value at the end.
+  @protected
+  TextStyle quietOf(BuildContext context) {
+    final look = context.allied.look.listRow;
+    return (look.detail ?? AlliedType.copy14).copyWith(
+      color: look.textDetail ?? context.colors.textSecondary,
+    );
+  }
+
   Widget _text(BuildContext context) {
-    final c = context.colors;
-    final quiet = AlliedType.copy14.copyWith(color: c.textSecondary);
+    final look = context.allied.look.listRow;
+    final quiet = quietOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -133,8 +143,9 @@ abstract class TextRow extends StatelessWidget implements RuledRow {
         if (overline != null)
           DefaultTextStyle.merge(style: quiet, child: overline!),
         DefaultTextStyle.merge(
-          style: (context.allied.look.listRow.title ?? AlliedType.body)
-              .copyWith(color: c.textPrimary),
+          style: (look.title ?? AlliedType.body).copyWith(
+            color: look.text ?? context.colors.textPrimary,
+          ),
           child: title,
         ),
         if (detail != null)
@@ -181,10 +192,7 @@ class ListRow extends TextRow {
     final select = onSelect;
     final value = trailing == null
         ? null
-        : DefaultTextStyle.merge(
-            style: AlliedType.copy14.copyWith(color: c.textSecondary),
-            child: trailing!,
-          );
+        : DefaultTextStyle.merge(style: quietOf(context), child: trailing!);
     final ends = [
       if (select != null && opens)
         Icon(

@@ -9,7 +9,7 @@ A button that shows only an icon: `label` names it for assistive technology and 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `asChild` | `boolean` |  |  |
-| `variant` | `"default" \| "warning" \| "link" \| "accent" \| "secondary" \| "outline" \| "destructive" \| "ghost" \| "danger-solid"` | `"ghost"` |  |
+| `variant` | `"default" \| "warning" \| "link" \| "accent" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "danger-solid"` | `"ghost"` |  |
 | `size` | `"icon" \| "default" \| "sm" \| "lg" \| "xl" \| "icon-sm" \| "icon-xs"` | `"icon"` |  |
 | `label` (required) | `string` |  |  |
 

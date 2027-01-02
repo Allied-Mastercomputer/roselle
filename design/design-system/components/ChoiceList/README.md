@@ -12,6 +12,7 @@ One choice of a few or of many, each a `ChoiceRow`, with a check on the picked o
 | `value` | `string` |  |  |
 | `defaultValue` | `string` |  |  |
 | `onValueChange` | `(value: string) => void` |  |  |
+| `plain` | `boolean` | `false` | Runs the rows from edge to edge and not on a surface of their own. |
 | `children` (required) | `React.ReactNode` |  |  |
 
 ## Parts

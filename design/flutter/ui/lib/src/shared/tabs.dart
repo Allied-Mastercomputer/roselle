@@ -182,6 +182,7 @@ class _TabsState<T> extends State<Tabs<T>> with SingleTickerProviderStateMixin {
       role: PressRole.place,
       on: on,
       target: height >= AlliedMobile.touchTarget,
+      reaches: height < AlliedMobile.touchTarget,
       onPressed: () => widget.onValueChange(tab.value),
       builder: (context, states) {
         final strong = on || states.contains(WidgetState.pressed);

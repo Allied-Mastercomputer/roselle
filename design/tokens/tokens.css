@@ -1263,6 +1263,16 @@
   --am-look-list-row-rule-width: initial;
   --am-look-list-row-rule-start: initial;
   --am-look-list-row-rule-first: initial;
+  --am-look-list-row-height-two: initial;
+  --am-look-list-row-gap: initial;
+  --am-look-list-row-text: initial;
+  --am-look-list-row-icon: initial;
+  --am-look-list-row-detail-font-family: initial;
+  --am-look-list-row-detail-font-size: initial;
+  --am-look-list-row-detail-font-weight: initial;
+  --am-look-list-row-detail-line-height: initial;
+  --am-look-list-row-detail-letter-spacing: initial;
+  --am-look-list-row-text-detail: initial;
   --am-look-screen-header-ground: initial;
   --am-look-screen-header-icon: initial;
   --am-look-screen-header-title-font-family: initial;
@@ -1293,6 +1303,19 @@
   --am-look-bottom-sheet-leave-delay: initial;
   --am-look-bottom-sheet-leave-easing: initial;
   --am-look-bottom-sheet-leave: initial;
+  --am-look-bottom-sheet-title-font-family: initial;
+  --am-look-bottom-sheet-title-font-size: initial;
+  --am-look-bottom-sheet-title-font-weight: initial;
+  --am-look-bottom-sheet-title-line-height: initial;
+  --am-look-bottom-sheet-title-letter-spacing: initial;
+  --am-look-bottom-sheet-description-font-family: initial;
+  --am-look-bottom-sheet-description-font-size: initial;
+  --am-look-bottom-sheet-description-font-weight: initial;
+  --am-look-bottom-sheet-description-line-height: initial;
+  --am-look-bottom-sheet-description-letter-spacing: initial;
+  --am-look-bottom-sheet-text-description: initial;
+  --am-look-bottom-sheet-padding: initial;
+  --am-look-bottom-sheet-action-padding: initial;
   --am-look-loading-dots-dot: initial;
   --am-look-loading-dots-gap: initial;
   --am-look-loading-dots-ground: initial;
@@ -1355,6 +1378,24 @@
   --am-look-empty-state-hint-gap: initial;
   --am-look-empty-state-action-gap: initial;
   --am-look-empty-state-padding: initial;
+  --am-look-list-section-title-font-family: initial;
+  --am-look-list-section-title-font-size: initial;
+  --am-look-list-section-title-font-weight: initial;
+  --am-look-list-section-title-line-height: initial;
+  --am-look-list-section-title-letter-spacing: initial;
+  --am-look-list-section-text: initial;
+  --am-look-list-section-height: initial;
+  --am-look-list-section-padding: initial;
+  --am-look-choice-row-ground: initial;
+  --am-look-choice-row-radius: initial;
+  --am-look-choice-row-inset: initial;
+  --am-look-choice-row-inset-block: initial;
+  --am-look-choice-row-mark: initial;
+  --am-look-choice-row-mark-size: initial;
+  --am-look-progress-height: initial;
+  --am-look-progress-ground: initial;
+  --am-look-progress-fill: initial;
+  --am-look-touch-room: initial;
 }
 
 @media (prefers-reduced-motion: reduce) {

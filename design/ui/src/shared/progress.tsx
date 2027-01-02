@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 const tones = {
-  accent: "bg-accent-default",
+  accent: "bg-(--am-look-progress-fill,var(--am-color-accent-default))",
   success: "bg-status-success-fg",
   warning: "bg-status-warning-fg",
   danger: "bg-status-danger-fg",
@@ -20,7 +20,7 @@ export function Progress({
     <ProgressPrimitive.Root
       data-slot="progress"
       value={value}
-      className={cn("relative h-bar w-full overflow-hidden rounded-pill bg-surface-active", className)}
+      className={cn("relative h-(--am-look-progress-height,var(--am-density-bar)) w-full overflow-hidden rounded-pill bg-(--am-look-progress-ground,var(--am-color-surface-active))", className)}
       {...props}
     >
       <ProgressPrimitive.Indicator

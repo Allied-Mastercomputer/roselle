@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import 'theme.dart';
+import 'touch.dart';
 
 /// What a control says about itself to assistive technology.
 enum PressRole {
@@ -37,6 +38,7 @@ class Press extends StatefulWidget {
     this.role = PressRole.button,
     this.on,
     this.target = true,
+    this.reaches = false,
     super.key,
   });
 
@@ -58,8 +60,11 @@ class Press extends StatefulWidget {
   /// Whether it is on, checked, picked or shown, by its [role]; null for one that is partly on.
   final bool? on;
 
-  /// Answers over the whole touch target when it is drawn smaller.
+  /// Answers over the whole touch target when it is drawn smaller, and takes the room for it unless the theme says less.
   final bool target;
+
+  /// Answers over the whole touch target without taking room for it, for a control that has no [target].
+  final bool reaches;
 
   @override
   State<Press> createState() => _PressState();
@@ -111,47 +116,52 @@ class _PressState extends State<Press> {
       if (_focused && _enabled) WidgetState.focused,
       if (!_enabled) WidgetState.disabled,
     });
+    final room = context.allied.look.touch.room ?? AlliedMobile.touchTarget;
     if (widget.target) {
-      child = _TouchTarget(child: child);
+      child = _TouchTarget(least: room, child: child);
     }
     final role = widget.role;
     final on = widget.on;
-    return MergeSemantics(
-      child: Semantics(
-        label: widget.label,
-        enabled: _enabled,
-        button: role == PressRole.button || role == PressRole.place,
-        toggled: role == PressRole.toggle ? on : null,
-        checked: role == PressRole.check || role == PressRole.choice
-            ? on ?? false
-            : null,
-        mixed: role == PressRole.check && on == null ? true : null,
-        inMutuallyExclusiveGroup: role == PressRole.choice ? true : null,
-        selected: role == PressRole.place ? on : null,
-        onTap: _enabled ? _activate : null,
-        onLongPress: holds ? _hold : null,
-        child: FocusableActionDetector(
+    return TouchMark(
+      reaches:
+          widget.reaches || widget.target && room < AlliedMobile.touchTarget,
+      child: MergeSemantics(
+        child: Semantics(
+          label: widget.label,
           enabled: _enabled,
-          mouseCursor: _enabled
-              ? SystemMouseCursors.click
-              : SystemMouseCursors.basic,
-          onShowFocusHighlight: (shown) => setState(() => _focused = shown),
-          actions: {
-            ActivateIntent: CallbackAction<ActivateIntent>(
-              onInvoke: (_) => _activate(),
+          button: role == PressRole.button || role == PressRole.place,
+          toggled: role == PressRole.toggle ? on : null,
+          checked: role == PressRole.check || role == PressRole.choice
+              ? on ?? false
+              : null,
+          mixed: role == PressRole.check && on == null ? true : null,
+          inMutuallyExclusiveGroup: role == PressRole.choice ? true : null,
+          selected: role == PressRole.place ? on : null,
+          onTap: _enabled ? _activate : null,
+          onLongPress: holds ? _hold : null,
+          child: FocusableActionDetector(
+            enabled: _enabled,
+            mouseCursor: _enabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic,
+            onShowFocusHighlight: (shown) => setState(() => _focused = shown),
+            actions: {
+              ActivateIntent: CallbackAction<ActivateIntent>(
+                onInvoke: (_) => _activate(),
+              ),
+              ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+                onInvoke: (_) => _activate(),
+              ),
+            },
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              excludeFromSemantics: true,
+              onTapDown: _enabled ? (_) => _show(true) : null,
+              onTapCancel: _enabled ? () => _show(false) : null,
+              onTap: _enabled ? _activate : null,
+              onLongPress: holds ? _hold : null,
+              child: child,
             ),
-            ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
-              onInvoke: (_) => _activate(),
-            ),
-          },
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            excludeFromSemantics: true,
-            onTapDown: _enabled ? (_) => _show(true) : null,
-            onTapCancel: _enabled ? () => _show(false) : null,
-            onTap: _enabled ? _activate : null,
-            onLongPress: holds ? _hold : null,
-            child: child,
           ),
         ),
       ),
@@ -228,10 +238,13 @@ class TouchReach extends SingleChildRenderObjectWidget {
   const TouchReach({required super.child, super.key});
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderTouchReach();
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderTouchReach(AlliedMobile.touchTarget);
 }
 
 class _RenderTouchReach extends _RenderTouchTarget {
+  _RenderTouchReach(super.least);
+
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) {
     final child = this.child;
@@ -262,16 +275,32 @@ class _RenderTouchReach extends _RenderTouchTarget {
 /// Gives a control at least the room of a finger, with the control in its middle. A width the parent insists on goes on
 /// to the control, so a button in a column of full width is as wide as the column.
 class _TouchTarget extends SingleChildRenderObjectWidget {
-  const _TouchTarget({required super.child});
+  const _TouchTarget({required this.least, required super.child});
+
+  /// The least width and height.
+  final double least;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderTouchTarget();
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderTouchTarget(least);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant RenderObject renderObject,
+  ) => (renderObject as _RenderTouchTarget).least = least;
 }
 
 class _RenderTouchTarget extends RenderShiftedBox {
-  _RenderTouchTarget() : super(null);
+  _RenderTouchTarget(this._least) : super(null);
 
-  static const _least = AlliedMobile.touchTarget;
+  double _least;
+  set least(double value) {
+    if (_least != value) {
+      _least = value;
+      markNeedsLayout();
+    }
+  }
 
   Size _sizeFor(Size child, BoxConstraints constraints) =>
       constraints.constrain(

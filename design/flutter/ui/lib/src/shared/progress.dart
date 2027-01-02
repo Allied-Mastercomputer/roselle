@@ -41,6 +41,7 @@ class Progress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.progress;
     final share = (value / 100).clamp(0.0, 1.0);
     return Semantics(
       label: label,
@@ -48,9 +49,9 @@ class Progress extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AlliedRadius.pill),
         child: ColoredBox(
-          color: c.surfaceActive,
+          color: look.ground ?? c.surfaceActive,
           child: SizedBox(
-            height: AlliedDensity.bar,
+            height: look.height ?? AlliedDensity.bar,
             width: double.infinity,
             child: AnimatedFractionallySizedBox(
               duration: AlliedMotion.expand.durationIn(context),
@@ -60,7 +61,7 @@ class Progress extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: switch (tone) {
-                    ProgressTone.accent => c.accentDefault,
+                    ProgressTone.accent => look.fill ?? c.accentDefault,
                     ProgressTone.success => c.statusSuccessFg,
                     ProgressTone.warning => c.statusWarningFg,
                     ProgressTone.danger => c.statusDangerFg,

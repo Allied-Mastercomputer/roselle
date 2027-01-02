@@ -565,6 +565,229 @@ void main() {
     expect(find.text('Add one.'), findsOneWidget);
   });
 
+  testWidgets(
+    'a low control takes its own height, and a near finger finds it',
+    (tester) async {
+      setPhone(tester);
+      final met = <String>[];
+      const look = AlliedLook(
+        touch: AlliedTouchLook(room: 0),
+        button: AlliedButtonLook(height: 32),
+        segmented: AlliedSegmentedLook(height: 28, padding: 0),
+        swatch: AlliedSwatchLook(dot: 29),
+        slider: AlliedSliderLook(handleHeight: 8, handleWidth: 8, track: 4),
+      );
+      await tester.pumpWidget(
+        host(
+          page([
+            _look(
+              look,
+              Column(
+                children: [
+                  Button(
+                    onPressed: () => met.add('button'),
+                    child: const Text('Go'),
+                  ),
+                  const SizedBox(height: 30),
+                  Segmented<int>(
+                    label: 'Way',
+                    value: 0,
+                    options: _tabs,
+                    onValueChange: (value) => met.add('way $value'),
+                  ),
+                  SwatchPicker<int>(
+                    label: 'Colour',
+                    value: 0,
+                    fill: true,
+                    swatches: const [
+                      Swatch(value: 0, label: 'Red', colour: Color(0xFFFF0000)),
+                      Swatch(
+                        value: 1,
+                        label: 'Blue',
+                        colour: Color(0xFF0000FF),
+                      ),
+                    ],
+                    onValueChange: (value) => met.add('colour $value'),
+                  ),
+                  Slider(
+                    label: 'Size',
+                    value: 0,
+                    onValueChange: (value) => met.add('size'),
+                  ),
+                  const SizedBox(height: 60),
+                ],
+              ),
+            ),
+          ]),
+        ),
+      );
+      Rect at(Type type) => tester.getRect(find.byType(type));
+      final button = at(Button);
+      final way = at(Segmented<int>);
+      final colour = at(SwatchPicker<int>);
+      final size = at(Slider);
+      expect([button, way, colour, size].map((box) => box.height), [
+        32,
+        28,
+        29,
+        8,
+      ]);
+      Future<void> tap(Offset place, String? found) async {
+        met.clear();
+        await tester.tapAt(place);
+        await tester.pump(const Duration(seconds: 1));
+        expect(met, found == null ? isEmpty : [found]);
+      }
+
+      await tap(button.bottomCenter + const Offset(0, 6), 'button');
+      await tap(button.bottomCenter + const Offset(0, 12), null);
+      await tap(way.topRight + const Offset(-20, -8), 'way 2');
+      await tap(
+        way.bottomRight + const Offset(-20, -1),
+        'way 2',
+        // what is really hit wins over the colour that is near
+      );
+      await tap(Offset(colour.right - 20, colour.top + 2), 'colour 1');
+      await tap(size.bottomCenter + const Offset(0, 15), 'size');
+    },
+  );
+
+  testWidgets('a near control under a sheet does not answer', (tester) async {
+    setPhone(tester);
+    var met = 0;
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              touch: AlliedTouchLook(room: 0),
+              button: AlliedButtonLook(height: 20),
+            ),
+            Column(
+              children: [
+                const SizedBox(height: 20),
+                Button(onPressed: () => met++, child: const Text('Go')),
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+    final place = tester.getRect(find.byType(Button)).topCenter;
+    final context = tester.element(find.byType(Button));
+    showBottomSheet<void>(
+      context: context,
+      closeLabel: 'Close',
+      builder: (_) => const BottomSheet(title: 'Over', children: []),
+    );
+    await tester.pumpAndSettle();
+    await tester.tapAt(place - const Offset(0, 5));
+    await tester.pumpAndSettle();
+    expect(met, 0);
+    expect(find.text('Over'), findsNothing);
+    await tester.tapAt(place - const Offset(0, 5));
+    await tester.pumpAndSettle();
+    expect(met, 1);
+  });
+
+  testWidgets('a sheet of a set height keeps it, and its body scrolls', (
+    tester,
+  ) async {
+    setPhone(tester);
+    Widget sheet(double height) => Align(
+      alignment: Alignment.bottomCenter,
+      child: BottomSheet(
+        title: 'Page',
+        height: height,
+        body: ListView(
+          children: [for (var i = 0; i < 40; i++) Text('line $i')],
+        ),
+      ),
+    );
+    double high() => tester
+        .getSize(
+          find
+              .descendant(
+                of: find.byType(BottomSheet),
+                matching: find.byType(AnimatedContainer),
+              )
+              .first,
+        )
+        .height;
+    await tester.pumpWidget(host(sheet(500)));
+    expect(high(), 534);
+    await tester.pumpWidget(host(sheet(2000)));
+    await tester.pumpAndSettle();
+    expect(high(), 844 - 47 - AlliedDensity.inset);
+  });
+
+  testWidgets('the picked row of a plain list has the ground of a theme', (
+    tester,
+  ) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              choiceRow: AlliedChoiceRowLook(
+                ground: Color(0xFFF4F4F4),
+                radius: 16,
+                inset: 16,
+                insetBlock: 6,
+                markSize: 16,
+              ),
+              listRow: AlliedListRowLook(height: 48, padding: 32),
+            ),
+            ChoiceList<int>(
+              label: 'Font',
+              plain: true,
+              value: 1,
+              onValueChange: (_) {},
+              children: const [
+                ChoiceRow(value: 0, title: Text('One')),
+                ChoiceRow(value: 1, title: Text('Two')),
+              ],
+            ),
+          ),
+        ]),
+      ),
+    );
+    final ground = find.byWidgetPredicate(
+      (w) =>
+          w is DecoratedBox &&
+          w.decoration is BoxDecoration &&
+          (w.decoration as BoxDecoration).color == const Color(0xFFF4F4F4),
+    );
+    expect(tester.getSize(ground), const Size(390 - 32, 36));
+    expect(tester.getTopLeft(find.text('Two')).dx, 32);
+    expect(tester.widget<Icon>(find.byIcon(AlliedIcons.check)).size, 16);
+  });
+
+  testWidgets('a centred question with an act and a link', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(host(page(const [Text('behind')])));
+    final answer = showConfirmSheet(
+      context: tester.element(find.text('behind')),
+      title: 'Get it?',
+      description: 'The long river',
+      confirmLabel: 'Get',
+      cancelLabel: 'Cancel',
+      centred: true,
+      confirmIcon: const Icon(AlliedIcons.plus),
+      confirmVariant: ButtonVariant.accent,
+      cancelVariant: ButtonVariant.link,
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.text('Get it?')).textAlign,
+      TextAlign.center,
+    );
+    await tester.tap(find.text('Get'));
+    await tester.pumpAndSettle();
+    expect(await answer, isTrue);
+  });
+
   testWidgets('a floating bar has sides of its own', (tester) async {
     setPhone(tester);
     await tester.pumpWidget(

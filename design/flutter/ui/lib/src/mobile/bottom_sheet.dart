@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/widgets.dart';
 
@@ -147,6 +149,9 @@ class BottomSheet extends StatefulWidget {
     this.actions = const [],
     this.children = const [],
     this.body,
+    this.centred = false,
+    this.flush = false,
+    this.height,
     super.key,
   }) : drags = drags ?? (handle || closeLabel != null),
        assert(
@@ -189,8 +194,18 @@ class BottomSheet extends StatefulWidget {
   /// What it holds; it scrolls when it is higher than the sheet.
   final List<Widget> children;
 
-  /// What it holds when that scrolls by itself, such as `TabPanels`; it fills the height of the first of [detents].
+  /// What it holds when that scrolls by itself, such as `TabPanels`; it fills the [height], or that of the first of [detents].
   final Widget? body;
+
+  /// Sets the title and the description in the middle.
+  final bool centred;
+
+  /// Runs [children] from edge to edge, for a plain `ListSection`.
+  final bool flush;
+
+  /// Its height above the system's own bar, at most what the screen has room for, whatever it holds; without one it is as
+  /// high as its content or rests at its [detents].
+  final double? height;
 
   @override
   State<BottomSheet> createState() => _BottomSheetState();
@@ -215,7 +230,7 @@ class _BottomSheetState extends State<BottomSheet> {
       'a sheet with two heights needs a resizeLabel',
     );
     assert(
-      widget.body == null || widget.detents.isNotEmpty,
+      widget.body == null || widget.detents.isNotEmpty || widget.height != null,
       'a body that scrolls by itself needs a height',
     );
   }
@@ -292,13 +307,17 @@ class _BottomSheetState extends State<BottomSheet> {
     final corner = Radius.circular(look.radius ?? AlliedRadius.fullscreen);
     final bar = widget.handle && widget.closeLabel == null;
     const margin = AlliedMobile.marginCompact;
+    final aside = look.actionPadding ?? margin;
     return LayoutBuilder(
       builder: (context, box) {
         final room = box.maxHeight - media.padding.top - AlliedDensity.inset;
         final rest = switch (_detent) {
           SheetDetent.medium => box.maxHeight * AlliedMobile.sheetDetentMedium,
           SheetDetent.large => room,
-          null => null,
+          null =>
+            widget.height == null
+                ? null
+                : math.min(room, widget.height! + media.padding.bottom),
         };
         final height = rest == null || _moved >= 0
             ? rest
@@ -346,8 +365,8 @@ class _BottomSheetState extends State<BottomSheet> {
                         widget.body ??
                         SingleChildScrollView(
                           physics: const ClampingScrollPhysics(),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: margin,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: widget.flush ? 0 : margin,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -359,10 +378,10 @@ class _BottomSheetState extends State<BottomSheet> {
                 ),
               if (widget.actions.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    margin,
+                  padding: EdgeInsets.fromLTRB(
+                    aside,
                     AlliedDensity.stackGap,
-                    margin,
+                    aside,
                     0,
                   ),
                   child: Column(
@@ -401,24 +420,32 @@ class _BottomSheetState extends State<BottomSheet> {
   Widget _top(BuildContext context) {
     final c = context.colors;
     final look = context.allied.look.bottomSheet;
-    const margin = AlliedMobile.marginCompact;
+    final align = widget.centred ? TextAlign.center : null;
     final head =
         widget.head ??
         Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: widget.centred
+              ? CrossAxisAlignment.stretch
+              : CrossAxisAlignment.start,
           spacing: AlliedDensity.inlineGap,
           children: [
             Semantics(
               header: true,
               child: Text(
                 widget.title,
-                style: AlliedType.heading20.copyWith(color: c.textPrimary),
+                textAlign: align,
+                style: (look.title ?? AlliedType.heading20).copyWith(
+                  color: c.textPrimary,
+                ),
               ),
             ),
             if (widget.description != null)
               Text(
                 widget.description!,
-                style: AlliedType.body.copyWith(color: c.textSecondary),
+                textAlign: align,
+                style: (look.description ?? AlliedType.body).copyWith(
+                  color: look.textDescription ?? c.textSecondary,
+                ),
               ),
           ],
         );
@@ -430,7 +457,9 @@ class _BottomSheetState extends State<BottomSheet> {
             child: Padding(
               // a head brings its own sides, as tabs do
               padding: EdgeInsets.symmetric(
-                horizontal: widget.head == null ? margin : 0,
+                horizontal: widget.head == null
+                    ? look.padding ?? AlliedMobile.marginCompact
+                    : 0,
               ),
               child: head,
             ),

@@ -17,6 +17,7 @@ class ChoiceList<T> extends StatelessWidget {
     required this.value,
     required this.onValueChange,
     required this.children,
+    this.plain = false,
     super.key,
   });
 
@@ -32,6 +33,9 @@ class ChoiceList<T> extends StatelessWidget {
   /// The choices.
   final List<ChoiceRow<T>> children;
 
+  /// Runs the rows from edge to edge and not on a surface of their own.
+  final bool plain;
+
   @override
   Widget build(BuildContext context) => _ChoiceScope<T>(
     value: value,
@@ -40,7 +44,9 @@ class ChoiceList<T> extends StatelessWidget {
       container: true,
       explicitChildNodes: true,
       label: label,
-      child: RowGroup(children: children),
+      child: plain
+          ? RowColumn(plain: true, children: children)
+          : RowGroup(children: children),
     ),
   );
 }
@@ -86,27 +92,59 @@ class ChoiceRow<T> extends TextRow {
       throw FlutterError('A ChoiceRow<$T> stands in a ChoiceList<$T>.');
     }
     final on = list.value == value;
+    final look = context.allied.look.choiceRow;
+    final mark = look.markSize ?? AlliedMobile.rowIcon;
     return Press(
       role: PressRole.choice,
       on: on,
       target: false,
       onPressed: enabled ? () => list.onValueChange(value) : null,
-      builder: (context, states) => frame(
-        context,
-        states: states,
-        trailing: [
-          SizedBox.square(
-            dimension: AlliedMobile.rowIcon,
-            child: on
-                ? Icon(
-                    AlliedIcons.check,
-                    size: AlliedMobile.rowIcon,
-                    color: context.colors.accentDefault,
-                  )
-                : null,
-          ),
-        ],
+      builder: (context, states) => _marked(
+        on ? look : null,
+        frame(
+          context,
+          states: states,
+          trailing: [
+            SizedBox.square(
+              dimension: AlliedMobile.rowIcon,
+              child: on
+                  ? Icon(
+                      AlliedIcons.check,
+                      size: mark,
+                      color: look.mark ?? context.colors.accentDefault,
+                    )
+                  : null,
+            ),
+          ],
+        ),
       ),
     );
   }
+}
+
+/// The ground a theme puts behind the picked [row].
+Widget _marked(AlliedChoiceRowLook? look, Widget row) {
+  final ground = look?.ground;
+  if (look == null || ground == null) {
+    return row;
+  }
+  return Stack(
+    children: [
+      Positioned.fill(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: look.inset ?? 0,
+            vertical: look.insetBlock ?? 0,
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: ground,
+              borderRadius: BorderRadius.circular(look.radius ?? 0),
+            ),
+          ),
+        ),
+      ),
+      row,
+    ],
+  );
 }

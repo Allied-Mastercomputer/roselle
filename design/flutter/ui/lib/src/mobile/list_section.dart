@@ -44,8 +44,11 @@ class ListSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.listSection;
     const margin = AlliedMobile.marginCompact;
-    final inset = EdgeInsets.symmetric(horizontal: plain ? margin : 2 * margin);
+    final inset = EdgeInsets.symmetric(
+      horizontal: plain ? look.padding ?? margin : 2 * margin,
+    );
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -58,8 +61,8 @@ class ListSection extends StatelessWidget {
             Padding(
               padding: inset,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: AlliedMobile.touchTarget,
+                constraints: BoxConstraints(
+                  minHeight: look.height ?? AlliedMobile.touchTarget,
                 ),
                 child: Row(
                   spacing: AlliedDensity.rowGap,
@@ -69,9 +72,8 @@ class ListSection extends StatelessWidget {
                         header: true,
                         child: Text(
                           title!,
-                          style: AlliedType.label14Strong.copyWith(
-                            color: c.textSecondary,
-                          ),
+                          style: (look.title ?? AlliedType.label14Strong)
+                              .copyWith(color: look.text ?? c.textSecondary),
                         ),
                       ),
                     ),
@@ -205,6 +207,9 @@ class _Ruled extends StatelessWidget {
             look.ruleStart ??
             padding -
                 margin +
+                (row is TextRow && row.leading != null && look.gap != null
+                    ? look.gap! - AlliedDensity.stackGap
+                    : 0) +
                 (row is RuledRow ? (row as RuledRow).ruleStart : margin),
         ltr: Directionality.of(context) == TextDirection.ltr,
       ),

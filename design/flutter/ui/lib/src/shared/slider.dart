@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../press.dart';
 import '../theme.dart';
+import '../touch.dart';
 
 /// A value picked along a track. With [divisions] it rests only at that many even steps.
 class Slider extends StatefulWidget {
@@ -132,7 +135,13 @@ class _SliderState extends State<Slider> {
             final handle =
                 context.allied.look.slider.handleWidth ??
                 AlliedMobile.sliderHandleWidth;
-            final over = context.allied.look.slider.overhang ?? 0;
+            final look = context.allied.look;
+            final over = look.slider.overhang ?? 0;
+            final drawn = math.max(
+              look.slider.handleHeight ?? AlliedMobile.sliderHandleHeight,
+              look.slider.track ?? AlliedMobile.sliderTrack,
+            );
+            final room = look.touch.room ?? AlliedMobile.touchTarget;
             final run = box.maxWidth - handle + 2 * over;
             void to(double x, {bool commit = false}) {
               final at =
@@ -140,38 +149,41 @@ class _SliderState extends State<Slider> {
               _move(widget.min + at.clamp(0.0, 1.0) * span, commit: commit);
             }
 
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              excludeFromSemantics: true,
-              onTapUp: on
-                  ? (tap) => to(tap.localPosition.dx, commit: true)
-                  : null,
-              onHorizontalDragStart: on
-                  ? (drag) => to(drag.localPosition.dx)
-                  : null,
-              onHorizontalDragUpdate: on
-                  ? (drag) => to(drag.localPosition.dx)
-                  : null,
-              onHorizontalDragEnd: on ? (_) => _commit() : null,
-              onHorizontalDragCancel: on ? () => _last = null : null,
-              child: Opacity(
-                opacity: on ? 1 : AlliedOpacity.disabled,
-                child: SizedBox(
-                  height: AlliedMobile.touchTarget,
-                  child: Stack(
-                    alignment: AlignmentDirectional.centerStart,
-                    clipBehavior: Clip.none,
-                    children: [
-                      _track(context, share),
-                      PositionedDirectional(
-                        start: share * run - over,
-                        child: FocusRing(
-                          visible: _focused && on,
-                          radius: AlliedRadius.pill,
-                          child: _handle(context),
+            return TouchMark(
+              reaches: room < AlliedMobile.touchTarget,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTapUp: on
+                    ? (tap) => to(tap.localPosition.dx, commit: true)
+                    : null,
+                onHorizontalDragStart: on
+                    ? (drag) => to(drag.localPosition.dx)
+                    : null,
+                onHorizontalDragUpdate: on
+                    ? (drag) => to(drag.localPosition.dx)
+                    : null,
+                onHorizontalDragEnd: on ? (_) => _commit() : null,
+                onHorizontalDragCancel: on ? () => _last = null : null,
+                child: Opacity(
+                  opacity: on ? 1 : AlliedOpacity.disabled,
+                  child: SizedBox(
+                    height: math.max(room, drawn),
+                    child: Stack(
+                      alignment: AlignmentDirectional.centerStart,
+                      clipBehavior: Clip.none,
+                      children: [
+                        _track(context, share),
+                        PositionedDirectional(
+                          start: share * run - over,
+                          child: FocusRing(
+                            visible: _focused && on,
+                            radius: AlliedRadius.pill,
+                            child: _handle(context),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

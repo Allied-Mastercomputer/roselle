@@ -114,6 +114,7 @@ class SegmentTrack<T> extends StatelessWidget {
     final outline = look.outlineWidth ?? 0;
     // a track lower than a finger keeps its height, and the room around it answers too
     final low = height + 2 * padding < AlliedMobile.touchTarget;
+    final room = context.allied.look.touch.room == null;
     Widget track = DecoratedBox(
       decoration: BoxDecoration(
         color: look.ground ?? c.surfaceSunken,
@@ -139,6 +140,7 @@ class SegmentTrack<T> extends StatelessWidget {
                 role: role,
                 on: item.value == value,
                 target: !low,
+                reaches: low && !room,
                 onPressed: onValueChange == null
                     ? null
                     : () => onValueChange!(item.value),
@@ -205,7 +207,7 @@ class SegmentTrack<T> extends StatelessWidget {
         child: ClipRRect(borderRadius: corner, child: track.child),
       );
     }
-    if (low) {
+    if (low && room) {
       track = TouchReach(child: track);
     }
     return Semantics(

@@ -413,6 +413,36 @@
           "unit": "px"
         },
         "$description": "The line over the first row of a list that runs from edge to edge; 0 draws none."
+      },
+      "height-two": {
+        "$type": "dimension",
+        "$value": "{mobile.row.two}",
+        "$description": "A row with a detail or an overline."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{density.stack-gap}",
+        "$description": "Between the icon, the text and what stands at the end."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "The colour of the main line."
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The colour of the icon before the text."
+      },
+      "detail": {
+        "$type": "typography",
+        "$value": "{typography.copy-14}",
+        "$description": "The lines over and under the main one, and a value at the end."
+      },
+      "text-detail": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Their colour."
       }
     },
     "screen-header": {
@@ -497,6 +527,31 @@
         "$type": "transition",
         "$value": "{motion.slide}",
         "$description": "The sheet goes back down."
+      },
+      "title": {
+        "$type": "typography",
+        "$value": "{typography.heading-20}",
+        "$description": "The title."
+      },
+      "description": {
+        "$type": "typography",
+        "$value": "{typography.body}",
+        "$description": "The words under it."
+      },
+      "text-description": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Their colour."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "The space at the sides of the title."
+      },
+      "action-padding": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "The space at the sides of its buttons."
       }
     },
     "loading-dots": {
@@ -718,6 +773,101 @@
         "$type": "dimension",
         "$value": "{density.card-padding}",
         "$description": "The space at the sides."
+      }
+    },
+    "list-section": {
+      "title": {
+        "$type": "typography",
+        "$value": "{typography.label-14-strong}",
+        "$description": "The title over the rows."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Its colour."
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{mobile.touch.target}",
+        "$description": "The line the title stands in."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{mobile.margin.compact}",
+        "$description": "The space at the sides of the title and the note, in a list from edge to edge."
+      }
+    },
+    "choice-row": {
+      "ground": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0
+        },
+        "$description": "Behind the picked row; clear by default."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "The corners of that ground."
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "From the sides of the row to that ground."
+      },
+      "inset-block": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "From the upper and the lower edge of the row to that ground."
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.accent.default}",
+        "$description": "The check of the picked row."
+      },
+      "mark-size": {
+        "$type": "dimension",
+        "$value": "{mobile.row.icon}",
+        "$description": "The size of that check."
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{density.bar}",
+        "$description": "The bar."
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.active}",
+        "$description": "The part that is still to come."
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent.default}",
+        "$description": "The part that is done, where the bar has no tone of its own."
+      }
+    },
+    "touch": {
+      "room": {
+        "$type": "dimension",
+        "$value": "{mobile.touch.target}",
+        "$description": "The least room a control takes on a phone. A theme that sets less lets a control drawn lower take only what it is drawn with; a finger that misses every control still gives it the whole touch target."
       }
     }
   }
