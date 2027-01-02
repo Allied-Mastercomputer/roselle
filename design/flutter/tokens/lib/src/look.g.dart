@@ -33,6 +33,7 @@ class AlliedLook with Diagnosticable {
     this.choiceRow = const AlliedChoiceRowLook(),
     this.progress = const AlliedProgressLook(),
     this.touch = const AlliedTouchLook(),
+    this.input = const AlliedInputLook(),
   });
 
   /// `look.bottom-nav`.
@@ -89,6 +90,9 @@ class AlliedLook with Diagnosticable {
   /// `look.touch`.
   final AlliedTouchLook touch;
 
+  /// `look.input`.
+  final AlliedInputLook input;
+
   /// These values with some replaced.
   AlliedLook copyWith({
     AlliedBottomNavLook? bottomNav,
@@ -109,6 +113,7 @@ class AlliedLook with Diagnosticable {
     AlliedChoiceRowLook? choiceRow,
     AlliedProgressLook? progress,
     AlliedTouchLook? touch,
+    AlliedInputLook? input,
   }) =>
     AlliedLook(
       bottomNav: bottomNav ?? this.bottomNav,
@@ -129,6 +134,7 @@ class AlliedLook with Diagnosticable {
       choiceRow: choiceRow ?? this.choiceRow,
       progress: progress ?? this.progress,
       touch: touch ?? this.touch,
+      input: input ?? this.input,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -151,9 +157,10 @@ class AlliedLook with Diagnosticable {
       choiceRow: AlliedChoiceRowLook.lerp(a.choiceRow, b.choiceRow, t),
       progress: AlliedProgressLook.lerp(a.progress, b.progress, t),
       touch: AlliedTouchLook.lerp(a.touch, b.touch, t),
+      input: AlliedInputLook.lerp(a.input, b.input, t),
     );
 
-  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState, listSection, choiceRow, progress, touch];
+  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState, listSection, choiceRow, progress, touch, input];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedLook && sameLook(other._values, _values);
@@ -182,6 +189,7 @@ class AlliedLook with Diagnosticable {
     properties.add(DiagnosticsProperty('choiceRow', choiceRow, defaultValue: const AlliedChoiceRowLook()));
     properties.add(DiagnosticsProperty('progress', progress, defaultValue: const AlliedProgressLook()));
     properties.add(DiagnosticsProperty('touch', touch, defaultValue: const AlliedTouchLook()));
+    properties.add(DiagnosticsProperty('input', input, defaultValue: const AlliedInputLook()));
   }
 }
 
@@ -1924,5 +1932,92 @@ class AlliedTouchLook with Diagnosticable {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty('room', room, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `input`.
+@immutable
+class AlliedInputLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedInputLook({
+    this.height,
+    this.radius,
+    this.ground,
+    this.lineWidth,
+    this.label,
+    this.placeholder,
+    this.textPlaceholder,
+  });
+
+  /// A field of one line, with its frame.
+  final double? height;
+
+  /// Its corners; a search keeps its round ends.
+  final double? radius;
+
+  /// The ground inside the frame.
+  final Color? ground;
+
+  /// The line of the frame; 0 draws none until the field has the focus.
+  final double? lineWidth;
+
+  /// What is written.
+  final TextStyle? label;
+
+  /// The words shown while nothing is written.
+  final TextStyle? placeholder;
+
+  /// Their colour.
+  final Color? textPlaceholder;
+
+  /// These values with some replaced.
+  AlliedInputLook copyWith({
+    double? height,
+    double? radius,
+    Color? ground,
+    double? lineWidth,
+    TextStyle? label,
+    TextStyle? placeholder,
+    Color? textPlaceholder,
+  }) =>
+    AlliedInputLook(
+      height: height ?? this.height,
+      radius: radius ?? this.radius,
+      ground: ground ?? this.ground,
+      lineWidth: lineWidth ?? this.lineWidth,
+      label: label ?? this.label,
+      placeholder: placeholder ?? this.placeholder,
+      textPlaceholder: textPlaceholder ?? this.textPlaceholder,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedInputLook lerp(AlliedInputLook a, AlliedInputLook b, double t) => identical(a, b) ? a : AlliedInputLook(
+      height: blendLook(a.height, b.height, t, lerpDouble),
+      radius: blendLook(a.radius, b.radius, t, lerpDouble),
+      ground: blendLook(a.ground, b.ground, t, Color.lerp),
+      lineWidth: blendLook(a.lineWidth, b.lineWidth, t, lerpDouble),
+      label: blendLook(a.label, b.label, t, TextStyle.lerp),
+      placeholder: blendLook(a.placeholder, b.placeholder, t, TextStyle.lerp),
+      textPlaceholder: blendLook(a.textPlaceholder, b.textPlaceholder, t, Color.lerp),
+    );
+
+  List<Object?> get _values => [height, radius, ground, lineWidth, label, placeholder, textPlaceholder];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedInputLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('height', height, defaultValue: null));
+    properties.add(DiagnosticsProperty('radius', radius, defaultValue: null));
+    properties.add(DiagnosticsProperty('ground', ground, defaultValue: null));
+    properties.add(DiagnosticsProperty('lineWidth', lineWidth, defaultValue: null));
+    properties.add(DiagnosticsProperty('label', label, defaultValue: null));
+    properties.add(DiagnosticsProperty('placeholder', placeholder, defaultValue: null));
+    properties.add(DiagnosticsProperty('textPlaceholder', textPlaceholder, defaultValue: null));
   }
 }

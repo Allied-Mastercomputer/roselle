@@ -31,8 +31,10 @@ class ScreenHeader extends StatelessWidget {
     this.actions = const [],
     this.large = false,
     this.start = false,
+    this.field,
     super.key,
-  }) : assert(
+  }) : assert(!large || field == null, 'a large title is no field'),
+       assert(
          onLeave == null || leaveLabel != null,
          'a bar with a way back needs a leaveLabel',
        );
@@ -60,6 +62,10 @@ class ScreenHeader extends StatelessWidget {
 
   /// Sets the title at the start of the bar and not in its middle.
   final bool start;
+
+  /// What stands in the bar in place of the title, as wide as the room between the buttons: a bare `SearchInput`. The title
+  /// and the detail are not drawn then; the `Screen` names itself by its label.
+  final Widget? field;
 
   @override
   Widget build(BuildContext context) {
@@ -113,9 +119,11 @@ class ScreenHeader extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: side),
                   child: NavigationToolbar(
-                    centerMiddle: !start,
+                    centerMiddle: !start && field == null,
                     // without a button the title starts where the body's text does
-                    middleSpacing: start && onLeave == null
+                    middleSpacing: field != null && onLeave == null
+                        ? 0
+                        : start && onLeave == null
                         ? AlliedMobile.marginCompact - side
                         : AlliedDensity.insetTight,
                     leading: onLeave == null
@@ -138,7 +146,9 @@ class ScreenHeader extends StatelessWidget {
                               ),
                             ),
                           ),
-                    middle: small
+                    middle: field != null
+                        ? SizedBox(width: double.infinity, child: field)
+                        : small
                         ? Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: start

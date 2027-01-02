@@ -879,6 +879,43 @@
         "$value": "{mobile.touch.target}",
         "$description": "The least room a control takes on a phone. A theme that sets less lets a control drawn lower take only what it is drawn with; a finger that misses every control still gives it the whole touch target."
       }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{density.control-height}",
+        "$description": "A field of one line, with its frame."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$description": "Its corners; a search keeps its round ends."
+      },
+      "ground": {
+        "$type": "color",
+        "$value": "{color.surface.ground}",
+        "$description": "The ground inside the frame."
+      },
+      "line-width": {
+        "$type": "dimension",
+        "$value": "{border-width.default}",
+        "$description": "The line of the frame; 0 draws none until the field has the focus."
+      },
+      "label": {
+        "$type": "typography",
+        "$value": "{typography.body}",
+        "$description": "What is written."
+      },
+      "placeholder": {
+        "$type": "typography",
+        "$value": "{typography.body}",
+        "$description": "The words shown while nothing is written."
+      },
+      "text-placeholder": {
+        "$type": "color",
+        "$value": "{color.text.tertiary}",
+        "$description": "Their colour."
+      }
     }
   }
 }

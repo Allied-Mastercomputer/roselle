@@ -412,6 +412,78 @@ void main() {
     expect(size('Settings'), 14);
   });
 
+  testWidgets('a bar holds a search in place of its title', (tester) async {
+    setPhone(tester);
+    final asked = <String>[];
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              input: AlliedInputLook(
+                label: TextStyle(fontSize: 16, height: 1.375),
+                placeholder: TextStyle(fontSize: 18, height: 1.172),
+                textPlaceholder: Color(0xFF757575),
+              ),
+            ),
+            ScreenHeader(
+              title: 'Search',
+              leaveLabel: 'Back',
+              onLeave: () {},
+              field: SearchInput(
+                label: 'Search',
+                clearLabel: 'Clear',
+                placeholder: 'Find',
+                bare: true,
+                onValueChange: asked.add,
+              ),
+            ),
+          ),
+        ]),
+      ),
+    );
+    final bar = tester.getRect(find.byType(ScreenHeader));
+    expect(bar.height, lessThanOrEqualTo(AlliedMobile.barTop + 1));
+    expect(find.byType(FieldFrame), findsNothing);
+    expect(find.text('Search'), findsNothing);
+    final hint = find.text('Find');
+    expect(tester.getTopLeft(hint).dx - bar.left, 72);
+    expect(tester.widget<Text>(hint).style!.fontSize, 18);
+    expect(tester.getSize(find.byType(SearchInput)).width, bar.width - 64);
+    await tester.enterText(find.byType(EditableText), 'river');
+    await tester.pump();
+    await tester.tap(find.byIcon(AlliedIcons.x));
+    await tester.pump();
+    expect(asked, ['river', '']);
+  });
+
+  testWidgets('a field takes the frame of a theme', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              input: AlliedInputLook(
+                height: 36,
+                radius: 8,
+                lineWidth: 0,
+                ground: Color(0xFFF4F4F4),
+                label: TextStyle(fontSize: 14, height: 1.364),
+              ),
+            ),
+            const Input(label: 'Link'),
+          ),
+          const Input(label: 'Plain'),
+        ]),
+      ),
+    );
+    final heights = tester
+        .widgetList<Input>(find.byType(Input))
+        .map((input) => tester.getSize(find.byWidget(input)).height);
+    expect(heights, [closeTo(36, 0.6), 48]);
+  });
+
   testWidgets('a handle may go past both ends of its track', (tester) async {
     setPhone(tester);
     var value = 0.0;

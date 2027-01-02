@@ -16,6 +16,7 @@ The bar at the top of a screen: the way back, the title in the middle with a lin
 | `actions` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `large` | `boolean` | `false` |  |
 | `start` | `boolean` | `false` | Sets the title at the left of the bar and not in its middle. |
+| `field` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  | Stands in the bar in place of the title, as wide as the room between the buttons: a bare `SearchInput`. |
 
 ## Preview
 

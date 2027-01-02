@@ -1,11 +1,11 @@
 import { SearchIcon, XIcon } from "./icons";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
-import { fieldFrame } from "./styles";
+import { fieldFrame, inputPlaceholder, inputText } from "./styles";
 
 const heights = {
   sm: "h-control-sm rounded-control text-copy-13",
-  default: "h-control-height rounded-control text-body",
+  default: `h-(--am-look-input-height,var(--am-density-control-height)) rounded-(--am-look-input-radius,var(--am-radius-control)) border-(length:--am-look-input-line-width,var(--am-border-width-default)) bg-(--am-look-input-ground,var(--am-color-surface-ground)) ${inputText}`,
   lg: "h-control-lg rounded-control-lg text-copy-16",
 };
 
@@ -54,13 +54,17 @@ export function Input({
   size = "default",
   leading,
   trailing,
+  bare = false,
   ...props
 }: Omit<ComponentProps<"input">, "size"> & {
   readonly size?: keyof typeof heights;
   readonly leading?: ReactNode;
   readonly trailing?: ReactNode;
+  /** Draws no frame and no ground, for a field that is the title of a screen: the `field` of a `ScreenHeader`. */
+  readonly bare?: boolean;
 }) {
-  if (leading === undefined && trailing === undefined) {
+  const placeholder = size === "default" && inputPlaceholder;
+  if (leading === undefined && trailing === undefined && !bare) {
     return (
       <input
         type={type}
@@ -69,6 +73,7 @@ export function Input({
           fieldFrame,
           heights[size],
           pads[size],
+          placeholder,
           "w-full min-w-0 file:inline-flex file:h-control-sm file:border-0 file:bg-transparent file:text-label-13 file:text-text-primary",
           className,
         )}
@@ -77,7 +82,7 @@ export function Input({
     );
   }
   return (
-    <div data-slot="input-group" className={cn(groupFrame, heights[size], className)}>
+    <div data-slot="input-group" className={cn(bare ? "flex w-full min-w-0 items-center text-text-primary" : groupFrame, heights[size], bare && "border-0 bg-transparent", className)}>
       {leading !== undefined && <Addon content={leading} side="leading" />}
       <input
         type={type}
@@ -85,6 +90,7 @@ export function Input({
         className={cn(
           pads[size],
           "h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden",
+          placeholder,
         )}
         {...props}
       />
@@ -103,6 +109,7 @@ export function SearchInput({
   clearLabel,
   shortcut,
   className,
+  bare = false,
   ...props
 }: Omit<ComponentProps<typeof Input>, "value" | "onChange" | "leading" | "trailing" | "type"> & {
   readonly value: string;
@@ -128,12 +135,13 @@ export function SearchInput({
   return (
     <Input
       type="search"
-      className={cn("mobile:rounded-pill", className)}
+      className={cn(!bare && "mobile:rounded-pill", className)}
+      bare={bare}
       value={value}
       onChange={(event) => {
         onValueChange(event.target.value);
       }}
-      leading={<SearchIcon aria-hidden />}
+      leading={bare ? undefined : <SearchIcon aria-hidden />}
       trailing={trailing ?? undefined}
       {...props}
     />

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:allied_tokens/allied_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -33,6 +35,7 @@ class Input extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.pill = false,
+    this.bare = false,
     super.key,
   });
 
@@ -96,6 +99,9 @@ class Input extends StatefulWidget {
   /// Rounds its ends, as for a search.
   final bool pill;
 
+  /// Draws no frame and no ground, for a field that is the title of a screen: the `field` of a `ScreenHeader`.
+  final bool bare;
+
   @override
   State<Input> createState() => _InputState();
 }
@@ -108,14 +114,35 @@ class _InputState extends State<Input> with FieldState<Input> {
   FocusNode? get givenFocus => widget.focusNode;
 
   @override
-  Widget build(BuildContext context) => FieldFrame(
-    focus: focus,
-    invalid: widget.invalid,
-    enabled: widget.enabled,
-    radius: widget.pill ? AlliedRadius.pill : AlliedRadius.control,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(
-        minHeight: AlliedDensity.controlHeight - 2 * AlliedLineWidth.standard,
+  Widget build(BuildContext context) {
+    if (widget.bare) {
+      return Opacity(
+        opacity: widget.enabled ? 1 : AlliedOpacity.disabled,
+        child: _inside(context),
+      );
+    }
+    final look = context.allied.look.input;
+    return FieldFrame(
+      focus: focus,
+      invalid: widget.invalid,
+      enabled: widget.enabled,
+      radius: widget.pill
+          ? AlliedRadius.pill
+          : look.radius ?? AlliedRadius.control,
+      ground: look.ground,
+      line: look.lineWidth ?? AlliedLineWidth.standard,
+      child: _inside(context),
+    );
+  }
+
+  Widget _inside(BuildContext context) {
+    final look = context.allied.look.input;
+    final height = look.height ?? AlliedDensity.controlHeight;
+    final words = look.label ?? AlliedType.body;
+    final room = (height - words.fontSize! * (words.height ?? 1)) / 2;
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minHeight: height - 2 * AlliedLineWidth.standard,
       ),
       child: IconTheme.merge(
         data: IconThemeData(
@@ -139,10 +166,20 @@ class _InputState extends State<Input> with FieldState<Input> {
                 focusNode: focus,
                 label: widget.label,
                 placeholder: widget.placeholder,
-                padding: const EdgeInsets.symmetric(
+                style: words,
+                placeholderStyle:
+                    look.placeholder == null && look.textPlaceholder == null
+                    ? null
+                    : (look.placeholder ?? words).copyWith(
+                        color:
+                            look.textPlaceholder ?? context.colors.textTertiary,
+                      ),
+                padding: EdgeInsets.symmetric(
                   horizontal: AlliedDensity.controlPadding,
                   // with the frame's lines the field is as high as a button
-                  vertical: AlliedDensity.insetWide - AlliedLineWidth.standard,
+                  vertical: look.height == null && look.label == null
+                      ? AlliedDensity.insetWide - AlliedLineWidth.standard
+                      : math.max(0, room - AlliedLineWidth.standard),
                 ),
                 enabled: widget.enabled,
                 readOnly: widget.readOnly,
@@ -162,8 +199,8 @@ class _InputState extends State<Input> with FieldState<Input> {
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Text at the start or the end of an `Input` that belongs to its value, in a sunken box.
@@ -204,6 +241,7 @@ class SearchInput extends StatefulWidget {
     this.placeholder,
     this.autofocus = false,
     this.onSubmitted,
+    this.bare = false,
     super.key,
   });
 
@@ -231,6 +269,9 @@ class SearchInput extends StatefulWidget {
   /// Takes the text when the keyboard's search key is pressed.
   final ValueChanged<String>? onSubmitted;
 
+  /// Draws no frame, no ground and no magnifier, for the `field` of a `ScreenHeader`.
+  final bool bare;
+
   @override
   State<SearchInput> createState() => _SearchInputState();
 }
@@ -253,11 +294,12 @@ class _SearchInputState extends State<SearchInput>
       placeholder: widget.placeholder,
       autofocus: widget.autofocus,
       pill: true,
+      bare: widget.bare,
       autocorrect: false,
       textInputAction: TextInputAction.search,
       onChanged: widget.onValueChange,
       onSubmitted: widget.onSubmitted,
-      leading: const Icon(AlliedIcons.search),
+      leading: widget.bare ? null : const Icon(AlliedIcons.search),
       trailing: value.text.isEmpty
           ? null
           : Button.icon(

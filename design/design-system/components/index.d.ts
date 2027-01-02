@@ -1691,6 +1691,10 @@ export interface ScreenHeaderProps {
    * @default false
    */
   start?: boolean;
+  /**
+   * Stands in the bar in place of the title, as wide as the room between the buttons: a bare `SearchInput`.
+   */
+  field?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
 }
 export declare function ScreenHeader(props: ScreenHeaderProps): React.JSX.Element;
 
@@ -2989,6 +2993,11 @@ export interface InputProps extends React.ComponentPropsWithRef<"input"> {
   size?: "default" | "sm" | "lg";
   leading?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
   trailing?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>;
+  /**
+   * Draws no frame and no ground, for a field that is the title of a screen: the `field` of a `ScreenHeader`.
+   * @default false
+   */
+  bare?: boolean;
 }
 export declare function Input(props: InputProps): React.JSX.Element;
 
@@ -2998,6 +3007,11 @@ export declare function Input(props: InputProps): React.JSX.Element;
  */
 export interface SearchInputProps extends React.ComponentPropsWithRef<"input"> {
   size?: "default" | "sm" | "lg";
+  /**
+   * Draws no frame and no ground, for a field that is the title of a screen: the `field` of a `ScreenHeader`.
+   * @default false
+   */
+  bare?: boolean;
   value: string;
   onValueChange: (value: string) => void;
   clearLabel: string;
@@ -3818,6 +3832,16 @@ export declare const sheetTitle: "[font-family:var(--am-look-bottom-sheet-title-
  * The words under the title of a sheet.
  */
 export declare const sheetDescription: "[font-family:var(--am-look-bottom-sheet-description-font-family,inherit)] [font-size:var(--am-look-bottom-sheet-description-font-size,var(--am-typography-body-font-size))] [line-height:var(--am-look-bottom-sheet-description-line-height,var(--am-typography-body-line-height))] [letter-spacing:var(--am-look-bottom-sheet-description-letter-spacing,var(--am-typography-body-letter-spacing))] [font-weight:var(--am-look-bottom-sheet-description-font-weight,var(--am-typography-body-font-weight))]";
+
+/**
+ * What is written in a field.
+ */
+export declare const inputText: "[font-family:var(--am-look-input-label-font-family,inherit)] [font-size:var(--am-look-input-label-font-size,var(--am-typography-body-font-size))] [line-height:var(--am-look-input-label-line-height,var(--am-typography-body-line-height))] [letter-spacing:var(--am-look-input-label-letter-spacing,var(--am-typography-body-letter-spacing))] [font-weight:var(--am-look-input-label-font-weight,var(--am-typography-body-font-weight))]";
+
+/**
+ * The words shown while nothing is written.
+ */
+export declare const inputPlaceholder: "placeholder:text-(color:--am-look-input-text-placeholder,var(--am-color-text-tertiary)) placeholder:[font-family:var(--am-look-input-placeholder-font-family,inherit)] placeholder:[font-size:var(--am-look-input-placeholder-font-size,var(--am-typography-body-font-size))] placeholder:[line-height:var(--am-look-input-placeholder-line-height,var(--am-typography-body-line-height))] placeholder:[letter-spacing:var(--am-look-input-placeholder-letter-spacing,var(--am-typography-body-letter-spacing))] placeholder:[font-weight:var(--am-look-input-placeholder-font-weight,var(--am-typography-body-font-weight))]";
 
 // swatch-picker
 

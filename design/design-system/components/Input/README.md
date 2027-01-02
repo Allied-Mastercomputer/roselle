@@ -11,6 +11,7 @@ A single-line text field in three heights. `leading` and `trailing` sit inside i
 | `size` | `"default" \| "sm" \| "lg"` | `"default"` |  |
 | `leading` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `trailing` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
+| `bare` | `boolean` | `false` | Draws no frame and no ground, for a field that is the title of a screen: the `field` of a `ScreenHeader`. |
 
 ## Parts
 
@@ -21,6 +22,7 @@ A search field: the magnifier in front, a clear button (`clearLabel`) once somet
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `size` | `"default" \| "sm" \| "lg"` |  |  |
+| `bare` | `boolean` | `false` | Draws no frame and no ground, for a field that is the title of a screen: the `field` of a `ScreenHeader`. |
 | `value` (required) | `string` |  |  |
 | `onValueChange` (required) | `(value: string) => void` |  |  |
 | `clearLabel` (required) | `string` |  |  |

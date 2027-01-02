@@ -1398,6 +1398,21 @@
   --am-look-progress-ground: initial;
   --am-look-progress-fill: initial;
   --am-look-touch-room: initial;
+  --am-look-input-height: initial;
+  --am-look-input-radius: initial;
+  --am-look-input-ground: initial;
+  --am-look-input-line-width: initial;
+  --am-look-input-label-font-family: initial;
+  --am-look-input-label-font-size: initial;
+  --am-look-input-label-font-weight: initial;
+  --am-look-input-label-line-height: initial;
+  --am-look-input-label-letter-spacing: initial;
+  --am-look-input-placeholder-font-family: initial;
+  --am-look-input-placeholder-font-size: initial;
+  --am-look-input-placeholder-font-weight: initial;
+  --am-look-input-placeholder-line-height: initial;
+  --am-look-input-placeholder-letter-spacing: initial;
+  --am-look-input-text-placeholder: initial;
 }
 
 @media (prefers-reduced-motion: reduce) {

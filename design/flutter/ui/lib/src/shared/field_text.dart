@@ -17,6 +17,7 @@ class FieldText extends StatefulWidget {
     required this.padding,
     this.placeholder,
     this.style = AlliedType.body,
+    this.placeholderStyle,
     this.enabled = true,
     this.readOnly = false,
     this.obscured = false,
@@ -51,6 +52,9 @@ class FieldText extends StatefulWidget {
 
   /// The text's style, without its colour.
   final TextStyle style;
+
+  /// The placeholder's style and colour, where they differ from the text's.
+  final TextStyle? placeholderStyle;
 
   /// It can be used.
   final bool enabled;
@@ -178,6 +182,9 @@ class _FieldTextState extends State<FieldText>
             child: Padding(
               padding: widget.padding,
               child: Stack(
+                alignment: widget.placeholderStyle == null
+                    ? AlignmentDirectional.topStart
+                    : AlignmentDirectional.centerStart,
                 children: [
                   if (widget.placeholder != null)
                     ValueListenableBuilder(
@@ -191,7 +198,9 @@ class _FieldTextState extends State<FieldText>
                           overflow: widget.maxLines == 1
                               ? TextOverflow.ellipsis
                               : null,
-                          style: style.copyWith(color: c.textTertiary),
+                          style: style
+                              .copyWith(color: c.textTertiary)
+                              .merge(widget.placeholderStyle),
                         ),
                       ),
                     ),
@@ -241,6 +250,8 @@ class FieldFrame extends StatelessWidget {
     this.invalid = false,
     this.enabled = true,
     this.radius = AlliedRadius.control,
+    this.ground,
+    this.line = AlliedLineWidth.standard,
     super.key,
   });
 
@@ -255,6 +266,12 @@ class FieldFrame extends StatelessWidget {
 
   /// Its corner.
   final double radius;
+
+  /// Its ground, where a theme sets one.
+  final Color? ground;
+
+  /// The width of its line; 0 draws none until the field has the focus.
+  final double line;
 
   /// The field.
   final Widget child;
@@ -278,9 +295,14 @@ class FieldFrame extends StatelessWidget {
           duration: AlliedMotion.fade.durationIn(context),
           curve: AlliedMotion.fade.curve,
           decoration: BoxDecoration(
-            color: c.surfaceGround,
+            color: ground ?? c.surfaceGround,
             borderRadius: shape,
-            border: Border.all(color: edge, width: AlliedLineWidth.standard),
+            border: Border.all(
+              color: line == 0 && !on && !invalid
+                  ? edge.withValues(alpha: 0)
+                  : edge,
+              width: line == 0 ? AlliedLineWidth.standard : line,
+            ),
             boxShadow: [
               if (on)
                 BoxShadow(

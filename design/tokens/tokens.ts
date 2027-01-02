@@ -921,6 +921,13 @@ export const lookVar = {
   "look.progress.ground": "--am-look-progress-ground",
   "look.progress.fill": "--am-look-progress-fill",
   "look.touch.room": "--am-look-touch-room",
+  "look.input.height": "--am-look-input-height",
+  "look.input.radius": "--am-look-input-radius",
+  "look.input.ground": "--am-look-input-ground",
+  "look.input.line-width": "--am-look-input-line-width",
+  "look.input.label": "--am-look-input-label",
+  "look.input.placeholder": "--am-look-input-placeholder",
+  "look.input.text-placeholder": "--am-look-input-text-placeholder",
 } as const;
 
 /** Every semantic colour as sRGB hex per mode, for charts and canvas. */
