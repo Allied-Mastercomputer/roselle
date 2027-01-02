@@ -2,6 +2,7 @@ import { CircleAlertIcon } from "./icons";
 import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from "react";
 import { cn } from "./cn";
 import { Label } from "./label";
+import { fieldLabel } from "./styles";
 
 /**
  * One control with its label above, a description under it and, when `error` is set, the error in its place. The
@@ -31,8 +32,10 @@ export function Field({
       })
     : children;
   return (
-    <div data-slot="field" className={cn("flex flex-col gap-inline-gap", className)}>
-      <Label htmlFor={id}>{label}</Label>
+    <div data-slot="field" className={cn("flex flex-col gap-(--am-look-field-gap,var(--am-density-inline-gap))", className)}>
+      <Label htmlFor={id} className={`text-(color:--am-look-field-text,var(--am-color-text-secondary)) ${fieldLabel}`}>
+        {label}
+      </Label>
       {control}
       {below !== undefined && (
         <p

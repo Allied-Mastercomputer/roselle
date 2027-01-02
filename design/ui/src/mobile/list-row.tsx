@@ -77,6 +77,9 @@ export function ListRow({
       {onSelect && opens && (
         <ChevronRightIcon aria-hidden className="-mr-inset-tight size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 text-(--am-look-list-row-chevron,var(--am-color-text-tertiary))" />
       )}
+      {trailing && !(onSelect && opens) && (
+        <span aria-hidden className="-mr-inset-tight hidden size-(--am-look-list-row-chevron-size,var(--am-density-icon-lg)) shrink-0 in-data-[aligned]:block" />
+      )}
     </>
   );
   if (!onSelect)

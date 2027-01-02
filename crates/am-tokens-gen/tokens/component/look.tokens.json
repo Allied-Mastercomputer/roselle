@@ -916,6 +916,23 @@
         "$value": "{color.text.tertiary}",
         "$description": "Their colour."
       }
+    },
+    "field": {
+      "label": {
+        "$type": "typography",
+        "$value": "{typography.label-14}",
+        "$description": "The label over a field."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Its colour."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{density.inline-gap}",
+        "$description": "Between the label, the field and the words under it."
+      }
     }
   }
 }

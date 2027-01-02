@@ -32,17 +32,20 @@ class Field extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final look = context.allied.look.field;
     final below = error ?? description;
     final colour = error == null ? c.textSecondary : c.statusDangerFg;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      spacing: AlliedDensity.inlineGap,
+      spacing: look.gap ?? AlliedDensity.inlineGap,
       children: [
         ExcludeSemantics(
           child: Text(
             label,
-            style: AlliedType.label14.copyWith(color: c.textPrimary),
+            style: (look.label ?? AlliedType.label14).copyWith(
+              color: look.text ?? c.textPrimary,
+            ),
           ),
         ),
         child,

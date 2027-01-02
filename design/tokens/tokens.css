@@ -1413,6 +1413,13 @@
   --am-look-input-placeholder-line-height: initial;
   --am-look-input-placeholder-letter-spacing: initial;
   --am-look-input-text-placeholder: initial;
+  --am-look-field-label-font-family: initial;
+  --am-look-field-label-font-size: initial;
+  --am-look-field-label-font-weight: initial;
+  --am-look-field-label-line-height: initial;
+  --am-look-field-label-letter-spacing: initial;
+  --am-look-field-text: initial;
+  --am-look-field-gap: initial;
 }
 
 @media (prefers-reduced-motion: reduce) {

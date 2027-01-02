@@ -13,6 +13,7 @@ export function ListSection({
   action,
   note,
   plain = false,
+  aligned = false,
   children,
 }: {
   readonly title?: ReactNode;
@@ -21,12 +22,15 @@ export function ListSection({
   readonly action?: ReactNode;
   readonly note?: ReactNode;
   readonly plain?: boolean;
+  /** The values at the end of the rows stand in one column, whether a row opens another screen or not. */
+  readonly aligned?: boolean;
   readonly children: ReactNode;
 }) {
   const id = useId();
   return (
     <section
       data-slot="list-section"
+      {...(aligned && { "data-aligned": "" })}
       {...(title ? { "aria-labelledby": id } : { "aria-label": label })}
       className="flex shrink-0 flex-col"
     >

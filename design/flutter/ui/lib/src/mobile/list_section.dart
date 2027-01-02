@@ -20,6 +20,7 @@ class ListSection extends StatelessWidget {
     this.action,
     this.note,
     this.plain = false,
+    this.aligned = false,
     super.key,
   });
 
@@ -38,6 +39,9 @@ class ListSection extends StatelessWidget {
   /// Runs the rows from edge to edge.
   final bool plain;
 
+  /// The values at the end of the rows stand in one column, whether a row opens another screen or not.
+  final bool aligned;
+
   /// The rows.
   final List<Widget> children;
 
@@ -49,7 +53,7 @@ class ListSection extends StatelessWidget {
     final inset = EdgeInsets.symmetric(
       horizontal: plain ? look.padding ?? margin : 2 * margin,
     );
-    return Semantics(
+    final section = Semantics(
       container: true,
       explicitChildNodes: true,
       label: title == null ? label : null,
@@ -102,6 +106,7 @@ class ListSection extends StatelessWidget {
         ],
       ),
     );
+    return aligned ? RowColumnEnd(child: section) : section;
   }
 }
 

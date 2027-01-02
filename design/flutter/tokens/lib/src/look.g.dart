@@ -34,6 +34,7 @@ class AlliedLook with Diagnosticable {
     this.progress = const AlliedProgressLook(),
     this.touch = const AlliedTouchLook(),
     this.input = const AlliedInputLook(),
+    this.field = const AlliedFieldLook(),
   });
 
   /// `look.bottom-nav`.
@@ -93,6 +94,9 @@ class AlliedLook with Diagnosticable {
   /// `look.input`.
   final AlliedInputLook input;
 
+  /// `look.field`.
+  final AlliedFieldLook field;
+
   /// These values with some replaced.
   AlliedLook copyWith({
     AlliedBottomNavLook? bottomNav,
@@ -114,6 +118,7 @@ class AlliedLook with Diagnosticable {
     AlliedProgressLook? progress,
     AlliedTouchLook? touch,
     AlliedInputLook? input,
+    AlliedFieldLook? field,
   }) =>
     AlliedLook(
       bottomNav: bottomNav ?? this.bottomNav,
@@ -135,6 +140,7 @@ class AlliedLook with Diagnosticable {
       progress: progress ?? this.progress,
       touch: touch ?? this.touch,
       input: input ?? this.input,
+      field: field ?? this.field,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -158,9 +164,10 @@ class AlliedLook with Diagnosticable {
       progress: AlliedProgressLook.lerp(a.progress, b.progress, t),
       touch: AlliedTouchLook.lerp(a.touch, b.touch, t),
       input: AlliedInputLook.lerp(a.input, b.input, t),
+      field: AlliedFieldLook.lerp(a.field, b.field, t),
     );
 
-  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState, listSection, choiceRow, progress, touch, input];
+  List<Object?> get _values => [bottomNav, segmented, slider, swatch, tabs, listRow, screenHeader, bottomSheet, loadingDots, skeleton, carousel, floatingBar, button, emptyState, listSection, choiceRow, progress, touch, input, field];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedLook && sameLook(other._values, _values);
@@ -190,6 +197,7 @@ class AlliedLook with Diagnosticable {
     properties.add(DiagnosticsProperty('progress', progress, defaultValue: const AlliedProgressLook()));
     properties.add(DiagnosticsProperty('touch', touch, defaultValue: const AlliedTouchLook()));
     properties.add(DiagnosticsProperty('input', input, defaultValue: const AlliedInputLook()));
+    properties.add(DiagnosticsProperty('field', field, defaultValue: const AlliedFieldLook()));
   }
 }
 
@@ -2019,5 +2027,60 @@ class AlliedInputLook with Diagnosticable {
     properties.add(DiagnosticsProperty('label', label, defaultValue: null));
     properties.add(DiagnosticsProperty('placeholder', placeholder, defaultValue: null));
     properties.add(DiagnosticsProperty('textPlaceholder', textPlaceholder, defaultValue: null));
+  }
+}
+
+/// What a theme sets for `field`.
+@immutable
+class AlliedFieldLook with Diagnosticable {
+  /// The values that are given.
+  const AlliedFieldLook({
+    this.label,
+    this.text,
+    this.gap,
+  });
+
+  /// The label over a field.
+  final TextStyle? label;
+
+  /// Its colour.
+  final Color? text;
+
+  /// Between the label, the field and the words under it.
+  final double? gap;
+
+  /// These values with some replaced.
+  AlliedFieldLook copyWith({
+    TextStyle? label,
+    Color? text,
+    double? gap,
+  }) =>
+    AlliedFieldLook(
+      label: label ?? this.label,
+      text: text ?? this.text,
+      gap: gap ?? this.gap,
+    );
+
+  /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
+  static AlliedFieldLook lerp(AlliedFieldLook a, AlliedFieldLook b, double t) => identical(a, b) ? a : AlliedFieldLook(
+      label: blendLook(a.label, b.label, t, TextStyle.lerp),
+      text: blendLook(a.text, b.text, t, Color.lerp),
+      gap: blendLook(a.gap, b.gap, t, lerpDouble),
+    );
+
+  List<Object?> get _values => [label, text, gap];
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is AlliedFieldLook && sameLook(other._values, _values);
+
+  @override
+  int get hashCode => hashLook(_values);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty('label', label, defaultValue: null));
+    properties.add(DiagnosticsProperty('text', text, defaultValue: null));
+    properties.add(DiagnosticsProperty('gap', gap, defaultValue: null));
   }
 }

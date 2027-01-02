@@ -13,6 +13,7 @@ A titled group of rows with hairlines between them; `action` sits beside the tit
 | `action` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `note` | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<ReactNode> \| React.ReactPortal \| Promise<AwaitedReactNode>` |  |  |
 | `plain` | `boolean` | `false` |  |
+| `aligned` | `boolean` | `false` | The values at the end of the rows stand in one column, whether a row opens another screen or not. |
 | `children` (required) | `React.ReactNode` |  |  |
 
 ## Preview

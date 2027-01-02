@@ -484,6 +484,60 @@ void main() {
     expect(heights, [closeTo(36, 0.6), 48]);
   });
 
+  testWidgets('a label over a field has the style of a theme', (tester) async {
+    setPhone(tester);
+    await tester.pumpWidget(
+      host(
+        page([
+          _look(
+            const AlliedLook(
+              field: AlliedFieldLook(
+                label: TextStyle(fontSize: 12, height: 1.364),
+                text: Color(0xFF9E9E9E),
+                gap: 2,
+              ),
+            ),
+            const Field(
+              label: 'Link',
+              child: Input(label: 'Link'),
+            ),
+          ),
+        ]),
+      ),
+    );
+    final label = find.descendant(
+      of: find.byType(ExcludeSemantics),
+      matching: find.text('Link'),
+    );
+    expect(tester.widget<Text>(label).style!.fontSize, 12);
+    expect(
+      tester.getTopLeft(find.byType(Input)).dy - tester.getBottomLeft(label).dy,
+      2,
+    );
+  });
+
+  testWidgets('values of a list stand in one column', (tester) async {
+    setPhone(tester);
+    Widget list({required bool aligned}) => page([
+      ListSection(
+        aligned: aligned,
+        children: [
+          ListRow(
+            title: const Text('Theme'),
+            trailing: const Text('light'),
+            onSelect: () {},
+          ),
+          const ListRow(title: Text('Version'), trailing: Text('1.0.0')),
+        ],
+      ),
+    ]);
+    double end(String value) => tester.getTopRight(find.text(value)).dx;
+    await tester.pumpWidget(host(list(aligned: true)));
+    expect(end('1.0.0'), end('light'));
+    await tester.pumpWidget(host(list(aligned: false)));
+    expect(end('1.0.0'), greaterThan(end('light')));
+  });
+
   testWidgets('a handle may go past both ends of its track', (tester) async {
     setPhone(tester);
     var value = 0.0;

@@ -118,3 +118,6 @@ export const inputText = "[font-family:var(--am-look-input-label-font-family,inh
 
 /** The words shown while nothing is written. */
 export const inputPlaceholder = "placeholder:text-(color:--am-look-input-text-placeholder,var(--am-color-text-tertiary)) placeholder:[font-family:var(--am-look-input-placeholder-font-family,inherit)] placeholder:[font-size:var(--am-look-input-placeholder-font-size,var(--am-typography-body-font-size))] placeholder:[line-height:var(--am-look-input-placeholder-line-height,var(--am-typography-body-line-height))] placeholder:[letter-spacing:var(--am-look-input-placeholder-letter-spacing,var(--am-typography-body-letter-spacing))] placeholder:[font-weight:var(--am-look-input-placeholder-font-weight,var(--am-typography-body-font-weight))]";
+
+/** The label over a field. */
+export const fieldLabel = "text-label-13 [font-family:var(--am-look-field-label-font-family,inherit)] [font-size:var(--am-look-field-label-font-size,var(--am-typography-label-13-font-size))] [line-height:var(--am-look-field-label-line-height,var(--am-typography-label-13-line-height))] [letter-spacing:var(--am-look-field-label-letter-spacing,var(--am-typography-label-13-letter-spacing))] [font-weight:var(--am-look-field-label-font-weight,var(--am-typography-label-13-font-weight))]";

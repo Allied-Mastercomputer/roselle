@@ -1618,6 +1618,11 @@ export interface ListSectionProps {
    * @default false
    */
   plain?: boolean;
+  /**
+   * The values at the end of the rows stand in one column, whether a row opens another screen or not.
+   * @default false
+   */
+  aligned?: boolean;
   children: React.ReactNode;
 }
 export declare function ListSection(props: ListSectionProps): React.JSX.Element;
@@ -3842,6 +3847,11 @@ export declare const inputText: "[font-family:var(--am-look-input-label-font-fam
  * The words shown while nothing is written.
  */
 export declare const inputPlaceholder: "placeholder:text-(color:--am-look-input-text-placeholder,var(--am-color-text-tertiary)) placeholder:[font-family:var(--am-look-input-placeholder-font-family,inherit)] placeholder:[font-size:var(--am-look-input-placeholder-font-size,var(--am-typography-body-font-size))] placeholder:[line-height:var(--am-look-input-placeholder-line-height,var(--am-typography-body-line-height))] placeholder:[letter-spacing:var(--am-look-input-placeholder-letter-spacing,var(--am-typography-body-letter-spacing))] placeholder:[font-weight:var(--am-look-input-placeholder-font-weight,var(--am-typography-body-font-weight))]";
+
+/**
+ * The label over a field.
+ */
+export declare const fieldLabel: "text-label-13 [font-family:var(--am-look-field-label-font-family,inherit)] [font-size:var(--am-look-field-label-font-size,var(--am-typography-label-13-font-size))] [line-height:var(--am-look-field-label-line-height,var(--am-typography-label-13-line-height))] [letter-spacing:var(--am-look-field-label-letter-spacing,var(--am-typography-label-13-letter-spacing))] [font-weight:var(--am-look-field-label-font-weight,var(--am-typography-label-13-font-weight))]";
 
 // swatch-picker
 

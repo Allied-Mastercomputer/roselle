@@ -193,7 +193,7 @@ class ListRow extends TextRow {
     final value = trailing == null
         ? null
         : DefaultTextStyle.merge(style: quietOf(context), child: trailing!);
-    final ends = [
+    final ends = <Widget>[
       if (select != null && opens)
         Icon(
           AlliedIcons.chevronRight,
@@ -201,6 +201,10 @@ class ListRow extends TextRow {
           color: look.chevron ?? c.textTertiary,
         ),
     ];
+    // a value that stands in a column with others keeps clear of the mark the others have
+    if (ends.isEmpty && trailing != null && RowColumnEnd.on(context)) {
+      ends.add(SizedBox(width: look.chevronSize ?? AlliedDensity.iconLg));
+    }
     final ground = current ? c.surfaceSelected : null;
     if (select == null) {
       return MergeSemantics(
@@ -221,4 +225,17 @@ class ListRow extends TextRow {
       ),
     );
   }
+}
+
+/// Marks the rows of a list whose values stand in one column.
+class RowColumnEnd extends InheritedWidget {
+  /// Marks the rows in [child].
+  const RowColumnEnd({required super.child, super.key});
+
+  /// Whether the row at [context] is in such a list.
+  static bool on(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<RowColumnEnd>() != null;
+
+  @override
+  bool updateShouldNotify(RowColumnEnd oldWidget) => false;
 }
