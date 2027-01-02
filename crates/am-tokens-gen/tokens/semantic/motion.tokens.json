@@ -36,6 +36,65 @@
         "timingFunction": "{primitive.easing.travel}"
       },
       "$description": "Something that crosses the screen to its place: slow at both ends, and long enough that the eye can follow it."
+    },
+    "mtc": {
+      "$description": "How a reading app moves between chapters, pages and screens.",
+      "chapter": {
+        "$value": {
+          "duration": "{primitive.duration.moderate}",
+          "delay": "{primitive.duration.moderate}",
+          "timingFunction": "{primitive.easing.smooth}"
+        },
+        "$description": "The next or previous chapter slides in after a pull past the edge. The delay starts once the text has sprung back."
+      },
+      "turn": {
+        "$value": {
+          "duration": "{primitive.duration.quick}",
+          "delay": "{primitive.duration.instant}",
+          "timingFunction": "{primitive.easing.smooth}"
+        },
+        "$description": "A page turned by a tap at its side."
+      },
+      "tab": {
+        "$value": {
+          "duration": "{primitive.duration.moderate}",
+          "delay": "{primitive.duration.instant}",
+          "timingFunction": "{primitive.easing.smooth}"
+        },
+        "$description": "The content under a row of tabs slides to the chosen one."
+      },
+      "screen": {
+        "$value": {
+          "duration": "{primitive.duration.moderate}",
+          "delay": "{primitive.duration.instant}",
+          "timingFunction": "{primitive.easing.glide}"
+        },
+        "$description": "A new screen slides in from the right. On Flutter, CupertinoPageTransition has the exact curve; this is the nearest single one."
+      },
+      "sheet-in": {
+        "$value": {
+          "duration": "{primitive.duration.regular}",
+          "delay": "{primitive.duration.instant}",
+          "timingFunction": "{primitive.easing.settle}"
+        },
+        "$description": "A sheet rises from the bottom."
+      },
+      "sheet-out": {
+        "$value": {
+          "duration": "{primitive.duration.normal}",
+          "delay": "{primitive.duration.instant}",
+          "timingFunction": "{primitive.easing.leave}"
+        },
+        "$description": "A sheet goes back down."
+      },
+      "float": {
+        "$value": {
+          "duration": "{primitive.duration.normal}",
+          "delay": "{primitive.duration.instant}",
+          "timingFunction": "{primitive.easing.gather}"
+        },
+        "$description": "A floating bar grows from nothing while it turns an eighth of a turn to level."
+      }
     }
   }
 }

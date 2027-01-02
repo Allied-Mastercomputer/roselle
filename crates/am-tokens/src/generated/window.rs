@@ -720,6 +720,20 @@ pub struct Motion {
     pub exit: Transition,
     /// Something that crosses the screen to its place: slow at both ends, and long enough that the eye can follow it.
     pub travel: Transition,
+    /// The next or previous chapter slides in after a pull past the edge. The delay starts once the text has sprung back.
+    pub mtc_chapter: Transition,
+    /// A page turned by a tap at its side.
+    pub mtc_turn: Transition,
+    /// The content under a row of tabs slides to the chosen one.
+    pub mtc_tab: Transition,
+    /// A new screen slides in from the right. On Flutter, CupertinoPageTransition has the exact curve; this is the nearest single one.
+    pub mtc_screen: Transition,
+    /// A sheet rises from the bottom.
+    pub mtc_sheet_in: Transition,
+    /// A sheet goes back down.
+    pub mtc_sheet_out: Transition,
+    /// A floating bar grows from nothing while it turns an eighth of a turn to level.
+    pub mtc_float: Transition,
 }
 
 /// The motion of a window.
@@ -729,6 +743,13 @@ pub const MOTION: Motion = Motion {
     expand: Transition { duration_ms: 250, delay_ms: 0, curve: [0.25, 0.46, 0.45, 0.94] },
     exit: Transition { duration_ms: 100, delay_ms: 0, curve: [0.3, 0.0, 1.0, 1.0] },
     travel: Transition { duration_ms: 450, delay_ms: 0, curve: [0.65, 0.0, 0.35, 1.0] },
+    mtc_chapter: Transition { duration_ms: 300, delay_ms: 300, curve: [0.25, 0.1, 0.25, 1.0] },
+    mtc_turn: Transition { duration_ms: 100, delay_ms: 0, curve: [0.25, 0.1, 0.25, 1.0] },
+    mtc_tab: Transition { duration_ms: 300, delay_ms: 0, curve: [0.25, 0.1, 0.25, 1.0] },
+    mtc_screen: Transition { duration_ms: 300, delay_ms: 0, curve: [0.35, 0.75, 0.1, 0.95] },
+    mtc_sheet_in: Transition { duration_ms: 250, delay_ms: 0, curve: [0.0, 0.0, 0.2, 1.0] },
+    mtc_sheet_out: Transition { duration_ms: 200, delay_ms: 0, curve: [0.8, 0.0, 1.0, 1.0] },
+    mtc_float: Transition { duration_ms: 200, delay_ms: 0, curve: [0.42, 0.0, 1.0, 1.0] },
 };
 
 /// What is drawn into a picture or a video: the same in every theme, since it is seen without the app.

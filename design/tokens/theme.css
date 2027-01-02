@@ -368,6 +368,13 @@
   --ease-expand: var(--am-motion-expand-easing);
   --ease-exit: var(--am-motion-exit-easing);
   --ease-travel: var(--am-motion-travel-easing);
+  --ease-mtc-chapter: var(--am-motion-mtc-chapter-easing);
+  --ease-mtc-turn: var(--am-motion-mtc-turn-easing);
+  --ease-mtc-tab: var(--am-motion-mtc-tab-easing);
+  --ease-mtc-screen: var(--am-motion-mtc-screen-easing);
+  --ease-mtc-sheet-in: var(--am-motion-mtc-sheet-in-easing);
+  --ease-mtc-sheet-out: var(--am-motion-mtc-sheet-out-easing);
+  --ease-mtc-float: var(--am-motion-mtc-float-easing);
   --opacity-hover: calc(var(--am-opacity-hover) * 100%);
   --opacity-pressed: calc(var(--am-opacity-pressed) * 100%);
   --opacity-disabled: calc(var(--am-opacity-disabled) * 100%);

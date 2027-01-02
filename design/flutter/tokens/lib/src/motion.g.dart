@@ -42,4 +42,53 @@ abstract final class AlliedMotion {
     curve: Cubic(0.65, 0, 0.35, 1),
   );
 
+  /// The next or previous chapter slides in after a pull past the edge. The delay starts once the text has sprung back.
+  static const AlliedTransition mtcChapter = AlliedTransition(
+    duration: Duration(milliseconds: 300),
+    delay: Duration(milliseconds: 300),
+    curve: Cubic(0.25, 0.1, 0.25, 1),
+  );
+
+  /// A page turned by a tap at its side.
+  static const AlliedTransition mtcTurn = AlliedTransition(
+    duration: Duration(milliseconds: 100),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0.25, 0.1, 0.25, 1),
+  );
+
+  /// The content under a row of tabs slides to the chosen one.
+  static const AlliedTransition mtcTab = AlliedTransition(
+    duration: Duration(milliseconds: 300),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0.25, 0.1, 0.25, 1),
+  );
+
+  /// A new screen slides in from the right. On Flutter, CupertinoPageTransition has the exact curve; this is the nearest single one.
+  static const AlliedTransition mtcScreen = AlliedTransition(
+    duration: Duration(milliseconds: 300),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0.35, 0.75, 0.1, 0.95),
+  );
+
+  /// A sheet rises from the bottom.
+  static const AlliedTransition mtcSheetIn = AlliedTransition(
+    duration: Duration(milliseconds: 250),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0, 0, 0.2, 1),
+  );
+
+  /// A sheet goes back down.
+  static const AlliedTransition mtcSheetOut = AlliedTransition(
+    duration: Duration(milliseconds: 200),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0.8, 0, 1, 1),
+  );
+
+  /// A floating bar grows from nothing while it turns an eighth of a turn to level.
+  static const AlliedTransition mtcFloat = AlliedTransition(
+    duration: Duration(milliseconds: 200),
+    delay: Duration(milliseconds: 0),
+    curve: Cubic(0.42, 0, 1, 1),
+  );
+
 }
