@@ -166,7 +166,7 @@ export function BottomSheet({
             ))}
           <div className="flex items-center">
             {head && <div className="min-w-0 flex-1">{head}</div>}
-            <div className={head ? "sr-only" : cn("flex min-w-0 flex-1 flex-col gap-inline-gap px-(--am-look-bottom-sheet-padding,var(--am-mobile-margin-compact))", centred && "text-center")}>
+            <div className={head ? "sr-only" : cn("flex min-w-0 flex-1 flex-col gap-(--am-look-bottom-sheet-description-gap,var(--am-density-inline-gap)) px-(--am-look-bottom-sheet-padding,var(--am-mobile-margin-compact))", centred && "text-center")}>
               <h2 id={id} className={sheetTitle}>
                 {title}
               </h2>
@@ -191,7 +191,7 @@ export function BottomSheet({
           </div>
         )}
         {actions && (
-          <div className="flex shrink-0 flex-col gap-(--am-mobile-touch-gap) px-(--am-look-bottom-sheet-action-padding,var(--am-mobile-margin-compact)) pt-stack-gap">{actions}</div>
+          <div className="flex shrink-0 flex-col gap-(--am-mobile-touch-gap) px-(--am-look-bottom-sheet-action-padding,var(--am-mobile-margin-compact)) pt-(--am-look-bottom-sheet-action-gap,var(--am-density-stack-gap))">{actions}</div>
         )}
       </div>
     </div>

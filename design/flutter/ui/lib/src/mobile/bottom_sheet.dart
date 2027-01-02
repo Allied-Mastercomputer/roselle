@@ -380,7 +380,7 @@ class _BottomSheetState extends State<BottomSheet> {
                 Padding(
                   padding: EdgeInsets.fromLTRB(
                     aside,
-                    AlliedDensity.stackGap,
+                    look.actionGap ?? AlliedDensity.stackGap,
                     aside,
                     0,
                   ),
@@ -427,7 +427,7 @@ class _BottomSheetState extends State<BottomSheet> {
           crossAxisAlignment: widget.centred
               ? CrossAxisAlignment.stretch
               : CrossAxisAlignment.start,
-          spacing: AlliedDensity.inlineGap,
+          spacing: look.descriptionGap ?? AlliedDensity.inlineGap,
           children: [
             Semantics(
               header: true,
@@ -469,17 +469,50 @@ class _BottomSheetState extends State<BottomSheet> {
               padding: EdgeInsetsDirectional.only(
                 end: look.closeEnd ?? AlliedDensity.inset,
               ),
-              child: Button.icon(
-                icon: Icon(
-                  AlliedIcons.chevronDown,
-                  size: look.closeSize ?? AlliedDensity.iconLg,
-                  color: look.close ?? c.textSecondary,
-                ),
-                label: widget.closeLabel!,
-                onPressed: _close,
-              ),
+              child: _closer(context),
             ),
         ],
+      ),
+    );
+  }
+
+  /// The button that closes the sheet; where low controls take no room for a finger it is as high as its icon, so the head
+  /// is as high as what stands in it.
+  Widget _closer(BuildContext context) {
+    final c = context.colors;
+    final look = context.allied.look.bottomSheet;
+    final size = look.closeSize ?? AlliedDensity.iconLg;
+    final icon = Icon(
+      AlliedIcons.chevronDown,
+      size: size,
+      color: look.close ?? c.textSecondary,
+    );
+    if (context.allied.look.touch.room == null) {
+      return Button.icon(
+        icon: icon,
+        label: widget.closeLabel!,
+        onPressed: _close,
+      );
+    }
+    return Press(
+      label: widget.closeLabel,
+      target: false,
+      reaches: true,
+      onPressed: _close,
+      builder: (context, states) => FocusRing(
+        visible: states.contains(WidgetState.focused),
+        radius: AlliedRadius.control,
+        child: Opacity(
+          opacity: states.contains(WidgetState.pressed)
+              ? AlliedOpacity.pressed
+              : 1,
+          // as wide as the button, so the icon keeps its place
+          child: SizedBox(
+            width: math.max(size, AlliedDensity.controlHeight),
+            height: size,
+            child: Center(child: icon),
+          ),
+        ),
       ),
     );
   }

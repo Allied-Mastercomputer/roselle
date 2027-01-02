@@ -1045,6 +1045,8 @@ class AlliedBottomSheetLook with Diagnosticable {
     this.textDescription,
     this.padding,
     this.actionPadding,
+    this.descriptionGap,
+    this.actionGap,
   });
 
   /// The ground of the sheet.
@@ -1089,6 +1091,12 @@ class AlliedBottomSheetLook with Diagnosticable {
   /// The space at the sides of its buttons.
   final double? actionPadding;
 
+  /// Between the title and the words under it.
+  final double? descriptionGap;
+
+  /// Over the buttons.
+  final double? actionGap;
+
   /// These values with some replaced.
   AlliedBottomSheetLook copyWith({
     Color? ground,
@@ -1105,6 +1113,8 @@ class AlliedBottomSheetLook with Diagnosticable {
     Color? textDescription,
     double? padding,
     double? actionPadding,
+    double? descriptionGap,
+    double? actionGap,
   }) =>
     AlliedBottomSheetLook(
       ground: ground ?? this.ground,
@@ -1121,6 +1131,8 @@ class AlliedBottomSheetLook with Diagnosticable {
       textDescription: textDescription ?? this.textDescription,
       padding: padding ?? this.padding,
       actionPadding: actionPadding ?? this.actionPadding,
+      descriptionGap: descriptionGap ?? this.descriptionGap,
+      actionGap: actionGap ?? this.actionGap,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -1139,9 +1151,11 @@ class AlliedBottomSheetLook with Diagnosticable {
       textDescription: blendLook(a.textDescription, b.textDescription, t, Color.lerp),
       padding: blendLook(a.padding, b.padding, t, lerpDouble),
       actionPadding: blendLook(a.actionPadding, b.actionPadding, t, lerpDouble),
+      descriptionGap: blendLook(a.descriptionGap, b.descriptionGap, t, lerpDouble),
+      actionGap: blendLook(a.actionGap, b.actionGap, t, lerpDouble),
     );
 
-  List<Object?> get _values => [ground, radius, shadow, headGap, close, closeSize, closeEnd, enter, leave, title, description, textDescription, padding, actionPadding];
+  List<Object?> get _values => [ground, radius, shadow, headGap, close, closeSize, closeEnd, enter, leave, title, description, textDescription, padding, actionPadding, descriptionGap, actionGap];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedBottomSheetLook && sameLook(other._values, _values);
@@ -1166,6 +1180,8 @@ class AlliedBottomSheetLook with Diagnosticable {
     properties.add(DiagnosticsProperty('textDescription', textDescription, defaultValue: null));
     properties.add(DiagnosticsProperty('padding', padding, defaultValue: null));
     properties.add(DiagnosticsProperty('actionPadding', actionPadding, defaultValue: null));
+    properties.add(DiagnosticsProperty('descriptionGap', descriptionGap, defaultValue: null));
+    properties.add(DiagnosticsProperty('actionGap', actionGap, defaultValue: null));
   }
 }
 

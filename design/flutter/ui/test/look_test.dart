@@ -652,6 +652,40 @@ void main() {
     },
   );
 
+  testWidgets('a low head is as high as its tabs, and its button closes', (
+    tester,
+  ) async {
+    setPhone(tester);
+    var closed = 0;
+    await tester.pumpWidget(
+      host(
+        _look(
+          const AlliedLook(
+            touch: AlliedTouchLook(room: 0),
+            bottomSheet: AlliedBottomSheetLook(closeSize: 28, headGap: 0),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: BottomSheet(
+              title: 'Page',
+              closeLabel: 'Close',
+              onClose: () => closed++,
+              head: const SizedBox(key: Key('head'), height: 42),
+              children: const [SizedBox(key: Key('held'), height: 200)],
+            ),
+          ),
+        ),
+      ),
+    );
+    final head = tester.getRect(find.byKey(const Key('head')));
+    final held = tester.getRect(find.byKey(const Key('held')));
+    expect(held.top - head.top, 42 + AlliedDensity.stackGap);
+    final icon = tester.getRect(find.byIcon(AlliedIcons.chevronDown));
+    await tester.tapAt(icon.bottomCenter + const Offset(0, 9));
+    await tester.pump(const Duration(seconds: 1));
+    expect(closed, 1);
+  });
+
   testWidgets('a near control under a sheet does not answer', (tester) async {
     setPhone(tester);
     var met = 0;

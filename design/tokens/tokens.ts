@@ -865,6 +865,8 @@ export const lookVar = {
   "look.bottom-sheet.text-description": "--am-look-bottom-sheet-text-description",
   "look.bottom-sheet.padding": "--am-look-bottom-sheet-padding",
   "look.bottom-sheet.action-padding": "--am-look-bottom-sheet-action-padding",
+  "look.bottom-sheet.description-gap": "--am-look-bottom-sheet-description-gap",
+  "look.bottom-sheet.action-gap": "--am-look-bottom-sheet-action-gap",
   "look.loading-dots.dot": "--am-look-loading-dots-dot",
   "look.loading-dots.gap": "--am-look-loading-dots-gap",
   "look.loading-dots.ground": "--am-look-loading-dots-ground",

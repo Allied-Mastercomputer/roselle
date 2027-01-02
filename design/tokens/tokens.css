@@ -1316,6 +1316,8 @@
   --am-look-bottom-sheet-text-description: initial;
   --am-look-bottom-sheet-padding: initial;
   --am-look-bottom-sheet-action-padding: initial;
+  --am-look-bottom-sheet-description-gap: initial;
+  --am-look-bottom-sheet-action-gap: initial;
   --am-look-loading-dots-dot: initial;
   --am-look-loading-dots-gap: initial;
   --am-look-loading-dots-ground: initial;

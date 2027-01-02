@@ -552,6 +552,16 @@
         "$type": "dimension",
         "$value": "{mobile.margin.compact}",
         "$description": "The space at the sides of its buttons."
+      },
+      "description-gap": {
+        "$type": "dimension",
+        "$value": "{density.inline-gap}",
+        "$description": "Between the title and the words under it."
+      },
+      "action-gap": {
+        "$type": "dimension",
+        "$value": "{density.stack-gap}",
+        "$description": "Over the buttons."
       }
     },
     "loading-dots": {
