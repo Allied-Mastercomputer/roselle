@@ -932,6 +932,8 @@ export const lookVar = {
   "look.field.label": "--am-look-field-label",
   "look.field.text": "--am-look-field-text",
   "look.field.gap": "--am-look-field-gap",
+  "look.field.note": "--am-look-field-note",
+  "look.field.text-note": "--am-look-field-text-note",
 } as const;
 
 /** Every semantic colour as sRGB hex per mode, for charts and canvas. */

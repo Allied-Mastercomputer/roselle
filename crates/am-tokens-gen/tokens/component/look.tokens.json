@@ -937,6 +937,16 @@
         "$type": "dimension",
         "$value": "{density.inline-gap}",
         "$description": "Between the label, the field and the words under it."
+      },
+      "note": {
+        "$type": "typography",
+        "$value": "{typography.copy-14}",
+        "$description": "The words under a field: what it is for, or what is wrong."
+      },
+      "text-note": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "The colour of what it is for; an error keeps the colour of an error."
       }
     }
   }

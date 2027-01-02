@@ -2046,6 +2046,8 @@ class AlliedFieldLook with Diagnosticable {
     this.label,
     this.text,
     this.gap,
+    this.note,
+    this.textNote,
   });
 
   /// The label over a field.
@@ -2057,16 +2059,26 @@ class AlliedFieldLook with Diagnosticable {
   /// Between the label, the field and the words under it.
   final double? gap;
 
+  /// The words under a field: what it is for, or what is wrong.
+  final TextStyle? note;
+
+  /// The colour of what it is for; an error keeps the colour of an error.
+  final Color? textNote;
+
   /// These values with some replaced.
   AlliedFieldLook copyWith({
     TextStyle? label,
     Color? text,
     double? gap,
+    TextStyle? note,
+    Color? textNote,
   }) =>
     AlliedFieldLook(
       label: label ?? this.label,
       text: text ?? this.text,
       gap: gap ?? this.gap,
+      note: note ?? this.note,
+      textNote: textNote ?? this.textNote,
     );
 
   /// The values between [a] and [b] at [t]; one that only one side has changes in the middle.
@@ -2074,9 +2086,11 @@ class AlliedFieldLook with Diagnosticable {
       label: blendLook(a.label, b.label, t, TextStyle.lerp),
       text: blendLook(a.text, b.text, t, Color.lerp),
       gap: blendLook(a.gap, b.gap, t, lerpDouble),
+      note: blendLook(a.note, b.note, t, TextStyle.lerp),
+      textNote: blendLook(a.textNote, b.textNote, t, Color.lerp),
     );
 
-  List<Object?> get _values => [label, text, gap];
+  List<Object?> get _values => [label, text, gap, note, textNote];
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AlliedFieldLook && sameLook(other._values, _values);
@@ -2090,5 +2104,7 @@ class AlliedFieldLook with Diagnosticable {
     properties.add(DiagnosticsProperty('label', label, defaultValue: null));
     properties.add(DiagnosticsProperty('text', text, defaultValue: null));
     properties.add(DiagnosticsProperty('gap', gap, defaultValue: null));
+    properties.add(DiagnosticsProperty('note', note, defaultValue: null));
+    properties.add(DiagnosticsProperty('textNote', textNote, defaultValue: null));
   }
 }

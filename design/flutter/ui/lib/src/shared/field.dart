@@ -34,7 +34,9 @@ class Field extends StatelessWidget {
     final c = context.colors;
     final look = context.allied.look.field;
     final below = error ?? description;
-    final colour = error == null ? c.textSecondary : c.statusDangerFg;
+    final colour = error == null
+        ? look.textNote ?? c.textSecondary
+        : c.statusDangerFg;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -64,7 +66,9 @@ class Field extends StatelessWidget {
                 Expanded(
                   child: Text(
                     below,
-                    style: AlliedType.copy14.copyWith(color: colour),
+                    style: (look.note ?? AlliedType.copy14).copyWith(
+                      color: colour,
+                    ),
                   ),
                 ),
               ],

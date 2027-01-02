@@ -121,3 +121,6 @@ export const inputPlaceholder = "placeholder:text-(color:--am-look-input-text-pl
 
 /** The label over a field. */
 export const fieldLabel = "text-label-13 [font-family:var(--am-look-field-label-font-family,inherit)] [font-size:var(--am-look-field-label-font-size,var(--am-typography-label-13-font-size))] [line-height:var(--am-look-field-label-line-height,var(--am-typography-label-13-line-height))] [letter-spacing:var(--am-look-field-label-letter-spacing,var(--am-typography-label-13-letter-spacing))] [font-weight:var(--am-look-field-label-font-weight,var(--am-typography-label-13-font-weight))]";
+
+/** The words under a field. */
+export const fieldNote = "[font-family:var(--am-look-field-note-font-family,inherit)] [font-size:var(--am-look-field-note-font-size,var(--am-typography-copy-13-font-size))] [line-height:var(--am-look-field-note-line-height,var(--am-typography-copy-13-line-height))] [letter-spacing:var(--am-look-field-note-letter-spacing,var(--am-typography-copy-13-letter-spacing))] [font-weight:var(--am-look-field-note-font-weight,var(--am-typography-copy-13-font-weight))]";

@@ -495,11 +495,23 @@ void main() {
                 label: TextStyle(fontSize: 12, height: 1.364),
                 text: Color(0xFF9E9E9E),
                 gap: 2,
+                note: TextStyle(fontSize: 13, height: 20 / 13),
+                textNote: Color(0xFF757575),
               ),
             ),
-            const Field(
-              label: 'Link',
-              child: Input(label: 'Link'),
+            const Column(
+              children: [
+                Field(
+                  label: 'Link',
+                  description: 'A note',
+                  child: Input(label: 'Link'),
+                ),
+                Field(
+                  label: 'Key',
+                  error: 'Wrong',
+                  child: Input(label: 'Key'),
+                ),
+              ],
             ),
           ),
         ]),
@@ -510,8 +522,15 @@ void main() {
       matching: find.text('Link'),
     );
     expect(tester.widget<Text>(label).style!.fontSize, 12);
+    TextStyle under(String words) =>
+        tester.widget<Text>(find.text(words)).style!;
+    expect(under('A note').fontSize, 13);
+    expect(under('A note').color, const Color(0xFF757575));
+    expect(under('Wrong').fontSize, 13);
+    expect(under('Wrong').color, isNot(const Color(0xFF757575)));
     expect(
-      tester.getTopLeft(find.byType(Input)).dy - tester.getBottomLeft(label).dy,
+      tester.getTopLeft(find.byType(Input).first).dy -
+          tester.getBottomLeft(label).dy,
       2,
     );
   });

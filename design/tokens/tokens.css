@@ -1421,6 +1421,12 @@
   --am-look-field-label-letter-spacing: initial;
   --am-look-field-text: initial;
   --am-look-field-gap: initial;
+  --am-look-field-note-font-family: initial;
+  --am-look-field-note-font-size: initial;
+  --am-look-field-note-font-weight: initial;
+  --am-look-field-note-line-height: initial;
+  --am-look-field-note-letter-spacing: initial;
+  --am-look-field-text-note: initial;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import { CircleAlertIcon } from "./icons";
 import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from "react";
 import { cn } from "./cn";
 import { Label } from "./label";
-import { fieldLabel } from "./styles";
+import { fieldLabel, fieldNote } from "./styles";
 
 /**
  * One control with its label above, a description under it and, when `error` is set, the error in its place. The
@@ -41,8 +41,9 @@ export function Field({
         <p
           id={belowId}
           className={cn(
-            "flex items-center gap-inline-gap text-copy-13",
-            error === undefined ? "text-text-secondary" : "text-status-danger-fg",
+            "flex items-center gap-inline-gap",
+            fieldNote,
+            error === undefined ? "text-(color:--am-look-field-text-note,var(--am-color-text-secondary))" : "text-status-danger-fg",
           )}
         >
           {error !== undefined && <CircleAlertIcon aria-hidden className="size-icon-sm shrink-0" />}
